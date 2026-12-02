@@ -12,6 +12,7 @@ from modal_round2_common import (
     load_category_result,
     normal_selection,
     reserve_call,
+    retry_failed_controller,
     save_category_result,
 )
 
@@ -70,3 +71,10 @@ def test_unfinished_or_empty_category_cannot_be_reused(tmp_path):
     assert load_category_result(tmp_path, 'inputs') is None
     with pytest.raises(ValueError, match='empty'):
         save_category_result(tmp_path, 'inputs', {}, {})
+
+
+def test_preempted_controller_retains_active_children_even_with_sticky_resume_flag():
+    assert not retry_failed_controller(True, {'status': 'running'})
+    assert not retry_failed_controller(True, {'status': 'completed'})
+    assert not retry_failed_controller(False, {'status': 'failed'})
+    assert retry_failed_controller(True, {'status': 'failed'})
