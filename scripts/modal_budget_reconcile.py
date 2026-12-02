@@ -28,6 +28,25 @@ def completion_path(entry: dict, root: Path) -> Path | None:
     return None
 
 
+def merge_ledger(path: Path, incoming: bytes) -> None:
+    """Collecting an older controller must never erase later reservations or settlements."""
+    existing = path.read_text().splitlines() if path.exists() else []
+    entries, seen = [], {}
+    for line in [*existing, *incoming.decode('utf-8').splitlines()]:
+        entry = json.loads(line)
+        key = ('settlement', entry['reservation_sha256']) if entry.get('event') else ('reservation', digest(entry))
+        if key in seen:
+            if entry.get('event') and any(entry[k] != seen[key][k]
+                                          for k in ('reserved_usd', 'settled_budget_usd', 'completion_sha256')):
+                raise ValueError('conflicting reservation settlements')
+            continue
+        seen[key] = entry
+        entries.append(entry)
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(''.join(json.dumps(e) + '\n' for e in entries), encoding='utf-8')
+    temporary.replace(path)
+
+
 def reconcile(ledger: Path, root: Path, *, apply: bool = False) -> dict:
     history = [json.loads(line) for line in ledger.read_text().splitlines()]
     originals = {digest(e): e for e in history if not e.get('event')}
@@ -85,6 +104,8 @@ def main():
     result = reconcile(Path('artifacts/modal/baseline/ledger.jsonl'), root, apply=args.apply)
     if args.apply:
         (root / 'budget-reconciliation.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
+        history = [json.loads(line) for line in Path('artifacts/modal/baseline/ledger.jsonl').read_text().splitlines()]
+        (root / 'baseline-ledger.json').write_text(json.dumps({'entries': history}, indent=2), encoding='utf-8')
     print(json.dumps(result, indent=2))
 
 

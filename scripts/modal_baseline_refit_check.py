@@ -38,7 +38,7 @@ def repeat_fit(run_path: str, protocol: dict, selected_ids: list[str]) -> dict:
     torch.set_num_threads(4)
     seed_everything(protocol['seed'])
     start = time.perf_counter()
-    base, manifest, identity, original_dir = worker.remote_paths('rice')
+    base, _manifest, identity, original_dir = worker.remote_paths('rice')
     directory = Path(run_path)
     directory.mkdir(parents=True, exist_ok=True)
     cfg = deep_merge(load_config('configs/data/mvtec_ad2.yaml'),
@@ -84,10 +84,11 @@ def pipeline(run_path: str, protocol: dict, selected_ids: list[str], wall: dict,
     directory = Path(run_path)
     directory.mkdir(parents=True, exist_ok=True)
     ledger = directory / 'ledger.jsonl'
-    ledger.write_text(''.join(json.dumps(e) + '\n' for e in history))
-    worker.reserve(ledger, category='controller', action='refit-check',
-                   hourly=.125 * rates['cpu_hour_cost'] + .25 * rates['mem_gib_hour_cost'],
-                   seconds=5100, cap=protocol['cap_usd'])
+    if not ledger.exists():
+        ledger.write_text(''.join(json.dumps(e) + '\n' for e in history))
+        worker.reserve(ledger, category='controller', action='refit-check',
+                       hourly=.125 * rates['cpu_hour_cost'] + .25 * rates['mem_gib_hour_cost'],
+                       seconds=5100, cap=protocol['cap_usd'])
     status = {'status': 'running', 'phase': 'repeat_fit', 'original_rice_gate_remains_failed': True,
               'model_research_remains_on_hold': True}
 
@@ -99,10 +100,14 @@ def pipeline(run_path: str, protocol: dict, selected_ids: list[str], wall: dict,
     cpu_rate = 4 * rates['cpu_hour_cost'] + 16 * rates['mem_gib_hour_cost']
     gpu_rate = rates['gpu_hour_cost_a10g'] + 4 * rates['cpu_hour_cost'] + 32 * rates['mem_gib_hour_cost']
     try:
-        worker.reserve(ledger, category='rice', action='diagnostic-refit-check', hourly=gpu_rate,
-                       seconds=1800, cap=protocol['cap_usd'])
-        persist()
-        repeated = repeat_fit.remote(run_path, protocol, selected_ids)
+        saved = directory / 'repeat-fit.json'
+        if saved.exists():
+            repeated = json.loads(saved.read_text())
+        else:
+            worker.reserve(ledger, category='rice', action='diagnostic-refit-check', hourly=gpu_rate,
+                           seconds=1800, cap=protocol['cap_usd'])
+            persist()
+            repeated = repeat_fit.remote(run_path, protocol, selected_ids)
         if not repeated['repeatability_gate']:
             status.update(status='refit_not_repeatable')
             persist()
@@ -115,11 +120,15 @@ def pipeline(run_path: str, protocol: dict, selected_ids: list[str], wall: dict,
             ('evaluate', cpu_rate, 600, worker.evaluate_category, ('wallplugs',)),
         ):
             status['phase'] = 'wallplugs-' + action
-            worker.reserve(ledger, category='wallplugs', action=action, hourly=hourly,
-                           seconds=timeout, cap=protocol['cap_usd'])
-            persist()
-            result = function.remote(*args)
-            worker.write_json(directory / f'wallplugs-{action}.json', result)
+            saved = directory / f'wallplugs-{action}.json'
+            if saved.exists():
+                result = json.loads(saved.read_text())
+            else:
+                worker.reserve(ledger, category='wallplugs', action=action, hourly=hourly,
+                               seconds=timeout, cap=protocol['cap_usd'])
+                persist()
+                result = function.remote(*args)
+                worker.write_json(saved, result)
         status.update(status='baseline_diagnostics_completed', wallplugs_numeric_gate=result['numeric_gate'])
     except Exception as exc:
         status.update(status='failed', error_type=type(exc).__name__, error=str(exc)[:1200])
@@ -150,6 +159,8 @@ def main():
 
 
 def collect():
+    from modal_budget_reconcile import merge_ledger
+
     launch = json.loads(LAUNCH.read_text())
     directory = launch['remote_directory']
 
@@ -166,7 +177,7 @@ def collect():
         except FileNotFoundError:
             continue
         worker.write_json(local, record)
-    (worker.REPO / 'artifacts/modal/baseline/ledger.jsonl').write_bytes(read('ledger.jsonl'))
+    merge_ledger(worker.REPO / 'artifacts/modal/baseline/ledger.jsonl', read('ledger.jsonl'))
     print(json.dumps(status, indent=2))
 
 

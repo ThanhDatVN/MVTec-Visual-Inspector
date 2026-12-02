@@ -45,3 +45,13 @@ def test_settled_completion_cannot_be_silently_changed(tmp_path):
     record.write_text('{}')
     with pytest.raises(ValueError, match='changed'):
         budget.reconcile(ledger, root)
+
+
+def test_collecting_stale_controller_preserves_newer_history(tmp_path):
+    ledger, root, _ = setup_ledger(tmp_path)
+    stale = ledger.read_bytes()
+    budget.reconcile(ledger, root, apply=True)
+    complete = ledger.read_bytes()
+    budget.merge_ledger(ledger, stale)
+    assert ledger.read_bytes() == complete
+    assert budget.reconcile(ledger, root)['budget_after_usd'] == pytest.approx(.13)

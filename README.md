@@ -168,8 +168,9 @@ Token setup, the isolated `.venv-modal` launcher, budget allocation and experime
 [Modal experiment and development plan](docs/15-modal-experiment-and-development-plan.md).
 Copy `.env.example` to the ignored `.env` on a new checkout and fill the token pairs locally.
 The bounded M01 worker is `scripts/modal_pilot.py`. The
-[full-bank component reproduction](reports/16-modal-full-bank-baseline.md) has passed its first
-category; a durable Modal controller runs the remaining categories under the 8 USD M02 cap.
+[full-bank component reproduction](reports/16-modal-full-bank-baseline.md) has evaluated seven
+categories: six passed and rice exceeded the numeric tolerance. A capped diagnostic controller
+checks fit repeatability; model-development stages remain on hold.
 
 | where | hardware | used for |
 |---|---|---|

@@ -16,8 +16,12 @@ M02a đã bắt đầu theo `configs/experiments/modal/baseline-v1.yaml` (commit
 Đây là kiểm tra từng thành phần full-bank; chưa phải tái lập learned head v6. CPU Modal lấy ảnh
 từ nguồn công khai và chỉ ghi các file train/validation/test_public khớp SHA-256 đã khóa, nhằm
 tránh upload khoảng 15 GiB ảnh từ máy. Gói upload chỉ chứa manifest và dự đoán đối chứng cũ.
-Snapshot 02/12/2026: `sheet_metal` đã qua gate (sai lệch lớn nhất 0.00058); bảy category còn lại
-được giao cho controller Modal, tự dừng khi có lỗi hoặc hết trần. Xem [báo cáo M02a](../reports/16-modal-full-bank-baseline.md).
+Snapshot tối 02/12/2026: đã chấm 7/8 category, 6 qua gate. `rice` lệch AU-PRO −0.003054 nên
+controller dừng trước `wallplugs`. Audit public-input/model/seed/evaluator đạt; thay backend attention
+ở inference không đạt tín hiệu 25% trên validation để đổi backend. Fit lại trên A10 đã cho bank,
+mean, norm và 12 map validation trùng khớp tuyệt đối ở định dạng lưu trữ. Đang hoàn tất control
+`wallplugs` dưới vai trò diagnostic; gate lịch sử
+`rice` vẫn giữ failed và M03–M08 chưa mở. Xem [báo cáo M02a](../reports/16-modal-full-bank-baseline.md).
 
 ## 1 Hiện trạng và đích cải tiến
 

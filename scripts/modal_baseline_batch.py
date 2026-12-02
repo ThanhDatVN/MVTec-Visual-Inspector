@@ -111,6 +111,8 @@ def main():
 
 
 def collect() -> None:
+    from modal_budget_reconcile import merge_ledger
+
     launch = json.loads(LAUNCH.read_text())
     directory = launch['remote_directory']
 
@@ -127,7 +129,7 @@ def collect() -> None:
             except FileNotFoundError:
                 continue
             worker.write_json(worker.OUT / name, record)
-    (worker.REPO / 'artifacts/modal/baseline/ledger.jsonl').write_bytes(read('ledger.jsonl'))
+    merge_ledger(worker.REPO / 'artifacts/modal/baseline/ledger.jsonl', read('ledger.jsonl'))
     print(json.dumps(status, indent=2))
 
 
