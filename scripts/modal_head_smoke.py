@@ -57,7 +57,7 @@ def smoke():
                 path = folder / group / f'{i}.npz'
                 save_npz(path, arrays(identity, group, group == 'synthetic'), key)
                 files.append(path)
-        for i in range(3):
+        for i in range(4):
             path = folder / 'validation' / f'{i}.npz'
             save_npz(path, arrays(f'normal-{i}', 'validation'), key)
             files.append(path)
@@ -70,7 +70,7 @@ def smoke():
     mask[16:48, 16:48] = 255
     Image.fromarray(mask).save(mask_path)
     files, outer = [], []
-    for i in range(3):
+    for i in range(4):
         identity = f'synthetic_fixture/validation/good/{i:03d}_regular.png'
         path = cache / 'full/validation' / f'{i}.npz'
         save_npz(path, {**arrays(identity, 'validation'), 'label': np.array(0), 'mask_path': np.array('')}, key)
