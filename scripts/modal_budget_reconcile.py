@@ -57,7 +57,12 @@ def reconcile(ledger: Path, root: Path, *, apply: bool = False) -> dict:
                 or not -originals[key]['reserved_usd'] <= event['reserved_usd'] <= 0):
             raise ValueError('invalid or duplicated budget settlement')
         path = root / event['completion_file']
-        if hashlib.sha256(path.read_bytes()).hexdigest() != event['completion_sha256']:
+        raw = path.read_bytes()
+        normalized = raw.replace(b'\r\n', b'\n')
+        # Git may translate tracked JSON between LF and CRLF; numeric contents stay pinned.
+        allowed = {hashlib.sha256(data).hexdigest()
+                   for data in (raw, normalized, normalized.replace(b'\n', b'\r\n'))}
+        if event['completion_sha256'] not in allowed:
             raise ValueError('settled completion record changed')
         released.add(key)
     events = []

@@ -55,3 +55,11 @@ def test_collecting_stale_controller_preserves_newer_history(tmp_path):
     budget.merge_ledger(ledger, stale)
     assert ledger.read_bytes() == complete
     assert budget.reconcile(ledger, root)['budget_after_usd'] == pytest.approx(.13)
+
+
+def test_git_line_ending_translation_does_not_invalidate_numeric_proof(tmp_path):
+    ledger, root, record = setup_ledger(tmp_path)
+    record.write_bytes(json.dumps({'status': 'scored', 'category': 'rice', 'seconds': 100.}, indent=2).encode())
+    budget.reconcile(ledger, root, apply=True)
+    record.write_bytes(record.read_bytes().replace(b'\n', b'\r\n'))
+    assert budget.reconcile(ledger, root)['completed_reservations_released'] == 0
