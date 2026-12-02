@@ -1,0 +1,36 @@
+{
+  "reason": "bounded controller expired while awaiting the larger walnuts inference; comparison did not run",
+  "pre_resume_status": {
+    "status": "failed",
+    "phase": "await_reference_screen",
+    "production_promotion": false,
+    "error_type": "TimeoutError",
+    "error": "published-mask screen is not complete; composition was not evaluated"
+  },
+  "reservation_history": [
+    {
+      "account": 1,
+      "action": "composition-controller",
+      "hourly_usd": 0.0079125,
+      "reserved_usd": 0.005340937499999999,
+      "started_utc": 1796228390.0957918
+    },
+    {
+      "account": 1,
+      "action": "composition-controller",
+      "hourly_usd": 0.0079125,
+      "reserved_usd": 0.005340937499999999,
+      "started_utc": 1796229382.90241
+    },
+    {
+      "account": 1,
+      "action": "composition-controller",
+      "hourly_usd": 0.0079125,
+      "reserved_usd": 0.005340937499999999,
+      "started_utc": 1796229489.106837
+    }
+  ],
+  "next_action": "resume same CPU composition after both reference pipelines complete; preserve maps, masks, thresholds and all prior reservations",
+  "model_or_threshold_changes": false,
+  "cap_usd": 0.1
+}

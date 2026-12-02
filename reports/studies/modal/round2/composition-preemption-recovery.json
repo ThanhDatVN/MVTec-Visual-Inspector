@@ -1,0 +1,78 @@
+{
+  "reason": "Modal log explicitly reports preemption and automatic restart of the CPU compare function; stop the repeated application and add verified category checkpoints plus reservation on every worker entry",
+  "original_launch": {
+    "remote_directory": "/round2-mask-composition/9765d12f609aa33a8f49",
+    "function_call_id": "fc-01M8VW14VAWEJWH7Y6ZAMMCC4V",
+    "contract": {
+      "stage": "R1c-mask-composition",
+      "role": "post-reference development composition follow-up; not historical v6 reproduction",
+      "account": 1,
+      "categories": [
+        "fruit_jelly",
+        "vial",
+        "sheet_metal",
+        "walnuts"
+      ],
+      "known_before_registration": "fruit_jelly/vial released-mask metrics were reviewed; additional two-category outputs have not been reviewed; this is a post-reference follow-up rather than a preregistered standalone success",
+      "continuous_maps": "frozen M02 full-bank P95-normalized DINO/WRN maximum maps for both outputs; save float16 and copy unchanged",
+      "control_masks": "frozen candidate-v5-fusion.yaml normal-validation threshold and MaskRule",
+      "candidate_masks": "authors released SuperADD masks with published bank thresholds; nearest upsampling to native; no category-specific switching",
+      "selection": "none; no threshold, score fusion or morphology tuning",
+      "primary_metric": "four-category native pooled-mask SegF1 mean with per-category and regular/shift/all counts",
+      "map_guard": "copied map files must be byte identical; AU-PRO evaluated once on the common maps",
+      "budget_usd": 0.1,
+      "promotion": false
+    },
+    "rates": {
+      "cpu": 0.31720000000000004,
+      "controller": 0.0079125
+    }
+  },
+  "reservation_history": [
+    {
+      "account": 1,
+      "action": "composition-controller",
+      "hourly_usd": 0.0079125,
+      "reserved_usd": 0.005340937499999999,
+      "started_utc": 1796228390.0957918
+    },
+    {
+      "account": 1,
+      "action": "composition-controller",
+      "hourly_usd": 0.0079125,
+      "reserved_usd": 0.005340937499999999,
+      "started_utc": 1796229382.90241
+    },
+    {
+      "account": 1,
+      "action": "composition-controller",
+      "hourly_usd": 0.0079125,
+      "reserved_usd": 0.005340937499999999,
+      "started_utc": 1796229489.106837
+    },
+    {
+      "account": 1,
+      "action": "composition-controller",
+      "hourly_usd": 0.0079125,
+      "reserved_usd": 0.005340937499999999,
+      "started_utc": 1796231701.5405066
+    },
+    {
+      "account": 1,
+      "action": "composition",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.055510000000000004,
+      "started_utc": 1796231703.0613446
+    }
+  ],
+  "compute_cap_before_usd": 0.1,
+  "compute_cap_after_usd": 0.1,
+  "gpu_calls": 0,
+  "model_mask_threshold_or_metric_changes": false,
+  "recovery_action": "attempted stop returned already stopped at 2026-12-03 00:26:14+07:00; collected valid completed result; no additional compute launched",
+  "proposed_extra_cap_usd": 0.3,
+  "cap_increase_used": false,
+  "final_status": "completed",
+  "future_hardening": "per-category checksum checkpoints, completed-run idempotence and reservation on every worker entry; tested locally only",
+  "observed_app": "ap-a0LTWE3MZtnW4O8O6943IC"
+}

@@ -7,7 +7,9 @@ server chưa xác minh được. Nguồn lực đã biết là năm workspace Mo
 **Đề xuất chính:** phát triển ứng viên v7 dùng DINOv3 đóng băng, tái dựng feature normal bằng
 INP-Former, decoder phân vùng từ residual nhiều kênh và nhánh CNN ở độ phân giải gốc. Ưu tiên
 SegF1 của mask và khả năng giữ chi tiết nhỏ; duy trì CNN5 hiện có như đối chứng cải thiện map.
-Thử từng thay đổi riêng trước khi ghép. Đây là thiết kế và kế hoạch mới, chưa có số đo v7.
+Thử từng thay đổi riêng trước khi ghép. Đây là thiết kế v7 đầy đủ, chưa có số đo của toàn kiến trúc.
+Các pilot thực thi R1/R2 và kiểm tra ngữ cảnh suy luận được ghi riêng trong
+[báo cáo 18](../reports/18-modal-reference-and-residual-pilot.md); chúng không xác lập thứ hạng top 100.
 
 ## 1 Mốc xếp hạng và khoảng cách điểm
 
@@ -240,6 +242,11 @@ dùng thời gian pilot để dự toán USD/job. A10 là mốc đã đo của r
 L40S khi cần RAM hoặc khi đo được chi phí mỗi job thấp hơn; trên thiết bị mới chạy lại matched
 control. [Giá Modal](https://modal.com/pricing).
 
+Khi thực thi R1/R2, SDK trả A10 **1.10 USD/GPU-giờ**, CPU **0.04730 USD/core-giờ** và
+RAM **0.008 USD/GiB-giờ**. Vì vậy worker 4 core + 16 GiB là **1.4172 USD/giờ**;
+4 core + 32 GiB là **1.5452 USD/giờ**. Các reservation thực tế dùng giá SDK này thay cho
+bảng ước tính phía trên; xem [receipt giá và billing](../reports/studies/modal/round2/billing-account-1.json).
+
 Ledger hiện tạm giữ khoảng **7.64 USD ở workspace 1**, không phải hóa đơn hoặc số dư credit.
 Phân bổ đề xuất thay cho phần tương lai của kế hoạch cũ:
 
@@ -288,7 +295,10 @@ toàn bộ baseline vì thêm một module không liên quan. Cache M02/M03 cũ 
 Đối chiếu reference cần kiểm thêm bốn khác biệt có thể ảnh hưởng điểm: weights Meta và timm,
 brightness trước/sau normalization, cách giữ token ở biên tile, và ngưỡng tính từ normal holdout.
 Code hiện nhân brightness trên RGB rồi clip trước normalization; paper SuperADD mô tả nhân
-sau normalization. Đây là khác biệt cần đo, chưa chứng minh là nguyên nhân của khoảng cách.
+sau normalization. Audit code công bố ở commit `44cf251` trong R1 đã xác nhận tác giả cũng
+nhân/clip trên RGB trước normalization, giống repo. Vì vậy code không ủng hộ giả thuyết khác
+biệt này; kết quả và những khác biệt thực tế được theo dõi trong
+[báo cáo vòng R1/R2](../reports/18-modal-reference-and-residual-pilot.md).
 
 Thứ tự ưu tiên thực thi là **R0/R1 → residual decoder → native CNN → ghép một ứng viên → R5**.
 PCA có quota nhỏ và có thể dừng sớm. Chưa ưu tiên backbone 7B, full fine-tuning, diffusion
@@ -297,3 +307,26 @@ chi tiết native và calibration đã được đo với control phù hợp.
 
 Các phép tính nguồn được lưu ở
 [evidence.json](../reports/studies/architecture-review-20261202/evidence.json).
+
+## 8 Bài học từ pilot thực thi, cập nhật 03/12/2026
+
+R2 đã chạy hai cấu hình nén feature xuống 128 chiều trên `fruit_jelly` và `vial`, rồi kiểm tra
+lại cả hai bằng trọng số đã lưu và tile đúng 16×16 token như lúc train. Tám phép replay trên
+normal validation trùng byte float16; không có bước huấn luyện bổ sung. Kết quả chi tiết nằm
+trong [báo cáo 18](../reports/18-modal-reference-and-residual-pilot.md).
+
+- **Khóa ngữ cảnh train/inference ngay trong protocol.** Prototype attention và GroupNorm phụ
+  thuộc kích thước miền không gian. Đổi từ crop sang toàn lưới đã làm kết quả thay đổi mạnh;
+  pilot tiếp theo phải có kiểm tra replay và hình học tile trước khi chấm test.
+- **Đo riêng tác động của nén và ghép tầng.** Shared projection là ablation có khai báo sau kết
+  quả đầu tiên, chưa chứng minh một cách ghép luôn tốt hơn. Không coi bản nén, lấy trung bình
+  các tầng và dùng subset 96 normal là phép tái lập INP/ISVL++ đầy đủ. Giữ nhánh theo tầng hoặc
+  đối chứng với feature nhiều chiều hơn trước khi tăng độ sâu decoder.
+- **Đánh giá chuyển ngưỡng từ synthetic riêng với khả năng xếp hạng pixel.** Ngữ cảnh đúng giúp
+  AU-PRO ở một số trường hợp nhưng mask tại ngưỡng synthetic đã khóa vẫn kém đối chứng. Không
+  tiếp tục quét thêm hai cấu hình nén này trên public; phép calibration mới phải khóa bằng
+  normal/synthetic holdout trước khi đọc kết quả public.
+
+Nhánh CNN ở độ phân giải gốc và reconstruction đầy đủ vẫn là công việc tiếp theo, chưa có số
+đo. Resolver R1 đã đọc đúng cache theo hash worker lịch sử và xác minh receipt; nó vẫn yêu cầu
+toàn bộ implementation `src` khớp, chưa thay thế bằng cơ chế hash phụ thuộc theo từng module.
