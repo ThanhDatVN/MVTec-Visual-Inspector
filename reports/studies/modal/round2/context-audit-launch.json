@@ -1,0 +1,34 @@
+{
+  "remote_directory": "/round2-context-audit/d2cf7791a59bc116d79b",
+  "function_call_id": "fc-01M8VSR4W4GGKJ7XJNP189WMM5",
+  "contract": {
+    "stage": "R2-context-audit",
+    "role": "post-pilot implementation audit; all fitted weights and thresholds remain frozen",
+    "account": 2,
+    "variants": [
+      "independent",
+      "shared"
+    ],
+    "categories": [
+      "fruit_jelly",
+      "vial"
+    ],
+    "known_before_registration": "independent-projection real metrics were observed; shared-projection batch is running; crop-trained INP and GroupNorm have spatial context dependence",
+    "training_steps": 0,
+    "replay_gate": "both heads must reproduce the stored full-grid float16 map on one normal validation image within maximum absolute error 0.0005 before any tiled test evaluation",
+    "inference": {
+      "tile_tokens": 16,
+      "total_overlap_tokens": 4,
+      "stitch": "keep central overlap halves; cover the complete feature grid",
+      "padding": "edge only if a feature dimension is below 16",
+      "mask_threshold": "unchanged synthetic-holdout threshold from original trained-heads.json",
+      "normal_calibration": "recomputed with the same normal-validation policy for the new inference path"
+    },
+    "budget_usd": 1.5,
+    "promotion": false
+  },
+  "rates": {
+    "gpu": 1.4172000000000002,
+    "controller": 0.0079125
+  }
+}

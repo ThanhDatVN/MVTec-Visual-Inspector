@@ -312,13 +312,20 @@ if __name__ == '__main__':
     launch = json.loads((ROOT / 'residual-shared-launch.json' if shared else LAUNCH).read_text())
     target = ROOT / ('residual-shared' if shared else 'residual')
     directory = launch['remote_directory']
+    completed_categories = set()
     for name in ('status', 'runtime-smoke', 'prepare', 'fruit_jelly-features', 'fruit_jelly-training', 'vial-features', 'vial-training'):
         try:
             raw = b''.join(baseline.results.read_file(directory + '/' + name + '.json'))
         except FileNotFoundError:
             continue
         baseline.write_json(target / f'{name}.json', json.loads(raw))
+        if name.endswith('-training'):
+            completed_categories.add(name.removesuffix('-training'))
     for cat in launch['contract']['categories']:
+        # The training process writes this large artifact before test inference finishes.
+        # Only collect after the controller publishes its atomic completion receipt.
+        if cat not in completed_categories:
+            continue
         try:
             raw = b''.join(baseline.results.read_file(directory + '/' + cat + '/trained/trained-heads.json'))
         except FileNotFoundError:

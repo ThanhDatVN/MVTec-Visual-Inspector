@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "role": "feature-input identity audit on training derivatives; no accuracy inference",
+  "rows": [
+    {
+      "group": "head",
+      "id": "fruit_jelly/train/good/225_regular.png",
+      "id_equal": true,
+      "mask_equal": true,
+      "native_equal": true,
+      "first_layer_byte_equal": true,
+      "other_layer_mean_abs_difference": [
+        34.73789596557617,
+        73.07251739501953,
+        1405.9605712890625
+      ]
+    },
+    {
+      "group": "synthetic",
+      "id": "fruit_jelly/train/good/225_regular.png",
+      "id_equal": true,
+      "mask_equal": true,
+      "native_equal": true,
+      "first_layer_byte_equal": true,
+      "other_layer_mean_abs_difference": [
+        34.57856750488281,
+        72.8931884765625,
+        1404.35009765625
+      ]
+    }
+  ]
+}
