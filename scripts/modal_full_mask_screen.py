@@ -15,7 +15,7 @@ import modal_baseline as baseline
 import modal_round2_mask_composition as composition
 import modal_round2_reference as reference
 from modal_head_common import fingerprint
-from modal_round2_common import reserve_call
+from modal_round2_common import reserve_call, retry_failed_controller
 
 app = modal.App('mvi-full-mask-screen', image=reference.image)
 ROOT = baseline.REPO / 'reports/studies/modal/full-mask-screen'
@@ -123,6 +123,7 @@ def category_pipeline(cat, payload, directory, rates, retry_failed=False):
     baseline.results.reload()
     folder = Path(directory) / 'lanes' / cat
     folder.mkdir(parents=True, exist_ok=True)
+    existing = None
     if (folder / 'status.json').exists():
         existing = json.loads((folder / 'status.json').read_text())
         if existing['status'] == 'completed':
@@ -130,7 +131,7 @@ def category_pipeline(cat, payload, directory, rates, retry_failed=False):
     status = {'status': 'running', 'category': cat, 'phase': 'infer', 'promotion': False}
     calls_path = folder / 'calls.json'
     calls = json.loads(calls_path.read_text()) if calls_path.exists() else {}
-    if retry_failed and calls:
+    if retry_failed_controller(retry_failed, existing) and calls:
         baseline.write_json(folder / ('prior-calls-' + uuid.uuid4().hex[:12] + '.json'), calls)
         calls = {stage: call for stage, call in calls.items()
                  if (Path(directory) / 'receipts' / f'{cat}-{stage}.json').exists()}
@@ -240,10 +241,11 @@ def pipeline(payload, directory, rates, resume=False):
     baseline.results.reload()
     folder = Path(directory)
     folder.mkdir(parents=True, exist_ok=True)
+    previous_status = json.loads((folder / 'status.json').read_text()) if (folder / 'status.json').exists() else None
     status = {'status': 'running', 'phase': 'prepare', 'promotion': False, 'private_submission': False}
     children_path = folder / 'children.json'
     children = json.loads(children_path.read_text()) if children_path.exists() else {}
-    if resume:
+    if retry_failed_controller(resume, previous_status):
         baseline.write_json(folder / ('prior-children-' + uuid.uuid4().hex[:12] + '.json'), children)
         children = {cat: call for cat, call in children.items()
                     if (folder / 'lanes' / cat / 'status.json').exists()

@@ -10,6 +10,11 @@ from pathlib import Path
 from modal_head_common import fingerprint
 
 
+def retry_failed_controller(explicit_resume, previous_status):
+    """A sticky resume argument must not discard live children after preemption."""
+    return bool(explicit_resume and previous_status and previous_status.get('status') == 'failed')
+
+
 def load_category_result(folder: Path, key: str):
     """Reuse a completed category only after validating its inputs and output files."""
     from inspector.utils.hashing import hash_file
