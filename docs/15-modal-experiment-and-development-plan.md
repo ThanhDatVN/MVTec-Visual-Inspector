@@ -9,19 +9,21 @@ quy tắc quyết định trong một commit **trước batch chính thức**; �
 Quy tắc mới áp dụng cho vòng này, không thay đổi kết luận lịch sử của ADR-17.
 
 Đợt chạy đầu M00–M01 ngày 02/12/2026 đã có [báo cáo và số đo thực](../reports/15-modal-pilot.md).
-Các bước M03–M08 và phần learned head của M02 bên dưới tiếp tục là kế hoạch. Prototype hiện giữ A10,
+Các bước screen/confirmation M03–M08 và tái lập learned head lịch sử của M02 tiếp tục là kế hoạch.
+Pilot độc lập M03a/M04a đã hoàn tất như ghi bên dưới. Prototype hiện giữ A10,
 tile batch 2; L40S nhanh hơn nhưng cần kiểm tra độ nhạy số học trên dữ liệu lớn hơn.
 
 M02a đã bắt đầu theo `configs/experiments/modal/baseline-v1.yaml` (commit `1d45db3`), trần 8 USD.
 Đây là kiểm tra từng thành phần full-bank; chưa phải tái lập learned head v6. CPU Modal lấy ảnh
 từ nguồn công khai và chỉ ghi các file train/validation/test_public khớp SHA-256 đã khóa, nhằm
 tránh upload khoảng 15 GiB ảnh từ máy. Gói upload chỉ chứa manifest và dự đoán đối chứng cũ.
-Snapshot tối 02/12/2026: đã chấm 7/8 category, 6 qua gate. `rice` lệch AU-PRO −0.003054 nên
-controller dừng trước `wallplugs`. Audit public-input/model/seed/evaluator đạt; thay backend attention
+Snapshot tối 02/12/2026: đã chấm đủ 8 category, 7 qua gate. `rice` lệch AU-PRO −0.003054 nên
+controller ban đầu dừng trước `wallplugs`; control `wallplugs` chạy sau đã qua gate.
+Audit public-input/model/seed/evaluator đạt; thay backend attention
 ở inference không đạt tín hiệu 25% trên validation để đổi backend. Fit lại trên A10 đã cho bank,
-mean, norm và 12 map validation trùng khớp tuyệt đối ở định dạng lưu trữ. Đang hoàn tất control
-`wallplugs` dưới vai trò diagnostic; gate lịch sử
-`rice` vẫn giữ failed và M03–M08 chưa mở. Xem [báo cáo M02a](../reports/16-modal-full-bank-baseline.md).
+mean, norm và 12 map validation trùng khớp tuyệt đối ở định dạng lưu trữ. Gate lịch sử
+`rice` vẫn giữ failed; chưa chạy screen/confirmation toàn hệ thống.
+Xem [báo cáo M02a](../reports/16-modal-full-bank-baseline.md).
 
 Nhánh pilot mới `matched-head-pilot-v1` mở riêng M03a/M04a trên `fruit_jelly`: category này đã qua
 đối chiếu lịch sử, còn fit A10 đã chứng minh tái lập nội bộ. Logistic control và CNN được học lại
@@ -32,6 +34,22 @@ screen bốn category và kiểm chứng tiếp trước mọi kết luận cả
 Pilot dùng workspace 1 để tận dụng data/checkpoint: tối đa 2 USD cache từ quỹ M03, 0.5 USD CPU
 head từ quỹ phát sinh/artifact, tổng vẫn dưới phân bổ chính 25 USD của workspace. Hyperparameter
 và hai policy threshold khóa ở `configs/experiments/modal/matched-head-pilot-v1.json` trước batch.
+Trước khi quan sát chỉ số head thật, khai báo thêm CNN2 trong `matched-head-cnn2-pilot-v1.json`:
+cùng cache/crop/seed, dùng hai map DINO mean và WRN thay cho năm map. Đây là cấu hình head thứ hai
+và cuối trong pilot family; không đổi hyperparameter theo test. Hai lượt CPU và runtime checks có
+tổng envelope thấp hơn 0.5 USD; không sinh thêm feature GPU cho ablation này.
+
+Kết quả M03a/M04a: CNN5/CNN2 tăng AU-PRO so với LR2 học lại, nhưng đều giảm F1 mask ở cả
+hai policy đã khóa. Đóng pilot dùng CNN tạo mask với kết quả âm; không quét thêm threshold trên test.
+Follow-up CPU đăng ký sau pilot (`head-hybrid-followup-v1.json`, commit `6e99c13`) kiểm tra đúng
+thiết kế v6 có sẵn: map học được và mask v5 sao chép. CNN5 đạt AU-PRO 0.5725 so với LR2 0.5218
+và max-rule 0.5574; SegF1 chung 0.5472, SHA mọi mask sao chép trùng nhau. Mask cũ báo lỗi 20/20
+ảnh normal của category này, khác với quyết định ảnh từ score đã hiệu chuẩn. Đây là tín hiệu
+phát triển map-only trên một category, chưa qua screen và chưa promote recipe.
+Đợt tiếp theo cần khóa screen map-only trên bốn category ở mục 4.1, dùng CNN5 cố định và cả
+LR2/max-rule làm đối chứng, cùng mask v5; không chọn cấu hình theo kết quả `fruit_jelly` lần nữa.
+Đánh giá quyết định ảnh phải giữ calibration normal riêng và báo FP/TN thay vì dựa vào ClassF1.
+Chi tiết, giới hạn và chi phí: [báo cáo head pilot](../reports/17-modal-matched-head-pilot.md).
 
 ## 1 Hiện trạng và đích cải tiến
 

@@ -2,7 +2,7 @@
 
 Date: 2026-12-02; stage M02a.
 
-Status: **numeric_gate_failed**. Evaluated 7/8 categories.
+Status: **numeric_gate_failed**. Evaluated 8/8 categories.
 
 Protocol: `configs/experiments/modal/baseline-v1.yaml`, frozen in commit `1d45db3`.
 The CPU data-transport amendment was committed in `3614531`; model settings and input bytes are unchanged.
@@ -25,6 +25,8 @@ The AD 2 public tests have already been used for development; this is not a new 
 | sheet_metal | patchcore | 0.347378 | 0.347378 | +0.000000 | 0.389595 | 0.389595 | +0.000000 | True |
 | vial | tiled_knn | 0.858399 | 0.858401 | +0.000001 | 0.514781 | 0.514563 | -0.000218 | True |
 | vial | patchcore | 0.794197 | 0.794197 | +0.000000 | 0.259195 | 0.259195 | +0.000000 | True |
+| wallplugs | tiled_knn | 0.468936 | 0.469152 | +0.000216 | 0.360974 | 0.360596 | -0.000378 | True |
+| wallplugs | patchcore | 0.420637 | 0.420638 | +0.000000 | 0.053301 | 0.053301 | +0.000000 | True |
 | walnuts | tiled_knn | 0.416063 | 0.414363 | -0.001701 | 0.728447 | 0.729957 | +0.001510 | True |
 | walnuts | patchcore | 0.664046 | 0.664046 | +0.000000 | 0.458045 | 0.458046 | +0.000000 | True |
 
@@ -35,8 +37,8 @@ A failed category stops subsequent categories until its discrepancy is explained
 **The learned v6 head has not been reproduced by this component check.**
 This stage checks reproducibility; it does not establish an accuracy improvement.
 
-Reserved compute envelope: 4.337 USD of the 8 USD stage cap.
-Estimated completed active compute: 3.324 USD; excludes unrecorded failed calls, startup, idle and storage.
+Reserved compute envelope: 4.056 USD of the 8 USD stage cap.
+Estimated completed active compute: 3.782 USD; excludes unrecorded failed calls, startup, idle and storage.
 Completed reservations may release unused timeout through checksum-pinned settlement entries.
 Unfinished calls retain their full reservation. Billing can lag execution.
 
@@ -67,10 +69,11 @@ Training-backend and other platform effects remain unresolved.
 Different SDPA implementations can produce different floating-point outputs;
 see the [PyTorch SDPA documentation](https://docs.pytorch.org/docs/main/generated/torch.nn.functional.scaled_dot_product_attention.html).
 
-Fit-repeat controller: **running**; phase `wallplugs-score`.
+Fit-repeat controller: **baseline_diagnostics_completed**; phase `wallplugs-evaluate`.
 It checks exact bank/mean/norm equality after fitting again with seed 0 on the same A10 configuration.
 Only a repeatable fit permits completion of the last wallplugs baseline control as a diagnostic.
-**The failed historical rice gate remains failed; model-development stages stay on hold.**
+**The failed historical rice gate remains failed; historical-recipe promotion stays on hold.**
+A separately registered matched-A10 pilot on fruit_jelly is tracked in [report 17](17-modal-matched-head-pilot.md).
 
 Full A10 fit-repeat gate: **True**.
 Exactly equal saved bank/mean/norm arrays: 12/12.
