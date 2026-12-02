@@ -196,6 +196,25 @@ Those are compute launches, unlike the collection commands above. Historical M02
 resolved from their exact recorded identity and checked against the manifest, implementation,
 recipes and original scored receipt; a different historical worker hash does not trigger a refit.
 
+`modal_full_mask_screen.py` extends the unchanged published-mask policy to can, fabric, rice and
+wallplugs, reusing the completed four-category outputs. It uses at most two A10s, image/category
+checkpoints, per-entry reservations in separate category ledgers, and explicit volume reloads
+between containers. The frozen protocol is `released-superadd-full-mask-screen-v1.json`.
+`modal_mask_statistics.py` computes object-paired, class-stratified uncertainty;
+`modal_full_mask_report.py` checks every prospective safeguard together and creates report 19.
+
+Collect and report the existing batch:
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_full_mask_screen.py
+.\.venv\Scripts\python.exe scripts/modal_full_mask_report.py
+```
+
+The original launch used `modal run --detach scripts/modal_full_mask_screen.py`. An operational
+restart uses the same command with `--resume` after the previous application has stopped;
+it preserves the frozen payload, directory, checkpoints and reservations, while recording the
+execution revision separately. A restart does not authorize changes to the registered protocol.
+
 ```powershell
 .\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_baseline_refit_check.py
 .\.venv-modal\Scripts\python.exe scripts/modal_budget_reconcile.py --apply
