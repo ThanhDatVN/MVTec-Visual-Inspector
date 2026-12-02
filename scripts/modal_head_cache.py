@@ -12,7 +12,7 @@ import modal
 import modal_baseline as baseline
 from modal_head_common import fingerprint, partition, save_npz, verified
 
-head_image = baseline.image.env({'HF_HUB_OFFLINE': '1'})
+head_image = baseline.image
 app = modal.App('mvi-modal-head-cache', image=head_image)
 ROOT = baseline.REPO / 'reports/studies/modal'
 LAUNCH = ROOT / 'head-cache-launch.json'
@@ -95,6 +95,7 @@ def prepare(payload):
 
 
 @app.function(gpu='A10', cpu=4, memory=32768, timeout=1800, volumes=baseline.mounts,
+              env={'HF_HUB_OFFLINE': '1'},
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def cache_fold(payload, fold: int):
     import gc
@@ -201,6 +202,7 @@ def cache_fold(payload, fold: int):
 
 
 @app.function(gpu='A10', cpu=4, memory=32768, timeout=600, volumes=baseline.mounts,
+              env={'HF_HUB_OFFLINE': '1'},
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def cache_full(payload):
     import numpy as np
