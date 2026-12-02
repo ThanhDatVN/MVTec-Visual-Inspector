@@ -26,12 +26,17 @@ LAUNCH = ROOT / 'mask-composition-launch.json'
 @app.function(cpu=4, memory=16384, timeout=600, volumes=baseline.mounts,
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def compare(payload, directory, rates):
+    return compare_impl(payload, directory, rates)
+
+
+def compare_impl(payload, directory, rates, reservation_action=None):
     # Modal preemptions re-enter the worker even with retries=0. Charge each entry
     # before importing the numerical stack or repeating any evaluation work.
-    action = 'composition-attempt-' + uuid.uuid4().hex[:12]
-    reserve_call(Path(directory) / 'ledger.jsonl', account=1, action=action, hourly=rates['cpu'],
-                 seconds=600, cap=payload['contract']['budget_usd'])
-    baseline.results.commit()
+    action = reservation_action or 'composition-attempt-' + uuid.uuid4().hex[:12]
+    if reservation_action is None:
+        reserve_call(Path(directory) / 'ledger.jsonl', account=1, action=action, hourly=rates['cpu'],
+                     seconds=600, cap=payload['contract']['budget_usd'])
+        baseline.results.commit()
     import shutil
     from dataclasses import replace
 

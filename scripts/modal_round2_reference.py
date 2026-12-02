@@ -46,6 +46,10 @@ def native_model():
 @app.function(cpu=4, memory=16384, timeout=1200, volumes=baseline.mounts,
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def prepare(payload):
+    return prepare_impl(payload)
+
+
+def prepare_impl(payload):
     import urllib.request
 
     import torch
@@ -127,6 +131,10 @@ def prepare(payload):
 @app.function(gpu='A10', cpu=4, memory=32768, timeout=300, volumes=baseline.mounts,
               env={'HF_HUB_OFFLINE': '1'}, min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def parity(payload):
+    return parity_impl(payload)
+
+
+def parity_impl(payload):
     import numpy as np
     import timm
     import torch
@@ -160,8 +168,13 @@ def parity(payload):
 @app.function(gpu='A10', cpu=4, memory=32768, timeout=1800, volumes=baseline.mounts,
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def infer(cat, payload, directory):
+    return infer_impl(cat, payload, directory)
+
+
+def infer_impl(cat, payload, directory):
     import numpy as np
     import torch
+    from modal_head_common import save_npz, verified
     from PIL import Image
 
     from inspector.data import load_category
@@ -205,13 +218,27 @@ def infer(cat, payload, directory):
         samples = list(idx[split])
         raw_maps, masks, sizes, scores = [], [], [], []
         for n, sample in enumerate(samples):
-            image_ = load_image(sample.image_path)
-            x = torch.from_numpy(image_.copy()).permute(2, 0, 1).float() / 255
-            score, binary = model.predict(x)
-            raw_maps.append(score.astype(np.float16))
-            masks.append(binary.astype(np.uint8))
-            sizes.append((image_.shape[1], image_.shape[0]))
-            scores.append(float(score.max()))
+            identity = sample.rel_id(idx[split].root)
+            shard = output / 'image-checkpoints' / split / f'{fingerprint(identity)[:24]}.npz'
+            key = fingerprint({'payload': payload, 'category': cat, 'id': identity,
+                               'image_sha256': hash_file(sample.image_path),
+                               'assets': {name: prepared['files'][name] for name in
+                                          ('meta-inference.safetensors', f'{cat}.json', f'{cat}.npz')}})
+            if payload.get('image_checkpoints') and verified(shard, key):
+                with np.load(shard, allow_pickle=False) as z:
+                    raw, binary, size, score_max = z['map'].copy(), z['mask'].copy(), tuple(z['size'].tolist()), float(z['score'])
+            else:
+                image_ = load_image(sample.image_path)
+                x = torch.from_numpy(image_.copy()).permute(2, 0, 1).float() / 255
+                score, binary = model.predict(x)
+                raw, binary = score.astype(np.float16), binary.astype(np.uint8)
+                size, score_max = (image_.shape[1], image_.shape[0]), float(score.max())
+                if payload.get('image_checkpoints'):
+                    save_npz(shard, {'map': raw, 'mask': binary, 'size': np.array(size), 'score': np.array(score_max)}, key)
+            raw_maps.append(raw)
+            masks.append(binary)
+            sizes.append(size)
+            scores.append(score_max)
             if n % 20 == 0:
                 print(f'{cat}/{split}: {n + 1}/{len(samples)}', flush=True)
         prediction = SplitPredictions(split=split, ids=[s.rel_id(idx[split].root) for s in samples],
@@ -236,6 +263,10 @@ def infer(cat, payload, directory):
 @app.function(cpu=4, memory=16384, timeout=600, volumes=baseline.mounts,
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def evaluate_reference(cat, directory):
+    return evaluate_reference_impl(cat, directory)
+
+
+def evaluate_reference_impl(cat, directory):
     import cv2
     import numpy as np
     from PIL import Image
