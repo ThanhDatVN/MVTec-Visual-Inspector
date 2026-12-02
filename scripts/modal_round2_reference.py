@@ -196,9 +196,9 @@ def infer(cat, payload, directory):
             raise ValueError('released reference checksum mismatch')
     official.DinoV3Backbone = PinnedBackbone  # loader only; inference/tiling/scoring/morphology stay upstream
     model = official.SuperADD.from_disk(ASSETS / cat)
-    base, _manifest, identity, _old = baseline.remote_paths(cat)
-    if identity != payload['controls'][cat]:
-        raise ValueError('M02 data/control identity changed')
+    from modal_round2_common import frozen_baseline_paths
+
+    base, _manifest, _identity, _old = frozen_baseline_paths(cat, payload['controls'][cat])
     idx = load_category(base / 'data', cat, layout='mvtec_ad2')
     output = Path(directory) / cat
     for split in ('validation', 'test_public'):

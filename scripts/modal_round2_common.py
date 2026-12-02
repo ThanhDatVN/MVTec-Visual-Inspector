@@ -29,3 +29,41 @@ def reserve_call(path: Path, *, account, action, hourly, seconds, cap):
     with path.open('a', encoding='utf-8') as stream:
         stream.write(json.dumps({'account': account, 'action': action, 'hourly_usd': hourly,
                                 'reserved_usd': amount, 'started_utc': time.time()}) + '\n')
+
+
+def axis_windows(length, size=16, overlap=4):
+    """Fixed-size model contexts with disjoint central ownership of every token."""
+    if length < 1 or size < 1 or not 0 <= overlap < size:
+        raise ValueError('invalid tiled inference geometry')
+    if length <= size:
+        return [(0, length, 0, length)]
+    count = math.ceil((length - size) / (size - overlap)) + 1
+    starts = [round(i * (length - size) / (count - 1)) for i in range(count)]
+    cuts = [0, *((starts[i - 1] + size + starts[i]) // 2 for i in range(1, count)), length]
+    return [(start, start + size, cuts[i], cuts[i + 1]) for i, start in enumerate(starts)]
+
+
+def frozen_baseline_paths(cat, expected):
+    """Read an explicitly recorded M02 cache, including its historical worker hash."""
+    from inspector.config import load_config
+    from inspector.runner import implementation_id
+    from inspector.utils.hashing import hash_object
+
+    base = Path('/data/baseline') / cat
+    manifest = json.loads((base / 'manifest.json').read_text())
+    body = {k: v for k, v in manifest.items() if k != 'manifest_hash'}
+    if hash_object(body) != manifest['manifest_hash']:
+        raise ValueError('M02 manifest content changed')
+    current = {'manifest_hash': manifest['manifest_hash'], 'implementation_id': implementation_id(),
+               'worker_sha256': expected['worker_sha256'],
+               'recipes': [load_config(p) for p in (
+                   '/workspace/configs/data/mvtec_ad2.yaml',
+                   '/workspace/configs/recipes/candidate-v5-component-dinov3hplus.yaml',
+                   '/workspace/configs/recipes/candidate-v3-patchcore-1280.yaml')]}
+    if current != expected:
+        raise ValueError('M02 data, implementation or recipe identity changed')
+    directory = Path('/results/baseline') / cat / hash_object(expected)[:16]
+    scored = json.loads((directory / 'scored.json').read_text())
+    if scored['identity'] != expected or scored['category'] != cat:
+        raise ValueError('M02 frozen cache provenance mismatch')
+    return base, manifest, expected, directory
