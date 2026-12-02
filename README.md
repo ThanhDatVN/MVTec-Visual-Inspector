@@ -175,6 +175,9 @@ Both CNNs improve map AU-PRO versus a retrained LR2 control but worsen standalon
 A CPU follow-up of v6's existing composition gives CNN5 AU-PRO 0.5725 versus LR2 0.5218 and
 max-rule 0.5574 with byte-identical copied masks. This is one-category development evidence;
 the copied mask rule rejects all 20 public normal images. No production recipe was promoted.
+The [architecture research and ranking roadmap](docs/16-deep-architecture-research.md) proposes
+a DINOv3/INP residual decoder, native-resolution CNN features and mask calibration, with
+source-verified benchmark comparisons and a bounded next-round budget.
 
 | where | hardware | used for |
 |---|---|---|

@@ -8,6 +8,11 @@ Các giai đoạn dưới đây là công việc dự kiến. Chốt cấu hình
 quy tắc quyết định trong một commit **trước batch chính thức**; đó mới là mốc pre-registration.
 Quy tắc mới áp dụng cho vòng này, không thay đổi kết luận lịch sử của ADR-17.
 
+Yêu cầu mới hướng tới thứ hạng và nghiên cứu kiến trúc được cụ thể hóa trong
+[đề xuất kiến trúc và lộ trình cạnh tranh](16-deep-architecture-research.md), ngày 02/12/2026.
+Tài liệu đó đề xuất phân bổ lại phần ngân sách tương lai và ưu tiên SegF1; các kết quả,
+reservation đã phát sinh và protocol của các batch cũ dưới đây giữ nguyên.
+
 Đợt chạy đầu M00–M01 ngày 02/12/2026 đã có [báo cáo và số đo thực](../reports/15-modal-pilot.md).
 Các bước screen/confirmation M03–M08 và tái lập learned head lịch sử của M02 tiếp tục là kế hoạch.
 Pilot độc lập M03a/M04a đã hoàn tất như ghi bên dưới. Prototype hiện giữ A10,
