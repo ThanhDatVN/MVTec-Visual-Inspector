@@ -1,0 +1,60 @@
+{
+  "stage": "M03a-M04a",
+  "role": "predeclared two-input CNN ablation on the same frozen A10 feature cache; no production promotion",
+  "account": 1,
+  "category": "fruit_jelly",
+  "seed": 0,
+  "historical_rice_gate": "remains failed; this pilot uses a newly trained matched A10 logistic control",
+  "prerequisites": [
+    "fruit_jelly original component gate passed",
+    "exact A10 fit-repeat passed",
+    "previous baseline controller finished"
+  ],
+  "features": {
+    "folds": 2,
+    "assignment": "M00 frozen train_head_folds",
+    "variants": 3,
+    "generator": "stable-v2",
+    "generator_hash_version": "2",
+    "gpu": "A10",
+    "tile_batch": 2,
+    "attention_backend": "default",
+    "stored_dtype": "float16",
+    "application": "full-bank DINO checkpoint and full-bank WRN maps from the same A10 control"
+  },
+  "heads": {
+    "models": [
+      "lr2",
+      "cnn2"
+    ],
+    "lr2": "four per-pixel features: normalized DINO mean, WRN and their 3x3 maxima",
+    "max_parameters": 100000,
+    "steps": 400,
+    "batch_size": 8,
+    "crop_size": 64,
+    "lr": {
+      "lr2": 0.01,
+      "cnn2": 0.003
+    },
+    "weight_decay": 0.0001,
+    "synthetic_holdout_fraction": 0.2,
+    "statistics_crops": 128,
+    "validation_crops": 64,
+    "validation_every": 50,
+    "positive_center_probability": 0.5,
+    "maximum_positive_weight": 10.0,
+    "checkpoint_selection": "minimum weighted BCE on frozen synthetic-holdout crops",
+    "threshold_policies": [
+      "normal-validation 3sigma",
+      "synthetic-validation F1 on 101 fixed thresholds in [0,1]"
+    ],
+    "cnn2": "Conv(2,16,3)-ReLU-Conv(16,16,3)-ReLU-Conv(16,1,1); normalized DINO mean and WRN"
+  },
+  "budget": {
+    "cache_usd": 2.0,
+    "head_usd": 0.24,
+    "account_main_limit_usd": 25.0,
+    "head_family_combined_usd": 0.5
+  },
+  "success": "Second and final predeclared head configuration in the pilot family; select no production model from one category."
+}

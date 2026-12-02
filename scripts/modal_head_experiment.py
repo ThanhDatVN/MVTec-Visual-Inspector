@@ -75,8 +75,8 @@ def pipeline(cache_run: str, payload: dict, output_directory: str, rates: dict) 
             result = run_heads.remote(cache['cache_directory'], payload, output_directory)
         status.update(status='completed', phase='pilot_results',
                       accuracy_improvement_established=False,
-                      delta_aupro=result['rows']['cnn5']['all']['aupro_005'] - result['rows']['lr2']['all']['aupro_005'],
-                      delta_segf1=result['rows']['cnn5']['all']['segf1_3sigma'] - result['rows']['lr2']['all']['segf1_3sigma'])
+                      delta_aupro=result['rows'][payload['candidate']]['all']['aupro_005'] - result['rows']['lr2']['all']['aupro_005'],
+                      delta_segf1=result['rows'][payload['candidate']]['all']['segf1_3sigma'] - result['rows']['lr2']['all']['segf1_3sigma'])
     except Exception as exc:
         status.update(status='failed', error_type=type(exc).__name__, error=str(exc)[:1200])
     persist()
@@ -84,14 +84,19 @@ def pipeline(cache_run: str, payload: dict, output_directory: str, rates: dict) 
 
 
 @app.local_entrypoint()
-def main():
+def main(protocol_file: str = 'matched-head-pilot-v1.json'):
     if os.environ.get('MVI_MODAL_ACCOUNT') != '1':
         raise ValueError('the colocated CPU pilot is assigned to account 1')
     cache_launch = json.loads((ROOT / 'head-cache-launch.json').read_text())
     payload = cache_launch['payload']
-    contract = json.loads((baseline.REPO / 'configs/experiments/modal/matched-head-pilot-v1.json').read_text())
-    if payload['contract'] != contract:
-        raise ValueError('head protocol changed after starting feature generation')
+    if protocol_file not in ('matched-head-pilot-v1.json', 'matched-head-cnn2-pilot-v1.json'):
+        raise ValueError('only the two predeclared head protocols are allowed')
+    contract = json.loads((baseline.REPO / 'configs/experiments/modal' / protocol_file).read_text())
+    if any(payload['contract'][k] != contract[k] for k in ('features', 'category', 'seed')):
+        raise ValueError('head protocol changed the shared features after cache generation started')
+    payload['contract'] = contract
+    candidate = next(k for k in contract['heads']['models'] if k != 'lr2')
+    payload['candidate'] = candidate
     m00 = json.loads((ROOT / 'object-folds.json').read_text())
     if m00['manifest_hash'] != payload['m00_hash']:
         raise ValueError('M00 fold identity changed')
@@ -103,25 +108,33 @@ def main():
     live = modal.Workspace.from_context().billing.rates()
     rates = {k: float(live[k]) for k in ('cpu_hour_cost', 'mem_gib_hour_cost')}
     call = pipeline.spawn(cache_launch['run_directory'], payload, output_directory, rates)
-    baseline.write_json(LAUNCH, {'remote_directory': output_directory.removeprefix('/results'),
+    destination = LAUNCH if candidate == 'cnn5' else ROOT / 'head-cnn2-launch.json'
+    baseline.write_json(destination, {'remote_directory': output_directory.removeprefix('/results'),
                                 'function_call_id': call.object_id, 'contract': contract,
                                 'cache_run': cache_launch['run_directory']})
     print(json.dumps({'run_directory': output_directory, 'call_id': call.object_id, 'head_cap_usd': .5}))
 
 
-def collect():
-    launch = json.loads(LAUNCH.read_text())
+def collect(candidate='cnn5'):
+    source = LAUNCH if candidate == 'cnn5' else ROOT / 'head-cnn2-launch.json'
+    launch = json.loads(source.read_text())
     directory = launch['remote_directory']
+    target = ROOT / ('head-pilot' if candidate == 'cnn5' else 'head-pilot-cnn2')
     for name in ('status', 'result', 'trained-heads'):
         try:
             data = b''.join(baseline.results.read_file(f'{directory}/{name}.json'))
         except FileNotFoundError:
             continue
-        baseline.write_json(ROOT / f'head-pilot/{name}.json', json.loads(data))
+        baseline.write_json(target / f'{name}.json', json.loads(data))
     ledger = b''.join(baseline.results.read_file(f'{directory}/ledger.jsonl'))
-    (baseline.REPO / 'artifacts/modal/head-training-ledger.jsonl').write_bytes(ledger)
-    print((ROOT / 'head-pilot/status.json').read_text())
+    ledger_name = 'head-training-ledger.jsonl' if candidate == 'cnn5' else 'head-training-cnn2-ledger.jsonl'
+    (baseline.REPO / 'artifacts/modal' / ledger_name).write_bytes(ledger)
+    print((target / 'status.json').read_text())
 
 
 if __name__ == '__main__':
-    collect()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--candidate', choices=('cnn5', 'cnn2'), default='cnn5')
+    collect(parser.parse_args().candidate)
