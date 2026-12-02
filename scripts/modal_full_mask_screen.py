@@ -7,6 +7,7 @@ import json
 import os
 import time
 import uuid
+from contextlib import suppress
 from pathlib import Path
 
 import modal
@@ -22,6 +23,7 @@ LAUNCH = ROOT / 'launch.json'
 
 
 def record_attempt(directory, lane, stage, seconds, hourly, payload, function):
+    baseline.results.reload()
     folder = Path(directory)
     action = stage + '-' + uuid.uuid4().hex[:12]
     cap = payload['contract']['budget']['shared_usd' if lane == 'shared' else 'category_usd']
@@ -46,6 +48,7 @@ def record_attempt(directory, lane, stage, seconds, hourly, payload, function):
 @app.function(cpu=4, memory=16384, timeout=900, volumes=baseline.mounts,
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def prepare_category(cat, payload, directory, rates):
+    reference.checkpoint_volume.reload()
     cfg = {**payload['contract'], 'categories': [cat]}
     result = record_attempt(directory, 'shared', cat + '-prepare', 900, rates['cpu'], payload,
                             lambda _action: reference.prepare_impl({**payload, 'contract': cfg}))
@@ -57,6 +60,7 @@ def prepare_category(cat, payload, directory, rates):
 @app.function(gpu='A10', cpu=4, memory=32768, timeout=300, volumes=baseline.mounts,
               env={'HF_HUB_OFFLINE': '1'}, min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def check_parity(payload, directory, rates):
+    reference.checkpoint_volume.reload()
     result = record_attempt(directory, 'shared', 'parity', 300, rates['gpu'], payload,
                             lambda _action: reference.parity_impl(payload))
     baseline.write_json(Path(directory) / 'receipts/parity.json', result)
@@ -67,6 +71,7 @@ def check_parity(payload, directory, rates):
 @app.function(gpu='A10', cpu=4, memory=32768, timeout=1800, volumes=baseline.mounts,
               min_containers=0, max_containers=2, scaledown_window=2, retries=0)
 def infer_category(cat, payload, directory, rates):
+    reference.checkpoint_volume.reload()
     from inspector.utils.hashing import hash_file
 
     def run(_action):
@@ -114,7 +119,8 @@ def compose_category(cat, payload, directory, rates):
 
 @app.function(cpu=.125, memory=256, timeout=7200, volumes=baseline.mounts,
               min_containers=0, max_containers=4, scaledown_window=2, retries=0)
-def category_pipeline(cat, payload, directory, rates):
+def category_pipeline(cat, payload, directory, rates, retry_failed=False):
+    baseline.results.reload()
     folder = Path(directory) / 'lanes' / cat
     folder.mkdir(parents=True, exist_ok=True)
     if (folder / 'status.json').exists():
@@ -124,6 +130,10 @@ def category_pipeline(cat, payload, directory, rates):
     status = {'status': 'running', 'category': cat, 'phase': 'infer', 'promotion': False}
     calls_path = folder / 'calls.json'
     calls = json.loads(calls_path.read_text()) if calls_path.exists() else {}
+    if retry_failed and calls:
+        baseline.write_json(folder / ('prior-calls-' + uuid.uuid4().hex[:12] + '.json'), calls)
+        calls = {stage: call for stage, call in calls.items()
+                 if (Path(directory) / 'receipts' / f'{cat}-{stage}.json').exists()}
     try:
         reserve_call(folder / 'ledger.jsonl', account=1, action='category-controller', hourly=rates['controller'],
                      seconds=7200, cap=payload['contract']['budget']['category_usd'])
@@ -140,6 +150,7 @@ def category_pipeline(cat, payload, directory, rates):
                 baseline.write_json(calls_path, calls)
                 baseline.results.commit()
             modal.FunctionCall.from_id(calls[stage]).get()
+            baseline.results.reload()
         status.update(status='completed', phase='matched_masks')
     except Exception as exc:
         status.update(status='failed', error_type=type(exc).__name__, error=str(exc)[:1200])
@@ -225,12 +236,18 @@ def statistics(payload, directory, rates):
 
 @app.function(cpu=.125, memory=256, timeout=10800, volumes=baseline.mounts,
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
-def pipeline(payload, directory, rates):
+def pipeline(payload, directory, rates, resume=False):
+    baseline.results.reload()
     folder = Path(directory)
     folder.mkdir(parents=True, exist_ok=True)
     status = {'status': 'running', 'phase': 'prepare', 'promotion': False, 'private_submission': False}
     children_path = folder / 'children.json'
     children = json.loads(children_path.read_text()) if children_path.exists() else {}
+    if resume:
+        baseline.write_json(folder / ('prior-children-' + uuid.uuid4().hex[:12] + '.json'), children)
+        children = {cat: call for cat, call in children.items()
+                    if (folder / 'lanes' / cat / 'status.json').exists()
+                    and json.loads((folder / 'lanes' / cat / 'status.json').read_text())['status'] == 'completed'}
 
     def persist():
         baseline.write_json(folder / 'status.json', status)
@@ -245,19 +262,22 @@ def pipeline(payload, directory, rates):
             persist()
             if not (folder / 'receipts' / f'{cat}-prepare.json').exists():
                 prepare_category.remote(cat, payload, directory, rates)
+                baseline.results.reload()
             parity_path = folder / 'receipts/parity.json'
             if not parity_path.exists():
                 check_parity.remote(payload, directory, rates)
+                baseline.results.reload()
             if not json.loads(parity_path.read_text())['gate']:
                 raise ValueError('normal-validation feature parity gate failed')
             if cat not in children:
-                call = category_pipeline.spawn(cat, payload, directory, rates)
+                call = category_pipeline.spawn(cat, payload, directory, rates, retry_failed=resume)
                 children[cat] = call.object_id
                 baseline.write_json(children_path, children)
                 baseline.results.commit()
         status['phase'] = 'await_four_categories'
         persist()
         states = {cat: modal.FunctionCall.from_id(call).get() for cat, call in children.items()}
+        baseline.results.reload()
         if any(row['status'] != 'completed' for row in states.values()):
             raise ValueError('a category did not complete; inspect lane status and retained reservations')
         status['phase'] = 'paired_object_uncertainty'
@@ -272,7 +292,7 @@ def pipeline(payload, directory, rates):
 
 
 @app.local_entrypoint()
-def main():
+def main(resume: bool = False):
     if os.environ.get('MVI_MODAL_ACCOUNT') != '1':
         raise ValueError('full-mask screen uses colocated account-1 data')
     cfg = json.loads((baseline.REPO / 'configs/experiments/modal/released-superadd-full-mask-screen-v1.json').read_text())
@@ -303,10 +323,20 @@ def main():
     live = workspace.billing.rates()
     cpu, mem, gpu = (float(live[k]) for k in ('cpu_hour_cost', 'mem_gib_hour_cost', 'gpu_hour_cost_a10g'))
     rates = {'cpu': 4 * cpu + 16 * mem, 'gpu': gpu + 4 * cpu + 32 * mem, 'controller': .125 * cpu + .25 * mem}
-    directory = '/results/full-mask-screen/' + fingerprint(payload)[:20]
-    call = pipeline.spawn(payload, directory, rates)
+    revisions = payload['worker_sha256']
+    if resume:
+        old = json.loads(LAUNCH.read_text())
+        if old['payload']['contract'] != cfg:
+            raise ValueError('resume cannot change the frozen protocol')
+        baseline.write_json(ROOT / 'launch-history' / f"{old['function_call_id']}.json", old)
+        payload = old['payload']
+        directory = '/results' + old['remote_directory']
+    else:
+        directory = '/results/full-mask-screen/' + fingerprint(payload)[:20]
+    call = pipeline.spawn(payload, directory, rates, resume=resume)
     baseline.write_json(LAUNCH, {'remote_directory': directory.removeprefix('/results'), 'function_call_id': call.object_id,
-                               'payload': payload, 'rates': rates})
+                               'payload': payload, 'rates': rates, 'execution_worker_sha256': revisions,
+                               'resume': resume})
     print(json.dumps({'directory': directory, 'call_id': call.object_id, 'cap_usd': cfg['budget']['total_usd']}))
 
 
@@ -317,6 +347,8 @@ if __name__ == '__main__':
     for cat in launch['payload']['contract']['categories']:
         paths.extend(f'receipts/{cat}-{stage}.json' for stage in ('prepare', 'infer', 'evaluate', 'compose'))
         paths.extend((f'lanes/{cat}/status.json', f'lanes/{cat}/ledger.jsonl'))
+    with suppress(FileNotFoundError):
+        paths.extend('attempts/' + Path(entry.path).name for entry in baseline.results.listdir(directory + '/attempts'))
     for path in paths:
         try:
             raw = b''.join(baseline.results.read_file(directory + '/' + path))
