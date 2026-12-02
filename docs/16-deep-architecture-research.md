@@ -327,6 +327,15 @@ trong [báo cáo 18](../reports/18-modal-reference-and-residual-pilot.md).
   tiếp tục quét thêm hai cấu hình nén này trên public; phép calibration mới phải khóa bằng
   normal/synthetic holdout trước khi đọc kết quả public.
 
-Nhánh CNN ở độ phân giải gốc và reconstruction đầy đủ vẫn là công việc tiếp theo, chưa có số
-đo. Resolver R1 đã đọc đúng cache theo hash worker lịch sử và xác minh receipt; nó vẫn yêu cầu
+Pilot CNN ở độ phân giải gốc đã hoàn tất trên workspace 3, xem
+[báo cáo 20](../reports/20-native-cnn-pilot.md). Hai category dùng cùng 64 normal, bank 10k,
+layer2 và sigma 4 pixel native. AU-PRO tăng 0.5399 → 0.6207 nhưng SegF1 giảm 0.5587 → 0.5134;
+ClassF1 cũng giảm. Pilot thất bại, không thay v6. Ở wallplugs shift, false-positive pixel tăng
+802.103 → 1.467.640 dù false-negative giảm, cho thấy cần đo riêng calibration dưới thay đổi
+capture. Đây là diễn giải development, chưa chứng minh quy tắc threshold thay thế.
+
+Phép thử tiếp theo nên so continuous map native với đúng nhánh LR2/v6 trong khi giữ mask v6
+cố định; cải thiện trước đối chứng CNN subset không chứng minh thắng LR2. Nhánh calibration
+mask phải khóa bằng normal/synthetic holdout trước khi chấm public. Reconstruction đầy đủ vẫn
+chưa có số đo. Resolver R1 đã đọc đúng cache theo hash worker lịch sử và xác minh receipt; nó vẫn yêu cầu
 toàn bộ implementation `src` khớp, chưa thay thế bằng cơ chế hash phụ thuộc theo từng module.

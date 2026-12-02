@@ -215,6 +215,29 @@ restart uses the same command with `--resume` after the previous application has
 it preserves the frozen payload, directory, checkpoints and reservations, while recording the
 execution revision separately. A restart does not authorize changes to the registered protocol.
 
+`modal_native_cnn_pilot.py` runs the registered workspace-3 paired-resolution CNN pilot.
+`modal_native_cnn_training.py` fits matched 64-normal/10k layer2 banks and saves per-image predictions;
+`modal_native_cnn_evaluation.py` applies identical native-pixel smoothing, frozen DINO fusion and the v5 mask policy.
+`modal_native_cnn_report.py` checks the four registered metric safeguards and writes report 20.
+`modal_native_cnn_artifact_audit.py` downloads bank/mask artifacts into the ignored local directory,
+then independently recomputes per-image counts against manifest-matched local public ground truth.
+The frozen protocol and required SHA-checked imports are described in `docs/18-native-cnn-pilot.md`.
+
+Collect the existing pilot and regenerate its report:
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 3 -- python scripts/modal_native_cnn_pilot.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 3 -- python scripts/modal_native_cnn_artifact_audit.py download
+.\.venv\Scripts\python.exe scripts/modal_native_cnn_artifact_audit.py check
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 3 -- python scripts/modal_native_cnn_artifact_audit.py snapshot
+.\.venv\Scripts\python.exe scripts/modal_native_cnn_report.py
+```
+
+Compute launch is separate: `modal run --detach scripts/modal_native_cnn_pilot.py --action prepare`,
+then `--action run` after the CPU preparation receipt exists. Use account 3 through `modal_env.py`.
+After a failed controller, `--action run --resume` retains completed stage receipts and original model/input identity.
+The initial relative-path evaluation failure was fixed in `24f9b9e`; its GPU predictions were reused.
+
 ```powershell
 .\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_baseline_refit_check.py
 .\.venv-modal\Scripts\python.exe scripts/modal_budget_reconcile.py --apply

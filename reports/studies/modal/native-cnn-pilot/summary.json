@@ -1,0 +1,126 @@
+{
+  "status": {
+    "status": "completed",
+    "phase": "native_cnn_paired_result",
+    "promotion": false
+  },
+  "registered_budget_usd": 4.0,
+  "reserved_compute_usd": 2.0376668749999998,
+  "measured_active_compute_usd": {
+    "completed": 0.2482403986965797,
+    "failed": 0.0012051888666350004
+  },
+  "production_promotion": false,
+  "historical_rice_gate": "failed",
+  "top100_rank_established": false,
+  "protocol_commit": "570a4df",
+  "model_commit": "4030d90",
+  "path_fix_commit": "24f9b9e",
+  "artifact_audit_status": "passed",
+  "local_checks_passed": 25,
+  "decision": {
+    "means": {
+      "all": {
+        "resize1280": {
+          "segf1": 0.5586828752893815,
+          "classf1": 0.8205445544554455
+        },
+        "native": {
+          "segf1": 0.5133529215915222,
+          "classf1": 0.8161764705882353
+        }
+      },
+      "regular": {
+        "resize1280": {
+          "segf1": 0.6188955968379308,
+          "classf1": 0.8295454545454546
+        },
+        "native": {
+          "segf1": 0.6371665909801902,
+          "classf1": 0.8161764705882353
+        }
+      },
+      "shift": {
+        "resize1280": {
+          "segf1": 0.5512365080795507,
+          "classf1": 0.8187869822485208
+        },
+        "native": {
+          "segf1": 0.5020236896435268,
+          "classf1": 0.8161764705882353
+        }
+      }
+    },
+    "macro_aupro_005": {
+      "resize1280": 0.5399081759287476,
+      "native": 0.6206961148162218
+    },
+    "macro_deltas": {
+      "segf1": -0.045329953697859304,
+      "classf1": -0.004368083867210215,
+      "aupro_005": 0.08078793888747415
+    },
+    "per_category_deltas": {
+      "sheet_metal": {
+        "segf1": 0.0018520363108629478,
+        "classf1": -0.008736167734420541
+      },
+      "wallplugs": {
+        "segf1": -0.09251194370658178,
+        "classf1": 0.0
+      }
+    },
+    "checks": {
+      "registered_categories": true,
+      "macro_segf1": false,
+      "worst_category_segf1": false,
+      "macro_aupro": true,
+      "macro_classf1": false
+    },
+    "passes_development_pilot": false
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261203,
+    "unit": "original object, all captures together",
+    "stratification": "normal/anomalous objects within category",
+    "macro_segf1_delta_ci95": [
+      -0.06300795595445494,
+      0.010859772875342644
+    ],
+    "macro_classf1_delta_ci95": [
+      -0.01336898395721925,
+      0.0
+    ],
+    "categories": {
+      "sheet_metal": {
+        "segf1_delta": 0.0018520363108629478,
+        "segf1_delta_ci95": [
+          -0.002329405379658453,
+          0.012401512496508218
+        ],
+        "objects_by_label": {
+          "0": 4,
+          "1": 15
+        }
+      },
+      "wallplugs": {
+        "segf1_delta": -0.09251194370658178,
+        "segf1_delta_ci95": [
+          -0.1283818516432051,
+          0.017370162889236703
+        ],
+        "objects_by_label": {
+          "0": 10,
+          "1": 15
+        }
+      }
+    },
+    "interpretation": "development percentile intervals; category intervals descriptive"
+  },
+  "m02_full_bank_context_only": {
+    "segf1": 0.646821038777781,
+    "classf1": 0.8347329762099698,
+    "aupro_005": 0.5604542803005339
+  }
+}
