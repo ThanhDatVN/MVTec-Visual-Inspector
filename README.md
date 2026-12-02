@@ -178,6 +178,13 @@ the copied mask rule rejects all 20 public normal images. No production recipe w
 The [architecture research and ranking roadmap](docs/16-deep-architecture-research.md) proposes
 a DINOv3/INP residual decoder, native-resolution CNN features and mask calibration, with
 source-verified benchmark comparisons and a bounded next-round budget.
+The [released-reference and residual pilot](reports/18-modal-reference-and-residual-pilot.md)
+records actual SuperADD-bank inference, a comparison that holds continuous maps fixed, and
+two compressed INP configurations with frozen-weight inference-context audits.
+Published masks lift four-category M02-control SegF1 from 0.6149 to 0.6356 and ClassF1 from
+0.8419 to 0.8787 with byte-identical map files; walnuts loses SegF1 and vial still rejects every normal.
+The compressed models remain below the established controls; they do not reproduce full ISVL++.
+The report retains failed attempts, source/checkpoint receipts and account-specific cost envelopes.
 
 | where | hardware | used for |
 |---|---|---|

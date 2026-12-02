@@ -158,6 +158,44 @@ frozen protocol. The completed single-category pilots were launched with
 The report generator exports conservative call reservations to `head-budget-ledgers.json` so its
 cost summary can be rebuilt without the ignored local ledger files.
 
+`modal_round2_sources.py` fetches checksum-pinned SuperADD, DINOv3 and ISVL source into ignored
+artifacts, retaining licenses. `modal_round2_reference.py` evaluates released SuperADD banks
+after CPU preparation and a float32 validation feature-parity gate. `modal_round2_residual.py`
+runs the compressed INP/residual-head pilot on account 2; it is not full ISVL++ reproduction.
+`modal_round2_mask_composition.py` compares mask sources while copying identical continuous maps.
+`modal_round2_context_audit.py` replays frozen residual models before fixed-context tiled inference;
+it does not train or tune a threshold. `modal_round2_report.py` builds report 18 and snapshots
+the explicit-account ledgers, including failed-call reservations.
+After the completed measurements, the composition worker was hardened with checksum-verified
+category checkpoints and a reservation on each worker entry because Modal preemptions restart
+inputs even with `retries=0`. These source changes passed local checkpoint-integrity tests;
+they were not used to generate the recorded comparison. Completed-run calls return cached status.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/modal_round2_sources.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- modal run --detach scripts/modal_round2_reference.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 2 -- modal run --detach scripts/modal_round2_residual.py
+```
+
+Collect the existing detached runs without starting another batch:
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_round2_reference.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_round2_reference.py --screen
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_round2_mask_composition.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 2 -- python scripts/modal_round2_residual.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 2 -- python scripts/modal_round2_residual.py --variant shared
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 2 -- python scripts/modal_round2_context_audit.py
+.\.venv\Scripts\python.exe scripts/modal_round2_report.py
+```
+
+The shared-projection follow-up was launched with `modal run --detach scripts/modal_round2_residual.py
+--protocol-file residual-lite-shared-pilot-v1.json`. The two-category published-mask extension uses
+`modal run --detach scripts/modal_round2_reference.py --protocol-file released-superadd-mask-screen-v1.json`.
+Those are compute launches, unlike the collection commands above. Historical M02 caches are
+resolved from their exact recorded identity and checked against the manifest, implementation,
+recipes and original scored receipt; a different historical worker hash does not trigger a refit.
+
 ```powershell
 .\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_baseline_refit_check.py
 .\.venv-modal\Scripts\python.exe scripts/modal_budget_reconcile.py --apply

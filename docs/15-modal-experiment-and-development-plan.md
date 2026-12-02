@@ -13,6 +13,12 @@ Yêu cầu mới hướng tới thứ hạng và nghiên cứu kiến trúc đư
 Tài liệu đó đề xuất phân bổ lại phần ngân sách tương lai và ưu tiên SegF1; các kết quả,
 reservation đã phát sinh và protocol của các batch cũ dưới đây giữ nguyên.
 
+Batch thực thi R1/R2 ngày 02–03/12/2026 được theo dõi trong
+[báo cáo reference và residual pilot](../reports/18-modal-reference-and-residual-pilot.md).
+R2 đã hoàn tất hai cấu hình nén trên hai category cùng bốn kiểm tra ngữ cảnh bằng trọng số cũ;
+chưa có bằng chứng để mở rộng chúng. Các nhánh native CNN, reconstruction đầy đủ và xác nhận
+ngoài bốn category vẫn là công việc tiếp theo, không phải kết quả đã hoàn tất.
+
 Đợt chạy đầu M00–M01 ngày 02/12/2026 đã có [báo cáo và số đo thực](../reports/15-modal-pilot.md).
 Các bước screen/confirmation M03–M08 và tái lập learned head lịch sử của M02 tiếp tục là kế hoạch.
 Pilot độc lập M03a/M04a đã hoàn tất như ghi bên dưới. Prototype hiện giữ A10,

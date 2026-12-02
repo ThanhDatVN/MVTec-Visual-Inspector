@@ -1,0 +1,132 @@
+{
+  "stage": "R1-R2-lite",
+  "status": {
+    "reference": {
+      "status": "completed",
+      "phase": "reference_results",
+      "production_promotion": false
+    },
+    "reference-screen": {
+      "status": "completed",
+      "phase": "reference_results",
+      "production_promotion": false
+    },
+    "mask-composition": {
+      "status": "completed",
+      "phase": "mask_composition_results",
+      "production_promotion": false
+    },
+    "residual": {
+      "status": "completed",
+      "phase": "residual_pilot_results",
+      "production_promotion": false
+    },
+    "residual-shared": {
+      "status": "completed",
+      "phase": "residual_pilot_results",
+      "production_promotion": false
+    },
+    "context-audit": {
+      "status": "completed",
+      "phase": "context_audit_results",
+      "production_promotion": false
+    }
+  },
+  "completed_reference_categories": [
+    "fruit_jelly",
+    "vial",
+    "sheet_metal",
+    "walnuts"
+  ],
+  "all_stages_completed": true,
+  "completed_residual_categories": [
+    "fruit_jelly",
+    "vial"
+  ],
+  "paired_residual_deltas": {
+    "fruit_jelly": {
+      "segf1": -0.001669203850765938,
+      "aupro_005": 0.004399209606966228
+    },
+    "vial": {
+      "segf1": 0.02091184886992164,
+      "aupro_005": 0.08577838984500762
+    }
+  },
+  "completed_shared_projection_categories": [
+    "fruit_jelly",
+    "vial"
+  ],
+  "paired_shared_residual_deltas": {
+    "fruit_jelly": {
+      "segf1": 0.0008466277064630018,
+      "aupro_005": 0.039462389432959225
+    },
+    "vial": {
+      "segf1": -0.05310065449802194,
+      "aupro_005": 0.0022818738618903475
+    }
+  },
+  "reserved_compute_usd": 10.807414791666666,
+  "estimated_completed_active_compute_usd": 2.9635154745262833,
+  "combined_cap_usd": 20.6,
+  "production_promotion": false,
+  "top100_rank_established": false,
+  "completed_context_audits": [
+    "independent-fruit_jelly",
+    "independent-vial",
+    "shared-fruit_jelly",
+    "shared-vial"
+  ],
+  "matched_mask_composition_completed": true,
+  "four_category_head_screen_completed": false,
+  "four_category_published_mask_screen_completed": true,
+  "workspace_monthly_billing_snapshots": {
+    "1": {
+      "captured_at_utc": "2026-12-02T17:30:55.612773+00:00",
+      "metered_cost": "6.86897432",
+      "billed_cost": "0E-8"
+    },
+    "2": {
+      "captured_at_utc": "2026-12-02T17:30:55.891076+00:00",
+      "metered_cost": "2.03887497",
+      "billed_cost": "0E-8"
+    }
+  },
+  "round2_active_tasks_at_final_snapshot": 0,
+  "run_started_local_date": "2026-12-02",
+  "completed_local_date": "2026-12-03",
+  "four_category_published_mask_mean": 0.6356182558843708,
+  "four_category_historical_v5_mask_mean": 0.614425511388709,
+  "four_category_mask_delta": 0.021192744495661775,
+  "mask_composition": {
+    "categories": [
+      "fruit_jelly",
+      "vial",
+      "sheet_metal",
+      "walnuts"
+    ],
+    "mean_segf1_delta": 0.02070057208872439,
+    "worst_category_delta": -0.012717798231611677,
+    "continuous_map_files_byte_identical": true,
+    "independent_reference_mask_count_audit": true,
+    "means": {
+      "control": {
+        "segf1": 0.6149176837956464,
+        "classf1": 0.8418936578438482,
+        "aupro_005": 0.6585595942519107
+      },
+      "candidate": {
+        "segf1": 0.6356182558843708,
+        "classf1": 0.8786830943622851,
+        "aupro_005": 0.6585595942519107
+      }
+    },
+    "inherited_development_screen": {
+      "rule": "mean SegF1 delta >= .01; per-category delta >= -.05; AU-PRO delta >= -.01",
+      "passes": true
+    },
+    "mean_classf1_delta": 0.03678943651843691
+  },
+  "context_replay_all_float16_byte_equal": true
+}
