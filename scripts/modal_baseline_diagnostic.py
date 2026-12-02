@@ -155,25 +155,63 @@ def validation_backends(config: dict) -> dict:
     return json.loads(json.dumps(record))
 
 
+@app.function(cpu=4, memory=16384, timeout=120, volumes=worker.mounts,
+              min_containers=0, max_containers=1, scaledown_window=2, retries=0)
+def public_scope() -> dict:
+    from pathlib import Path
+
+    from modal_numeric_checks import compare_public_dataset
+
+    from inspector.config import deep_merge, load_config
+    from inspector.runner import prepare
+    from inspector.utils.hashing import hash_file
+
+    os.chdir('/workspace')
+    start = time.perf_counter()
+    path = Path('/results/diagnostics/rice/audit.json')
+    record = json.loads(path.read_text())
+    _, manifest, identity, _ = worker.remote_paths('rice')
+    if record['identity'] != identity:
+        raise ValueError('do not amend an audit from a different baseline')
+    record['initial_audit_sha256'] = hash_file(path)
+    for method, recipe in (('tiled_knn', 'candidate-v5-component-dinov3hplus'),
+                           ('patchcore', 'candidate-v3-patchcore-1280')):
+        cfg = deep_merge(load_config('configs/data/mvtec_ad2.yaml'), load_config(f'configs/recipes/{recipe}.yaml'))
+        spec, _, _ = prepare(cfg, method=method, category='rice', seed=0,
+                              data_root='/data/baseline/rice/data', role='development')
+        record['models'][method]['public_dataset_comparison'] = compare_public_dataset(
+            spec.identity()['dataset'], manifest['reference'][method]['spec']['dataset'])
+    record['provenance_gate'] = record['checkpoint_hashes_equal_m01'] and all(
+        all(v for key, v in r['spec_equal'].items() if key != 'dataset')
+        and r['public_dataset_comparison']['operative_equal'] and r['historical_and_current_contents_equal']
+        for r in record['models'].values())
+    record['seconds'] = time.perf_counter() - start
+    worker.write_json(Path('/results/diagnostics/rice/audit-public.json'), record)
+    worker.results.commit()
+    return json.loads(json.dumps(record))
+
+
 @app.local_entrypoint()
 def main(action: str = 'audit'):
     if os.environ.get('MVI_MODAL_ACCOUNT') != '1':
         raise ValueError('M02 diagnostics belong to account 1')
     config = json.loads(CONFIG.read_text())
     rates = modal.Workspace.from_context().billing.rates()
-    hourly = 4 * float(rates['cpu_hour_cost']) + (16 if action == 'audit' else 32) * float(rates['mem_gib_hour_cost'])
+    hourly = 4 * float(rates['cpu_hour_cost']) + (16 if action in ('audit', 'public') else 32) * float(rates['mem_gib_hour_cost'])
     if action == 'backends':
-        previous = json.loads((OUT / 'rice-audit.json').read_text())
+        previous = json.loads((OUT / 'rice-public.json').read_text())
         if not previous['provenance_gate']:
             raise ValueError('resolve provenance mismatch before backend tests')
         hourly += float(rates['gpu_hour_cost_a10g'])
         timeout, function = config['gpu_timeout_seconds'], validation_backends
     elif action == 'audit':
         timeout, function = config['cpu_timeout_seconds'], audit
+    elif action == 'public':
+        timeout, function = 120, lambda _: public_scope.remote()
     else:
-        raise ValueError('action must be audit or backends')
+        raise ValueError('action must be audit, public or backends')
     worker.reserve(worker.REPO / 'artifacts/modal/baseline/ledger.jsonl', category='rice',
                    action=f'diagnostic-{action}', hourly=hourly, seconds=timeout, cap=config['stage_cap_usd'])
-    record = function.remote(config)
+    record = function(config) if action == 'public' else function.remote(config)
     worker.write_json(OUT / f'rice-{action}.json', record)
     print(json.dumps(record, indent=2))
