@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from modal_budget_reconcile import completion_path
+
 
 def main() -> None:
     root = Path('reports/studies/modal')
@@ -20,19 +22,25 @@ def main() -> None:
                                                     else 'in_progress')
     batch_path = root / 'baseline/batch-status.json'
     batch = json.loads(batch_path.read_text()) if batch_path.exists() else None
+    diagnostic_path = root / 'diagnostic/refit-status.json'
+    diagnostic_controller = json.loads(diagnostic_path.read_text()) if diagnostic_path.exists() else None
+    repeat_path = root / 'diagnostic/rice-refit-check.json'
+    repeat = json.loads(repeat_path.read_text()) if repeat_path.exists() else None
     if batch and batch['status'] == 'failed':
         status = 'execution_failed'
     active = 0.
     completed_entries = {(e['category'], e['action']): e for e in ledger}
     for entry in completed_entries.values():
-        path = root / 'baseline' / f"{entry['category']}-{entry['action']}.json"
-        if path.is_file():
+        path = completion_path(entry, root)
+        if path is not None and path.is_file():
             active += json.loads(path.read_text())['seconds'] * entry['hourly_usd'] / 3600
     summary = {'stage': 'M02a', 'status': status, 'requested': requested, 'evaluated': completed,
                'failed_categories': failures, 'v6_learned_head_reproduced': False,
                'accuracy_improvement_established': False,
                'reserved_usd': sum(e['reserved_usd'] for e in ledger),
-               'estimated_active_compute_usd': active, 'controller': batch, 'rows': records}
+               'estimated_active_compute_usd': active, 'controller': batch,
+               'diagnostic_controller': diagnostic_controller,
+               'repeat_fit_passed': repeat['repeatability_gate'] if repeat else None, 'rows': records}
     (root / 'baseline-summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     text = ['# Full-bank Modal component reproduction', '', 'Date: 2026-12-02; stage M02a.', '',
             f"Status: **{status}**. Evaluated {len(records)}/{len(requested)} categories.", '',
@@ -57,9 +65,50 @@ def main() -> None:
              'This stage checks reproducibility; it does not establish an accuracy improvement.', '',
              f"Reserved compute envelope: {summary['reserved_usd']:.3f} USD of the 8 USD stage cap.",
              f'Estimated completed active compute: {active:.3f} USD; excludes unrecorded failed calls, startup, idle and storage.',
+             'Completed reservations may release unused timeout through checksum-pinned settlement entries.',
              'Unfinished calls retain their full reservation. Billing can lag execution.', '',
              'Raw maps and fitted banks remain in the private Modal result volume.',
              'Per-category metrics and provenance: [studies/modal/baseline/](studies/modal/baseline/).', '']
+    audit_path = root / 'diagnostic/rice-public.json'
+    if audit_path.exists():
+        audit = json.loads(audit_path.read_text())
+        text += ['## Rice numerical investigation', '',
+                 f"Operative provenance gate: **{audit['provenance_gate']}**. Train/validation/public-test contents,",
+                 'public split IDs, model settings, transform, seed and evaluator match the historical controls.',
+                 'The original dataset listing additionally included private splits, which this round deliberately omits.',
+                 'Cloud checkpoint bytes match the M01 pin. The historical RTX 3050 bank/checkpoint is not available',
+                 'in the current workspace/cache for a direct byte comparison.', '']
+    backend_path = root / 'diagnostic/rice-backends.json'
+    if backend_path.exists():
+        backends = json.loads(backend_path.read_text())
+        default = backends['backends']['default']['vs_historical']['mean_relative_rms_error']
+        text += ['The backend diagnostic used 12 frozen normal-validation images and the same fitted A10 bank.',
+                 'The default inference reproduced its cached float16 maps exactly.', '',
+                 '| Query backend | Relative RMS error vs historical maps | Maximum error vs cached A10 maps |',
+                 '|---|---:|---:|']
+        for name, row in backends['backends'].items():
+            if row['status'] == 'completed':
+                text.append(f"| {name} | {row['vs_historical']['mean_relative_rms_error']:.6%} | "
+                            f"{row['vs_cached_a10']['maximum_absolute_error']:.8f} |")
+        available = [r['vs_historical']['mean_relative_rms_error']
+                     for r in backends['backends'].values() if r['status'] == 'completed']
+        improvement = 1 - min(available) / default
+        text += ['', f'Best validation error reduction: {improvement:.2%}; the frozen trigger for a backend refit was 25%.',
+                 'No alternative backend is adopted. Changing the query backend alone does not explain the discrepancy.',
+                 'Training-backend and other platform effects remain unresolved.', '',
+                 'Different SDPA implementations can produce different floating-point outputs;',
+                 'see the [PyTorch SDPA documentation](https://docs.pytorch.org/docs/main/generated/torch.nn.functional.scaled_dot_product_attention.html).', '']
+    if diagnostic_controller:
+        text += [f"Fit-repeat controller: **{diagnostic_controller['status']}**; phase `{diagnostic_controller.get('phase', '')}`.",
+                 'It checks exact bank/mean/norm equality after fitting again with seed 0 on the same A10 configuration.',
+                 'Only a repeatable fit permits completion of the last wallplugs baseline control as a diagnostic.',
+                 '**The failed historical rice gate remains failed; model-development stages stay on hold.**', '']
+    if repeat:
+        equality = repeat['fitted_arrays_equal']
+        text += [f"Full A10 fit-repeat gate: **{repeat['repeatability_gate']}**.",
+                 f"Exactly equal saved bank/mean/norm arrays: {sum(equality.values())}/{len(equality)}.",
+                 f"Maximum difference on the same 12 float16 validation maps: {repeat['validation_maximum_absolute_error']}.",
+                 'This establishes repeatability of the current A10 control, while the historical-platform difference remains unresolved.', '']
     Path('reports/16-modal-full-bank-baseline.md').write_text('\n'.join(text), encoding='utf-8')
     print(json.dumps({k: v for k, v in summary.items() if k != 'rows'}, indent=2))
 

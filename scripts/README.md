@@ -129,6 +129,18 @@ numeric gate. `modal_baseline_report.py` reports component checks separately fro
 .\.venv-modal\Scripts\python.exe scripts/modal_baseline_report.py
 ```
 
+`modal_baseline_diagnostic.py` audits provenance and compares SDPA query backends on frozen
+normal-validation images. `modal_baseline_refit_check.py` repeats the full A10 fit and conditionally
+completes the final baseline control, while preserving the failed historical rice gate.
+`modal_budget_reconcile.py --apply` releases unused completed-call timeout reservations with
+checksum-pinned append-only events; failed/unfinished calls retain their full reservation.
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_baseline_refit_check.py
+.\.venv-modal\Scripts\python.exe scripts/modal_budget_reconcile.py --apply
+.\.venv-modal\Scripts\python.exe scripts/modal_baseline_report.py
+```
+
 After the first component gate passes, `modal_baseline_batch.py` starts a durable Modal
 controller for the remaining categories. It reserves calls against the same 8 USD cap, runs
 one category at a time and stops on a numerical failure. It continues when the local client
