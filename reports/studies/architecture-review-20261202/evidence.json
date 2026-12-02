@@ -1,0 +1,132 @@
+{
+  "as_of": "2026-12-02",
+  "timezone": "Asia/Saigon",
+  "status": "research_proposal_no_new_training_or_submission",
+  "ranking": {
+    "assumed_target": "MVTec AD 2; exact current leaderboard URL/filter pending user clarification",
+    "current_rank_verified": false,
+    "rank_100_threshold_verified": false,
+    "vand4_complete_regular_entries": 9,
+    "vand4_ranking_rule": "average of per-split SegF1 ranks; tie broken by smaller private/mixed SegF1 gap",
+    "challenge_closed_on": "2026-05-14",
+    "source": "https://arxiv.org/html/2610.04392v1"
+  },
+  "server_v6": {
+    "segf1_private": 53.76,
+    "segf1_mixed": 51.67,
+    "segf1_two_split_mean": 52.715,
+    "local_source": "reports/studies/ad2-server/server_means.csv"
+  },
+  "published_references": [
+    {
+      "method": "SuperADD",
+      "segf1_private": 57.42,
+      "segf1_mixed": 54.35,
+      "mean_score_gap_pp_from_v6": 3.1700000000000053
+    },
+    {
+      "method": "ISVL++",
+      "segf1_private": 58.31,
+      "segf1_mixed": 53.75,
+      "mean_score_gap_pp_from_v6": 3.3150000000000013
+    }
+  ],
+  "development_category_priority": [
+    {
+      "category": "can",
+      "development_segf1": 0.000857762480713831,
+      "normal_image_fpr": 1.0,
+      "macro_gain_pp_if_category_gains_10pp": 1.25
+    },
+    {
+      "category": "fruit_jelly",
+      "development_segf1": 0.5466012411365085,
+      "normal_image_fpr": 1.0,
+      "macro_gain_pp_if_category_gains_10pp": 1.25
+    },
+    {
+      "category": "sheet_metal",
+      "development_segf1": 0.550352839320393,
+      "normal_image_fpr": 0.7083333333333334,
+      "macro_gain_pp_if_category_gains_10pp": 1.25
+    },
+    {
+      "category": "vial",
+      "development_segf1": 0.5969407283918882,
+      "normal_image_fpr": 1.0,
+      "macro_gain_pp_if_category_gains_10pp": 1.25
+    },
+    {
+      "category": "rice",
+      "development_segf1": 0.7224034507951945,
+      "normal_image_fpr": 0.23809523809523808,
+      "macro_gain_pp_if_category_gains_10pp": 1.25
+    },
+    {
+      "category": "wallplugs",
+      "development_segf1": 0.742861716993603,
+      "normal_image_fpr": 0.75,
+      "macro_gain_pp_if_category_gains_10pp": 1.25
+    },
+    {
+      "category": "walnuts",
+      "development_segf1": 0.7638072367060467,
+      "normal_image_fpr": 0.5166666666666667,
+      "macro_gain_pp_if_category_gains_10pp": 1.25
+    },
+    {
+      "category": "fabric",
+      "development_segf1": 0.9494273169882014,
+      "normal_image_fpr": 0.10606060606060606,
+      "macro_gain_pp_if_category_gains_10pp": 1.25
+    }
+  ],
+  "illustrative_can_segf1_030_macro_gain_pp": 3.7392779689910767,
+  "illustrative_gain_is_not_a_prediction": true,
+  "resource_assumption": {
+    "known_credit_pool_usd": 150,
+    "prior_account1_reserved_envelopes_usd": 7.637492758628081,
+    "ledger_totals_usd": {
+      "head-cache-ledger.jsonl": 1.9127642708333334,
+      "head-hybrid-ledger.jsonl": 0.055510000000000004,
+      "head-smoke-ledger.jsonl": 0.01688,
+      "head-training-cnn2-ledger.jsonl": 0.18175572916666669,
+      "head-training-ledger.jsonl": 0.09981239583333334,
+      "pilot-ledger.jsonl": 1.315088888888889,
+      "baseline/ledger.jsonl": 4.055681473905858
+    },
+    "proposed_new_caps_by_account_usd": {
+      "1": 16,
+      "2": 24,
+      "3": 24,
+      "4": 24,
+      "5": 24
+    },
+    "proposed_new_total_usd": 112,
+    "unallocated_including_reserve_usd": 30.36250724137193,
+    "actual_balance_verified": false,
+    "cpu_cores": 4,
+    "memory_gib": 16,
+    "estimated_total_hourly_usd": {
+      "A10": 1.3065120000000001,
+      "L40S": 2.307312,
+      "A100-40GB": 2.505312,
+      "A100-80GB": 3.0057120000000004,
+      "H100": 4.607711999999999
+    },
+    "price_source": "https://modal.com/pricing",
+    "rates_must_be_queried_again_before_launch": true
+  },
+  "prioritized_hypotheses": [
+    "DINOv3 plus INP reconstruction plus residual segmentation decoder",
+    "native-resolution shallow CNN branch with shared feature fusion",
+    "normal-only pixel calibration and richer class-agnostic synthetic holdout",
+    "local PCA/subspace residual as bounded low-cost alternative"
+  ],
+  "engineering_targets_not_rank_cutoffs": {
+    "initial_segf1_private": 58,
+    "initial_segf1_mixed": 55,
+    "stretch_segf1_private": 60,
+    "stretch_segf1_mixed": 57
+  }
+}

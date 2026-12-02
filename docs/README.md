@@ -24,6 +24,7 @@ git history of these files is therefore part of the evidence.
 | 13 | [External review and research roadmap](13-project-review-and-research-roadmap.md) | Review findings F01–F12 that led to protocol v2, and the research programme |
 | 14 | [Open problems and remedies](14-open-problems-and-remedies.md) | Every known gap (A1–M9), measured error, and the remedy tested for it (R1–R11) |
 | 15 | [Modal experiment and development plan](15-modal-experiment-and-development-plan.md) | Five-account token setup, 150 USD budget, experiment gates, validation and deployment work after v6 |
+| 16 | [Architecture research and ranking roadmap](16-deep-architecture-research.md) | Verified ranking metrics, DINOv3/INP residual decoder, native CNN, calibration, bounded experiments and revised resource proposal |
 
 [templates/model-card.md](templates/model-card.md) is the template behind
 [MODEL_CARD.md](../MODEL_CARD.md).
