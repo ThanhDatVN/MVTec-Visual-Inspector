@@ -35,6 +35,10 @@ def prepare_data(payload, directory):
                            revision=checkpoint['revision'])
     if hash_file(path) != checkpoint['sha256']:
         raise ValueError('account 2 checkpoint differs from the M01 pin')
+    # A commit-addressed download does not create refs/main for timm's offline loader.
+    reference = Path(path).parents[2] / 'refs/main'
+    reference.parent.mkdir(parents=True, exist_ok=True)
+    reference.write_text(checkpoint['revision'])
     rows = {}
     for cat in payload['contract']['categories']:
         manifest = payload['manifests'][cat]
@@ -101,8 +105,11 @@ def extract_features(cat, payload, directory):
     model = TiledKNN(backbone='vit_huge_plus_patch16_dinov3', weights='lvd1689m', layers=tuple(cfg['layers']),
         scale=cfg['scale'], tile=cfg['tile'], overlap=cfg['overlap'], tile_batch=cfg['tile_batch'], compute=cfg['compute'], device='cuda')
     rng = np.random.default_rng(cfg['projection_seed'])
-    projection = (rng.standard_normal((4, 1280, cfg['projection_dimensions'])).astype(np.float32)
+    shared = cfg['projection'].startswith('one shared')
+    projection = (rng.standard_normal((1 if shared else 4, 1280, cfg['projection_dimensions'])).astype(np.float32)
                   / np.sqrt(cfg['projection_dimensions'])).astype(np.float32)
+    if shared:
+        projection = np.repeat(projection, 4, axis=0)
     projection_sha = hashlib.sha256(projection.tobytes()).hexdigest()
     projectors = torch.from_numpy(projection).cuda()
 
@@ -262,10 +269,18 @@ def pipeline(payload, directory, rates):
 
 
 @app.local_entrypoint()
-def main():
+def main(protocol_file: str = 'residual-lite-pilot-v1.json'):
     if os.environ.get('MVI_MODAL_ACCOUNT') != '2':
         raise ValueError('R2 uses account 2 with explicit independent reservations')
-    contract = json.loads((baseline.REPO / 'configs/experiments/modal/residual-lite-pilot-v1.json').read_text())
+    if protocol_file not in ('residual-lite-pilot-v1.json', 'residual-lite-shared-pilot-v1.json'):
+        raise ValueError('only the two declared compression protocols are allowed')
+    shared = 'shared' in protocol_file
+    contract = json.loads((baseline.REPO / 'configs/experiments/modal' / protocol_file).read_text())
+    if shared:
+        ledger = baseline.REPO / 'artifacts/modal/round2-residual-ledger.jsonl'
+        prior = sum(json.loads(line)['reserved_usd'] for line in ledger.read_text().splitlines())
+        if prior + contract['budget']['total_usd'] > contract['budget']['family_total_usd']:
+            raise ValueError('combined two-configuration pilot reservation cap would be exceeded')
     weights = json.loads((baseline.REPO / 'reports/studies/modal/preparation.json').read_text())['checkpoint_sha256']
     relative = next(k for k in weights if k.endswith('model.safetensors'))
     source = Path(__file__).read_bytes() + (baseline.REPO / 'scripts/modal_residual_training.py').read_bytes()
@@ -282,26 +297,34 @@ def main():
     rates = {'cpu': 4 * cpu + 16 * mem, 'gpu': gpu + 4 * cpu + 32 * mem, 'controller': .125 * cpu + .25 * mem}
     directory = '/results/round2-residual/' + payload['run_id']
     call = pipeline.spawn(payload, directory, rates)
-    baseline.write_json(LAUNCH, {'remote_directory': directory.removeprefix('/results'), 'function_call_id': call.object_id,
+    launch_path = ROOT / 'residual-shared-launch.json' if shared else LAUNCH
+    baseline.write_json(launch_path, {'remote_directory': directory.removeprefix('/results'), 'function_call_id': call.object_id,
                         'contract': contract, 'run_id': payload['run_id'], 'rates': rates, 'source_sha256': payload['source_sha256']})
     print(json.dumps({'directory': directory, 'call_id': call.object_id, 'cap_usd': 6.0}))
 
 
 if __name__ == '__main__':
-    launch = json.loads(LAUNCH.read_text())
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--variant', choices=('independent', 'shared'), default='independent')
+    shared = parser.parse_args().variant == 'shared'
+    launch = json.loads((ROOT / 'residual-shared-launch.json' if shared else LAUNCH).read_text())
+    target = ROOT / ('residual-shared' if shared else 'residual')
     directory = launch['remote_directory']
     for name in ('status', 'runtime-smoke', 'prepare', 'fruit_jelly-features', 'fruit_jelly-training', 'vial-features', 'vial-training'):
         try:
             raw = b''.join(baseline.results.read_file(directory + '/' + name + '.json'))
         except FileNotFoundError:
             continue
-        baseline.write_json(ROOT / 'residual' / f'{name}.json', json.loads(raw))
+        baseline.write_json(target / f'{name}.json', json.loads(raw))
     for cat in launch['contract']['categories']:
         try:
             raw = b''.join(baseline.results.read_file(directory + '/' + cat + '/trained/trained-heads.json'))
         except FileNotFoundError:
             continue
-        baseline.write_json(ROOT / 'residual' / f'{cat}-trained-heads.json', json.loads(raw))
+        baseline.write_json(target / f'{cat}-trained-heads.json', json.loads(raw))
     raw = b''.join(baseline.results.read_file(directory + '/ledger.jsonl'))
-    (baseline.REPO / 'artifacts/modal/round2-residual-ledger.jsonl').write_bytes(raw)
-    print((ROOT / 'residual/status.json').read_text())
+    ledger_name = 'round2-residual-shared-ledger.jsonl' if shared else 'round2-residual-ledger.jsonl'
+    (baseline.REPO / 'artifacts/modal' / ledger_name).write_bytes(raw)
+    print((target / 'status.json').read_text())
