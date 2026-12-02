@@ -12,7 +12,7 @@ from pathlib import Path
 import modal
 import modal_baseline as baseline
 from modal_head_common import fingerprint
-from modal_round2_common import reserve_call
+from modal_round2_common import reserve_call, retry_failed_controller
 
 app = modal.App('mvi-native-cnn-pilot', image=baseline.image)
 ROOT = baseline.REPO / 'reports/studies/modal/native-cnn-pilot'
@@ -91,12 +91,95 @@ def prepare(payload, directory, rates):
     return attempt(payload, directory, 'prepare', 1800, rates['cpu'], run)
 
 
+@app.function(gpu='A10', cpu=4, memory=32768, timeout=1800, volumes=baseline.mounts,
+              env={'CUBLAS_WORKSPACE_CONFIG': ':4096:8'}, min_containers=0, max_containers=1, scaledown_window=2, retries=0)
+def score_category(cat, payload, directory, rates):
+    from modal_native_cnn_training import run
+    from modal_pilot import cache
+
+    baseline.data.reload()
+    cache.reload()
+    result = attempt(payload, directory, cat + '-gpu', 1800, rates['gpu'], lambda: run(cat, payload, directory))
+    baseline.write_json(Path(directory) / f'{cat}-inference.json', result)
+    baseline.results.commit()
+    return result
+
+
+@app.function(cpu=4, memory=16384, timeout=900, volumes=baseline.mounts,
+              min_containers=0, max_containers=1, scaledown_window=2, retries=0)
+def evaluate_category(cat, payload, directory, rates):
+    from modal_native_cnn_evaluation import evaluate_category as compute
+
+    baseline.data.reload()
+    result = attempt(payload, directory, cat + '-evaluate', 900, rates['cpu'], lambda: compute(cat, payload, directory))
+    baseline.write_json(Path(directory) / f'{cat}-evaluate.json', result)
+    baseline.results.commit()
+    return result
+
+
+@app.function(cpu=.125, memory=512, timeout=10800, volumes=baseline.mounts,
+              min_containers=0, max_containers=1, scaledown_window=2, retries=0)
+def pipeline(payload, directory, rates, prepare_call_id, resume=False):
+    baseline.results.reload()
+    folder = Path(directory)
+    previous = json.loads((folder / 'status.json').read_text()) if (folder / 'status.json').exists() else None
+    if previous and previous['status'] == 'completed':
+        return previous
+    calls_path = folder / 'calls.json'
+    calls = json.loads(calls_path.read_text()) if calls_path.exists() else {}
+    if retry_failed_controller(resume, previous):
+        baseline.write_json(folder / ('prior-calls-' + uuid.uuid4().hex[:12] + '.json'), calls)
+        calls = {stage: call for stage, call in calls.items() if (folder / f'{stage}.json').exists()}
+    status = {'status': 'running', 'phase': 'prepare', 'promotion': False}
+
+    def persist():
+        baseline.write_json(folder / 'status.json', status)
+        baseline.results.commit()
+
+    try:
+        reserve_call(folder / 'ledger.jsonl', account=3, action='controller', hourly=rates['controller'],
+                     seconds=10800, cap=payload['contract']['budget_usd'])
+        persist()
+        if not (folder / 'prepare.json').exists():
+            modal.FunctionCall.from_id(prepare_call_id).get()
+            baseline.results.reload()
+        if not (folder / 'prepare.json').exists():
+            raise ValueError('prepared data receipt is missing')
+        for cat in payload['contract']['categories']:
+            for suffix, function in (('inference', score_category), ('evaluate', evaluate_category)):
+                stage = cat + '-' + suffix
+                status['phase'] = stage
+                persist()
+                if (folder / f'{stage}.json').exists():
+                    continue
+                if stage not in calls:
+                    call = function.spawn(cat, payload, directory, rates)
+                    calls[stage] = call.object_id
+                    baseline.write_json(calls_path, calls)
+                    baseline.results.commit()
+                modal.FunctionCall.from_id(calls[stage]).get()
+                baseline.results.reload()
+        from modal_mask_statistics import paired_object_bootstrap
+
+        categories = {cat: json.loads((folder / f'{cat}-evaluate.json').read_text()) for cat in payload['contract']['categories']}
+        bootstrap = paired_object_bootstrap({cat: row['paired_counts'] for cat, row in categories.items()},
+                                            resamples=payload['contract']['evaluation']['paired_object_resamples'],
+                                            seed=payload['contract']['evaluation']['bootstrap_seed'])
+        baseline.write_json(folder / 'result.json', {'status': 'completed', 'stage': payload['contract']['stage'],
+                                                     'categories': categories, 'bootstrap': bootstrap, 'promotion': False})
+        status.update(status='completed', phase='native_cnn_paired_result')
+    except Exception as exc:
+        status.update(status='failed', error_type=type(exc).__name__, error=str(exc)[:1200])
+    persist()
+    return status
+
+
 @app.local_entrypoint()
-def main(action: str = 'prepare'):
+def main(action: str = 'prepare', resume: bool = False):
     if os.environ.get('MVI_MODAL_ACCOUNT') != '3':
         raise ValueError('native CNN pilot is isolated to account 3')
-    if action != 'prepare':
-        raise ValueError('GPU implementation must be frozen before a run action is enabled')
+    if action not in ('prepare', 'run'):
+        raise ValueError('only prepare and the frozen paired run are supported')
     cfg = json.loads((baseline.REPO / 'configs/experiments/modal/native-cnn-pilot-v1.json').read_text())
     inputs = baseline.REPO / 'artifacts/research/native-cnn/imports/import-receipt.json'
     weights = json.loads((baseline.REPO / 'reports/studies/modal/preparation.json').read_text())['checkpoint_sha256']
@@ -110,11 +193,27 @@ def main(action: str = 'prepare'):
         raise ValueError('account main cap would be exceeded')
     live = w.billing.rates()
     cpu, mem, gpu = (float(live[k]) for k in ('cpu_hour_cost', 'mem_gib_hour_cost', 'gpu_hour_cost_a10g'))
-    rates = {'cpu': 4 * cpu + 16 * mem, 'gpu': gpu + 4 * cpu + 32 * mem, 'controller': .125 * cpu + .25 * mem}
+    rates = {'cpu': 4 * cpu + 16 * mem, 'gpu': gpu + 4 * cpu + 32 * mem, 'controller': .125 * cpu + .5 * mem}
     directory = '/results/native-cnn-pilot/' + fingerprint(payload)[:20]
-    call = prepare.spawn(payload, directory, rates)
+    old = json.loads(LAUNCH.read_text()) if LAUNCH.exists() else None
+    if action == 'prepare':
+        call = prepare.spawn(payload, directory, rates)
+        prepare_id = call.object_id
+    else:
+        if not old or old['remote_directory'] != directory.removeprefix('/results'):
+            raise ValueError('run must reuse the exact prepared input identity')
+        prepare_id = old.get('prepare_function_call_id', old['function_call_id'])
+        source = baseline.REPO / 'scripts/modal_native_cnn_training.py'
+        payload['model_source_sha256'] = hashlib.sha256(source.read_bytes()).hexdigest()
+        full = json.loads((baseline.REPO / 'reports/studies/modal/full-mask-screen/result.json').read_text())
+        payload['anchor'] = {cat: full['rows'][cat]['control'] for cat in cfg['categories']}
+        if resume:
+            payload = old['payload']
+        baseline.write_json(ROOT / 'launch-history' / f"{old['function_call_id']}.json", old)
+        call = pipeline.spawn(payload, directory, rates, prepare_id, resume=resume)
     baseline.write_json(LAUNCH, {'remote_directory': directory.removeprefix('/results'), 'function_call_id': call.object_id,
                                'payload': payload, 'rates': rates, 'action': action,
+                               'prepare_function_call_id': prepare_id,
                                'execution_source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()})
     print(json.dumps({'directory': directory, 'call_id': call.object_id, 'action': action, 'cap_usd': cfg['budget_usd']}))
 
@@ -123,6 +222,7 @@ if __name__ == '__main__':
     launch = json.loads(LAUNCH.read_text())
     directory = launch['remote_directory']
     paths = ['prepare.json', 'status.json', 'result.json', 'ledger.jsonl']
+    paths.extend(f'{cat}-{stage}.json' for cat in launch['payload']['contract']['categories'] for stage in ('inference', 'evaluate'))
     try:
         paths.extend('attempts/' + Path(e.path).name for e in baseline.results.listdir(directory + '/attempts'))
     except FileNotFoundError:
