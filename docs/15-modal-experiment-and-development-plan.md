@@ -12,6 +12,11 @@ Quy tắc mới áp dụng cho vòng này, không thay đổi kết luận lịc
 Các bước mô hình và kiểm chứng M02–M08 bên dưới tiếp tục là kế hoạch. Prototype hiện giữ A10,
 tile batch 2; L40S nhanh hơn nhưng cần kiểm tra độ nhạy số học trên dữ liệu lớn hơn.
 
+M02a đã bắt đầu theo `configs/experiments/modal/baseline-v1.yaml` (commit `1d45db3`), trần 8 USD.
+Đây là kiểm tra từng thành phần full-bank; chưa phải tái lập learned head v6. CPU Modal lấy ảnh
+từ nguồn công khai và chỉ ghi các file train/validation/test_public khớp SHA-256 đã khóa, nhằm
+tránh upload khoảng 15 GiB ảnh từ máy. Gói upload chỉ chứa manifest và dự đoán đối chứng cũ.
+
 ## 1 Hiện trạng và đích cải tiến
 
 Baseline v6 gồm tiled DINOv3 ViT-H+ ở scale 0.625, tile 640, block 7/15/23/31, bank 100k mỗi

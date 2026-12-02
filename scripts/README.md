@@ -118,3 +118,13 @@ CPU model and runner checks in that image. `modal_pilot_report.py` regenerates t
 `modal_bank_checkpoint.py` provides atomic, checksum-verified bank persistence for later jobs.
 `modal_freeze_protocol.py` records object-grouped folds; `modal_image_control.py` computes the
 calibrated image-score baseline from stored maps without a GPU.
+
+`modal_prepare_baseline.py` packages the full public splits and historical component controls.
+`modal_baseline.py` runs the capped M02a reproduction sequentially, stopping at the first failed
+numeric gate. `modal_baseline_report.py` reports component checks separately from the learned head.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/modal_prepare_baseline.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- modal run --detach scripts/modal_baseline.py
+.\.venv-modal\Scripts\python.exe scripts/modal_baseline_report.py
+```
