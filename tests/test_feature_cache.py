@@ -6,6 +6,7 @@ import importlib.util
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from inspector.utils.hashing import hash_file
@@ -39,3 +40,10 @@ def test_legacy_completion_marker_requires_a_new_output_directory(tmp_path):
     done.write_text(json.dumps({"category": "vial", "variants": 3}))
     with pytest.raises(ValueError, match="incompatible"):
         module.verified_feature_cache(done, "key-a")
+
+
+def test_legacy_synthetic_seeds_reproduce_original_all_category_run():
+    for i, cat in enumerate(module.CATEGORIES):
+        want = np.random.default_rng((0, i, 3, 2)).random(16)
+        got = module.feature_rng(0, cat, "unused-legacy-id", 3, 2, "legacy-v1").random(16)
+        np.testing.assert_array_equal(got, want)

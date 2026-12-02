@@ -111,3 +111,10 @@ separate `.venv-modal` environment; GPU packages are installed in the remote ima
 The check is local and reports field presence only. An empty or incomplete selected pair returns
 exit code 2. The supplied child command controls whether a remote action occurs.
 See [the Modal plan](../docs/15-modal-experiment-and-development-plan.md) for setup, budget and gates.
+
+`modal_prepare_pilot.py` builds the fixed data bundle locally. `modal_pilot.py` prepares the
+pinned Linux image/checkpoints and runs M01 through Modal; `modal_verify.py` runs the relevant
+CPU model and runner checks in that image. `modal_pilot_report.py` regenerates the pilot report.
+`modal_bank_checkpoint.py` provides atomic, checksum-verified bank persistence for later jobs.
+`modal_freeze_protocol.py` records object-grouped folds; `modal_image_control.py` computes the
+calibrated image-score baseline from stored maps without a GPU.

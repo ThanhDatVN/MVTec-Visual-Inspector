@@ -8,6 +8,10 @@ Các giai đoạn dưới đây là công việc dự kiến. Chốt cấu hình
 quy tắc quyết định trong một commit **trước batch chính thức**; đó mới là mốc pre-registration.
 Quy tắc mới áp dụng cho vòng này, không thay đổi kết luận lịch sử của ADR-17.
 
+Đợt chạy đầu M00–M01 ngày 02/12/2026 đã có [báo cáo và số đo thực](../reports/15-modal-pilot.md).
+Các bước mô hình và kiểm chứng M02–M08 bên dưới tiếp tục là kế hoạch. Prototype hiện giữ A10,
+tile batch 2; L40S nhanh hơn nhưng cần kiểm tra độ nhạy số học trên dữ liệu lớn hơn.
+
 ## 1 Hiện trạng và đích cải tiến
 
 Baseline v6 gồm tiled DINOv3 ViT-H+ ở scale 0.625, tile 640, block 7/15/23/31, bank 100k mỗi

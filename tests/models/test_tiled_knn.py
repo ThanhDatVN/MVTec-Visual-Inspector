@@ -78,13 +78,22 @@ def test_nearest_distance_matches_a_direct_computation(model):
     assert torch.allclose(got, want, atol=2e-2, rtol=2e-3)
 
 
-def test_fitted_state_round_trip_and_corruption_guard(model, strip_indices):
+def test_fitted_state_round_trip_and_corruption_guard(model, strip_indices, tmp_path):
+    import importlib.util
+    from pathlib import Path
+
+    script = Path(__file__).resolve().parents[2] / "scripts" / "modal_bank_checkpoint.py"
+    spec = importlib.util.spec_from_file_location("fitted_bank_checkpoint", script)
+    assert spec is not None and spec.loader is not None
+    checkpoint = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checkpoint)
     model.fit(strip_indices["train"])
     state = model.state_dict()
     image = np.zeros((128, 96, 3), dtype=np.uint8)
     before = model.predict_raw(image).raw_map.copy()
+    checkpoint.save_fitted_bank(model, tmp_path, provenance={"fit_manifest": "fixture", "seed": 0})
     model.banks = []
-    model.load_state_dict(state)
+    checkpoint.restore_fitted_bank(model, tmp_path, expected_provenance={"fit_manifest": "fixture", "seed": 0})
     np.testing.assert_array_equal(model.predict_raw(image).raw_map, before)
     state["norms"][0][0] = np.nan
     with pytest.raises(ValueError, match="invalid saved bank"):
