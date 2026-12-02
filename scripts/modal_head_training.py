@@ -84,7 +84,7 @@ def train(cache: Path, payload: dict, output: Path) -> dict:
     def batch(indices, tag, count):
         rng = np.random.default_rng(int(fingerprint({'seed': payload['contract']['seed'],
                                                     'category': category, 'tag': tag})[:16], 16))
-        got = {'lr2': [], 'cnn5': [], 'mask': []}
+        got = {'lr2': [], 'cnn5': [], 'cnn2': [], 'mask': []}
         size = config['crop_size']
         for _ in range(count):
             lr, cnn, mask = arrays(indices[int(rng.integers(len(indices)))])
@@ -95,7 +95,7 @@ def train(cache: Path, payload: dict, output: Path) -> dict:
             else:
                 cy, cx = int(rng.integers(h)), int(rng.integers(w))
             y, x = min(max(0, cy - size // 2), max(0, h - size)), min(max(0, cx - size // 2), max(0, w - size))
-            for name, value in (('lr2', lr), ('cnn5', cnn)):
+            for name, value in (('lr2', lr), ('cnn5', cnn), ('cnn2', lr[:2])):
                 crop = value[:, y:y + size, x:x + size]
                 got[name].append(np.pad(crop, ((0, 0), (0, size - crop.shape[1]),
                                                (0, size - crop.shape[2])), mode='edge'))
@@ -118,7 +118,7 @@ def train(cache: Path, payload: dict, output: Path) -> dict:
     for name in config['models']:
         torch.manual_seed(payload['contract']['seed'])
         net = torch.nn.Conv2d(4, 1, 1) if name == 'lr2' else torch.nn.Sequential(
-            torch.nn.Conv2d(5, 16, 3, padding=1), torch.nn.ReLU(),
+            torch.nn.Conv2d(2 if name == 'cnn2' else 5, 16, 3, padding=1), torch.nn.ReLU(),
             torch.nn.Conv2d(16, 16, 3, padding=1), torch.nn.ReLU(), torch.nn.Conv2d(16, 1, 1))
         if sum(p.numel() for p in net.parameters()) > config['max_parameters']:
             raise ValueError('pilot head exceeds the frozen parameter budget')
@@ -198,7 +198,7 @@ def train(cache: Path, payload: dict, output: Path) -> dict:
         cnn = channels / five[:, None, None]
         pair = np.stack([channels[:4].mean(0), channels[4]]) / two[:, None, None]
         lr = np.concatenate([pair, np.stack([cv2.dilate(c, np.ones((3, 3), np.uint8)) for c in pair])])
-        return {'lr2': lr.astype(np.float32), 'cnn5': cnn.astype(np.float32)}
+        return {'lr2': lr.astype(np.float32), 'cnn5': cnn.astype(np.float32), 'cnn2': pair.astype(np.float32)}
 
     predictions = {name: {} for name in nets}
     data_root = Path('/data/baseline') / category / 'data'
