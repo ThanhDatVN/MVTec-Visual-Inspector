@@ -1,0 +1,139 @@
+{
+  "status": "completed",
+  "stage": "R1c-mask-composition",
+  "rows": {
+    "rice": {
+      "control": {
+        "all": {
+          "segf1": 0.7230325849119833,
+          "aupro_005": 0.6517278912943117,
+          "classf1": 0.8505747126436781,
+          "normal_image_fpr": 0.23809523809523808,
+          "pixel_counts": [
+            916968,
+            436600,
+            265914
+          ],
+          "image_counts": [
+            74,
+            10,
+            16,
+            32
+          ]
+        },
+        "regular": {
+          "segf1": 0.716849489373578,
+          "aupro_005": 0.6476937005823996,
+          "classf1": 0.8275862068965517,
+          "normal_image_fpr": 0.2857142857142857,
+          "pixel_counts": [
+            151547,
+            74133,
+            45587
+          ],
+          "image_counts": [
+            12,
+            2,
+            3,
+            5
+          ]
+        },
+        "shift": {
+          "segf1": 0.7242694579388315,
+          "aupro_005": 0.6533959017937997,
+          "classf1": 0.8551724137931035,
+          "normal_image_fpr": 0.22857142857142856,
+          "pixel_counts": [
+            765421,
+            362467,
+            220327
+          ],
+          "image_counts": [
+            62,
+            8,
+            13,
+            27
+          ]
+        }
+      },
+      "candidate": {
+        "all": {
+          "segf1": 0.7308514391592438,
+          "aupro_005": 0.6517278912943117,
+          "classf1": 0.7114093959731543,
+          "normal_image_fpr": 0.14285714285714285,
+          "pixel_counts": [
+            888681,
+            360343,
+            294201
+          ],
+          "image_counts": [
+            53,
+            6,
+            37,
+            36
+          ]
+        },
+        "regular": {
+          "segf1": 0.7263544262246162,
+          "aupro_005": 0.6476937005823996,
+          "classf1": 0.6666666666666666,
+          "normal_image_fpr": 0.14285714285714285,
+          "pixel_counts": [
+            146043,
+            58949,
+            51091
+          ],
+          "image_counts": [
+            8,
+            1,
+            7,
+            6
+          ]
+        },
+        "shift": {
+          "segf1": 0.7317423563144775,
+          "aupro_005": 0.6533959017937997,
+          "classf1": 0.72,
+          "normal_image_fpr": 0.14285714285714285,
+          "pixel_counts": [
+            742638,
+            301394,
+            243110
+          ],
+          "image_counts": [
+            45,
+            5,
+            30,
+            30
+          ]
+        }
+      }
+    }
+  },
+  "audit": {
+    "rice": {
+      "map_files_sha256": {
+        "maps.npz": "996d5b9445c8643feeffc243f9cf3740a0a2e196f7ba27605a920999d326589a",
+        "predictions.json": "2428bd572f480e2b5252e912f7dcecde883b31defdd4496253dc6d150b3a22a2"
+      },
+      "copied_maps_byte_identical": true,
+      "images": 132,
+      "threshold": 1.3204824400105282,
+      "rule": {
+        "lower": 0.8,
+        "closing_radius": 26,
+        "closing_angles": 16,
+        "erosion": 1,
+        "work_downscale": 4,
+        "fill": true,
+        "mark": 0.9,
+        "min_area": 0
+      }
+    }
+  },
+  "seconds": 157.899224484,
+  "promotion": false,
+  "script_sha256": "9da75983c978b7df32ab9a45ba648a1a665f806bc35626e4456d9428c1dde61b",
+  "reservation_action": "rice-compose-3ff5f88c19b0"
+}

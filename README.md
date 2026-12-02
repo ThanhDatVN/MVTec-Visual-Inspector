@@ -185,6 +185,9 @@ Published masks lift four-category M02-control SegF1 from 0.6149 to 0.6356 and C
 0.8419 to 0.8787 with byte-identical map files; walnuts loses SegF1 and vial still rejects every normal.
 The compressed models remain below the established controls; they do not reproduce full ISVL++.
 The report retains failed attempts, source/checkpoint receipts and account-specific cost envelopes.
+The [eight-category extension](reports/19-eight-category-mask-screen.md) rejects global mask replacement:
+SegF1 0.6094 → 0.6073 and ClassF1 0.8052 → 0.7770, despite fewer normal false alarms.
+The object-paired SegF1 interval spans zero; wallplugs loses 0.0933 SegF1. v6 stays frozen.
 
 | where | hardware | used for |
 |---|---|---|
