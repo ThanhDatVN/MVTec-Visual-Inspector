@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from modal_round2_common import normal_selection, reserve_call
+from modal_round2_common import axis_windows, normal_selection, reserve_call
 
 
 def test_normal_subset_does_not_depend_on_discovery_order():
@@ -31,3 +31,16 @@ def test_accounts_cannot_share_a_reservation_ledger(tmp_path):
     reserve_call(ledger, account=1, action='first', hourly=1, seconds=1, cap=1)
     with pytest.raises(ValueError, match='mixed-account'):
         reserve_call(ledger, account=2, action='wrong', hourly=1, seconds=1, cap=1)
+
+
+def test_fixed_context_stitch_covers_every_token_once():
+    for length in range(1, 257):
+        coverage = [0] * length
+        for start, end, keep_start, keep_end in axis_windows(length):
+            assert 0 <= start <= keep_start < keep_end <= end <= length
+            assert end - start == min(16, length)
+            for index in range(keep_start, keep_end):
+                coverage[index] += 1
+        assert coverage == [1] * length
+    with pytest.raises(ValueError):
+        axis_windows(0)

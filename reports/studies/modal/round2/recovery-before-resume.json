@@ -1,0 +1,26 @@
+{
+  "reason": "recorded M02 worker hashes differ across categories; resolve exact historical cache identity and verify scored provenance instead of deriving its path from the current worker",
+  "pre_resume_status": {
+    "reference-screen": {
+      "status": "failed",
+      "phase": "sheet_metal-infer",
+      "production_promotion": false,
+      "error_type": "ValueError",
+      "error": "M02 data/control identity changed"
+    },
+    "mask-composition": {
+      "status": "failed",
+      "phase": "await_reference_screen",
+      "production_promotion": false,
+      "error_type": "ValueError",
+      "error": "released-reference pipeline failed"
+    }
+  },
+  "model_changes": false,
+  "threshold_changes": false,
+  "reservation_policy": "append retries to existing ledgers; retain failed reservations in full",
+  "resume_cap_usd": {
+    "reference-screen": 3,
+    "mask-composition": 0.1
+  }
+}

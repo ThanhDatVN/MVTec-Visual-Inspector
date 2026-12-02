@@ -10,7 +10,7 @@ from pathlib import Path
 import modal
 import modal_baseline as baseline
 from modal_head_common import fingerprint
-from modal_round2_common import reserve_call
+from modal_round2_common import frozen_baseline_paths, reserve_call
 
 app = modal.App('mvi-round2-mask-composition', image=baseline.image)
 ROOT = baseline.REPO / 'reports/studies/modal/round2'
@@ -40,9 +40,7 @@ def compare(payload, directory):
     cv2.setNumThreads(4)
     rows, audit = {}, {}
     for cat in payload['contract']['categories']:
-        base, manifest, identity, original = baseline.remote_paths(cat)
-        if identity != payload['controls'][cat]:
-            raise ValueError('M02 control identity changed')
+        base, manifest, _identity, original = frozen_baseline_paths(cat, payload['controls'][cat])
         scored = json.loads((original / 'scored.json').read_text())
         for method in ('tiled_knn', 'patchcore'):
             for split in ('validation', 'test_public'):
@@ -54,7 +52,7 @@ def compare(payload, directory):
         sigmas = [manifest['reference'][m]['spec']['evaluation']['smoothing_sigma'] for m in ('tiled_knn', 'patchcore')]
         norms = [p95(v, s) for v, s in zip(vals, sigmas)]
 
-        def fuse(parts):
+        def fuse(parts, norms=norms, sigmas=sigmas):
             if parts[0].ids != parts[1].ids:
                 raise ValueError('component IDs differ')
             maps = [np.maximum(quarter(a) / norms[0], quarter(b) / norms[1])
