@@ -6,6 +6,8 @@ import json
 import tarfile
 from pathlib import Path
 
+from data_fetch_mvtec_ad2 import PAGE, archive_links
+
 from inspector.config import load_config
 from inspector.data import load_category
 from inspector.utils.hashing import hash_file, hash_object
@@ -18,6 +20,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     controls = json.loads(Path('reports/studies/modal/image-control.json').read_text())['provenance']
     protocol = json.loads(Path('reports/studies/modal/object-folds.json').read_text())
+    links = archive_links()
     manifests = []
     for cat in cfg['categories']:
         idx = load_category(root, cat, layout='mvtec_ad2')
@@ -42,15 +45,16 @@ def main() -> None:
                                'files': {p.name: hash_file(p) for p in source.iterdir() if p.is_file()}}
             sources[kind] = source
         body = {'category': cat, 'config': cfg, 'protocol_hash': protocol['manifest_hash'],
-                'content_manifests': observed, 'entries': entries, 'reference': reference}
+                'content_manifests': observed, 'entries': entries, 'reference': reference,
+                'source_archive': {'page': PAGE, 'url': links[cat],
+                                   'selection': 'manifest_verified_public_members_only'}}
         manifest = {**body, 'manifest_hash': hash_object(body)}
         manifest_path = out / f'{cat}.json'
         manifest_path.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
         archive = out / f'{cat}.tar'
         with tarfile.open(archive, 'w') as tar:
-            paths = {e[key] for e in entries for key in ('id', 'mask') if e[key]}
-            for rel in sorted(paths):
-                tar.add(root / rel, arcname=f'data/{rel}', recursive=False)
+            # Images are fetched by a CPU worker directly from the official source.
+            # Only small manifests and historical prediction controls cross the host uplink.
             for kind, source in sources.items():
                 for path in sorted(source.iterdir()):
                     if path.is_file():
