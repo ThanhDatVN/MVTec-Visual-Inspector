@@ -23,3 +23,15 @@ anchor. Thắng đối chứng subset chưa đủ chứng minh cải thiện v6 
 
 Giai đoạn chuẩn bị chỉ tải checkpoint, public data khớp manifest và map DINO bất biến. Mã tính
 CNN/đánh giá phải được commit trước khi bật action GPU; chuẩn bị data không sinh metric test.
+
+## Thực thi và kiểm chứng
+
+Mã mô hình được khóa ở commit `4030d90`, sau protocol `570a4df`. Lần đầu đánh giá CPU dừng vì
+đường dẫn tương đối bị resolve dưới `/root`. Bản sửa `24f9b9e` chỉ chuyển sang đường dẫn recipe
+đã mount ở `/workspace`; không đổi bank, dự đoán GPU hay phép tính. Các receipt hoàn tất được
+tái sử dụng, reservation và lỗi cũ được giữ lại.
+
+[Báo cáo pilot](../reports/20-native-cnn-pilot.md) được tạo từ receipt, có đối chứng subset và
+anchor full-bank M02 riêng. Script `modal_native_cnn_artifact_audit.py` tải mask/bank vào thư mục
+`artifacts/` bị Git bỏ qua, kiểm SHA bank, hình học PNG native và tính lại toàn bộ count theo ảnh
+trên ground truth local đúng manifest. Chỉ metadata/count/checksum được lưu trong báo cáo.

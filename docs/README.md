@@ -26,6 +26,7 @@ git history of these files is therefore part of the evidence.
 | 15 | [Modal experiment and development plan](15-modal-experiment-and-development-plan.md) | Five-account token setup, 150 USD budget, experiment gates, validation and deployment work after v6 |
 | 16 | [Architecture research and ranking roadmap](16-deep-architecture-research.md) | Verified ranking metrics, DINOv3/INP residual decoder, native CNN, calibration, bounded experiments and revised resource proposal |
 | 17 | [Eight-category unchanged-mask screen](17-eight-category-mask-screen.md) | Prospective ClassF1/FPR/regression safeguards, object-paired uncertainty, two-GPU execution and per-lane caps |
+| 18 | [Matched native CNN pilot](18-native-cnn-pilot.md) | Same normals, lattice and bank size at resize1280/native; native-pixel smoothing, fixed DINO supplier and a 4 USD workspace-3 cap |
 
 [templates/model-card.md](templates/model-card.md) is the template behind
 [MODEL_CARD.md](../MODEL_CARD.md).

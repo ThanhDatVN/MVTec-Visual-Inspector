@@ -188,6 +188,11 @@ The report retains failed attempts, source/checkpoint receipts and account-speci
 The [eight-category extension](reports/19-eight-category-mask-screen.md) rejects global mask replacement:
 SegF1 0.6094 → 0.6073 and ClassF1 0.8052 → 0.7770, despite fewer normal false alarms.
 The object-paired SegF1 interval spans zero; wallplugs loses 0.0933 SegF1. v6 stays frozen.
+The [matched native CNN pilot](reports/20-native-cnn-pilot.md) then completed on workspace 3.
+On sheet_metal/wallplugs, native input raises macro AU-PRO from 0.5399 to 0.6207 against the
+same-normal/same-bank-size resize control, but SegF1 falls from 0.5587 to 0.5134 and ClassF1
+from 0.8205 to 0.8162. It fails the registered pilot; shift-mask false positives dominate the
+wallplugs regression. The full-bank M02 anchor and v6/LR2 remain separate comparisons.
 
 | where | hardware | used for |
 |---|---|---|
