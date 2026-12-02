@@ -95,3 +95,19 @@ never run. It is in the git history as `scripts/export_head_maps.py` (commit `1a
 
 Records written before the renaming, such as the run registry and the submission JSON files, name
 the scripts as they were called then. Each record also stores its git SHA.
+
+## Modal account selection
+
+`modal_env.py` reads the ignored root `.env`, selects one of five token pairs, and launches a
+child command with the standard `MODAL_TOKEN_ID` / `MODAL_TOKEN_SECRET` variables. It never
+prints token values or changes the parent shell. Install `requirements-modal.txt` into the
+separate `.venv-modal` environment; GPU packages are installed in the remote image later.
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --check
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 2 -- modal app list
+```
+
+The check is local and reports field presence only. An empty or incomplete selected pair returns
+exit code 2. The supplied child command controls whether a remote action occurs.
+See [the Modal plan](../docs/15-modal-experiment-and-development-plan.md) for setup, budget and gates.
