@@ -5,12 +5,18 @@ from __future__ import annotations
 import json
 import os
 import time
+import uuid
 from pathlib import Path
 
 import modal
 import modal_baseline as baseline
 from modal_head_common import fingerprint
-from modal_round2_common import frozen_baseline_paths, reserve_call
+from modal_round2_common import (
+    frozen_baseline_paths,
+    load_category_result,
+    reserve_call,
+    save_category_result,
+)
 
 app = modal.App('mvi-round2-mask-composition', image=baseline.image)
 ROOT = baseline.REPO / 'reports/studies/modal/round2'
@@ -19,7 +25,13 @@ LAUNCH = ROOT / 'mask-composition-launch.json'
 
 @app.function(cpu=4, memory=16384, timeout=600, volumes=baseline.mounts,
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
-def compare(payload, directory):
+def compare(payload, directory, rates):
+    # Modal preemptions re-enter the worker even with retries=0. Charge each entry
+    # before importing the numerical stack or repeating any evaluation work.
+    action = 'composition-attempt-' + uuid.uuid4().hex[:12]
+    reserve_call(Path(directory) / 'ledger.jsonl', account=1, action=action, hourly=rates['cpu'],
+                 seconds=600, cap=payload['contract']['budget_usd'])
+    baseline.results.commit()
     import shutil
     from dataclasses import replace
 
@@ -48,6 +60,16 @@ def compare(payload, directory):
                     name = f'{method}/{split}.{suffix}'
                     if hash_file(original / name) != scored['files'][name]:
                         raise ValueError('M02 frozen raw predictions changed')
+        output = Path(directory) / cat
+        ref_dir = Path('/results' + payload['references'][cat]) / cat
+        key = fingerprint({'payload': payload, 'category': cat, 'algorithm': 'mask-composition-v1',
+                           'scored_sha256': hash_file(original / 'scored.json'),
+                           'reference_sha256': hash_file(ref_dir / 'inference.json')})
+        saved = load_category_result(output, key)
+        if saved is not None:
+            rows[cat], audit[cat] = saved['rows'], saved['audit']
+            print(f'{cat}: reused checksum-verified completed category', flush=True)
+            continue
         vals = [SplitPredictions.load(original / m, 'validation', root=base / 'data') for m in ('tiled_knn', 'patchcore')]
         sigmas = [manifest['reference'][m]['spec']['evaluation']['smoothing_sigma'] for m in ('tiled_knn', 'patchcore')]
         norms = [p95(v, s) for v, s in zip(vals, sigmas)]
@@ -67,7 +89,6 @@ def compare(payload, directory):
         tests = [SplitPredictions.load(original / m, 'test_public', root=base / 'data') for m in ('tiled_knn', 'patchcore')]
         common = fuse(tests)
         control_mask_maps = iter(common.native_maps(0.))
-        output = Path(directory) / cat
         common.save(output / 'control', relative_to=base / 'data')
         (output / 'candidate').mkdir(parents=True, exist_ok=True)
         hashes = {}
@@ -79,7 +100,6 @@ def compare(payload, directory):
                 raise ValueError('copied continuous maps changed')
             hashes[suffix] = hash_file(source)
         common = SplitPredictions.load(output / 'control', 'test_public', root=base / 'data')
-        ref_dir = Path('/results' + payload['references'][cat]) / cat
         reference = SplitPredictions.load(ref_dir, 'test_public', root=base / 'data')
         if set(reference.ids) != set(common.ids):
             raise ValueError('released mask and M02 image IDs differ')
@@ -122,9 +142,11 @@ def compare(payload, directory):
                     'normal_image_fpr': ifp / max(1, ifp + itn), 'pixel_counts': [tp, fp, fn], 'image_counts': [itp, ifp, ifn, itn]}
         audit[cat] = {'map_files_sha256': hashes, 'copied_maps_byte_identical': True,
                       'images': len(common.ids), 'threshold': tau, 'rule': rule.as_dict()}
+        save_category_result(output, key, rows[cat], audit[cat])
         baseline.results.commit()
     row = {'status': 'completed', 'stage': payload['contract']['stage'], 'rows': rows, 'audit': audit,
-           'seconds': time.perf_counter() - started, 'promotion': False, 'script_sha256': hash_file(__file__)}
+           'seconds': time.perf_counter() - started, 'promotion': False, 'script_sha256': hash_file(__file__),
+           'reservation_action': action}
     baseline.write_json(Path(directory) / 'result.json', row)
     baseline.results.commit()
     return row
@@ -136,6 +158,10 @@ def pipeline(payload, directory, rates):
     output = Path(directory)
     output.mkdir(parents=True, exist_ok=True)
     ledger = output / 'ledger.jsonl'
+    if (output / 'result.json').is_file() and (output / 'status.json').is_file():
+        existing = json.loads((output / 'status.json').read_text())
+        if existing['status'] == 'completed':
+            return existing
     status = {'status': 'running', 'phase': 'await_reference_screen', 'production_promotion': False}
 
     def persist():
@@ -158,11 +184,9 @@ def pipeline(payload, directory, rates):
             if time.monotonic() > deadline:
                 raise TimeoutError('published-mask screen is not complete; composition was not evaluated')
             time.sleep(15)
-        reserve_call(ledger, account=1, action='composition', hourly=rates['cpu'], seconds=600,
-                     cap=payload['contract']['budget_usd'])
         status['phase'] = 'compare_masks'
         persist()
-        compare.remote(payload, directory)
+        compare.remote(payload, directory, rates)
         status.update(status='completed', phase='mask_composition_results')
     except Exception as exc:
         status.update(status='failed', error_type=type(exc).__name__, error=str(exc)[:1200])

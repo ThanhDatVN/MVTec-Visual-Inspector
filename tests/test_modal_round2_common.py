@@ -7,7 +7,13 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from modal_round2_common import axis_windows, normal_selection, reserve_call
+from modal_round2_common import (
+    axis_windows,
+    load_category_result,
+    normal_selection,
+    reserve_call,
+    save_category_result,
+)
 
 
 def test_normal_subset_does_not_depend_on_discovery_order():
@@ -44,3 +50,23 @@ def test_fixed_context_stitch_covers_every_token_once():
         assert coverage == [1] * length
     with pytest.raises(ValueError):
         axis_windows(0)
+
+
+def test_category_checkpoint_rejects_changed_inputs_and_corrupt_outputs(tmp_path):
+    artifact = tmp_path / 'mask.bin'
+    artifact.write_bytes(b'completed mask')
+    assert load_category_result(tmp_path, 'inputs-v1') is None
+    save_category_result(tmp_path, 'inputs-v1', {'segf1': .5}, {'images': 1})
+    row = load_category_result(tmp_path, 'inputs-v1')
+    assert row['rows'] == {'segf1': .5}
+    with pytest.raises(ValueError, match='identity'):
+        load_category_result(tmp_path, 'inputs-v2')
+    artifact.write_bytes(b'truncated')
+    with pytest.raises(ValueError, match='checksum'):
+        load_category_result(tmp_path, 'inputs-v1')
+
+
+def test_unfinished_or_empty_category_cannot_be_reused(tmp_path):
+    assert load_category_result(tmp_path, 'inputs') is None
+    with pytest.raises(ValueError, match='empty'):
+        save_category_result(tmp_path, 'inputs', {}, {})

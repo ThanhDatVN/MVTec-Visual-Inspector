@@ -10,6 +10,36 @@ from pathlib import Path
 from modal_head_common import fingerprint
 
 
+def load_category_result(folder: Path, key: str):
+    """Reuse a completed category only after validating its inputs and output files."""
+    from inspector.utils.hashing import hash_file
+
+    marker = folder / 'category-complete.json'
+    if not marker.exists():
+        return None
+    row = json.loads(marker.read_text())
+    if row['key'] != key or not row['files']:
+        raise ValueError('category checkpoint identity mismatch')
+    for name, digest in row['files'].items():
+        target = (folder / name).resolve()
+        if not target.is_relative_to(folder.resolve()) or not target.is_file() or hash_file(target) != digest:
+            raise ValueError('category checkpoint output checksum mismatch')
+    return row
+
+
+def save_category_result(folder: Path, key: str, rows: dict, audit: dict):
+    from inspector.utils.hashing import hash_file
+
+    marker = folder / 'category-complete.json'
+    temporary = marker.with_suffix('.tmp')
+    files = {p.relative_to(folder).as_posix(): hash_file(p) for p in folder.rglob('*')
+             if p.is_file() and p not in (marker, temporary)}
+    if not files:
+        raise ValueError('cannot checkpoint an empty category')
+    temporary.write_text(json.dumps({'key': key, 'rows': rows, 'audit': audit, 'files': files}, indent=2))
+    temporary.replace(marker)
+
+
 def normal_selection(ids, category, seed, count):
     if len(ids) != len(set(ids)) or count < 2 or count > len(ids):
         raise ValueError('invalid normal-training subset')
