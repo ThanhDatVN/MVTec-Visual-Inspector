@@ -70,15 +70,22 @@ def resolve(path: str) -> str | None:
     return path if Path(path).is_absolute() else str(REPO / path)
 
 
-def load(group_dir: Path) -> list[Record]:
+def load(group_dir: Path, *, data_root: str | None = None) -> list[Record]:
     out = []
     for f in sorted(group_dir.glob("*.npz")):
         z = np.load(f)
+        path = str(z["mask_path"]) if "mask_path" in z.files else ""
+        if path and "mask_path_base" in z.files and str(z["mask_path_base"]) == "data_root":
+            if data_root is None:
+                raise ValueError("data_root is required for portable feature-cache mask paths")
+            mask_path = str(Path(data_root) / path)
+        else:
+            mask_path = resolve(path)
         out.append(Record(quarter_channels(z), tuple(int(v) for v in z["native"]),
                           z["mask"] if "mask" in z.files else None,
                           int(z["label"]) if "label" in z.files else 0,
                           str(z["id"]) if "id" in z.files else f.stem,
-                          resolve(str(z["mask_path"])) if "mask_path" in z.files else None))
+                          mask_path))
     return out
 
 
@@ -163,14 +170,15 @@ def train_head(pos: np.ndarray, neg: np.ndarray, kind: str, seed: int):
 
 
 def category_heads(cat_dir: Path, *, seed: int = 0, negatives: int = 10, kinds=("lr", "mlp", "lr2"),
-                   groups_to_load=("head", "synthetic", "validation", "test_public")) -> dict:
+                   groups_to_load=("head", "synthetic", "validation", "test_public"),
+                   data_root: str | None = None) -> dict:
     """Train one category's heads from its stored features; shared by the study and the export.
 
     Scales are the 95th percentiles of the validation maps (per channel; for the two-input head,
     of the block mean and of WRN50). Training pixels: every synthetic-defect pixel positive; up to
     4,000 other pixels per image negative, then at most `negatives` per positive.
     """
-    groups = {g: load(cat_dir / g) for g in groups_to_load}
+    groups = {g: load(cat_dir / g, data_root=data_root) for g in groups_to_load}
     scales = np.array([p95([r.channels[c] for r in groups["validation"]]) for c in range(5)])
     scales2 = np.array([p95([r.channels[:4].mean(0) for r in groups["validation"]]), scales[4]])
     rng = np.random.default_rng(seed)
@@ -222,7 +230,7 @@ def main() -> int:
     rows = []
     for cat_dir in sorted(d for d in Path(args.features).iterdir() if (d / "done.json").is_file()):
         cat = cat_dir.name
-        fitted = category_heads(cat_dir, seed=args.seed, negatives=args.negatives)
+        fitted = category_heads(cat_dir, seed=args.seed, negatives=args.negatives, data_root=args.data_root)
         groups, scales, scales2, heads = fitted["groups"], fitted["scales"], fitted["scales2"], fitted["heads"]
         rule_scale_d, pos = scales2[0], np.zeros(fitted["positives"])
         methods = {}

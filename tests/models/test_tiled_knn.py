@@ -76,3 +76,16 @@ def test_nearest_distance_matches_a_direct_computation(model):
     got = model._nn_distance(0, q.half())
     want = torch.cdist(q, bank).min(1).values
     assert torch.allclose(got, want, atol=2e-2, rtol=2e-3)
+
+
+def test_fitted_state_round_trip_and_corruption_guard(model, strip_indices):
+    model.fit(strip_indices["train"])
+    state = model.state_dict()
+    image = np.zeros((128, 96, 3), dtype=np.uint8)
+    before = model.predict_raw(image).raw_map.copy()
+    model.banks = []
+    model.load_state_dict(state)
+    np.testing.assert_array_equal(model.predict_raw(image).raw_map, before)
+    state["norms"][0][0] = np.nan
+    with pytest.raises(ValueError, match="invalid saved bank"):
+        model.load_state_dict(state)

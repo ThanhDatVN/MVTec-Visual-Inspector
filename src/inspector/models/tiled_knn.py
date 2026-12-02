@@ -300,6 +300,40 @@ class TiledKNN(AnomalyModel):
     def fit_extra(self) -> dict[str, Any]:
         return {**self._stats, **self.hparams()}
 
+    def state_dict(self) -> dict[str, Any]:
+        """Fitted arrays and JSON metadata; no model object or pickle needed."""
+        if not self.banks:
+            raise RuntimeError("model is not fitted")
+        return {"hparams": self.hparams(), "transform": self.transform.as_dict(),
+                "stats": dict(self._stats),
+                "banks": [b.detach().cpu().numpy().copy() for b in self.banks],
+                "means": [m.detach().cpu().numpy().copy() for m in self.means],
+                "norms": [n.detach().cpu().numpy().copy() for n in self.bank_norms]}
+
+    def load_state_dict(self, state: dict[str, Any]) -> TiledKNN:
+        """Restore a bank on this device, checking configuration and array integrity."""
+        import torch
+
+        if state["hparams"] != self.hparams() or state["transform"] != self.transform.as_dict():
+            raise ValueError("saved model configuration differs from the constructor")
+        arrays = (state["banks"], state["means"], state["norms"])
+        if any(len(a) != len(self.layers) for a in arrays):
+            raise ValueError("saved bank layer count differs from the model")
+        banks, means, norms = [], [], []
+        for b, m, n in zip(*arrays):
+            b, m, n = np.asarray(b), np.asarray(m), np.asarray(n)
+            if (b.ndim != 2 or not b.shape[0] or m.shape != (b.shape[1],)
+                    or n.shape != (b.shape[0],) or not all(np.isfinite(a).all() for a in (b, m, n))
+                    or (n < 0).any()):
+                raise ValueError("invalid saved bank arrays")
+            banks.append(torch.as_tensor(b.copy(), device=self.device, dtype=torch.float16))
+            means.append(torch.as_tensor(m.copy(), device=self.device, dtype=torch.float16))
+            norms.append(torch.as_tensor(n.copy(), device=self.device, dtype=torch.float32))
+        self.banks, self.means, self.bank_norms = banks, means, norms
+        self._stats = dict(state.get("stats", {}))
+        self._fitted = True
+        return self
+
 
 def density_subsample(x: np.ndarray, n: int, *, k: int = 100, subset: int = 4096, device: str = "cpu",
                       seed: int = 0) -> np.ndarray:

@@ -1,0 +1,18 @@
+# Frozen before the first GPU comparison; hardware pilot, not an accuracy claim.
+stage: M01
+budget_usd: 4.0
+account: 1
+categories: [sheet_metal, walnuts]
+train_normals: 16
+validation_normals: 8
+test_normals: 6
+test_anomalous: 6
+seed: 0
+gpu_candidates: [L4, A10, L40S]
+tile_batches: [2, 4, 8]
+cpu: 4
+memory_mib: 16384
+timeout_seconds: 600
+numeric_metric_tolerance: 0.003
+selection: minimum_measured_usd_per_completed_job
+role: development_hardware_pilot

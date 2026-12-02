@@ -11,6 +11,7 @@ from inspector.data.synthetic_defects import (
     blob_defect,
     stroke_defect,
     synthetic_defect,
+    synthetic_rng,
     value_noise,
 )
 
@@ -48,3 +49,15 @@ def test_synthetic_defects_are_reproducible():
     a = synthetic_defect(img, np.random.default_rng(7))
     b = synthetic_defect(img, np.random.default_rng(7))
     assert np.array_equal(a[0], b[0]) and np.array_equal(a[1], b[1])
+
+
+def test_synthetic_identity_is_independent_of_category_order_and_sharding():
+    image = _image()
+    def make(category, identity):
+        return synthetic_defect(image, synthetic_rng(3, category, identity, 2))
+    together = {c: make(c, f"{c}/train/good/1.png") for c in ("vial", "walnuts")}
+    for category in ("walnuts", "vial"):
+        alone = make(category, f"{category}\\train\\good\\1.png")
+        assert all(np.array_equal(a, b) for a, b in zip(together[category], alone))
+    assert not np.array_equal(synthetic_rng(3, "vial", "a", 0).random(8),
+                              synthetic_rng(3, "vial", "b", 0).random(8))
