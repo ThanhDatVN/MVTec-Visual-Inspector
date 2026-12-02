@@ -23,6 +23,16 @@ mean, norm và 12 map validation trùng khớp tuyệt đối ở định dạng
 `wallplugs` dưới vai trò diagnostic; gate lịch sử
 `rice` vẫn giữ failed và M03–M08 chưa mở. Xem [báo cáo M02a](../reports/16-modal-full-bank-baseline.md).
 
+Nhánh pilot mới `matched-head-pilot-v1` mở riêng M03a/M04a trên `fruit_jelly`: category này đã qua
+đối chiếu lịch sử, còn fit A10 đã chứng minh tái lập nội bộ. Logistic control và CNN được học lại
+trên cùng cache/fold/generator, nên so sánh không dùng số RTX 3050 làm baseline. Kết quả M02 ở
+`rice` giữ nguyên failed; pilot không cho phép promote recipe hay tuyên bố tái lập v6. Phải qua
+screen bốn category và kiểm chứng tiếp trước mọi kết luận cải thiện toàn hệ thống.
+
+Pilot dùng workspace 1 để tận dụng data/checkpoint: tối đa 2 USD cache từ quỹ M03, 0.5 USD CPU
+head từ quỹ phát sinh/artifact, tổng vẫn dưới phân bổ chính 25 USD của workspace. Hyperparameter
+và hai policy threshold khóa ở `configs/experiments/modal/matched-head-pilot-v1.json` trước batch.
+
 ## 1 Hiện trạng và đích cải tiến
 
 Baseline v6 gồm tiled DINOv3 ViT-H+ ở scale 0.625, tile 640, block 7/15/23/31, bank 100k mỗi
