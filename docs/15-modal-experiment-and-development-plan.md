@@ -19,6 +19,12 @@ R2 đã hoàn tất hai cấu hình nén trên hai category cùng bốn kiểm t
 chưa có bằng chứng để mở rộng chúng. Các nhánh native CNN, reconstruction đầy đủ và xác nhận
 ngoài bốn category vẫn là công việc tiếp theo, không phải kết quả đã hoàn tất.
 
+Ngày 03/12 mở [screen policy mask trên đủ tám category](17-eight-category-mask-screen.md),
+protocol `released-superadd-full-mask-screen-v1.json`, commit `aa734e5`. Chỉ infer bốn category
+còn lại, giữ mask rule đã khóa và continuous map M02; trần mới 8 USD ở workspace 1, tối đa hai
+A10 đồng thời. [Báo cáo 19](../reports/19-eight-category-mask-screen.md) ghi trạng thái và kết quả;
+chưa có xác nhận độc lập hoặc submission mới từ screen phát triển này.
+
 Đợt chạy đầu M00–M01 ngày 02/12/2026 đã có [báo cáo và số đo thực](../reports/15-modal-pilot.md).
 Các bước screen/confirmation M03–M08 và tái lập learned head lịch sử của M02 tiếp tục là kế hoạch.
 Pilot độc lập M03a/M04a đã hoàn tất như ghi bên dưới. Prototype hiện giữ A10,

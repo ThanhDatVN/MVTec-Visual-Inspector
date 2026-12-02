@@ -71,6 +71,14 @@ def main():
              'The historical rice reproduction gate remains failed. No threshold, expert, morphology or synthetic model is selected on these results.', '',
              f"Global status: **{status['status']}**, phase `{status.get('phase', '')}`.", '',
              '| New category | Status | Phase |', '|---|---|---|']
+    decision = decisions(result, cfg) if result else None
+    if decision:
+        old, new = decision['means']['all']['control'], decision['means']['all']['candidate']
+        failed = [name for name, passed in decision['checks'].items() if not passed]
+        lines[4:4] = [f"Eight-category matched macro **SegF1 {old['segf1']:.4f} -> {new['segf1']:.4f}**; "
+                      f"**ClassF1 {old['classf1']:.4f} -> {new['classf1']:.4f}**.",
+                      f"Registered development-screen verdict: **{'PASS' if not failed else 'FAIL'}**.",
+                      'Failed safeguards: ' + (', '.join(failed) if failed else 'none') + '.', '']
     for cat, row in summary['category_status'].items():
         lines.append(f"| {cat} | {row['status']} | {row.get('phase', '')} |")
         if row.get('error'):
@@ -95,8 +103,16 @@ def main():
     parity = read(ROOT / 'receipts/parity.json')
     if parity:
         lines += [f"Normal-validation parity gate: **{parity['gate']}**, maximum relative RMS **{parity['maximum_relative_rms']:.8g}** (limit 0.0001).", '']
+    repeat = read(ROOT / 'rice-redundant-call-audit.json')
+    if repeat:
+        summary['redundant_rice_call_audit'] = repeat
+        lines += ['A resumed rice controller was preempted and its sticky resume flag discarded an active child-call ID.',
+                  f"This issued a redundant GPU call: original inference {repeat['old_inference_seconds']:.2f} s, checkpoint-assisted additional call {repeat['new_inference_seconds']:.2f} s.",
+                  f"All **{repeat['mask_files_compared']} validation/test mask PNG hashes match exactly** between calls: **{repeat['all_mask_png_sha256_equal']}**.",
+                  'Both reservations and measured calls remain counted; no numerical result was selected between repeats.',
+                  'Commit `fab8bf3` fixes the future controller to discard old calls only after an explicit failed-state resume.',
+                  'That operational source fix was unit-tested locally; the running experiment kept its recorded execution revision.', '']
     if result:
-        decision = decisions(result, cfg)
         summary['decision'] = decision
         summary['bootstrap'] = result['bootstrap']
         lines += ['## Matched public results', '',
@@ -126,6 +142,11 @@ def main():
                   'There are 10,000 paired resamples, seed 20261203; category intervals are descriptive, not a selection rule.',
                   'The method was selected using the earlier pilot, so these intervals do not remove development-selection optimism.',
                   'No private submission, production promotion or verified leaderboard rank follows from this screen.', '']
+        if not decision['passes_development_screen']:
+            lines += ['Decision: do not replace the global mask policy with the released-mask procedure.',
+                      'The earlier four-category gain did not extend to the additional four categories.',
+                      'Do not keep only the winning categories. The next architectural pilot is a matched native-resolution CNN branch,',
+                      'with image selection, bank size and evaluation fixed before reading its test metrics.', '']
     else:
         lines += ['No completed eight-category result is available. No full-screen gain or verdict is claimed.', '']
     lines += ['## Cost and checks', '',
@@ -133,7 +154,7 @@ def main():
               f"Measured completed active compute: **{measured['completed']:.3f} USD**; measured failed active compute: **{measured['failed']:.3f} USD**.",
               'These are not invoices. Startup, storage, egress and preempted work without a completion receipt are excluded from active estimates.',
               'Reservations for failed or unfinished entries remain held. Controllers are budgeted by timeout; measured worker durations are reported separately.',
-              'Local bootstrap/capture-grouping/checkpoint/budget/license checks: 20 passed. Local Windows Torch is unavailable;',
+              'Local bootstrap/capture-grouping/checkpoint/budget/license/resume checks: 21 passed. Local Windows Torch is unavailable;',
               'real backbone execution and checkpoint parity run in the pinned Modal Linux image.', '']
     (ROOT / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     Path('reports/19-eight-category-mask-screen.md').write_text('\n'.join(lines), encoding='utf-8')

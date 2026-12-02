@@ -1,0 +1,139 @@
+{
+  "status": "completed",
+  "stage": "R1c-mask-composition",
+  "rows": {
+    "can": {
+      "control": {
+        "all": {
+          "segf1": 0.00011072496276426655,
+          "aupro_005": 0.11187736469047027,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            62,
+            1104482,
+            15286
+          ],
+          "image_counts": [
+            90,
+            72,
+            0,
+            0
+          ]
+        },
+        "regular": {
+          "segf1": 0.005833029529711994,
+          "aupro_005": 0.1354241666167381,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            16,
+            2912,
+            2542
+          ],
+          "image_counts": [
+            15,
+            12,
+            0,
+            0
+          ]
+        },
+        "shift": {
+          "segf1": 8.255519083709169e-05,
+          "aupro_005": 0.1074590903170083,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            46,
+            1101570,
+            12744
+          ],
+          "image_counts": [
+            75,
+            60,
+            0,
+            0
+          ]
+        }
+      },
+      "candidate": {
+        "all": {
+          "segf1": 0.0,
+          "aupro_005": 0.11187736469047027,
+          "classf1": 0.5487804878048781,
+          "normal_image_fpr": 0.4027777777777778,
+          "pixel_counts": [
+            0,
+            1725136,
+            15348
+          ],
+          "image_counts": [
+            45,
+            29,
+            45,
+            43
+          ]
+        },
+        "regular": {
+          "segf1": 0.0,
+          "aupro_005": 0.1354241666167381,
+          "classf1": 0.4,
+          "normal_image_fpr": 0.08333333333333333,
+          "pixel_counts": [
+            0,
+            2640,
+            2558
+          ],
+          "image_counts": [
+            4,
+            1,
+            11,
+            11
+          ]
+        },
+        "shift": {
+          "segf1": 0.0,
+          "aupro_005": 0.1074590903170083,
+          "classf1": 0.5694444444444444,
+          "normal_image_fpr": 0.4666666666666667,
+          "pixel_counts": [
+            0,
+            1722496,
+            12790
+          ],
+          "image_counts": [
+            41,
+            28,
+            34,
+            32
+          ]
+        }
+      }
+    }
+  },
+  "audit": {
+    "can": {
+      "map_files_sha256": {
+        "maps.npz": "a805327b8e27a3fd76d6a2dd335043f453b8a5932cfcfb90b6c082cacdbfb222",
+        "predictions.json": "05ae36eab7a1e13e6097a093e649fcc5309c0856e3503b2889adb27f342b38fc"
+      },
+      "copied_maps_byte_identical": true,
+      "images": 162,
+      "threshold": 1.3774163409756512,
+      "rule": {
+        "lower": 0.8,
+        "closing_radius": 26,
+        "closing_angles": 16,
+        "erosion": 1,
+        "work_downscale": 4,
+        "fill": true,
+        "mark": 0.9,
+        "min_area": 0
+      }
+    }
+  },
+  "seconds": 60.166753277999995,
+  "promotion": false,
+  "script_sha256": "9da75983c978b7df32ab9a45ba648a1a665f806bc35626e4456d9428c1dde61b",
+  "reservation_action": "can-compose-b29f84112479"
+}

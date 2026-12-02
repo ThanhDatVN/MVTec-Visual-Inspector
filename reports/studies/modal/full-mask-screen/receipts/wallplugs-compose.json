@@ -1,0 +1,139 @@
+{
+  "status": "completed",
+  "stage": "R1c-mask-composition",
+  "rows": {
+    "wallplugs": {
+      "control": {
+        "all": {
+          "segf1": 0.7426018350185529,
+          "aupro_005": 0.548188303941768,
+          "classf1": 0.7557603686635944,
+          "normal_image_fpr": 0.75,
+          "pixel_counts": [
+            811431,
+            159817,
+            402694
+          ],
+          "image_counts": [
+            82,
+            45,
+            8,
+            15
+          ]
+        },
+        "regular": {
+          "segf1": 0.7798910054199978,
+          "aupro_005": 0.5739862419138559,
+          "classf1": 0.75,
+          "normal_image_fpr": 0.5,
+          "pixel_counts": [
+            131157,
+            2875,
+            71158
+          ],
+          "image_counts": [
+            12,
+            5,
+            3,
+            5
+          ]
+        },
+        "shift": {
+          "segf1": 0.7358187499797191,
+          "aupro_005": 0.5483777161252444,
+          "classf1": 0.7567567567567568,
+          "normal_image_fpr": 0.8,
+          "pixel_counts": [
+            680274,
+            156942,
+            331536
+          ],
+          "image_counts": [
+            70,
+            40,
+            5,
+            10
+          ]
+        }
+      },
+      "candidate": {
+        "all": {
+          "segf1": 0.6493209643244856,
+          "aupro_005": 0.548188303941768,
+          "classf1": 0.71875,
+          "normal_image_fpr": 0.55,
+          "pixel_counts": [
+            861596,
+            578116,
+            352529
+          ],
+          "image_counts": [
+            69,
+            33,
+            21,
+            27
+          ]
+        },
+        "regular": {
+          "segf1": 0.8076096505661738,
+          "aupro_005": 0.5739862419138559,
+          "classf1": 0.6923076923076923,
+          "normal_image_fpr": 0.2,
+          "pixel_counts": [
+            141110,
+            6026,
+            61205
+          ],
+          "image_counts": [
+            9,
+            2,
+            6,
+            8
+          ]
+        },
+        "shift": {
+          "segf1": 0.6253171126712278,
+          "aupro_005": 0.5483777161252444,
+          "classf1": 0.7228915662650602,
+          "normal_image_fpr": 0.62,
+          "pixel_counts": [
+            720486,
+            572090,
+            291324
+          ],
+          "image_counts": [
+            60,
+            31,
+            15,
+            19
+          ]
+        }
+      }
+    }
+  },
+  "audit": {
+    "wallplugs": {
+      "map_files_sha256": {
+        "maps.npz": "692a239c371b8e2138c3824798a6aee56e7b1aae9fd40432a230b620e77eae28",
+        "predictions.json": "c4b7243e2cca9fdd5f8c15ad29577b101169219dcaf5835ea8bbb6c1c2cb9ccf"
+      },
+      "copied_maps_byte_identical": true,
+      "images": 150,
+      "threshold": 1.3397269370276264,
+      "rule": {
+        "lower": 0.8,
+        "closing_radius": 26,
+        "closing_angles": 16,
+        "erosion": 1,
+        "work_downscale": 4,
+        "fill": true,
+        "mark": 0.9,
+        "min_area": 0
+      }
+    }
+  },
+  "seconds": 120.35618051,
+  "promotion": false,
+  "script_sha256": "9da75983c978b7df32ab9a45ba648a1a665f806bc35626e4456d9428c1dde61b",
+  "reservation_action": "wallplugs-compose-393169a1f836"
+}
