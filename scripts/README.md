@@ -135,6 +135,29 @@ completes the final baseline control, while preserving the failed historical ric
 `modal_budget_reconcile.py --apply` releases unused completed-call timeout reservations with
 checksum-pinned append-only events; failed/unfinished calls retain their full reservation.
 
+`modal_head_cache.py` builds streaming two-fold, self-excluding features and reuses the full-bank
+A10 control for application. `modal_head_experiment.py` trains the predeclared LR2/CNN pilots
+on CPU after the cache is ready. `modal_head_smoke.py` validates the path on artificial features.
+`modal_head_report.py` regenerates report 17 without promoting a one-category result.
+`modal_head_hybrid.py` is the registered post-pilot CPU composition follow-up: native float16
+learned maps and byte-identical v5 masks. It does not refit a head or select a mask policy.
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_head_cache.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_head_experiment.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_head_experiment.py --candidate cnn2
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_head_hybrid.py
+.\.venv-modal\Scripts\python.exe scripts/modal_head_report.py
+```
+
+The commands above collect existing runs. Starting new runs reserves budget and requires a
+frozen protocol. The completed single-category pilots were launched with
+`modal run --detach scripts/modal_head_cache.py`, `modal run --detach scripts/modal_head_experiment.py`
+(add `--protocol-file matched-head-cnn2-pilot-v1.json` for CNN2), and
+`modal run --detach scripts/modal_head_hybrid.py`, all through `modal_env.py --account 1 --`.
+The report generator exports conservative call reservations to `head-budget-ledgers.json` so its
+cost summary can be rebuilt without the ignored local ledger files.
+
 ```powershell
 .\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_baseline_refit_check.py
 .\.venv-modal\Scripts\python.exe scripts/modal_budget_reconcile.py --apply

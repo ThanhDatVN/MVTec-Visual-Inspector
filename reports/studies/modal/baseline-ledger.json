@@ -569,6 +569,27 @@
       "started_utc": 1796211569.0484867,
       "completion_file": "baseline/wallplugs-prepare.json",
       "completion_sha256": "10808027d39cc6c02f51aa4a6bafcda6f7a78885283034a3bc7bca77e7305c59"
+    },
+    {
+      "category": "wallplugs",
+      "action": "evaluate",
+      "account": 1,
+      "reserved_usd": 0.055510000000000004,
+      "hourly_usd": 0.31720000000000004,
+      "started_utc": 1796212356.166273
+    },
+    {
+      "event": "release_unused_reservation",
+      "reservation_sha256": "6e1d735da3c67ed525c2fdd72ef916a08a2af5b8683f9563e2edf275673c5b73",
+      "account": 1,
+      "category": "wallplugs",
+      "action": "score-settlement",
+      "reserved_usd": -0.3364780819386062,
+      "settled_budget_usd": 0.44899858472806053,
+      "hourly_usd": 0.0,
+      "started_utc": 1796212490.029504,
+      "completion_file": "baseline/wallplugs-score.json",
+      "completion_sha256": "71dd2f93ba7163233974db91497e74560fdf579b8ef9fdf2adc1b27cfb4d73e7"
     }
   ]
 }

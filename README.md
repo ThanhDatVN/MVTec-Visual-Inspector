@@ -168,9 +168,13 @@ Token setup, the isolated `.venv-modal` launcher, budget allocation and experime
 [Modal experiment and development plan](docs/15-modal-experiment-and-development-plan.md).
 Copy `.env.example` to the ignored `.env` on a new checkout and fill the token pairs locally.
 The bounded M01 worker is `scripts/modal_pilot.py`. The
-[full-bank component reproduction](reports/16-modal-full-bank-baseline.md) has evaluated seven
-categories: six passed and rice exceeded the numeric tolerance. A capped diagnostic controller
-checks fit repeatability; model-development stages remain on hold.
+[full-bank component reproduction](reports/16-modal-full-bank-baseline.md) evaluated all eight
+categories: seven passed and rice exceeded the numeric tolerance; the historical gate remains failed.
+A separate [matched A10 head pilot](reports/17-modal-matched-head-pilot.md) completed on fruit_jelly.
+Both CNNs improve map AU-PRO versus a retrained LR2 control but worsen standalone mask F1.
+A CPU follow-up of v6's existing composition gives CNN5 AU-PRO 0.5725 versus LR2 0.5218 and
+max-rule 0.5574 with byte-identical copied masks. This is one-category development evidence;
+the copied mask rule rejects all 20 public normal images. No production recipe was promoted.
 
 | where | hardware | used for |
 |---|---|---|

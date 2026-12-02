@@ -1,0 +1,275 @@
+{
+  "status": "completed",
+  "category": "fruit_jelly",
+  "stage": "M04a-composition-followup",
+  "contract": {
+    "stage": "M04a-composition-followup",
+    "role": "post-pilot development analysis; head pilot failures remain recorded",
+    "category": "fruit_jelly",
+    "seed": 0,
+    "account": 1,
+    "known_before_registration": "CNN5 and CNN2 improve AU-PRO versus matched LR2 but both worsen standalone mask F1",
+    "purpose": "measure the existing v6 output contract with frozen learned maps and unchanged v5 masks",
+    "maps": [
+      "max-rule",
+      "lr2",
+      "cnn5",
+      "cnn2"
+    ],
+    "head_training": "none; use only the two already frozen checkpoints and their shared LR2 control",
+    "map_precision": "native-resolution float16, as in server_export_v6_hybrid.py",
+    "mask_recipe": "configs/recipes/candidate-v5-fusion.yaml",
+    "mask_selection": "none; component validation P95, maximum fusion, fused validation P95 x 1.3, frozen MaskRule including mark 0.9",
+    "report": [
+      "regular",
+      "shift",
+      "all",
+      "AU-PRO@0.05",
+      "pooled mask SegF1",
+      "mask ClassF1",
+      "normal-image FPR",
+      "per-image copied-mask SHA agreement"
+    ],
+    "gate": "descriptive one-category follow-up only; no screen pass or production promotion",
+    "budget": {
+      "cpu_usd": 0.1,
+      "combined_pilot_usd": 2.5,
+      "timeout_seconds": 600
+    }
+  },
+  "rows": {
+    "max-rule": {
+      "all": {
+        "aupro_005": 0.5573963606713561,
+        "segf1": 0.5472061091183439,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 1322943,
+          "fp": 953521,
+          "fn": 1235857
+        },
+        "image_counts": {
+          "tp": 60,
+          "fp": 20,
+          "fn": 0,
+          "tn": 0
+        }
+      },
+      "regular": {
+        "aupro_005": 0.553247466356734,
+        "segf1": 0.5746251872435577,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 330862,
+          "fp": 180994,
+          "fn": 308857
+        },
+        "image_counts": {
+          "tp": 15,
+          "fp": 5,
+          "fn": 0,
+          "tn": 0
+        }
+      },
+      "shift": {
+        "aupro_005": 0.5582524449817772,
+        "segf1": 0.5386345047043873,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 992081,
+          "fp": 772527,
+          "fn": 927000
+        },
+        "image_counts": {
+          "tp": 45,
+          "fp": 15,
+          "fn": 0,
+          "tn": 0
+        }
+      }
+    },
+    "lr2": {
+      "all": {
+        "aupro_005": 0.5218056179635747,
+        "segf1": 0.5472061091183439,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 1322943,
+          "fp": 953521,
+          "fn": 1235857
+        },
+        "image_counts": {
+          "tp": 60,
+          "fp": 20,
+          "fn": 0,
+          "tn": 0
+        }
+      },
+      "regular": {
+        "aupro_005": 0.5200274062181033,
+        "segf1": 0.5746251872435577,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 330862,
+          "fp": 180994,
+          "fn": 308857
+        },
+        "image_counts": {
+          "tp": 15,
+          "fp": 5,
+          "fn": 0,
+          "tn": 0
+        }
+      },
+      "shift": {
+        "aupro_005": 0.5224851410319962,
+        "segf1": 0.5386345047043873,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 992081,
+          "fp": 772527,
+          "fn": 927000
+        },
+        "image_counts": {
+          "tp": 45,
+          "fp": 15,
+          "fn": 0,
+          "tn": 0
+        }
+      }
+    },
+    "cnn5": {
+      "all": {
+        "aupro_005": 0.5724613154189979,
+        "segf1": 0.5472061091183439,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 1322943,
+          "fp": 953521,
+          "fn": 1235857
+        },
+        "image_counts": {
+          "tp": 60,
+          "fp": 20,
+          "fn": 0,
+          "tn": 0
+        }
+      },
+      "regular": {
+        "aupro_005": 0.5702725998737401,
+        "segf1": 0.5746251872435577,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 330862,
+          "fp": 180994,
+          "fn": 308857
+        },
+        "image_counts": {
+          "tp": 15,
+          "fp": 5,
+          "fn": 0,
+          "tn": 0
+        }
+      },
+      "shift": {
+        "aupro_005": 0.5734973090569779,
+        "segf1": 0.5386345047043873,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 992081,
+          "fp": 772527,
+          "fn": 927000
+        },
+        "image_counts": {
+          "tp": 45,
+          "fp": 15,
+          "fn": 0,
+          "tn": 0
+        }
+      }
+    },
+    "cnn2": {
+      "all": {
+        "aupro_005": 0.5592856263881733,
+        "segf1": 0.5472061091183439,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 1322943,
+          "fp": 953521,
+          "fn": 1235857
+        },
+        "image_counts": {
+          "tp": 60,
+          "fp": 20,
+          "fn": 0,
+          "tn": 0
+        }
+      },
+      "regular": {
+        "aupro_005": 0.5560027103515347,
+        "segf1": 0.5746251872435577,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 330862,
+          "fp": 180994,
+          "fn": 308857
+        },
+        "image_counts": {
+          "tp": 15,
+          "fp": 5,
+          "fn": 0,
+          "tn": 0
+        }
+      },
+      "shift": {
+        "aupro_005": 0.5601209068779366,
+        "segf1": 0.5386345047043873,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": {
+          "tp": 992081,
+          "fp": 772527,
+          "fn": 927000
+        },
+        "image_counts": {
+          "tp": 45,
+          "fp": 15,
+          "fn": 0,
+          "tn": 0
+        }
+      }
+    }
+  },
+  "mask_hashes": {
+    "max-rule": "9942ab0ead1189e89c6f5ea98516a761efe9f5588d063d1607810ac8067e826b",
+    "lr2": "9942ab0ead1189e89c6f5ea98516a761efe9f5588d063d1607810ac8067e826b",
+    "cnn5": "9942ab0ead1189e89c6f5ea98516a761efe9f5588d063d1607810ac8067e826b",
+    "cnn2": "9942ab0ead1189e89c6f5ea98516a761efe9f5588d063d1607810ac8067e826b"
+  },
+  "all_copied_masks_byte_identical": true,
+  "head_weight_hashes": {
+    "lr2": "a830fc1a9590d2a3b8e927afbcc3aca1ca81e76d763202ca296ba3dea484bc14",
+    "cnn5": "263dd6684981c28ae9a13ad04fadb746d30df683d309acfd5e4339621439ff4c",
+    "cnn2": "f1f8bcdaa2a13483f702f95a8eb61847f36418f99b00523d794372022cccc922"
+  },
+  "component_p95": [
+    0.7539436165243387,
+    1.5057358741760254
+  ],
+  "mask_threshold": 1.3498396858779416,
+  "seconds": 80.167159997,
+  "accuracy_improvement_established": false,
+  "production_promotion": false,
+  "script_sha256": "025adc6589a5a0d3485d068a515f82bcd5027b6def6e8445af2e7bea02723d86"
+}

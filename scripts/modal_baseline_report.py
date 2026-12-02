@@ -102,7 +102,8 @@ def main() -> None:
         text += [f"Fit-repeat controller: **{diagnostic_controller['status']}**; phase `{diagnostic_controller.get('phase', '')}`.",
                  'It checks exact bank/mean/norm equality after fitting again with seed 0 on the same A10 configuration.',
                  'Only a repeatable fit permits completion of the last wallplugs baseline control as a diagnostic.',
-                 '**The failed historical rice gate remains failed; model-development stages stay on hold.**', '']
+                 '**The failed historical rice gate remains failed; historical-recipe promotion stays on hold.**',
+                 'A separately registered matched-A10 pilot on fruit_jelly is tracked in [report 17](17-modal-matched-head-pilot.md).', '']
     if repeat:
         equality = repeat['fitted_arrays_equal']
         text += [f"Full A10 fit-repeat gate: **{repeat['repeatability_gate']}**.",

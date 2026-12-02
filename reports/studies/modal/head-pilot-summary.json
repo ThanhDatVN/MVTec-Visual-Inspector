@@ -1,0 +1,57 @@
+{
+  "stage": "M03a-M04a",
+  "category": "fruit_jelly",
+  "cache": {
+    "status": "cache_ready",
+    "phase": "full",
+    "production_promotion": false,
+    "cache_key": "338b9d2bb172df3078bb04083529d217ee39fcc8cb6a05e82ce6c10de6d2fd8f",
+    "cache_directory": "/results/head-cache/338b9d2bb172df3078bb"
+  },
+  "heads": {
+    "cnn5": {
+      "status": "completed",
+      "phase": "pilot_results",
+      "production_promotion": false,
+      "cache_key": "338b9d2bb172df3078bb04083529d217ee39fcc8cb6a05e82ce6c10de6d2fd8f",
+      "accuracy_improvement_established": false,
+      "delta_aupro": 0.05065853796390707,
+      "delta_segf1": -0.16150345893799678
+    },
+    "cnn2": {
+      "status": "completed",
+      "phase": "pilot_results",
+      "production_promotion": false,
+      "cache_key": "338b9d2bb172df3078bb04083529d217ee39fcc8cb6a05e82ce6c10de6d2fd8f",
+      "accuracy_improvement_established": false,
+      "delta_aupro": 0.03748348661236134,
+      "delta_segf1": -0.06539872122106699
+    }
+  },
+  "completed_candidates": [
+    "cnn5",
+    "cnn2"
+  ],
+  "control_checkpoint_sha_equal": true,
+  "standalone_deltas": {
+    "cnn5": {
+      "aupro_005": 0.05065853796390707,
+      "segf1_3sigma": -0.16150345893799678
+    },
+    "cnn2": {
+      "aupro_005": 0.03748348661236134,
+      "segf1_3sigma": -0.06539872122106699
+    }
+  },
+  "standalone_mask_guard_failed": [
+    "cnn5",
+    "cnn2"
+  ],
+  "hybrid_followup_completed": true,
+  "four_category_screen_completed": false,
+  "reserved_compute_usd": 2.2667223958333333,
+  "estimated_completed_active_compute_usd": 0.7164336974458836,
+  "combined_pilot_cap_usd": 2.5,
+  "accuracy_improvement_established": false,
+  "production_promotion": false
+}
