@@ -1313,5 +1313,15 @@
   },
   "observed_can_bank_bytes": 2048000964,
   "recovery": "stop initial application and resume exact frozen payload/directory; reuse complete bank, preserve original reservations",
-  "model_threshold_and_selection_changes": false
+  "model_threshold_and_selection_changes": false,
+  "pre_resume_status": {
+    "status": "failed",
+    "phase": "can-prepare",
+    "promotion": false,
+    "private_submission": false,
+    "error_type": "FileNotFoundError",
+    "error": "[Errno 2] No such file or directory: '/results/full-mask-screen/bdb2ad42358362c1ffd3/receipts/parity.json'"
+  },
+  "stop_attempt": "application had already stopped at 2026-12-03 00:50:11+07:00",
+  "normal_parity_may_be_reused": true
 }
