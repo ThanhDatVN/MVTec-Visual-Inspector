@@ -27,7 +27,7 @@ def evaluate_category(cat, payload, directory):
     dino_norm = p95(dino['validation'], dino_sigma)
     dino_maps = {s: {identity: quarter(m) for identity, m in zip(pred.ids, pred.native_maps(dino_sigma))}
                  for s, pred in dino.items()}
-    mask_name, gains, rule = mask_policy(load_config('configs/recipes/candidate-v5-fusion.yaml'))
+    mask_name, gains, rule = mask_policy(load_config('/workspace/configs/recipes/candidate-v5-fusion.yaml'))
     rows, paired, identities, labels = {}, {}, None, None
     calibration = {}
     for mode in payload['contract']['variants']:
