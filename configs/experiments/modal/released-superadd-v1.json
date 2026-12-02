@@ -1,0 +1,19 @@
+{
+  "stage": "R1",
+  "role": "development evaluation of authors released SuperADD banks; not a from-scratch training reproduction",
+  "account": 1,
+  "categories": ["fruit_jelly", "vial"],
+  "seed": 42,
+  "sources": {
+    "superadd": {"repository": "LukasRoom/SuperADD", "commit": "44cf25144442fbbc1334ea59d1632327a4376d1a", "archive_sha256": "0cac005b973494f44d8c6523f8a4b4151738c947618106c60dbc56f9c3a3d0c4"},
+    "dinov3": {"repository": "facebookresearch/dinov3", "commit": "6876159a11b4df116f30f667f8c9888617df0751", "archive_sha256": "94da41da596633a73619078bb3bbde64ff3be95c55e8658638fa57c542cc4fe7"}
+  },
+  "bank_source": "https://owncloud.fraunhofer.de/index.php/s/THkX7W8AhRd2RCs/download?path=%2F&files=",
+  "checkpoint": "M01 pinned timm H+ safetensors; reconstruct Meta-format active parameters and check feature parity before evaluation",
+  "derived_state": ["zero qkv biases omitted by timm", "zero unused mask token", "deterministic RoPE periods and key-bias masks"],
+  "feature_parity": {"images": 3, "split": "validation normals", "crop": "first 640x640 native pixels normalized with ImageNet", "maximum_relative_rms": 0.0001, "precision": "float32"},
+  "evaluation": {"splits": ["validation", "test_public"], "include_normal_images": true, "private_data": false, "native_map_storage": "float16", "native_masks": "nearest upsampling of official quarter masks", "aupro_fpr_limit": 0.05, "thresholds": 512, "negative_samples": 2000000, "threshold_tuning": "none; published bank thresholds"},
+  "budget": {"total_usd": 4.0, "account_main_usd": 25.0, "round2_account_usd": 16.0},
+  "timeouts": {"prepare": 1200, "parity": 300, "fruit_jelly": 1800, "vial": 1800, "evaluate": 600},
+  "promotion": false
+}
