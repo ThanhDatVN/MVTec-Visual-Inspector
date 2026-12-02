@@ -32,6 +32,18 @@ DINO = "configs/recipes/candidate-v5-component-dinov3hplus.yaml"
 WRN = "configs/recipes/candidate-v3-patchcore-1280.yaml"
 
 
+def feature_rng(seed: int, category: str, image_id: str, held_out_index: int, variant: int,
+                version: str = "stable-v2") -> np.random.Generator:
+    from inspector.data.synthetic_defects import synthetic_rng
+
+    if version == "legacy-v1":
+        # Reproduce the original all-category E23 invocation, while allowing safe sharding.
+        return np.random.default_rng((seed, CATEGORIES.index(category), held_out_index, variant))
+    if version != "stable-v2":
+        raise ValueError("unknown synthetic generator identity version")
+    return synthetic_rng(seed, category, image_id, variant)
+
+
 def verified_feature_cache(done: Path, cache_key: str) -> bool:
     """Never accept a legacy marker, another configuration, or missing/corrupt files."""
     from inspector.utils.hashing import hash_file
@@ -104,6 +116,8 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--categories", nargs="+", default=list(CATEGORIES), choices=CATEGORIES)
     ap.add_argument("--variants", type=int, default=3)
+    ap.add_argument("--generator-version", choices=("legacy-v1", "stable-v2"), default="stable-v2",
+                    help="legacy-v1 reproduces the original full-category E23 synthetic seeds")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--dino-recipe", default=DINO)
     ap.add_argument("--wrn-recipe", default=WRN)
@@ -113,7 +127,7 @@ def main() -> int:
 
     from inspector.config import load_config
     from inspector.data import load_category
-    from inspector.data.synthetic_defects import synthetic_defect, synthetic_rng
+    from inspector.data.synthetic_defects import synthetic_defect
     from inspector.data.transforms import load_image
     from inspector.runner import implementation_id
     from inspector.utils.hashing import hash_file, hash_object
@@ -123,7 +137,7 @@ def main() -> int:
         done = out / cat / "done.json"
         source_idx = load_category(args.data_root, cat, layout="mvtec_ad2")
         cache_spec = {
-            "version": 2, "generator_version": "2", "category": cat, "seed": args.seed,
+            "version": 2, "generator_version": args.generator_version, "category": cat, "seed": args.seed,
             "variants": args.variants, "limit": args.limit, "device": args.device,
             "recipes": [load_config(p) for p in (DATA_CONFIG, args.dino_recipe, args.wrn_recipe)],
             "implementation_id": implementation_id(), "script_sha256": hash_file(__file__),
@@ -140,12 +154,13 @@ def main() -> int:
             """(group, stem, image, extra) for every image to score; synthetic defects are redrawn
             from their seeds, so both passes see the same pixels."""
             held_out = [s for i, s in enumerate(train) if i % 8 == 0]
-            for sample in held_out:
+            for i, sample in enumerate(held_out):
                 image = load_image(sample.image_path)
                 yield "head", sample.image_path.stem, image, {}
                 for k in range(args.variants):
                     defective, mask = synthetic_defect(
-                        image, synthetic_rng(args.seed, cat, sample.rel_id(idx["train"].root), k))
+                        image, feature_rng(args.seed, cat, sample.rel_id(idx["train"].root),
+                                           i, k, args.generator_version))
                     yield "synthetic", f"{sample.image_path.stem}_{k}", defective, {"mask": quarter_mask(mask)}
             for split in ("validation", "test_public"):
                 samples = list(idx[split])[: args.limit] if args.limit else list(idx[split])
