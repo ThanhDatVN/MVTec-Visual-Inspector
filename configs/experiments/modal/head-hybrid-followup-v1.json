@@ -1,0 +1,17 @@
+{
+  "stage": "M04a-composition-followup",
+  "role": "post-pilot development analysis; head pilot failures remain recorded",
+  "category": "fruit_jelly",
+  "seed": 0,
+  "account": 1,
+  "known_before_registration": "CNN5 and CNN2 improve AU-PRO versus matched LR2 but both worsen standalone mask F1",
+  "purpose": "measure the existing v6 output contract with frozen learned maps and unchanged v5 masks",
+  "maps": ["max-rule", "lr2", "cnn5", "cnn2"],
+  "head_training": "none; use only the two already frozen checkpoints and their shared LR2 control",
+  "map_precision": "native-resolution float16, as in server_export_v6_hybrid.py",
+  "mask_recipe": "configs/recipes/candidate-v5-fusion.yaml",
+  "mask_selection": "none; component validation P95, maximum fusion, fused validation P95 x 1.3, frozen MaskRule including mark 0.9",
+  "report": ["regular", "shift", "all", "AU-PRO@0.05", "pooled mask SegF1", "mask ClassF1", "normal-image FPR", "per-image copied-mask SHA agreement"],
+  "gate": "descriptive one-category follow-up only; no screen pass or production promotion",
+  "budget": {"cpu_usd": 0.1, "combined_pilot_usd": 2.5, "timeout_seconds": 600}
+}
