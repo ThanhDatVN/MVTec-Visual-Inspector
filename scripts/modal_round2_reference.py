@@ -65,9 +65,12 @@ def prepare(payload):
     receipt_path = ASSETS / 'prepared.json'
     if receipt_path.exists():
         old = json.loads(receipt_path.read_text())
-        if all(hash_file(ASSETS / name) == sha for name, sha in old['files'].items()):
+        valid = all(hash_file(ASSETS / name) == sha for name, sha in old['files'].items())
+        required = {f'{cat}.{suffix}' for cat in payload['contract']['categories'] for suffix in ('npz', 'json')}
+        if valid and required.issubset(old['files']):
             return {**old, 'reused': True, 'seconds': time.perf_counter() - started}
-        raise ValueError('released reference assets changed')
+        if not valid:
+            raise ValueError('released reference assets changed')
     converted = ASSETS / 'meta-inference.safetensors'
     if not converted.exists():
         state = load_file(source)
@@ -112,7 +115,8 @@ def prepare(payload):
                         stream.write(block)
                 temporary.replace(target)
                 print(f'downloaded released {cat}.{suffix}: {target.stat().st_size} bytes', flush=True)
-    files = {p.name: hash_file(p) for p in ASSETS.iterdir() if p.suffix in ('.npz', '.json', '.safetensors')}
+    files = {p.name: hash_file(p) for p in ASSETS.iterdir()
+             if p != receipt_path and p.suffix in ('.npz', '.json', '.safetensors')}
     row = {'status': 'prepared', 'seconds': time.perf_counter() - started,
            'files': files, 'conversion': json.loads((ASSETS / 'conversion.json').read_text())}
     baseline.write_json(receipt_path, row)
@@ -320,10 +324,18 @@ def pipeline(payload, directory, rates):
 
 
 @app.local_entrypoint()
-def main():
+def main(protocol_file: str = 'released-superadd-v1.json'):
     if os.environ.get('MVI_MODAL_ACCOUNT') != '1':
         raise ValueError('R1 uses account 1 cached public data and pinned checkpoint')
-    contract = json.loads((baseline.REPO / 'configs/experiments/modal/released-superadd-v1.json').read_text())
+    if protocol_file not in ('released-superadd-v1.json', 'released-superadd-mask-screen-v1.json'):
+        raise ValueError('only frozen released-bank protocols are allowed')
+    screen = 'mask-screen' in protocol_file
+    contract = json.loads((baseline.REPO / 'configs/experiments/modal' / protocol_file).read_text())
+    if screen:
+        ledger = baseline.REPO / 'artifacts/modal/round2-reference-ledger.jsonl'
+        prior = sum(json.loads(line)['reserved_usd'] for line in ledger.read_text().splitlines())
+        if prior + contract['budget']['total_usd'] > contract['budget']['reference_family_usd']:
+            raise ValueError('reference family budget would be exceeded')
     receipts = json.loads((SOURCES / 'source-receipts.json').read_text())
     if any(receipts[k] != value for k, value in contract['sources'].items()):
         raise ValueError('upstream source pin changed')
@@ -340,23 +352,33 @@ def main():
     rates = {'cpu': 4 * cpu + 16 * mem, 'gpu': gpu + 4 * cpu + 32 * mem, 'controller': .125 * cpu + .25 * mem}
     directory = '/results/round2-reference/' + fingerprint(payload)[:20]
     call = pipeline.spawn(payload, directory, rates)
-    baseline.write_json(ROOT / 'reference-launch.json', {'remote_directory': directory.removeprefix('/results'),
+    launch_path = ROOT / ('reference-screen-launch.json' if screen else 'reference-launch.json')
+    baseline.write_json(launch_path, {'remote_directory': directory.removeprefix('/results'),
                         'function_call_id': call.object_id, 'payload': payload, 'rates': rates})
     print(json.dumps({'directory': directory, 'call_id': call.object_id, 'cap_usd': contract['budget']['total_usd']}))
 
 
 if __name__ == '__main__':
-    launch = json.loads((ROOT / 'reference-launch.json').read_text())
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--screen', action='store_true')
+    screen = parser.parse_args().screen
+    launch = json.loads((ROOT / ('reference-screen-launch.json' if screen else 'reference-launch.json')).read_text())
     directory = launch['remote_directory']
-    for name in ('status', 'prepare', 'parity', 'fruit_jelly-infer', 'fruit_jelly-evaluate', 'vial-infer', 'vial-evaluate'):
+    names = ['status', 'prepare', 'parity']
+    for cat in launch['payload']['contract']['categories']:
+        names.extend((cat + '-infer', cat + '-evaluate'))
+    for name in names:
         try:
             raw = b''.join(baseline.results.read_file(directory + '/' + name + '.json'))
         except FileNotFoundError:
             continue
-        baseline.write_json(ROOT / 'reference' / f'{name}.json', json.loads(raw))
+        baseline.write_json(ROOT / ('reference-screen' if screen else 'reference') / f'{name}.json', json.loads(raw))
     try:
         raw = b''.join(baseline.results.read_file(directory + '/ledger.jsonl'))
-        (baseline.REPO / 'artifacts/modal/round2-reference-ledger.jsonl').write_bytes(raw)
+        ledger_name = 'round2-reference-screen-ledger.jsonl' if screen else 'round2-reference-ledger.jsonl'
+        (baseline.REPO / 'artifacts/modal' / ledger_name).write_bytes(raw)
     except FileNotFoundError:
         pass
-    print((ROOT / 'reference/status.json').read_text())
+    print((ROOT / ('reference-screen' if screen else 'reference') / 'status.json').read_text())
