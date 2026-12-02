@@ -51,9 +51,8 @@ def remote_paths(cat: str):
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def prepare_category(cat: str, archive_sha256: str, manifest_hash: str) -> dict:
     import tarfile
-    import urllib.request
 
-    from modal_public_data import extract_public, public_files
+    from modal_public_data import RangeReader, extract_public, public_files
 
     from inspector.utils.hashing import hash_file, hash_object
 
@@ -74,10 +73,8 @@ def prepare_category(cat: str, archive_sha256: str, manifest_hash: str) -> dict:
                if not (base / 'data' / rel).is_file() or hash_file(base / 'data' / rel) != digest]
     if missing:
         print(f'{cat}: fetching {len(missing)} public files from official archive on CPU', flush=True)
-        request = urllib.request.Request(manifest['source_archive']['url'],
-                                         headers={'User-Agent': 'Mozilla/5.0'})
         try:
-            with urllib.request.urlopen(request, timeout=90) as response:
+            with RangeReader(manifest['source_archive']['url']) as response:
                 extract_public(response, base / 'data', wanted,
                                lambda n: print(f'{cat}: verified {n} public files', flush=True))
         except OSError as exc:

@@ -33,6 +33,7 @@ def main() -> None:
     text = ['# Full-bank Modal component reproduction', '', 'Date: 2026-12-02; stage M02a.', '',
             f"Status: **{status}**. Evaluated {len(records)}/{len(requested)} categories.", '',
             'Protocol: `configs/experiments/modal/baseline-v1.yaml`, frozen in commit `1d45db3`.',
+            'The CPU data-transport amendment was committed in `3614531`; model settings and input bytes are unchanged.',
             'A10, tile batch 2, seed 0; full train normals, validation normals and test_public.',
             'All dataset contents match the M00 frozen manifest. Private splits are excluded.', '',
             '| Category | Component | Reference AU-PRO | Current AU-PRO | Delta | Reference SegF1 | Current SegF1 | Delta | Gate |',
