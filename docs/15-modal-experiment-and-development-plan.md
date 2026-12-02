@@ -9,13 +9,15 @@ quy tắc quyết định trong một commit **trước batch chính thức**; �
 Quy tắc mới áp dụng cho vòng này, không thay đổi kết luận lịch sử của ADR-17.
 
 Đợt chạy đầu M00–M01 ngày 02/12/2026 đã có [báo cáo và số đo thực](../reports/15-modal-pilot.md).
-Các bước mô hình và kiểm chứng M02–M08 bên dưới tiếp tục là kế hoạch. Prototype hiện giữ A10,
+Các bước M03–M08 và phần learned head của M02 bên dưới tiếp tục là kế hoạch. Prototype hiện giữ A10,
 tile batch 2; L40S nhanh hơn nhưng cần kiểm tra độ nhạy số học trên dữ liệu lớn hơn.
 
 M02a đã bắt đầu theo `configs/experiments/modal/baseline-v1.yaml` (commit `1d45db3`), trần 8 USD.
 Đây là kiểm tra từng thành phần full-bank; chưa phải tái lập learned head v6. CPU Modal lấy ảnh
 từ nguồn công khai và chỉ ghi các file train/validation/test_public khớp SHA-256 đã khóa, nhằm
 tránh upload khoảng 15 GiB ảnh từ máy. Gói upload chỉ chứa manifest và dự đoán đối chứng cũ.
+Snapshot 02/12/2026: `sheet_metal` đã qua gate (sai lệch lớn nhất 0.00058); bảy category còn lại
+được giao cho controller Modal, tự dừng khi có lỗi hoặc hết trần. Xem [báo cáo M02a](../reports/16-modal-full-bank-baseline.md).
 
 ## 1 Hiện trạng và đích cải tiến
 

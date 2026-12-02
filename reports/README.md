@@ -25,6 +25,7 @@ a table in `studies/`.
 | E21–E23 | Localization rebuilt: tiled DINOv3, fusion, masks, learned head | AD 2 `test_public` | v5 then v6: AU-PRO 0.351 → 0.587, SegF1 0.205 → 0.609 (development) | [E21](13-ad2-localization-and-server.md) |
 | **S2** | **v6 on MVTec's server** (ADR-17) | AD 2 private splits | **AU-PRO 62.97 / 60.73, SegF1 53.76 / 51.67, ClassF1 79.28 / 79.45**; H5 met | [E21 §12](13-ad2-localization-and-server.md), [final report §5.5](00-final-report.md#55-the-servers-verdict-s2) |
 | M00–M01 | Reproducibility repairs, cloud hardware and tile batch pilot | AD 2 development; fixed 72-image subset for hardware | Five GPU runs; provisional A10 batch 2; 112 Linux tests passed. Accuracy gains are not established | [Modal pilot](15-modal-pilot.md) |
+| M02a | Full-bank component reproduction on A10 | Already-used AD 2 development; full public splits, seed 0 | First category passed; remaining seven assigned to a durable capped controller. Learned v6 head remains a later gate | [Full-bank baseline](16-modal-full-bank-baseline.md) |
 
 Bold rows are pre-registered tests on held-out data. Everything else is development evidence,
 labelled as such where it is reported.
