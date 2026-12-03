@@ -1,0 +1,25 @@
+{
+  "cap_usd": 2.5,
+  "held_reservations_usd": 0.6356151041666667,
+  "measured_active_usd": {
+    "completed": 0.006150134265008332,
+    "failed": 0.008999072702798889
+  },
+  "attempts": [
+    {
+      "stage": "prepare",
+      "status": "completed",
+      "seconds": 87.44266727499999,
+      "hourly_usd": 0.2532,
+      "error": null
+    },
+    {
+      "stage": "profile",
+      "status": "failed",
+      "seconds": 10.12016173,
+      "hourly_usd": 3.2012,
+      "error": "TypeError: Eva.__init__() got an unexpected keyword argument 'weight_init'"
+    }
+  ],
+  "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+}

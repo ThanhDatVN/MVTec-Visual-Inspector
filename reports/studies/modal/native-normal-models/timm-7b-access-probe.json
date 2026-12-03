@@ -1,0 +1,73 @@
+{
+  "model": "timm/vit_7b_patch16_dinov3.lvd1689m",
+  "revision": "b40f6c827cb02b13c7a23a76cf598489bb0f94e5",
+  "gated": false,
+  "checked_at_utc": "2026-12-03T14:00:56.733868+00:00",
+  "credential_used": false,
+  "weight_downloaded": false,
+  "safetensors": {
+    "parameters": {
+      "F32": 6716030976
+    },
+    "total": 6716030976
+  },
+  "probes": {
+    "config.json": {
+      "status": 200,
+      "accessible": true,
+      "config": {
+        "architecture": "vit_7b_patch16_dinov3",
+        "num_classes": 0,
+        "num_features": 4096,
+        "global_pool": "avg",
+        "pretrained_cfg": {
+          "tag": "lvd1689m",
+          "custom_load": false,
+          "input_size": [
+            3,
+            256,
+            256
+          ],
+          "min_input_size": [
+            3,
+            128,
+            128
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 0,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "dinov3"
+        }
+      }
+    },
+    "model.safetensors": {
+      "status": 200,
+      "accessible": true
+    }
+  },
+  "weight_metadata": {
+    "rfilename": "model.safetensors",
+    "blobId": "cc655b8c143dc03b0b44205416d238bb1f0eb52e",
+    "size": 26864183416,
+    "lfs": {
+      "sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+      "size": 26864183416,
+      "pointerSize": 136
+    }
+  }
+}

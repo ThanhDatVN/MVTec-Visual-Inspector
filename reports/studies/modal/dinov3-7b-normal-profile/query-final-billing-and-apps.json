@@ -1,0 +1,46 @@
+{
+  "captured_at_utc": "2026-12-03T14:21:40.817641+00:00",
+  "account": 3,
+  "apps": [
+    {
+      "app_id": "ap-FGtJuq8uwKhN0aa3VpYFPc",
+      "description": "mvi-dinov3-7b-normal-profile",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 21:12:11+07:00",
+      "stopped_at": "2026-12-03 21:14:35+07:00"
+    }
+  ],
+  "root_call_status": {
+    "status": "completed",
+    "phase": "normal_feasibility_result",
+    "passed": true
+  },
+  "source_checks": {
+    "modal_dinov3_7b_profile.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-FGtJuq8uwKhN0aa3VpYFPc",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-03 21:14:35+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "4.41541751",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00532513",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "3.86065622",
+      "Volumes": "0.55009238"
+    },
+    "adjustments": {
+      "Credits": "-3.86000000",
+      "Free Storage": "-0.55009238",
+      "Network Egress Allowance": "-0.00532513",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

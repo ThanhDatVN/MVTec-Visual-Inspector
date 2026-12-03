@@ -43,6 +43,10 @@ Phép thử kế tiếp đã đăng ký giữ bank R3 và đổi cả bank lẫn
 
 Không đổi coreset, không fit lại covariance, không thêm ảnh hoặc quét mức whitening. Trước khi đọc public, kiểm khoảng cách GPU với Mahalanobis tính bằng cách giải covariance float64 trực tiếp trên normal. So sánh với KNN Euclidean cũ, sau đó chỉ chạy công thức ghép giới hạn nếu standalone gate đạt. Đây là thử nghiệm mới sau kết quả PCA/OAS âm tính, không phải xác nhận độc lập hay tái lập ReConPatch.
 
+Vòng này cũng đã hoàn tất: macro whitened KNN **0,07922**, giảm ở cả hai category và cả regular/shift. Phép ghép điều kiện không chạy. [Báo cáo metric KNN](../reports/29-native-whitened-knn.md) xác nhận khoảng cách khớp nghiệm Mahalanobis trực tiếp và đối chứng replay đúng. Dừng quét covariance/whitening theo các điểm public này; ưu tiên thay feature hoặc điều kiện theo ngữ cảnh.
+
+Với hướng truy hồi không gian, `candidate_indices` của bank R3 còn cho phép khôi phục ảnh nguồn bằng `index // 1024` và vị trí lattice bằng `index % 1024` trong lưới 16×64 đã khóa. Bước fit vừa kiểm bank bằng đúng các hàng candidate đó. Một thử nghiệm có thể giữ nguyên bank và thêm điều kiện vị trí, với fallback global khi thiếu coverage; cần khóa bán kính và gate coverage trên normal trước khi đọc public. Việc có metadata đủ chỉ chứng minh khả năng triển khai, chưa chứng minh gain.
+
 ## Nếu điểm yếu nằm ở biểu diễn đặc trưng
 
 ReConPatch là cơ sở để thử **adapter nhỏ trên feature đã đóng băng**. Phương án riêng của dự án là tạo cặp cùng vị trí từ normal gốc và biến đổi gain vừa phải, đồng thời giữ quan hệ với các láng giềng normal khác. Cần một ablation chỉ đổi adapter, cùng bank và scorer, để biết lợi ích đến từ feature thay vì calibration.
@@ -74,8 +78,14 @@ Không cần chạy tất cả cùng lúc. Một nhánh yếu trên toàn bộ t
 
 Đã kiểm tra quyền truy cập [checkpoint DINOv3 ViT 7B chính thức](https://huggingface.co/facebook/dinov3-vit7b16-pretrain-lvd1689m), revision `b80367753773648a6793235ab9c65cdbb029506f`, bằng credential đang cấu hình. Cả config GET và HEAD shard đầu đều trả **HTTP 403**; chưa tải trọng số và chưa thuê GPU cho nhánh này. [Biên nhận kiểm tra](../reports/studies/modal/native-normal-models/dinov3-7b-access-probe.json) không chứa token. Nhánh tái lập RIIPS dùng checkpoint này cần quyền tải tương ứng trước khi profile; các hướng CNN/adapter hiện có vẫn thực hiện được độc lập.
 
+Đã tìm được [bản chuyển đổi do timm phát hành](https://huggingface.co/timm/vit_7b_patch16_dinov3.lvd1689m), revision `b40f6c827cb02b13c7a23a76cf598489bb0f94e5`, trả HTTP 200 không cần token. File 26.864.183.416 byte có SHA `467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56` đã được tải và kiểm trên CPU. Bản này có feature 4.096 chiều. Model card mô tả khác biệt ở zero QKV bias và RoPE periods; phép profile đăng ký lựa chọn periods làm tròn BF16 rồi giữ FP32. Không gọi đây là tái lập số học RIIPS khi chưa đối chiếu encoder.
+
+Phép thử normal-only trên A100 80GB có trần **2,50 USD**: ảnh normal lớn nhất trong tập R3 đã chọn của mỗi category, giữ native và lưới chữ nhật, lấy hai block cuối, đo finite/VRAM/latency. Chưa fit PCA hoặc đánh giá accuracy. Khởi tạo lớp EVA được sửa bằng revision đã ghi nhận; trọng số và feature policy không đổi, reservation lần lỗi được cộng vào cùng trần.
+
+Profile đã đạt: sheet_metal **2,303 giây, 14,311 GiB allocated**, wallplugs **2,679 giây, 14,533 GiB allocated**, giữ đúng lưới 66×264 và 128×153. [Báo cáo feasibility](../reports/30-dinov3-7b-native-feasibility.md) nêu giới hạn phép đo. Vòng accuracy hai category đã đăng ký riêng **2 USD**, dùng 64 normal/cat và PCA covariance theo luồng để tránh lưu toàn bộ token. Phương pháp cập nhật centered moments có cơ sở từ [báo cáo Sandia về covariance một lượt](https://www.sandia.gov/research/publications/details/formulas-for-robust-one-pass-parallel-computation-of-covariances-and-arbitr-2008-09-01/) và có kiểm tra đối chiếu hai lượt; đây chưa phải chứng minh bit-exact với implementation RIIPS.
+
 ## Điều kiện xác nhận cải thiện
 
 Giữ nguyên v6 production trong các pilot. So sánh scorer, map fusion và mask policy riêng; AU-PRO tăng chưa có nghĩa SegF1/ClassF1 tăng. Ứng viên qua hai category vẫn cần đánh giá tám category, replay LR2/v6 thật và kiểm tra các capture của cùng vật thể theo nhóm. Historical rice gate vẫn thất bại và không được bỏ qua.
 
-Trần đã đăng ký là **0,75 USD fit CPU + 2 USD query/evaluation**, sau đó thêm **1,50 USD** cho vòng whitened KNN; tổng cap account 3 đạt **19,5/24 USD**. Lần lỗi marker đã được giữ nguyên reservation trong trần query; việc khôi phục chỉ sửa metadata, có kiểm SHA nhị phân và đọc lại marker. Các hướng adapter/decoder ở trên mới là kế hoạch nghiên cứu, chưa được chạy hoặc cấp thêm ngân sách trong vòng này.
+Trần đã đăng ký là **0,75 USD fit CPU + 2 USD query/evaluation**, **1,50 USD** whitened KNN, **2,50 USD** profile 7B và **2 USD** pilot map7B; tổng cap account 3 đạt **24/24 USD**. Đây là cap phân bổ, chi phí hoạt động được báo cáo riêng theo từng worker. Lần lỗi marker và lần lỗi khởi tạo EVA đều được giữ reservation trong trần tương ứng; các bản sửa có SHA và biên nhận. Các hướng adapter/decoder ở trên mới là kế hoạch nghiên cứu, chưa được chạy hoặc cấp thêm ngân sách trong vòng này.

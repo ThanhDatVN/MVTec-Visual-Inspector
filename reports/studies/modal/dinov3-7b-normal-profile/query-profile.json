@@ -1,0 +1,79 @@
+{
+  "status": "completed",
+  "passed": true,
+  "rows": [
+    {
+      "category": "sheet_metal",
+      "id": "sheet_metal/train/good/009_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "padded": [
+        4224,
+        1056
+      ],
+      "feature_shapes": [
+        [
+          1,
+          4096,
+          66,
+          264
+        ],
+        [
+          1,
+          4096,
+          66,
+          264
+        ]
+      ],
+      "finite_nonconstant": true,
+      "full_frame_seconds": 2.302861503999999,
+      "peak_allocated_vram_gib": 14.311485767364502,
+      "passed": true
+    },
+    {
+      "category": "wallplugs",
+      "id": "wallplugs/train/good/129_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "padded": [
+        2448,
+        2048
+      ],
+      "feature_shapes": [
+        [
+          1,
+          4096,
+          128,
+          153
+        ],
+        [
+          1,
+          4096,
+          128,
+          153
+        ]
+      ],
+      "finite_nonconstant": true,
+      "full_frame_seconds": 2.6793240920000017,
+      "peak_allocated_vram_gib": 14.53291368484497,
+      "passed": true
+    }
+  ],
+  "device": "NVIDIA A100-SXM4-80GB",
+  "weight_loading_seconds": 30.869606969000003,
+  "block_indices_zero_based": [
+    38,
+    39
+  ],
+  "model_parameters": 6716030976,
+  "torch_version": "2.14.0+cu126",
+  "timm_version": "1.0.30",
+  "checkpoint_sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+  "test_images_opened": 0,
+  "optimizer_steps": 0,
+  "accuracy_evaluated": false
+}
