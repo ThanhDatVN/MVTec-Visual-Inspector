@@ -1,0 +1,51 @@
+{
+  "captured_at_utc": "2026-12-03T15:00:51.266078+00:00",
+  "account": 3,
+  "apps": [
+    {
+      "app_id": "ap-UxGyXdrZtwAIKRB6luVCFD",
+      "description": "mvi-dinov3-7b-map-pilot",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 21:25:48+07:00",
+      "stopped_at": "2026-12-03 21:58:28+07:00"
+    }
+  ],
+  "root_call_status": {
+    "status": "completed",
+    "phase": "native7B_two_category_development_result",
+    "production_promotion": false
+  },
+  "source_checks": {
+    "modal_dinov3_7b_maps.py": true,
+    "modal_dinov3_7b_pilot.py": true,
+    "modal_streaming_moments.py": true,
+    "modal_native_normal_pilot.py": true,
+    "modal_pca_native_fusion.py": true,
+    "modal_pca_native_fusion_report.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-UxGyXdrZtwAIKRB6luVCFD",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-03 21:58:28+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "6.00547069",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00537831",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "5.45292481",
+      "Volumes": "0.55009238"
+    },
+    "adjustments": {
+      "Credits": "-5.45000000",
+      "Free Storage": "-0.55009238",
+      "Network Egress Allowance": "-0.00537831",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

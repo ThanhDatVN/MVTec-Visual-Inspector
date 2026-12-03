@@ -2,7 +2,9 @@
 
 Cập nhật **03/12/2026**, Asia/Saigon.
 
-Kiến trúc nên có hai nguồn tín hiệu bổ sung: **chi tiết native từ CNN** và **ngữ nghĩa từ DINO**. Cải tiến cần xác định đang sửa feature, mô hình phân bố normal, hay cách ghép điểm; mỗi vòng chỉ thay một thành phần chính và giữ đối chứng tương ứng. Vòng scorer CNN đã hoàn tất với kết quả âm tính; vòng tiếp theo giữ KNN và chỉ đổi metric bằng covariance.
+Ứng viên ưu tiên hiện tại là **giữ CNN+DINO và bổ sung điểm PCA native DINOv3 7B có giới hạn**. Trên 264 ảnh public của hai category, công thức đã khóa tăng AU-PRO macro **0,62070 → 0,70345**, đồng thời tăng regular và shift. Phép thay DINO bằng7B cũng qua gate, đạt **0,65854**, nhưng yếu hơn phép bổ sung. Đây là kết quả phát triển trên public dùng lặp lại; cần xác nhận tám category và đối chứng v6/LR2 thực trước khi phát hành hoặc kết luận về top100.
+
+Các thử nghiệm PCA/OAS trên CNN và full whitening KNN đã thất bại. Vì vậy, hướng phát triển chuyển sang chất lượng feature và ngữ cảnh; không tiếp tục quét covariance theo những điểm public đó. [Báo cáo map7B và hai phép ghép](../reports/31-native-7b-pca-compositions.md) lưu đầy đủ primary/secondary gate, nguồn và chi phí.
 
 ## Bài báo và điểm yếu cần xử lý
 
@@ -83,6 +85,21 @@ Không cần chạy tất cả cùng lúc. Một nhánh yếu trên toàn bộ t
 Phép thử normal-only trên A100 80GB có trần **2,50 USD**: ảnh normal lớn nhất trong tập R3 đã chọn của mỗi category, giữ native và lưới chữ nhật, lấy hai block cuối, đo finite/VRAM/latency. Chưa fit PCA hoặc đánh giá accuracy. Khởi tạo lớp EVA được sửa bằng revision đã ghi nhận; trọng số và feature policy không đổi, reservation lần lỗi được cộng vào cùng trần.
 
 Profile đã đạt: sheet_metal **2,303 giây, 14,311 GiB allocated**, wallplugs **2,679 giây, 14,533 GiB allocated**, giữ đúng lưới 66×264 và 128×153. [Báo cáo feasibility](../reports/30-dinov3-7b-native-feasibility.md) nêu giới hạn phép đo. Vòng accuracy hai category đã đăng ký riêng **2 USD**, dùng 64 normal/cat và PCA covariance theo luồng để tránh lưu toàn bộ token. Phương pháp cập nhật centered moments có cơ sở từ [báo cáo Sandia về covariance một lượt](https://www.sandia.gov/research/publications/details/formulas-for-robust-one-pass-parallel-computation-of-covariances-and-arbitr-2008-09-01/) và có kiểm tra đối chiếu hai lượt; đây chưa phải chứng minh bit-exact với implementation RIIPS.
+
+Vòng accuracy đã hoàn tất và cả hai gate đã đạt. Phép bổ sung có giới hạn đạt **0,68850** trên sheet_metal và **0,71839** trên wallplugs, so với đối chứng **0,62110/0,62029**. Macro regular tăng **0,68355 → 0,73935**, shift tăng **0,61619 → 0,70261**. PCA7B riêng đạt macro **0,65837**; kết quả ủng hộ giữ thông tin retrieval cũ khi bổ sung residual7B, chưa tách được đóng góp nhân quả của từng thay đổi backbone, context, layer và lấy mẫu token.
+
+Primary là phép thay nhánh, secondary là phép bổ sung; cả hai công thức đều có trong commit đăng ký trước query. Kết quả mạnh hơn của secondary chỉ đề cử nó làm primary ở vòng xác nhận mới, không đổi tên quyết định của vòng vừa chạy. Peak normal gồm fit/covariance khoảng **14,70/14,93 GiB** trên A100; chưa có phép đo tương ứng trên A10.
+
+## Vòng xác nhận tám category tiếp theo
+
+| Bước | Công việc cần khóa và kiểm tra | Điều kiện chuyển bước |
+|---|---|---|
+| Đối chứng và geometry | Kiểm lại baseline v6/LR2/các cache thật; giữ nguyên source lịch sử. Profile normal lớn nhất của các nhóm ngoài pilot; mở rộng nativeCNN bank nếu dùng cùng đối chứng R3 | SHA/ID/geometry đầy đủ; ghi rõ rice gate chưa đạt, không gọi baseline gần đúng là v6 |
+| Khóa một ứng viên | Giữ chính công thức bonus0,1, clip3, gateB>=1; checkpoint revision/SHA, hai layer cuối, EV0,99, seed và danh sách normal. Primary của vòng mới là công thức secondary đã đăng ký ở pilot | Normal/covariance/VRAM gate qua trước khi đọc public mới; không chọn lại gain theo category |
+| Đánh giá đủ tám nhóm | So AU-PRO@0,05 trên cùng ID; kiểm worst category, regular/shift; đo riêng SegF1/ClassF1 với mask/classification policy cố định | Macro gain>=0,015, worst>=-0,02, regular/shift macro không giảm; mask/classification có kiểm chứng riêng |
+| Kiểm tra phát hành | So lại với map v6 thật, khóa artifact/recipe/calibration; chuẩn bị gói review và điều kiện đánh giá private | Không suy rank private từ hai nhóm public; chưa upload mới trong lượt nghiên cứu này |
+
+Trần dự kiến cho vòng mở rộng là **12 USD** trên tài khoản còn ngân sách, sau khi đối chiếu ledger/số dư và profile geometry để chốt slot; **chưa khởi chạy hoặc đặt giữ**. Các nhóm ngoài pilot chỉ mở rộng độ bao phủ, không biến toàn bộ public đã dùng trước đây thành tập xác nhận độc lập. Ưu tiên vòng này trước khi thêm adapter hoặc decoder, để biết gain có lan sang các điểm yếu can/rice/fruit hay không.
 
 ## Điều kiện xác nhận cải thiện
 
