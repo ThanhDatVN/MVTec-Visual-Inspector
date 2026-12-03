@@ -266,7 +266,12 @@ def pipeline(payload, directory, rates, resume=False):
 def main(resume: bool = False):
     from modal_vector_residual_model import roles
 
-    from inspector.utils.hashing import hash_file
+    def hash_file(path):
+        digest = hashlib.sha256()
+        with Path(path).open('rb') as stream:
+            while block := stream.read(8 << 20):
+                digest.update(block)
+        return digest.hexdigest()
 
     if os.environ.get('MVI_MODAL_ACCOUNT') != '3':
         raise ValueError('normal vector smoke uses workspace 3')
