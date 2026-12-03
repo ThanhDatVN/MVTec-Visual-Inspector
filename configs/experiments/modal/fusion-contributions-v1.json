@@ -1,0 +1,21 @@
+{
+  "stage": "R7 frozen source contribution diagnostic",
+  "account": 3,
+  "budget_usd": 0.25,
+  "prior_account_caps_usd": 15.0,
+  "account_allocation_usd": 24,
+  "account_main_usd": 25,
+  "categories": ["sheet_metal", "wallplugs"],
+  "timeout_seconds": 900,
+  "known_before_registration": "R6 CNN+DINO macro AU-PRO .620696, replacement CNN+PCA .469292. CNN-alone AU-PRO has not been evaluated. This is post-result diagnostic analysis on reused public data.",
+  "metrics": "CNN-alone AU-PRO@.05 plus exact R6 control/candidate replay, same native interpolation, 2M negative budget, seed 0, 512 thresholds, all/regular/shift",
+  "replay_tolerance": 0.0000000001,
+  "diagnostic_threshold": 1.0,
+  "pixel_accounting": "Native-pixel TP/FP at the predeclared normalized score 1.0, separately by capture subset and image label; this is not a selected operating threshold or generated mask.",
+  "weight_search": false,
+  "new_model_candidates": false,
+  "gpu": false,
+  "training": false,
+  "production_promotion": false,
+  "private_submission": false
+}
