@@ -1,0 +1,14 @@
+{
+  "revision": "eva-bf16-constructor-v1",
+  "old_worker_sha256": "0c87c7d1d9cfa4bb1e5850faf8575eda80271cdb67d51efd2d24f4aec9065f7b",
+  "new_worker_sha256": "17e8d65d79c1a3c1fdff1e1f4b858fd6ba7439621f8d7ba8ebf530f8caa80e86",
+  "cause": "EVA constructor does not accept VisionTransformer weight_init argument",
+  "changes": [
+    "Initialize EVA directly on CUDA BF16 using supported device/dtype, strict copy of same FP32 checkpoint; remove unsupported weight_init",
+    "Persist prepared checkpoint as canonical /cache path",
+    "Carry failed reservations and unchanged normal contract into new source identity"
+  ],
+  "checkpoint_change": false,
+  "feature_policy_change": false,
+  "test_images_opened": 0
+}
