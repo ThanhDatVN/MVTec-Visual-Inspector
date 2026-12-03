@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": {
+    "fit:modal_native_normal_fit.py": true,
+    "fit:modal_native_normal_models.py": true,
+    "query:modal_native_normal_models.py": true,
+    "query:modal_native_normal_query.py": true,
+    "query:modal_native_normal_pilot.py": true,
+    "query:modal_pca_native_fusion.py": true,
+    "query:modal_pca_native_fusion_report.py": true,
+    "all_categories": true,
+    "fit_passed": true,
+    "metadata_repair_readback": true,
+    "sheet_metal:public_ids": true,
+    "sheet_metal:normal_gate": true,
+    "sheet_metal:normal_arithmetic": true,
+    "sheet_metal:exact_control_replay": true,
+    "wallplugs:public_ids": true,
+    "wallplugs:normal_gate": true,
+    "wallplugs:normal_arithmetic": true,
+    "wallplugs:exact_control_replay": true,
+    "fusion_stage_followed_gate": true
+  },
+  "scope": "Local source and metadata checks. Private map/GT SHA checks ran remotely; fit binary SHA streamed again during metadata repair."
+}
