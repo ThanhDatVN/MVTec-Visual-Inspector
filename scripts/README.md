@@ -250,7 +250,7 @@ development diagnostics, not detector scores. `modal_mask_research_report.py` re
 
 `modal_component_preserving_mask.py` implements the experimental erosion change only.
 It does not replace `MaskRule` or expose a Modal training worker. Research configuration,
-normal/public gates and the unimplemented vector-decoder plan are in
+normal/public gates and the vector-decoder research plan are in
 `configs/experiments/modal/mask-improvement-next-stage-v1.json` and `docs/19-mask-improvement-research.md`.
 
 The first R4 execution is now implemented and complete. `modal_component_mask_screen.py`
@@ -273,6 +273,52 @@ Collect existing completed work and rebuild report 22 without starting GPU/CPU w
 The original launches used `modal run --detach` on those worker files. A failed-state recovery
 adds `--resume`; it preserves the frozen payload and completed stages. Completed runs return
 their cached status. This smoke does not fit the planned 10k banks or train/evaluate the head.
+
+The subsequent trained pilot is implemented in `modal_vector_fit.py`, with numerical code in
+`modal_vector_fit_features.py`, `modal_vector_fit_training.py` and `modal_vector_fit_evaluation.py`.
+Its frozen protocol is `vector-residual-fit-v1.json`: account 3, 7.20 USD remaining within the
+8 USD vector envelope, 48/32/16 disjoint normal roles, 10k full-dimensional banks, matched
+1,000-step scalar/vector heads and normal/synthetic calibration before conditional public scoring.
+The normal-only crop/full-frame diagnostic in `modal_vector_normal_coverage.py` is charged
+to that same ledger and changes no weights or operating point.
+
+Read-only collection, local audits and report generation do not launch Modal workers:
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 3 -- python scripts/modal_vector_fit_collect.py
+.\.venv\Scripts\python.exe scripts/modal_vector_fit_audit.py
+.\.venv\Scripts\python.exe scripts/modal_vector_fit_figure.py
+.\.venv\Scripts\python.exe scripts/modal_vector_fit_report.py
+```
+
+The figure requires all three completed training receipts. `modal_vector_fit_watch.py` is a
+bounded read-only progress watcher (via the account-3 launcher). Once the pipeline and diagnostic
+apps have no active tasks, `modal_vector_fit_collect.py --final` also saves the billing/app snapshot.
+`modal_vector_synthetic_audit.py` reconstructs 384 synthetic samples locally from verified training
+normals, saving signal/label statistics only. It neither modifies the generator nor opens public images.
+The generated [report 23](../reports/23-trained-vector-residual-pilot.md) retains calibration failures
+and requires the full registered comparison against both scalar and M02 before any positive verdict.
+
+`modal_benchmark_target.py` records the public MVTec general-table cutoffs in report 24;
+it reads the saved API snapshot by default, and `--refresh` performs a public HTTP GET.
+It does not authenticate, submit a run or infer ownership from matching rounded scores.
+
+The independent `modal_subspace_map_pilot.py` compares fixed-EV=0.99 float64 PCA reconstruction
+scores with matched full-dimensional KNN maps. Account 3 has a separate 2.40 USD cap; the same
+48-normal 10k banks are reused without changing the trained-head protocol. PCA numeric checks,
+KNN replay, normal scales and VRAM are checked before public. This H+ bank-based adaptation
+differs from the published native DINOv3 7B implementation.
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 3 -- python scripts/modal_subspace_collect.py
+.\.venv\Scripts\python.exe scripts/modal_subspace_report.py
+.\.venv\Scripts\python.exe scripts/modal_benchmark_target.py
+```
+
+`modal_subspace_collect.py --final` also records billing after all PCA tasks stop. This collector
+handles both SDK and filesystem missing-path exceptions before the first timing receipt exists.
+The original worker source remains frozen at commit `c907a28`; a changed numerical worker
+cannot resume that directory without an explicit execution revision.
 
 ```powershell
 .\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_baseline_refit_check.py
