@@ -1,0 +1,35 @@
+{
+  "account": 3,
+  "captured_at_utc": "2026-12-03T10:15:05.691152+00:00",
+  "apps": [],
+  "archived_app_shutdown": {
+    "app_id": "ap-79IPj6qFlSAtOIannqMxoz",
+    "root_call_status": {
+      "status": "completed",
+      "phase": "paired_map_development_result",
+      "promotion": false
+    },
+    "stop_command_exit_code": 1,
+    "stop_command_output": "App is already stopped. (Finished at 2026-12-03 14:07:14+07:00).",
+    "active_tasks": 0
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "3.79192260",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00183022",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "3.24143291",
+      "Volumes": "0.55009238"
+    },
+    "adjustments": {
+      "Credits": "-3.24000000",
+      "Free Storage": "-0.55009238",
+      "Network Egress Allowance": "-0.00183022",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

@@ -64,6 +64,9 @@ def main():
     if result:
         verdict = decision(result, cfg)
         summary['decision'] = verdict
+        anchor_mean = {s: sum(r['anchor_context'][s]['aupro_005'] for r in result['categories'].values()) / len(result['categories'])
+                       for s in ('all', 'regular', 'shift')}
+        summary['m02_fused_full_bank_context_macro'] = anchor_mean
         lines += [f"Matched map-pilot verdict: **{'PASS' if verdict['passes_matched_map_pilot'] else 'FAIL'}**.", '',
                   '| Category | KNN AU-PRO | PCA AU-PRO | Delta | M02 fused full-bank context |', '|---|---:|---:|---:|---:|']
         for cat, row in result['categories'].items():
@@ -82,6 +85,8 @@ def main():
             lines.append(f"| {cat} | {', '.join(str(x['rank']) for x in p['pca_profile'])} | {p['peak_vram_gib']:.3f} | {max(p['knn_replay_rms']):.6g} |")
         lines += ['', 'A positive result requires a genuine frozen LR2/v6 map comparison and eight-category confirmation before any production proposal.',
                   'A failed result stops this fixed EV=0.99 recipe; no rank, layer or fusion sweep is selected from these public results.', '']
+        lines += [f"M02 fused full-bank three-category macro context: **{anchor_mean['all']:.5f}**, versus PCA **{verdict['means']['all']['pca']:.5f}**.",
+                  'A gain over the matched, subset-bank DINO control must not be described as a gain over this stronger fused context or v6.', '']
     else:
         lines += ['No complete three-category map result is available yet.', '']
     lines += ['## Resources', '',
@@ -102,6 +107,15 @@ def main():
         summary['final_active_tasks'] = sum(int(a['tasks']) for a in billing['apps'])
         summary['workspace_gross_metered_usd'] = float(billing['billing']['metered_cost'])
         lines += [f"Final snapshot: **{summary['final_active_tasks']} active pilot tasks**, workspace gross **{summary['workspace_gross_metered_usd']:.4f} USD** (lagging SDK meter, including other activity).", '']
+    audit = read(ROOT / 'artifact-audit.json')
+    if audit:
+        summary['artifact_audit_status'] = audit['status']
+        lines += [f"Local source/provenance/numerical-receipt consistency audit: **{audit['status']}**.",
+                  'Binary PCA artifacts remain private; saved public map SHA values are verified by the CPU evaluator.', '']
+    validation = read(ROOT / 'local-validation.json')
+    if validation:
+        summary['local_validation'] = validation
+        lines += [f"Local targeted checks: **{validation['checks_passed']} passed**, Ruff: **{validation['ruff']}**.", '']
     (ROOT / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     Path('reports/25-subspace-map-pilot.md').write_text('\n'.join(lines), encoding='utf-8')
     print(json.dumps(summary, indent=2))

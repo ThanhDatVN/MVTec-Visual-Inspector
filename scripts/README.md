@@ -315,10 +315,23 @@ differs from the published native DINOv3 7B implementation.
 .\.venv\Scripts\python.exe scripts/modal_benchmark_target.py
 ```
 
-`modal_subspace_collect.py --final` also records billing after all PCA tasks stop. This collector
+`modal_subspace_collect.py --final` also records billing after all PCA tasks stop. An archived
+app can be verified with its observed `--app-id`: the recorded root must have completed, and
+an explicit Modal stop/"already stopped" receipt verifies cleanup. This collector
 handles both SDK and filesystem missing-path exceptions before the first timing receipt exists.
 The original worker source remains frozen at commit `c907a28`; a changed numerical worker
 cannot resume that directory without an explicit execution revision.
+
+`modal_pca_native_fusion.py` replays the old R3 native-CNN/DINO controls before opening candidate
+PCA maps, then scores one fixed max(CNN, PCA) policy. It runs on CPU, with a separate 0.60 USD
+account-3 ledger. The import-only recovery keeps the original directory, failed reservations
+and old/new source hashes in `pca-native-fusion-execution-fix-v1.json` and the study receipts.
+Collect an existing run and rebuild report 26:
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 3 -- python scripts/modal_pca_native_fusion.py
+.\.venv\Scripts\python.exe scripts/modal_pca_native_fusion_report.py
+```
 
 ```powershell
 .\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_baseline_refit_check.py

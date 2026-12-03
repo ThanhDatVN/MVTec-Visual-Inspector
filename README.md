@@ -213,11 +213,16 @@ The [public leaderboard snapshot](reports/24-mvtec-leaderboard-targets.md) disti
 the current top-100 private SegF1 cutoff (54.87) from the default AU-PRO cutoff (77.25).
 An independent [PCA/KNN map pilot](reports/25-subspace-map-pilot.md) uses the same H+ normal
 banks to test an additional map supplier; it changes no production mask or recipe.
+It passes the matched map gates (macro AU-PRO 0.0949 to 0.2906) but remains below the
+stronger M02 fused context (0.4109). A separate fixed PCA/native-CNN composition follows
+the replayed R3 control and fails (0.6207 to 0.4693); see [report 26](reports/26-pca-native-cnn-fusion.md).
+These results do not establish a v6 or top-100 improvement.
 
 | where | hardware | used for |
 |---|---|---|
-| laptop | RTX 3050 4 GB, Ryzen 5 6600H, 16 GB RAM | all AD 2 work, including the DINOv3 ViT-H+ export (~9.5 h for eight categories) |
+| laptop | RTX 3050 4 GB, Ryzen 5 6600H, 16 GB RAM | original AD 2 work, including the DINOv3 ViT-H+ export (~9.5 h for eight categories) |
 | remote GPU | Tesla T4 16 GB | VisA ablation sweep, autoencoder, anomalib comparison, MPDD (`scripts/visa_k1_experiments.py`) |
+| Modal | A10 and CPU workers | bounded AD 2 component, native-CNN, trained-head and PCA pilots; cached CPU map composition |
 
 ## License and attribution
 
