@@ -1,0 +1,367 @@
+{
+  "status": "passed",
+  "scope": "local source/provenance/curve/count consistency; binary model artifacts remain private",
+  "categories": {
+    "can": {
+      "cache_records": 224,
+      "bank_rows": [
+        10000,
+        10000,
+        10000,
+        10000
+      ],
+      "nn_relative_rms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "head_holdout_originals": 16,
+      "cache_peak_vram_gib": 1.8038344383239746,
+      "optimizer_steps_per_head": 1000,
+      "calibration": {
+        "scalar": {
+          "frozen_selection_reproduced": true,
+          "families_at_selected_threshold": {
+            "stable": {
+              "tp": 85003,
+              "fp": 14855,
+              "positive_pixels": 102188,
+              "f1": 0.8414222503786266
+            },
+            "ring": {
+              "tp": 19114,
+              "fp": 31056,
+              "positive_pixels": 25322,
+              "f1": 0.5063847824935093
+            }
+          },
+          "diagnostic_without_normal_constraints": {
+            "passed": true,
+            "reason": "passed",
+            "threshold": 0.85,
+            "worst_family_f1": 0.5063847824935093,
+            "mean_family_f1": 0.6739035164360679,
+            "normal_image_fpr": 0.0,
+            "normal_pixel_fpr": 0.0,
+            "normal_originals": 62,
+            "threshold_source": "normal and original-separated synthetic holdout only"
+          },
+          "normal_groups_at_max_registered_threshold": {
+            "holdout/normal": {
+              "images": 16,
+              "false_positive_images_at_095": 0,
+              "false_positive_pixels_at_095": 0,
+              "pixels": 16777216
+            },
+            "holdout/gain": {
+              "images": 16,
+              "false_positive_images_at_095": 0,
+              "false_positive_pixels_at_095": 0,
+              "pixels": 16777216
+            },
+            "validation/normal": {
+              "images": 46,
+              "false_positive_images_at_095": 0,
+              "false_positive_pixels_at_095": 0,
+              "pixels": 105136128
+            }
+          },
+          "diagnostic_is_not_an_approved_operating_point": true
+        },
+        "vector": {
+          "frozen_selection_reproduced": true,
+          "families_at_selected_threshold": {},
+          "diagnostic_without_normal_constraints": {
+            "passed": true,
+            "reason": "passed",
+            "threshold": 0.3,
+            "worst_family_f1": 0.4312593123043694,
+            "mean_family_f1": 0.6308722922045031,
+            "normal_image_fpr": 0.5161290322580645,
+            "normal_pixel_fpr": 0.00026091483472063566,
+            "normal_originals": 62,
+            "threshold_source": "normal and original-separated synthetic holdout only"
+          },
+          "normal_groups_at_max_registered_threshold": {
+            "holdout/normal": {
+              "images": 16,
+              "false_positive_images_at_095": 1,
+              "false_positive_pixels_at_095": 256,
+              "pixels": 16777216
+            },
+            "holdout/gain": {
+              "images": 16,
+              "false_positive_images_at_095": 1,
+              "false_positive_pixels_at_095": 74,
+              "pixels": 16777216
+            },
+            "validation/normal": {
+              "images": 46,
+              "false_positive_images_at_095": 19,
+              "false_positive_pixels_at_095": 15560,
+              "pixels": 105136128
+            }
+          },
+          "diagnostic_is_not_an_approved_operating_point": true
+        }
+      },
+      "calibration_passed": false
+    },
+    "sheet_metal": {
+      "cache_records": 224,
+      "bank_rows": [
+        10000,
+        10000,
+        10000,
+        10000
+      ],
+      "nn_relative_rms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "head_holdout_originals": 16,
+      "cache_peak_vram_gib": 1.8038344383239746,
+      "optimizer_steps_per_head": 1000,
+      "calibration": {
+        "scalar": {
+          "frozen_selection_reproduced": true,
+          "families_at_selected_threshold": {},
+          "diagnostic_without_normal_constraints": {
+            "passed": true,
+            "reason": "passed",
+            "threshold": 0.95,
+            "worst_family_f1": 0.22457376022213568,
+            "mean_family_f1": 0.32704083962660946,
+            "normal_image_fpr": 0.9714285714285714,
+            "normal_pixel_fpr": 0.0005265959726872958,
+            "normal_originals": 35,
+            "threshold_source": "normal and original-separated synthetic holdout only"
+          },
+          "normal_groups_at_max_registered_threshold": {
+            "holdout/normal": {
+              "images": 16,
+              "false_positive_images_at_095": 15,
+              "false_positive_pixels_at_095": 6234,
+              "pixels": 16777216
+            },
+            "holdout/gain": {
+              "images": 16,
+              "false_positive_images_at_095": 15,
+              "false_positive_pixels_at_095": 7132,
+              "pixels": 16777216
+            },
+            "validation/normal": {
+              "images": 19,
+              "false_positive_images_at_095": 19,
+              "false_positive_pixels_at_095": 47230,
+              "pixels": 84750336
+            }
+          },
+          "diagnostic_is_not_an_approved_operating_point": true
+        },
+        "vector": {
+          "frozen_selection_reproduced": true,
+          "families_at_selected_threshold": {},
+          "diagnostic_without_normal_constraints": {
+            "passed": true,
+            "reason": "passed",
+            "threshold": 0.6,
+            "worst_family_f1": 0.22931839017707228,
+            "mean_family_f1": 0.2746930199392311,
+            "normal_image_fpr": 0.8571428571428571,
+            "normal_pixel_fpr": 0.0006322264671325684,
+            "normal_originals": 35,
+            "threshold_source": "normal and original-separated synthetic holdout only"
+          },
+          "normal_groups_at_max_registered_threshold": {
+            "holdout/normal": {
+              "images": 16,
+              "false_positive_images_at_095": 9,
+              "false_positive_pixels_at_095": 4190,
+              "pixels": 16777216
+            },
+            "holdout/gain": {
+              "images": 16,
+              "false_positive_images_at_095": 7,
+              "false_positive_pixels_at_095": 5635,
+              "pixels": 16777216
+            },
+            "validation/normal": {
+              "images": 19,
+              "false_positive_images_at_095": 18,
+              "false_positive_pixels_at_095": 10935,
+              "pixels": 84750336
+            }
+          },
+          "diagnostic_is_not_an_approved_operating_point": true
+        }
+      },
+      "calibration_passed": false
+    },
+    "wallplugs": {
+      "cache_records": 224,
+      "bank_rows": [
+        10000,
+        10000,
+        10000,
+        10000
+      ],
+      "nn_relative_rms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "head_holdout_originals": 16,
+      "cache_peak_vram_gib": 1.8038344383239746,
+      "optimizer_steps_per_head": 1000,
+      "calibration": {
+        "scalar": {
+          "frozen_selection_reproduced": true,
+          "families_at_selected_threshold": {},
+          "diagnostic_without_normal_constraints": {
+            "passed": true,
+            "reason": "passed",
+            "threshold": 0.65,
+            "worst_family_f1": 0.4249437540938476,
+            "mean_family_f1": 0.5781656525557888,
+            "normal_image_fpr": 1.0,
+            "normal_pixel_fpr": 0.0003452897071838379,
+            "normal_originals": 49,
+            "threshold_source": "normal and original-separated synthetic holdout only"
+          },
+          "normal_groups_at_max_registered_threshold": {
+            "holdout/normal": {
+              "images": 16,
+              "false_positive_images_at_095": 10,
+              "false_positive_pixels_at_095": 1497,
+              "pixels": 16777216
+            },
+            "holdout/gain": {
+              "images": 16,
+              "false_positive_images_at_095": 10,
+              "false_positive_pixels_at_095": 1467,
+              "pixels": 16777216
+            },
+            "validation/normal": {
+              "images": 33,
+              "false_positive_images_at_095": 31,
+              "false_positive_pixels_at_095": 9717,
+              "pixels": 165445632
+            }
+          },
+          "diagnostic_is_not_an_approved_operating_point": true
+        },
+        "vector": {
+          "frozen_selection_reproduced": true,
+          "families_at_selected_threshold": {
+            "stable": {
+              "tp": 31107,
+              "fp": 3923,
+              "positive_pixels": 78423,
+              "f1": 0.5483680466801231
+            },
+            "ring": {
+              "tp": 8158,
+              "fp": 13298,
+              "positive_pixels": 29409,
+              "f1": 0.32077066745306204
+            }
+          },
+          "diagnostic_without_normal_constraints": {
+            "passed": true,
+            "reason": "passed",
+            "threshold": 0.15,
+            "worst_family_f1": 0.40370823051910615,
+            "mean_family_f1": 0.5775866563632484,
+            "normal_image_fpr": 0.1875,
+            "normal_pixel_fpr": 4.088878631591797e-05,
+            "normal_originals": 49,
+            "threshold_source": "normal and original-separated synthetic holdout only"
+          },
+          "normal_groups_at_max_registered_threshold": {
+            "holdout/normal": {
+              "images": 16,
+              "false_positive_images_at_095": 1,
+              "false_positive_pixels_at_095": 8,
+              "pixels": 16777216
+            },
+            "holdout/gain": {
+              "images": 16,
+              "false_positive_images_at_095": 0,
+              "false_positive_pixels_at_095": 0,
+              "pixels": 16777216
+            },
+            "validation/normal": {
+              "images": 33,
+              "false_positive_images_at_095": 1,
+              "false_positive_pixels_at_095": 32,
+              "pixels": 165445632
+            }
+          },
+          "diagnostic_is_not_an_approved_operating_point": true
+        }
+      },
+      "calibration_passed": false
+    }
+  },
+  "metadata_sha256": {
+    "budget-ledger.json": "56cdf518ba30ab9acc980ab4de6757ce435b6c45c1b6bdfa7aa00481f9886516",
+    "calls.json": "d42c554738f42c033010db22f684346cf9acb939128a6887371edb9e1f9664a6",
+    "can-cache.json": "7a43e50964cb4dafeac4f70ccc50b0fcc3fa69eebc5618f4739772540c6d2812",
+    "can-train.json": "20055315863fed5073f584e656c2924629f119806ca7aae2fc79b8bdabdddb18",
+    "final-billing-and-apps.json": "525add0a783a93c43de1f89324c9a6e460d7244241453c780263aa6e813378ea",
+    "launch.json": "011e4d26e8b26f832a6d615b09e082b424b5c5e851a37ef106b54afe247af136",
+    "normal-coverage-launch.json": "73354b139726fa418af93f8ad86c39f3d858c1eb81dac174f68d332a983e9cb8",
+    "prepare.json": "ee6853a37c9b2eb14908e471e05186f62a95c4542c47966d20fb416688fbc654",
+    "result.json": "feb3b4da5a432a08cf28ff43a7edb6562c0a51bf74bfbd88ee5cd30948d4432a",
+    "sheet_metal-cache.json": "de33736db2740a06c4bc1ab0f7cc0d725d11d087679ec740464e32bc45f8ecc8",
+    "sheet_metal-train.json": "82897f4c6a161a11254f54053720cf3294a439b4a71e0d984f6775fd7802f4cc",
+    "status.json": "c47eb6bac0b61ac4bb1c0020a6eaade0bd5b0d302f4a595bd32eb3012265c9be",
+    "synthetic-visibility-audit.json": "b56c438ee8d97c6a14633a6d28371533584b27d7875d278ccdafbc3dbd0e3c23",
+    "wallplugs-cache.json": "4c0ecf8e55fcf261a6896e0413ab68d846c977fb3da397816e355021d4eb71a8",
+    "wallplugs-train.json": "87b7514eca76e6eafc1fb742e39da4a98cdce7129d657dbb5febdf218193ade9",
+    "attempts/can-cache-c2db5bf0fe1d.json": "30181e034103b097515c48c9508891140847786dced139c3cda2a59b27ff9ac9",
+    "attempts/can-normal-coverage-3b13bbc8e4db.json": "cc35b0afd24a800961dd8a44b60625dddeb8b163a55961c6248ab65c6bfea33e",
+    "attempts/can-train-aa39bda5441e.json": "604e7f15e1e8eb20de4ee62f45aab2615a401a64605e18e78d2965fa9e0ab84b",
+    "attempts/prepare-256c305fd1ab.json": "e1d4324d5c3ca396da091b7f9ab6934ee1b2cfc61d6cd4586ad0c2cbb293d63b",
+    "attempts/sheet_metal-cache-ef2491d9736a.json": "02e9e4f75ed68250e4a369481f32931fa8093fe94702c48786e149cff1741098",
+    "attempts/sheet_metal-train-16ce21c0fad6.json": "6e28380a601766cb414b1d88e88e7532142ded7ec57db1c7ccb983cc49b30dfa",
+    "attempts/wallplugs-cache-d89853d3d51e.json": "3e5d9c47c6066c83ca4b5fb03987029d5631de45e2b4ce37c9db7ab58e4e87f0",
+    "attempts/wallplugs-train-50d2d837af8e.json": "c2b3049be81471ad19169d86f7555e3f147b93ce95671a9a208e28427a01479a",
+    "can/bank-metadata.json": "55e3f93d1b5de23e3f91fc57c51e3b1dffbc2e1e86588a63622a5c6427b62673",
+    "can/cache.json": "f5c70ebc2e3bc80f313505abf17b03d591ac4d211122c0c556c59a0a2782c873",
+    "can/calibration.json": "8e84834ed6ca8a9c4ad65056a0e0ed2f3402526851b19cc97819a09b1d19844b",
+    "can/checkpoint-latest.json": "ee7841b14145db247ffc8bb8d6f95a32e02ba2f2d2319265cf2cf6e6b8cdde34",
+    "can/fitted-weights.json": "038f24bbfdcff884aae935eef6e7f5c3ae78eef0eee272800866107e5d9ca400",
+    "can/normal-coverage.json": "7429e15372c52cf90d2bb201fac81e0c9191c0a6ba2781380923e41872377b99",
+    "can/scalar-calibration-curves.json": "d2cf37929df66e7a3c26bace97f95f70c7da16a10faeb3d11591e71f625d55dc",
+    "can/trained.json": "20055315863fed5073f584e656c2924629f119806ca7aae2fc79b8bdabdddb18",
+    "can/training-progress.json": "e8039e8f69438556f0bb41cd0fb9ec0e79e6ade05041f7b783c847f50ac1f152",
+    "can/vector-calibration-curves.json": "85bf4dc2e47b83b07637ad49a8a9aa191d896bd7194ce5e1bf218c397a8bc0db",
+    "launch-history/fc-01M8X50ES8SJD4JC4WDGBJR313.json": "da8aece3e10591ec89248bba5ba0b9694ea47cb80e568505951c92c66ac545a5",
+    "sheet_metal/bank-metadata.json": "9064498faedabada1138861fdb1aa4ee4befe0ed8cdca989e6347b8aa2e240aa",
+    "sheet_metal/cache.json": "07ef73dd4a284802f0cccec7493cd5f6fa08b6368921d43820ee878b71a0a3a2",
+    "sheet_metal/calibration.json": "e2c247071e3d8f6c00e71412f3fc7130891dd2e47b3ec47906b7520d6c7b13fa",
+    "sheet_metal/checkpoint-latest.json": "ee7841b14145db247ffc8bb8d6f95a32e02ba2f2d2319265cf2cf6e6b8cdde34",
+    "sheet_metal/fitted-weights.json": "84f34daf2ba28accbab6fb7159f22ca6b6b6f706f8424ddea53d0caa9fcd972b",
+    "sheet_metal/scalar-calibration-curves.json": "518c58b6b0a8b92e8d418786a9927fef8481a1157d68da6cdd527d8e04d27187",
+    "sheet_metal/trained.json": "82897f4c6a161a11254f54053720cf3294a439b4a71e0d984f6775fd7802f4cc",
+    "sheet_metal/training-progress.json": "6955a9c5a3f8adf2b38f431aa1e0ff3e1a953e5e3f6d59b3784bfd26e9b23e1b",
+    "sheet_metal/vector-calibration-curves.json": "5b35b2a107e27d6470cd3ec6fee77515172d65ada7592b880df6e0812b0c25c2",
+    "wallplugs/bank-metadata.json": "750c98b4f2532115beca3a836e9a7cf7f10f17678e670526d605f637930aa7ff",
+    "wallplugs/cache.json": "9c19dc25a4bea2e59de3755c56f6576aabfd59ad09caef590be1395661605cd4",
+    "wallplugs/calibration.json": "9b3fd475e82da1c1a6a77b23c6a0643330f1dbdce987d01d0175528165e0a2bb",
+    "wallplugs/checkpoint-latest.json": "ee7841b14145db247ffc8bb8d6f95a32e02ba2f2d2319265cf2cf6e6b8cdde34",
+    "wallplugs/fitted-weights.json": "388da2806f0bcb424b9a55b9710a94fe29b07f8fea0109c4741c83b0f3b33538",
+    "wallplugs/scalar-calibration-curves.json": "0f2a596cd479fad852336e2176d10b46ce23f186e7a815067b28fb66af5107e3",
+    "wallplugs/trained.json": "87b7514eca76e6eafc1fb742e39da4a98cdce7129d657dbb5febdf218193ade9",
+    "wallplugs/training-progress.json": "e850fa7c6298470d6a6b770f63e7a686f0ba3f6f98bb8a4716696fbd59b09660",
+    "wallplugs/vector-calibration-curves.json": "429abcbf44b7576351bc27fd643cd59b1dab2386c697e3e17846c84d78b65685"
+  },
+  "original_roles_disjoint": true,
+  "all_worker_source_hashes_match_launch": true
+}

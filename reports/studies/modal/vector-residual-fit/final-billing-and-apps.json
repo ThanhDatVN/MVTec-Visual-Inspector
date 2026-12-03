@@ -1,0 +1,49 @@
+{
+  "account": 3,
+  "captured_at_utc": "2026-12-03T06:41:37.425874+00:00",
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "3.19519287",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00179253",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "2.86842818",
+      "Volumes": "0.32340034"
+    },
+    "adjustments": {
+      "Credits": "-2.87000000",
+      "Free Storage": "-0.32340034",
+      "Network Egress Allowance": "-0.00179253",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "apps": [
+    {
+      "app_id": "ap-rwrL81c7uFDcUlh4VLwG0H",
+      "description": "mvi-vector-normal-coverage",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 12:51:54+07:00",
+      "stopped_at": "2026-12-03 12:53:04+07:00"
+    },
+    {
+      "app_id": "ap-aVqJPRmsFws4QLpStvbZxS",
+      "description": "mvi-vector-residual-fit",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 12:21:49+07:00",
+      "stopped_at": "2026-12-03 13:38:43+07:00"
+    },
+    {
+      "app_id": "ap-W7tCuEiAoftE5oCrGgsri4",
+      "description": "mvi-vector-residual-fit",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 12:10:31+07:00",
+      "stopped_at": "2026-12-03 12:13:05+07:00"
+    }
+  ]
+}

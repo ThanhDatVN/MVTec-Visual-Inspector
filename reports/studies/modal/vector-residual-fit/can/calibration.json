@@ -1,0 +1,18 @@
+{
+  "scalar": {
+    "passed": true,
+    "reason": "passed",
+    "threshold": 0.85,
+    "worst_family_f1": 0.5063847824935093,
+    "mean_family_f1": 0.6739035164360679,
+    "normal_image_fpr": 0.0,
+    "normal_pixel_fpr": 0.0,
+    "normal_originals": 62,
+    "threshold_source": "normal and original-separated synthetic holdout only"
+  },
+  "vector": {
+    "passed": false,
+    "reason": "no_normal_feasible_threshold",
+    "threshold": null
+  }
+}

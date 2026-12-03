@@ -1,0 +1,100 @@
+{
+  "status": "trained",
+  "category": "wallplugs",
+  "optimizer_steps_per_head": 1000,
+  "training_originals": 32,
+  "heldout_originals": 16,
+  "bank_originals": 48,
+  "best": {
+    "scalar": {
+      "loss": 0.6861517932265997,
+      "path": "best-scalar-0900.npz",
+      "step": 900,
+      "sha256": "10f2ddec057495f29291f09a55e8fdb50403e03e499f2b03607d87191579bb89"
+    },
+    "vector": {
+      "loss": 0.7106095142662525,
+      "path": "best-vector-1000.npz",
+      "step": 1000,
+      "sha256": "5e57f905d62d4cdc8be59b7a799f2e84636ecdae9d793ecf89138c4737014dd7"
+    }
+  },
+  "calibration": {
+    "scalar": {
+      "passed": false,
+      "reason": "no_normal_feasible_threshold",
+      "threshold": null
+    },
+    "vector": {
+      "passed": true,
+      "reason": "passed",
+      "threshold": 0.95,
+      "worst_family_f1": 0.32077066745306204,
+      "mean_family_f1": 0.43456935706659255,
+      "normal_image_fpr": 0.04081632653061224,
+      "normal_pixel_fpr": 2.1951144128753822e-07,
+      "normal_originals": 49,
+      "threshold_source": "normal and original-separated synthetic holdout only"
+    }
+  },
+  "calibration_passed": false,
+  "peak_vram_gib": 2.4658637046813965,
+  "test_features_opened": 0,
+  "curves": [
+    {
+      "step": 0,
+      "scalar": 2.2202564080556235,
+      "vector": 2.2449704706668854
+    },
+    {
+      "step": 100,
+      "scalar": 1.3390845557053883,
+      "vector": 1.3417064547538757
+    },
+    {
+      "step": 200,
+      "scalar": 1.1201949715614319,
+      "vector": 1.1245630979537964
+    },
+    {
+      "step": 300,
+      "scalar": 1.0266223028302193,
+      "vector": 1.0169075081745784
+    },
+    {
+      "step": 400,
+      "scalar": 0.9590261106689771,
+      "vector": 0.9452497661113739
+    },
+    {
+      "step": 500,
+      "scalar": 0.8754545897245407,
+      "vector": 0.8377774767577648
+    },
+    {
+      "step": 600,
+      "scalar": 0.8051520672937235,
+      "vector": 0.8277925588190556
+    },
+    {
+      "step": 700,
+      "scalar": 0.7597636232773463,
+      "vector": 0.7533560333152612
+    },
+    {
+      "step": 800,
+      "scalar": 0.7132615794738134,
+      "vector": 0.7351583385219177
+    },
+    {
+      "step": 900,
+      "scalar": 0.6861517932265997,
+      "vector": 0.8764324709773064
+    },
+    {
+      "step": 1000,
+      "scalar": 0.7310733354339997,
+      "vector": 0.7106095142662525
+    }
+  ]
+}

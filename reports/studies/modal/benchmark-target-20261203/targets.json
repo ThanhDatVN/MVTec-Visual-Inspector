@@ -1,0 +1,67 @@
+{
+  "source": "https://www.benchmark.mvtec.com/v1/leaderboard",
+  "observed_at_utc": "2026-12-03T05:59:51.308354+00:00",
+  "observed_at_asia_saigon": "2026-12-03T12:59:51.308354+07:00",
+  "source_sha256": "cbcb411e88987bfb7d118470528e664aba849d469cab707f3bc478e4693fb20b",
+  "result_entries": 1093,
+  "unique_method_name_strings": 1019,
+  "scope": "all entries returned by public general leaderboard; not challenge-filtered or deduplicated by team",
+  "rank_rule": "1 + count of strictly greater displayed scores; ties share competition rank",
+  "targets": {
+    "SegF1": {
+      "reference_v6_score": 53.76,
+      "reference_competition_rank": 114,
+      "position_100_score": 54.87,
+      "gain_to_position_100_points": 1.11,
+      "reference_to_cutoff_points": -1.11
+    },
+    "SegF1Mixed": {
+      "reference_v6_score": 51.67,
+      "reference_competition_rank": 88,
+      "position_100_score": 50.43,
+      "gain_to_position_100_points": 0.0,
+      "reference_to_cutoff_points": 1.24
+    },
+    "AucPro": {
+      "reference_v6_score": 62.97,
+      "reference_competition_rank": 377,
+      "position_100_score": 77.25,
+      "gain_to_position_100_points": 14.28,
+      "reference_to_cutoff_points": -14.28
+    },
+    "AucProMixed": {
+      "reference_v6_score": 60.73,
+      "reference_competition_rank": 327,
+      "position_100_score": 70.35,
+      "gain_to_position_100_points": 9.62,
+      "reference_to_cutoff_points": -9.62
+    },
+    "ClassF1": {
+      "reference_v6_score": 79.28,
+      "reference_competition_rank": 123,
+      "position_100_score": 79.51,
+      "gain_to_position_100_points": 0.23,
+      "reference_to_cutoff_points": -0.23
+    },
+    "ClassF1Mixed": {
+      "reference_v6_score": 79.45,
+      "reference_competition_rank": 92,
+      "position_100_score": 79.41,
+      "gain_to_position_100_points": 0.0,
+      "reference_to_cutoff_points": 0.04
+    }
+  },
+  "default_general_table_sort": "AucPro_avgScore descending",
+  "frontend_evidence": {
+    "url": "https://benchmark.mvtec.com/assets/index-But0_l4L.js",
+    "sha256": "1e0cc50d55308393558609548c1c3e95f6639bc0a4b3de2bb04086d59586db17",
+    "observed_sort_initializer": "M.useState([{id:\"AucPro_avgScore\",desc:!0}])"
+  },
+  "public_entries_matching_all_six_rounded_v6_scores": [
+    "D - PatchCore"
+  ],
+  "entry_identity_confirmed": false,
+  "new_private_evaluations": 0,
+  "published_rank_of_user_established": false,
+  "per_category_private_scores_used": false
+}

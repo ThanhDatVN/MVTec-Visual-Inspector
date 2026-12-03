@@ -1,0 +1,313 @@
+{
+  "status": "completed",
+  "categories": {
+    "can": {
+      "status": "stopped_calibration",
+      "training": {
+        "status": "trained",
+        "category": "can",
+        "optimizer_steps_per_head": 1000,
+        "training_originals": 32,
+        "heldout_originals": 16,
+        "bank_originals": 48,
+        "best": {
+          "scalar": {
+            "loss": 0.5275261988863349,
+            "path": "best-scalar-1000.npz",
+            "step": 1000,
+            "sha256": "aa33a03e38646b31e1355ebed8f53850818258f441c2b47bd389c46f5c591b76"
+          },
+          "vector": {
+            "loss": 0.5645812187964717,
+            "path": "best-vector-1000.npz",
+            "step": 1000,
+            "sha256": "2f5c4c249476b437dd747ffed81f458267a0c09147a2ee2277b1dcadb942c6ec"
+          }
+        },
+        "calibration": {
+          "scalar": {
+            "passed": true,
+            "reason": "passed",
+            "threshold": 0.85,
+            "worst_family_f1": 0.5063847824935093,
+            "mean_family_f1": 0.6739035164360679,
+            "normal_image_fpr": 0.0,
+            "normal_pixel_fpr": 0.0,
+            "normal_originals": 62,
+            "threshold_source": "normal and original-separated synthetic holdout only"
+          },
+          "vector": {
+            "passed": false,
+            "reason": "no_normal_feasible_threshold",
+            "threshold": null
+          }
+        },
+        "calibration_passed": false,
+        "peak_vram_gib": 2.4658637046813965,
+        "test_features_opened": 0,
+        "curves": [
+          {
+            "step": 0,
+            "scalar": 2.2697173058986664,
+            "vector": 2.2706813712914786
+          },
+          {
+            "step": 100,
+            "scalar": 1.3366425881783168,
+            "vector": 1.3347452878952026
+          },
+          {
+            "step": 200,
+            "scalar": 1.1175046215454738,
+            "vector": 1.0991578201452892
+          },
+          {
+            "step": 300,
+            "scalar": 0.9939551378289858,
+            "vector": 1.00300565858682
+          },
+          {
+            "step": 400,
+            "scalar": 0.9218646511435509,
+            "vector": 0.888488640387853
+          },
+          {
+            "step": 500,
+            "scalar": 0.795901228984197,
+            "vector": 0.7826112508773804
+          },
+          {
+            "step": 600,
+            "scalar": 0.7252570210645596,
+            "vector": 0.6832263966401418
+          },
+          {
+            "step": 700,
+            "scalar": 0.6613879837095737,
+            "vector": 0.6391327312837044
+          },
+          {
+            "step": 800,
+            "scalar": 0.744873338068525,
+            "vector": 0.7220205087214708
+          },
+          {
+            "step": 900,
+            "scalar": 0.6110729047407707,
+            "vector": 0.5680849005778631
+          },
+          {
+            "step": 1000,
+            "scalar": 0.5275261988863349,
+            "vector": 0.5645812187964717
+          }
+        ]
+      },
+      "public_images_opened": 0
+    },
+    "sheet_metal": {
+      "status": "stopped_calibration",
+      "training": {
+        "status": "trained",
+        "category": "sheet_metal",
+        "optimizer_steps_per_head": 1000,
+        "training_originals": 32,
+        "heldout_originals": 16,
+        "bank_originals": 48,
+        "best": {
+          "scalar": {
+            "loss": 0.8828458537658056,
+            "path": "best-scalar-1000.npz",
+            "step": 1000,
+            "sha256": "e124fa0875f3ca7bae08d2187e5e67ff00ff3ac8956f199fd0efa61732e64416"
+          },
+          "vector": {
+            "loss": 0.8926296594242255,
+            "path": "best-vector-1000.npz",
+            "step": 1000,
+            "sha256": "7e7d43a7ca5835f7713b4d08ea7d08caca74c3c95ae839be3f8b8bb1582b544a"
+          }
+        },
+        "calibration": {
+          "scalar": {
+            "passed": false,
+            "reason": "no_normal_feasible_threshold",
+            "threshold": null
+          },
+          "vector": {
+            "passed": false,
+            "reason": "no_normal_feasible_threshold",
+            "threshold": null
+          }
+        },
+        "calibration_passed": false,
+        "peak_vram_gib": 2.4658637046813965,
+        "test_features_opened": 0,
+        "curves": [
+          {
+            "step": 0,
+            "scalar": 2.229691525300344,
+            "vector": 2.253964056571325
+          },
+          {
+            "step": 100,
+            "scalar": 1.341512069106102,
+            "vector": 1.343631734450658
+          },
+          {
+            "step": 200,
+            "scalar": 1.1525396158297856,
+            "vector": 1.1554115464289982
+          },
+          {
+            "step": 300,
+            "scalar": 1.071066491305828,
+            "vector": 1.0499650438626607
+          },
+          {
+            "step": 400,
+            "scalar": 1.0372970228393872,
+            "vector": 1.0029270499944687
+          },
+          {
+            "step": 500,
+            "scalar": 1.0201660618185997,
+            "vector": 0.954596072435379
+          },
+          {
+            "step": 600,
+            "scalar": 0.9900401135285696,
+            "vector": 0.919493529945612
+          },
+          {
+            "step": 700,
+            "scalar": 0.9420970926682154,
+            "vector": 0.9182358247538408
+          },
+          {
+            "step": 800,
+            "scalar": 0.9239550891021887,
+            "vector": 0.9158119522035122
+          },
+          {
+            "step": 900,
+            "scalar": 0.9078072185317675,
+            "vector": 0.916973133261005
+          },
+          {
+            "step": 1000,
+            "scalar": 0.8828458537658056,
+            "vector": 0.8926296594242255
+          }
+        ]
+      },
+      "public_images_opened": 0
+    },
+    "wallplugs": {
+      "status": "stopped_calibration",
+      "training": {
+        "status": "trained",
+        "category": "wallplugs",
+        "optimizer_steps_per_head": 1000,
+        "training_originals": 32,
+        "heldout_originals": 16,
+        "bank_originals": 48,
+        "best": {
+          "scalar": {
+            "loss": 0.6861517932265997,
+            "path": "best-scalar-0900.npz",
+            "step": 900,
+            "sha256": "10f2ddec057495f29291f09a55e8fdb50403e03e499f2b03607d87191579bb89"
+          },
+          "vector": {
+            "loss": 0.7106095142662525,
+            "path": "best-vector-1000.npz",
+            "step": 1000,
+            "sha256": "5e57f905d62d4cdc8be59b7a799f2e84636ecdae9d793ecf89138c4737014dd7"
+          }
+        },
+        "calibration": {
+          "scalar": {
+            "passed": false,
+            "reason": "no_normal_feasible_threshold",
+            "threshold": null
+          },
+          "vector": {
+            "passed": true,
+            "reason": "passed",
+            "threshold": 0.95,
+            "worst_family_f1": 0.32077066745306204,
+            "mean_family_f1": 0.43456935706659255,
+            "normal_image_fpr": 0.04081632653061224,
+            "normal_pixel_fpr": 2.1951144128753822e-07,
+            "normal_originals": 49,
+            "threshold_source": "normal and original-separated synthetic holdout only"
+          }
+        },
+        "calibration_passed": false,
+        "peak_vram_gib": 2.4658637046813965,
+        "test_features_opened": 0,
+        "curves": [
+          {
+            "step": 0,
+            "scalar": 2.2202564080556235,
+            "vector": 2.2449704706668854
+          },
+          {
+            "step": 100,
+            "scalar": 1.3390845557053883,
+            "vector": 1.3417064547538757
+          },
+          {
+            "step": 200,
+            "scalar": 1.1201949715614319,
+            "vector": 1.1245630979537964
+          },
+          {
+            "step": 300,
+            "scalar": 1.0266223028302193,
+            "vector": 1.0169075081745784
+          },
+          {
+            "step": 400,
+            "scalar": 0.9590261106689771,
+            "vector": 0.9452497661113739
+          },
+          {
+            "step": 500,
+            "scalar": 0.8754545897245407,
+            "vector": 0.8377774767577648
+          },
+          {
+            "step": 600,
+            "scalar": 0.8051520672937235,
+            "vector": 0.8277925588190556
+          },
+          {
+            "step": 700,
+            "scalar": 0.7597636232773463,
+            "vector": 0.7533560333152612
+          },
+          {
+            "step": 800,
+            "scalar": 0.7132615794738134,
+            "vector": 0.7351583385219177
+          },
+          {
+            "step": 900,
+            "scalar": 0.6861517932265997,
+            "vector": 0.8764324709773064
+          },
+          {
+            "step": 1000,
+            "scalar": 0.7310733354339997,
+            "vector": 0.7106095142662525
+          }
+        ]
+      },
+      "public_images_opened": 0
+    }
+  },
+  "all_calibration_passed": false,
+  "promotion": false
+}
