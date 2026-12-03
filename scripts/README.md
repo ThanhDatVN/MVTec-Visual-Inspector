@@ -253,6 +253,27 @@ It does not replace `MaskRule` or expose a Modal training worker. Research confi
 normal/public gates and the unimplemented vector-decoder plan are in
 `configs/experiments/modal/mask-improvement-next-stage-v1.json` and `docs/19-mask-improvement-research.md`.
 
+The first R4 execution is now implemented and complete. `modal_component_mask_screen.py`
+runs all eight normal gates before any candidate public scoring, with a 0.60 USD account-1 cap.
+`modal_component_mask_audit.py` independently rereads every PNG/GT pair under that same ledger.
+`modal_vector_residual_smoke.py` uses only six train normals, checks full-dimensional indexed NN
+against the frozen distance arithmetic, and checks both native decoder forward/backward paths.
+Its 0.80 USD cap is a sub-envelope of the planned 8 USD account-3 vector stage.
+`modal_r4_snapshot.py` records billing only when the corresponding R4 apps have zero tasks.
+
+Collect existing completed work and rebuild report 22 without starting GPU/CPU workers:
+
+```powershell
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_component_mask_screen.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_component_mask_audit.py
+.\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 3 -- python scripts/modal_vector_residual_smoke.py
+.\.venv\Scripts\python.exe scripts/modal_r4_report.py
+```
+
+The original launches used `modal run --detach` on those worker files. A failed-state recovery
+adds `--resume`; it preserves the frozen payload and completed stages. Completed runs return
+their cached status. This smoke does not fit the planned 10k banks or train/evaluate the head.
+
 ```powershell
 .\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_baseline_refit_check.py
 .\.venv-modal\Scripts\python.exe scripts/modal_budget_reconcile.py --apply

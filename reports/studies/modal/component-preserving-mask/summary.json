@@ -1,0 +1,225 @@
+{
+  "mask_status": {
+    "status": "completed",
+    "phase": "eight_category_mask_result",
+    "promotion": false
+  },
+  "vector_status": {
+    "status": "completed",
+    "phase": "normal_geometry_and_decoder_gates",
+    "accuracy_evidence": false
+  },
+  "mask_resources": {
+    "reserved_usd": 0.5661376041666668,
+    "completed_active_usd": 0.07085494507662254,
+    "failed_active_usd": 0
+  },
+  "vector_resources": {
+    "reserved_usd": 0.36234843750000006,
+    "completed_active_usd": 0.010956033206627446,
+    "failed_active_usd": 0
+  },
+  "production_changed": false,
+  "private_submission": false,
+  "historical_rice_gate": "failed",
+  "mask_worker_commit": "90beec8",
+  "smoke_worker_commit": "171428d",
+  "local_checks_passed": 36,
+  "normal_gate": {
+    "passed": true,
+    "categories": {
+      "can": {
+        "pixel_fpr_increase": 0.0,
+        "passed": true
+      },
+      "fabric": {
+        "pixel_fpr_increase": 0.0,
+        "passed": true
+      },
+      "fruit_jelly": {
+        "pixel_fpr_increase": 6.7736909842173e-07,
+        "passed": true
+      },
+      "rice": {
+        "pixel_fpr_increase": 0.0,
+        "passed": true
+      },
+      "sheet_metal": {
+        "pixel_fpr_increase": 0.0,
+        "passed": true
+      },
+      "vial": {
+        "pixel_fpr_increase": 2.3473317439941317e-06,
+        "passed": true
+      },
+      "wallplugs": {
+        "pixel_fpr_increase": 0.0,
+        "passed": true
+      },
+      "walnuts": {
+        "pixel_fpr_increase": 0.0,
+        "passed": true
+      }
+    }
+  },
+  "all_per_image_control_counts_exact": true,
+  "decision": {
+    "means": {
+      "control": {
+        "segf1": 0.6094220497913249,
+        "classf1": 0.8051802725268915,
+        "aupro_005": 0.5551017468836795
+      },
+      "candidate": {
+        "segf1": 0.609410666034298,
+        "classf1": 0.8051802725268915,
+        "aupro_005": 0.5551017468836795
+      }
+    },
+    "macro_deltas": {
+      "segf1": -1.1383757026806052e-05,
+      "classf1": 0.0,
+      "aupro_005": 0.0
+    },
+    "per_category_segf1_deltas": {
+      "can": -1.5817117457293675e-08,
+      "fabric": 0.0,
+      "fruit_jelly": -2.172774872744032e-05,
+      "rice": 0.0,
+      "sheet_metal": -2.3069810813680647e-05,
+      "vial": -4.625667955537871e-05,
+      "wallplugs": 0.0,
+      "walnuts": 0.0
+    },
+    "checks": {
+      "all_categories": true,
+      "normal_gate": true,
+      "macro_segf1": false,
+      "worst_category": true,
+      "macro_classf1": true,
+      "image_decisions_identical": true,
+      "maps_byte_identical": true,
+      "control_counts_exact": true,
+      "paired_ci": false
+    },
+    "passes_development_screen": false
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261203,
+    "unit": "original object, all captures together",
+    "stratification": "normal/anomalous objects within category",
+    "macro_segf1_delta_ci95": [
+      -2.4761499959754033e-05,
+      -4.1771660831814975e-06
+    ],
+    "macro_classf1_delta_ci95": [
+      0.0,
+      0.0
+    ],
+    "categories": {
+      "can": {
+        "segf1_delta": -1.5817117457293675e-08,
+        "segf1_delta_ci95": [
+          -8.811963469604262e-08,
+          0.0
+        ],
+        "objects_by_label": {
+          "0": 12,
+          "1": 15
+        }
+      },
+      "fabric": {
+        "segf1_delta": 0.0,
+        "segf1_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "objects_by_label": {
+          "0": 11,
+          "1": 15
+        }
+      },
+      "fruit_jelly": {
+        "segf1_delta": -2.172774872744032e-05,
+        "segf1_delta_ci95": [
+          -5.027413055637142e-05,
+          0.0
+        ],
+        "objects_by_label": {
+          "0": 5,
+          "1": 15
+        }
+      },
+      "rice": {
+        "segf1_delta": 0.0,
+        "segf1_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "objects_by_label": {
+          "0": 7,
+          "1": 15
+        }
+      },
+      "sheet_metal": {
+        "segf1_delta": -2.3069810813680647e-05,
+        "segf1_delta_ci95": [
+          -0.000120010278274843,
+          0.0
+        ],
+        "objects_by_label": {
+          "0": 4,
+          "1": 15
+        }
+      },
+      "vial": {
+        "segf1_delta": -4.625667955537871e-05,
+        "segf1_delta_ci95": [
+          -0.00010096766674384527,
+          -9.71032590171566e-06
+        ],
+        "objects_by_label": {
+          "0": 5,
+          "1": 15
+        }
+      },
+      "wallplugs": {
+        "segf1_delta": 0.0,
+        "segf1_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "objects_by_label": {
+          "0": 10,
+          "1": 15
+        }
+      },
+      "walnuts": {
+        "segf1_delta": 0.0,
+        "segf1_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "objects_by_label": {
+          "0": 10,
+          "1": 15
+        }
+      }
+    },
+    "interpretation": "development percentile intervals; category intervals descriptive"
+  },
+  "total_pixel_count_deltas": {
+    "tp": 80,
+    "fp": 2192,
+    "fn": -80
+  },
+  "artifact_audit_status": "passed",
+  "smoke": {
+    "maximum_peak_vram_gib": 2.4249420166015625,
+    "maximum_nn_relative_rms": 0.0,
+    "optimizer_steps": 0,
+    "test_images_opened": 0,
+    "accuracy_evidence": false
+  }
+}

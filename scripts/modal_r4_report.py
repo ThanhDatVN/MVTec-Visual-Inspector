@@ -34,6 +34,8 @@ def main():
                'vector_resources': resources(VECTOR, Path('artifacts/modal/vector-residual-smoke/ledger.jsonl')),
                'production_changed': False, 'private_submission': False, 'historical_rice_gate': 'failed',
                'mask_worker_commit': '90beec8', 'smoke_worker_commit': '171428d'}
+    validation = read(MASK / 'local-validation.json', {})
+    summary['local_checks_passed'] = validation.get('checks_passed')
     lines = ['# Component mask screen and vector decoder feasibility', '',
              'Registered and run: 2026-12-03, Asia/Saigon. Public development evidence.', '',
              f"CPU mask status: **{status['status']}**, phase `{status.get('phase', '')}`.",
@@ -61,6 +63,8 @@ def main():
         summary['all_per_image_control_counts_exact'] = True
         verdict = decision(result, cfg)
         summary.update(decision=verdict, bootstrap=result['bootstrap'])
+        summary['total_pixel_count_deltas'] = {name: sum(r['rows']['candidate']['all']['pixel_counts'][i] - r['rows']['control']['all']['pixel_counts'][i]
+                                                        for r in result['categories'].values()) for i, name in enumerate(('tp', 'fp', 'fn'))}
         a, b = (verdict['means'][arm] for arm in ('control', 'candidate'))
         lines += [f"Eight-category macro **SegF1 {a['segf1']:.6f} -> {b['segf1']:.6f}**; ClassF1 **{a['classf1']:.6f} -> {b['classf1']:.6f}**.",
                   f"Registered development-screen verdict: **{'PASS' if verdict['passes_development_screen'] else 'FAIL'}**.", '',
@@ -85,7 +89,11 @@ def main():
             n = sum(r['mask_pngs_checked'] for r in audit['categories'].values())
             lines += [f"Independent CPU artifact audit: **{audit['status']}**, **{n} native PNGs** read back with GT and all per-image counts recomputed exactly.", '']
         if not verdict['passes_development_screen']:
-            lines += ['Decision: do not replace the global mask policy. A small positive mean is insufficient if the registered gain or safeguards fail.', '']
+            changes = summary['total_pixel_count_deltas']
+            images = sum(len(r['paired_counts']['ids']) for r in result['categories'].values())
+            lines += ['Decision: do not replace the global mask policy; the registered safeguards did not all pass.',
+                      f"Across the {images:,} scored images, pixel changes are TP **{changes['tp']:+,}**, FP **{changes['fp']:+,}**, FN **{changes['fn']:+,}**.",
+                      'The large ideal-GT replay benefit did not transfer to real model maps; avoid further public tuning of this morphology proposal.', '']
     elif result and result['status'] == 'stopped_normal_gate':
         lines += ['Normal gate failed. **Zero public candidate images scored**; no SegF1 gain is claimed and the candidate was stopped unchanged.', '']
     if status.get('error'):
@@ -121,6 +129,13 @@ def main():
               'The smoke sub-envelope is part of the proposed 8 USD vector stage, not an extra training budget.',
               'Full 10k-row banks, original-separated synthetic caches, trained scalar/vector heads and calibrated three-category public evaluation remain to implement.',
               'Production v6 and historical caches remain unchanged. No private submission or verified top-100 rank is produced here.', '']
+    for name, root in (('Mask workspace 1', MASK), ('Vector workspace 3', VECTOR)):
+        snapshot = read(root / 'final-billing-and-apps.json')
+        if snapshot:
+            active = sum(int(a['tasks']) for a in snapshot['apps'])
+            lines += [f"{name}: final R4 task count **{active}**, reported monthly gross metering **{float(snapshot['billing']['metered_cost']):.4f} USD**."]
+    lines += ['', 'Workspace metering can lag and includes earlier work/storage; credits and net billing are separate.',
+              f"Local gate, geometry, bootstrap, checkpoint, safeguard and license checks: **{validation.get('checks_passed', 'not collected')} passed**.", '']
     (MASK / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     Path('reports/22-mask-improvement-experiments.md').write_text('\n'.join(lines).rstrip() + '\n', encoding='utf-8')
     print(json.dumps({k: v for k, v in summary.items() if k not in ('bootstrap', 'normal_gate')}, indent=2))

@@ -1,0 +1,75 @@
+{
+  "category": "can",
+  "coverage": {
+    "bank": {
+      "native_size_hw": [
+        1024,
+        2232
+      ],
+      "windows": 3,
+      "coverage_once": true
+    },
+    "head_train": {
+      "native_size_hw": [
+        1024,
+        2232
+      ],
+      "windows": 3,
+      "coverage_once": true
+    }
+  },
+  "nn_parity": [
+    {
+      "block": 7,
+      "relative_rms": 0.0,
+      "bank_rows": 1600,
+      "all_indices_valid": true
+    },
+    {
+      "block": 15,
+      "relative_rms": 0.0,
+      "bank_rows": 1600,
+      "all_indices_valid": true
+    },
+    {
+      "block": 23,
+      "relative_rms": 0.0,
+      "bank_rows": 1600,
+      "all_indices_valid": true
+    },
+    {
+      "block": 31,
+      "relative_rms": 0.0,
+      "bank_rows": 1600,
+      "all_indices_valid": true
+    }
+  ],
+  "models": {
+    "scalar": {
+      "parameters": 252673,
+      "output_shape": [
+        1,
+        1,
+        512,
+        512
+      ],
+      "finite_backward": true,
+      "optimizer_steps": 0
+    },
+    "vector": {
+      "parameters": 580097,
+      "output_shape": [
+        1,
+        1,
+        512,
+        512
+      ],
+      "finite_backward": true,
+      "optimizer_steps": 0
+    }
+  },
+  "peak_vram_gib": 2.4249420166015625,
+  "original_roles_disjoint": true,
+  "test_images_opened": 0,
+  "optimizer_steps": 0
+}

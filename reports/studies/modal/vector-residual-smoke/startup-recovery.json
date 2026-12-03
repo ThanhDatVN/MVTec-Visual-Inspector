@@ -1,0 +1,17 @@
+{
+  "startup_failures": [
+    {
+      "app_id": "ap-3v7aGKvXosvN5NUG8XR8BC",
+      "error": "isolated launcher has no NumPy; move NumPy import into crop helper",
+      "fix_commit": "404c7f8"
+    },
+    {
+      "app_id": "ap-TLTsDmzctxYW0AOcMfZ0er",
+      "error": "isolated launcher does not install inspector; use standard-library local hashing",
+      "fix_commit": "171428d"
+    }
+  ],
+  "remote_worker_calls_before_fixes": 0,
+  "model_numeric_results_before_fixes": false,
+  "protocol_changes": false
+}
