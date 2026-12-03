@@ -1,0 +1,18 @@
+{
+  "stage": "R15 eight-category native geometry and cost preflight",
+  "account": 1,
+  "budget_usd": 0.75,
+  "account_main_usd": 25,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "normal_images": 64,
+  "checkpoint_repository": "timm/vit_7b_patch16_dinov3.lvd1689m",
+  "checkpoint_revision": "b40f6c827cb02b13c7a23a76cf598489bb0f94e5",
+  "checkpoint_sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+  "checkpoint_bytes": 26864183416,
+  "gate": {"maximum_vram_gib": 73, "maximum_forward_seconds": 120},
+  "purpose": "Normal-only profile to register realistic per-category slots before eight-category confirmation; no new public query or accuracy",
+  "new_public_images_opened": 0,
+  "optimizer_steps": 0,
+  "production_promotion": false,
+  "private_submission": false
+}
