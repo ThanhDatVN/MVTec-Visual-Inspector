@@ -35,7 +35,7 @@ def main():
         name = entry.path.removeprefix(remote.lstrip('/') + '/').removeprefix(remote + '/')
         if not name.endswith(('.json', '.jsonl')) or '..' in Path(name).parts:
             continue
-        if any(p in Path(name).parts for p in ('pairs', 'validation', 'test_public')):
+        if any(p in Path(name).parts for p in ('pairs', 'validation', 'test_public', 'maps', 'normal-candidates', 'image-checkpoints')):
             continue  # Per-image marker sidecars stay private with the map/feature blobs.
         raw = b''.join(results.read_file(remote + '/' + name))
         if name.endswith('.json'):
@@ -68,8 +68,12 @@ def main():
         (root / 'final-billing-and-apps.json').write_text(json.dumps(receipt, indent=2, default=str))
         ledger = [json.loads(s) for s in (Path('artifacts/modal') / args.study / 'ledger.jsonl').read_text().splitlines()]
         attempts = [json.loads(p.read_text()) for p in (root / 'attempts').glob('*.json')]
+        attempt_actions = {p.stem for p in (root / 'attempts').glob('*.json')}
+        stages = {r['stage'] for r in attempts}
+        unmatched = [r for r in ledger if r['action'] != 'controller' and r['action'] not in attempt_actions and r['action'] not in stages]
         budget = {'cap_usd': launch['payload']['contract']['budget_usd'],
                   'held_reservations_usd': sum(r['reserved_usd'] for r in ledger), 'attempts': attempts,
+                  'reservations_without_attempt_receipt': unmatched,
                   'measured_active_usd': {s: sum(r['seconds'] * r['hourly_usd'] / 3600 for r in attempts if r['status'] == s) for s in ('completed', 'failed')},
                   'scope': 'Worker active estimate excludes controller, startup/build, storage and egress; not an invoice.'}
         (root / 'budget-ledger.json').write_text(json.dumps(budget, indent=2))

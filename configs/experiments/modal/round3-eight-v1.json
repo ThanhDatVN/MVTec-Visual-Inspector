@@ -1,0 +1,98 @@
+{
+  "stage": "R20 eight-category paired native7B confirmation",
+  "role": "Fixed eight-category paired public confirmation of R11 bounded native7B composition",
+  "account": 1,
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "seed": 0,
+  "normal_images": 64,
+  "normal_selection": "R15 normal preflight stable SHA256(category,seed,original training ID), same64 IDs for CNN/PCA",
+  "variants": [
+    "native"
+  ],
+  "encoder": {
+    "backbone": "wide_resnet50_2",
+    "weights": "IMAGENET1K_V1",
+    "layers": [
+      "layer2"
+    ],
+    "descriptor_dimensions": 512,
+    "patch_pool": 3,
+    "forward": "full frame at each resolution; no tiling or fallback resize",
+    "feature_storage": "float16; extraction and nearest distances float32"
+  },
+  "bank": {
+    "positions_per_original": 1024,
+    "normalized_lattice": [
+      16,
+      64
+    ],
+    "coreset_projection": 128,
+    "bank_size": 10000,
+    "selection": "existing project greedy coreset on fixed Gaussian projection; no gradient steps",
+    "query_chunk": 1024,
+    "reweight": false
+  },
+  "normal_geometry_gate": {
+    "largest_training_or_validation_normal": "native pixel area",
+    "maximum_allocated_vram_gib": 20,
+    "gate_failure": "stop native feasibility before test inference; do not silently resize"
+  },
+  "maps": {
+    "cnn_smoothing": "Gaussian sigma 4 native pixels for both variants",
+    "fusion": "B+.1*clip(PCA7B-1,0,3)*(B>=1), B=max(nativeCNN/P95,frozenM02DINO/P95)",
+    "mask": "Fixed v5 MaskRule; separately calibrated normal-validation histogram P95x1.3 for B and bounded; no public-selected parameters"
+  },
+  "test_access": "All eight CNN normal banks/calibration and all eight PCA normal gates before new public features. CPU SHA checks may read public bytes without feature or accuracy evaluation.",
+  "evaluation": {
+    "all_public_images": true,
+    "subsets": [
+      "all",
+      "regular",
+      "shift"
+    ],
+    "paired_object_resamples": 10000,
+    "bootstrap_seed": 20261203,
+    "oracle": false
+  },
+  "decision": {
+    "macro_aupro_delta_min": 0.015,
+    "worst_category_aupro_delta_min": -0.02,
+    "regular_shift_macro_delta_min": 0
+  },
+  "known_before_registration": "Two-category native7B pilot and bounded formula observed; AU-PRO macro .7034463 vs .6206961. Six category extensions of this formula not yet measured. All public categories used in earlier unrelated studies.",
+  "budget_usd": 14.0,
+  "account_main_usd": 25.0,
+  "timeouts": {
+    "prepare": 600,
+    "cnn_normal": 300,
+    "cnn_public": 300,
+    "pca_normal": 600,
+    "pca_public": 900,
+    "cpu_evaluate": 600,
+    "controller": 24000
+  },
+  "promotion": false,
+  "query_chunk": 512,
+  "normal_gate": {
+    "maximum_vram_gib": 73,
+    "pca_checks_tolerance": 1e-08
+  },
+  "public_role": "All1084 public images; two reused development categories plus six category extensions, all previously used by older research. No untouched holdout claim.",
+  "primary": "B+.1*clip(PCA7B-1,0,3)*(B>=1), B=max(nativeCNN/P95,frozenM02DINO/P95)",
+  "secondary": "max(nativeCNN/P95,PCA7B); PCA alone; unchanged mask rule P95x1.3",
+  "training": "Same64 normal originals for CNN/PCA, all native7B patch tokens, lastblocks38/39, float64 Chan/PCA99%, BF16 encoder",
+  "production_promotion": false,
+  "private_submission": false,
+  "unmetered_reserve_usd": 1,
+  "execution": "Controller atomically preregisters all slots before spawning; parallel workers commit unique started markers, automatic restarts fail closed. Four max containers per phase.",
+  "historical_rice_gate": "M02 reproduction FAIL remains; new paired recipe is not v6/LR2 reproduction"
+}
