@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": {
+    "source:modal_fusion_source_diagnostic.py": true,
+    "source:modal_fusion_contributions.py": true,
+    "source:modal_pca_native_fusion.py": true,
+    "receipt:replay.json": true,
+    "receipt:result.json": true,
+    "sheet_metal:replay": true,
+    "sheet_metal:identities": true,
+    "sheet_metal:partitions": true,
+    "sheet_metal:accounting": true,
+    "wallplugs:replay": true,
+    "wallplugs:identities": true,
+    "wallplugs:partitions": true,
+    "wallplugs:accounting": true
+  },
+  "scope": "Local source/receipt consistency and exact pixel accounting. Private blob and GT SHA checks ran in worker."
+}
