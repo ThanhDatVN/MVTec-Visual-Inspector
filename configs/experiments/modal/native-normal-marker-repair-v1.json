@@ -1,0 +1,10 @@
+{
+  "revision": "restore-fit-cache-markers-v1",
+  "cause": "fit.npz's fit.json marker was overwritten by the fit summary receipt; query failed at marker validation before image access",
+  "mutation": "Copy original fit.json summary to fit-receipt.json, restore fit.json to exactly cache_key and sha256 from the frozen fit receipt",
+  "required_checks": ["original summary equals registered payload fit_result", "streamed NPZ SHA equals frozen fit_sha256", "read back both backup receipt and restored marker", "query source hashes and original payload unchanged", "old held reservations plus worst-case resumed calls <= original 2 USD cap"],
+  "numeric_changes": false,
+  "weight_changes": false,
+  "refitting": false,
+  "new_budget": false
+}
