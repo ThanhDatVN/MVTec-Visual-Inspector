@@ -1,0 +1,35 @@
+{
+  "stage": "R18 normal-only low-rank adaptation",
+  "account": 3,
+  "budget_usd": 1.6,
+  "mode": "adapter",
+  "categories": [
+    "sheet_metal",
+    "wallplugs"
+  ],
+  "seed": 0,
+  "map_names": [
+    "cosine",
+    "adapter"
+  ],
+  "primary_control": "cosine",
+  "primary_candidate": "adapter",
+  "steps": 1000,
+  "batch_size": 2048,
+  "learning_rate": 0.001,
+  "maximum_holdout_loss_ratio": 0.99,
+  "fit_originals": 48,
+  "holdout_originals": 16,
+  "checkpoints": "100..1000 every100; minimum held normal loss; no public selection",
+  "normal_gate": "All fits then all validation normals must pass before any public RGB",
+  "standalone_gate": "macro delta>=.015, worst category>=-.02, regular/shift macro>=0 vs matched control; candidate macro>=original R3 CNN",
+  "conditional_fusion": "Only if standalone gate passes: F7+.1*clip(candidate/P95-1,0,3)*(B>=1); no weight search",
+  "public_role": "reused development,264 images,seed0",
+  "production_promotion": false,
+  "private_submission": false,
+  "architecture": "L2normalize(x+up(down(x))), 512->64->512, down orthogonal/up zero",
+  "objective": "gain-pair cosine invariance +10*regular cosine-relation MSE, AdamW wd1e-4 clip1",
+  "matched_control": "cosine-normalized NN on same R3 coreset identities filtered to first48 originals; same bank, no reselection",
+  "paper": "https://arxiv.org/abs/2305.16713v3",
+  "scope": "ReConPatch-inspired linear adaptation; own gain-pair objective, not a reproduction"
+}

@@ -35,6 +35,8 @@ def main():
         name = entry.path.removeprefix(remote.lstrip('/') + '/').removeprefix(remote + '/')
         if not name.endswith(('.json', '.jsonl')) or '..' in Path(name).parts:
             continue
+        if any(p in Path(name).parts for p in ('pairs', 'validation', 'test_public')):
+            continue  # Per-image marker sidecars stay private with the map/feature blobs.
         raw = b''.join(results.read_file(remote + '/' + name))
         if name.endswith('.json'):
             json.loads(raw)
