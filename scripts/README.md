@@ -238,6 +238,21 @@ then `--action run` after the CPU preparation receipt exists. Use account 3 thro
 After a failed controller, `--action run --resume` retains completed stage receipts and original model/input identity.
 The initial relative-path evaluation failure was fixed in `24f9b9e`; its GPU predictions were reused.
 
+`modal_mask_failure_analysis.py` diagnoses the existing masks by label/capture, distance to
+true defects and work-grid geometry. Its oracle and perfect-GT-score results are label-aware
+development diagnostics, not detector scores. `modal_mask_research_report.py` rechecks the
+536 private artifact hashes and writes report 21. No cloud job is launched by these commands:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/modal_mask_failure_analysis.py
+.\.venv\Scripts\python.exe scripts/modal_mask_research_report.py
+```
+
+`modal_component_preserving_mask.py` implements the experimental erosion change only.
+It does not replace `MaskRule` or expose a Modal training worker. Research configuration,
+normal/public gates and the unimplemented vector-decoder plan are in
+`configs/experiments/modal/mask-improvement-next-stage-v1.json` and `docs/19-mask-improvement-research.md`.
+
 ```powershell
 .\.venv-modal\Scripts\python.exe scripts/modal_env.py --account 1 -- python scripts/modal_baseline_refit_check.py
 .\.venv-modal\Scripts\python.exe scripts/modal_budget_reconcile.py --apply

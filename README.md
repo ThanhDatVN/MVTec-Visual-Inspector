@@ -194,6 +194,12 @@ same-normal/same-bank-size resize control, but SegF1 falls from 0.5587 to 0.5134
 from 0.8205 to 0.8162. It fails the registered pilot; shift-mask false positives dominate the
 wallplugs regression. The full-bank M02 anchor and v6/LR2 remain separate comparisons.
 
+The [mask failure analysis](reports/21-mask-failure-research.md) separates false regions from
+boundary errors and identifies small-component erosion loss with label-aware diagnostics.
+The [next mask research plan](docs/19-mask-improvement-research.md) proposes a tested
+component-preserving erosion prototype and a full-dimensional retrieval-residual decoder.
+These diagnostics are not new detector accuracy results; no additional cloud job was launched.
+
 | where | hardware | used for |
 |---|---|---|
 | laptop | RTX 3050 4 GB, Ryzen 5 6600H, 16 GB RAM | all AD 2 work, including the DINOv3 ViT-H+ export (~9.5 h for eight categories) |

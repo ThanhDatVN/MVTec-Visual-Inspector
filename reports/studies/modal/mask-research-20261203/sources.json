@@ -1,0 +1,53 @@
+{
+  "accessed_local_date": "2026-12-03",
+  "timezone": "Asia/Saigon",
+  "sources": [
+    {
+      "title": "VAND 4.0 challenge report",
+      "url": "https://arxiv.org/html/2610.04392v1",
+      "location": "Section 3.3, equations 1-3; Table 1",
+      "supports": "Industrial ranking averages private and private-mixed ranks based on macro eight-category SegF1; pixel counts are pooled within category.",
+      "limitation": "The completed competition table is not a verified current top-100 cutoff on the user's intended leaderboard."
+    },
+    {
+      "title": "ISVL++ residual segmentation implementation",
+      "url": "https://github.com/ISVL119/isvl-plusplus/blob/ba197c84a09b7acba4a47f0a6f5a424d6a05a6eb/models/uad2.py",
+      "commit": "ba197c84a09b7acba4a47f0a6f5a424d6a05a6eb",
+      "location": "ResidualSegHead; build_residual_features",
+      "supports": "Per-channel absolute encoder-decoder residual plus cosine distance, per-group projection and an upsampling segmentation decoder.",
+      "limitation": "Replacing reconstruction by nearest-reference retrieval is the project's proposed adaptation, not a reproduction or measured improvement."
+    },
+    {
+      "title": "ISVL++ author instructions",
+      "url": "https://github.com/ISVL119/isvl-plusplus",
+      "supports": "Published weights and paired thresholds; DTD and anomaly-bank use; reported hardware-dependent threshold differences.",
+      "limitation": "Source is CC BY-NC 4.0 with separate upstream terms. No new external implementation was copied into this prototype."
+    },
+    {
+      "title": "Is Task-Specific Training Necessary for Anomaly Detection",
+      "url": "https://proceedings.mlr.press/v306/zhang26ck.html",
+      "supports": "RAD motivates multi-level retrieval of normal features without reconstruction training.",
+      "limitation": "The abstract's four benchmark datasets do not include AD 2. No RAD performance is transferred to this project and no RAD code is incorporated."
+    },
+    {
+      "title": "Official MEBin implementation",
+      "url": "https://github.com/HUST-SLOW/MEBin",
+      "location": "README binarization process and default configuration",
+      "supports": "Stable connected-component intervals for adaptive thresholding; score extrema across input images; configurable erosion.",
+      "limitation": "Locking the range on normal-only data would be an adaptation; batch dependence and GT-cropping options require explicit exclusion before use."
+    },
+    {
+      "title": "MVTec AD 2 official dataset description",
+      "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2",
+      "supports": "Normal-only training and validation; public and private evaluation sets with lighting conditions absent from training.",
+      "limitation": "Regular-light normal calibration does not establish a shifted-light FPR guarantee."
+    }
+  ],
+  "project_evidence": [
+    "reports/14-negative-results.md: image gate, exposure normalization, map median/z-score and threshold sweeps already negative",
+    "reports/18-modal-reference-and-residual-pilot.md: compressed 128-dimensional reconstruction is not full INP/ISVL++",
+    "reports/19-eight-category-mask-screen.md: global published-mask replacement failed",
+    "reports/20-native-cnn-pilot.md: native ranking improves while thresholded masks regress",
+    "diagnostics.json: label-aware masks/counts and GT-score replay; not new-model accuracy"
+  ]
+}
