@@ -1,0 +1,25 @@
+{
+  "cap_usd": 0.75,
+  "held_reservations_usd": 0.6087987152777777,
+  "attempts": [
+    {
+      "stage": "prepare",
+      "status": "completed",
+      "seconds": 142.32136500800001,
+      "hourly_usd": 0.2532,
+      "error": null
+    },
+    {
+      "stage": "profile",
+      "status": "completed",
+      "seconds": 51.278099564,
+      "hourly_usd": 3.2012,
+      "error": null
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 0.05560756165119511,
+    "failed": 0
+  },
+  "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+}

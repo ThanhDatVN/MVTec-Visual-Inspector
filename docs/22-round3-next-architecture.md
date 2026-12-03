@@ -1,0 +1,76 @@
+# Hướng kiến trúc sau kiểm chứng vòng 3
+
+Đăng ký nghiên cứu ngày 03/12/2026, Asia/Saigon. Kết quả và trạng thái cuối của các lượt đã chạy nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md). Các thiết kế mới bên dưới là đề xuất cho một lượt đăng ký riêng; chưa có số đo chất lượng cho chúng.
+
+## Bằng chứng quyết định hướng đi
+
+| Hướng đã kiểm tra trên sheet_metal và wallplugs | Đối chứng AU-PRO | Ứng viên AU-PRO | Quyết định |
+|---|---:|---:|---|
+| Truy hồi vị trí và top8 ảnh normal, cùng pool65.536 vector | 0,517495 | 0,360273 | Dừng giới hạn tham chiếu cứng |
+| Adapter rank64 học cặp gain, cùng cosine bank48 ảnh | 0,411893 | 0,398853 | Dừng adapter này |
+| MLP tái tạo normal, dropout0 so với0,2 | 0,334696 | 0,365550 | Dropout có ích trong ablation, nhưng chưa vượt CNN0,513177; không ghép |
+| CNN+DINO bổ sung PCA native7B cố định, vòng R11 | 0,620696 | 0,703446 | Đã mở rộng kiểm chứng đủ8 nhóm bằng R20 |
+
+Các đối chứng trong bảng có cấu hình khác nhau. Dòng adapter tách riêng tác dụng của adapter; chênh lệch với CNN64 ảnh còn chịu ảnh hưởng của số ảnh trong bank và cách chuẩn hóa. Chưa thể quy toàn bộ chênh lệch đó cho cosine.
+
+R17 làm giảm điểm cả regular và shift. Metadata đủ coverage và fallback qua gate vẫn không bảo đảm ảnh tham chiếu được chọn phù hợp về ngữ nghĩa. Vì vậy không tiếp tục quét bán kính, topK hoặc chọn trọng số bằng chính các điểm public này. R18 cho thấy loss bất biến ánh sáng giảm không đồng nghĩa giữ được tín hiệu lỗi.
+
+## 1. Giữ thí nghiệm 7B có đối chứng đầy đủ
+
+R20 giữ nguyên công thức `B + 0.1*clip(PCA7B-1,0,3)*(B>=1)` trên toàn bộ1.084 ảnh public và8 category. Báo cáo phải tách hai nhóm phát triển R11 khỏi sáu nhóm mở rộng, regular khỏi shift, AU-PRO khỏi SegF1/ClassF1. Không đổi công thức hoặc loại nhóm yếu sau khi xem điểm rồi gọi kết quả đó là xác nhận.
+
+Nếu R20 qua gate, bước tiếp theo là xác nhận độ ổn định với draw ảnh normal/seed đã đăng ký, kiểm tra mặt nạ, và đối chiếu pipeline v6/LR2 thực khi tìm lại được cache hoặc tái tạo đúng. Nếu gate thất bại, giữ kết quả âm tính và đăng ký giả thuyết mới. Mốc private/top100 cần phép chấm phù hợp; public đã dùng nhiều lần không xác nhận thứ hạng đó.
+
+## 2. Thử ngữ cảnh bằng CLS trên cùng backbone mạnh
+
+[Dinomaly2](https://arxiv.org/html/2510.17611v3) dùng CLS làm mốc ngữ cảnh cho target tái tạo, cùng bottleneck có nhiễu, linear attention và ràng buộc tái tạo theo nhóm. Đây là cơ sở kỹ thuật cho một giả thuyết riêng: trừ CLS khỏi patch trước khi fit PCA, nhằm điều kiện hóa biến thiên normal theo từng ảnh. Chưa có bằng chứng rằng phép trừ này cải thiện AU-PRO AD2.
+
+Thiết kế đề xuất:
+
+1. So sánh PCA patch nguyên bản với PCA trên `patch - CLS`, cùng7B, hai block38/39,64 normal, native grid và explained variance99%.
+2. Lấy prefix và spatial tokens từ cùng một lượt encoder. Mã EVA trong timm1.0.30 có `forward_intermediates(..., return_prefix_tokens=True)`; prefix đầu tiên là CLS khi model có class token. Kiểm tra số prefix/register token và shape thực trên GPU trước khi fit.
+3. Giữ `(grid_h, grid_w)` thật; không suy ra căn bậc hai số token. Ảnh sheet_metal cần bảo toàn lưới66×264 và tọa độ native.
+4. Fit lại cả hai nhánh trên cùng GPU/backend. Không ghép tham số PCA A100 với encoder H100 khi gate tương thích chưa đạt.
+5. So sánh hai scorer và hai tổ hợp thay đúng nguồn7B: `B+bonus(PCA_raw)` với `B+bonus(PCA_CLS)`. Tránh cộng chồng hai tín hiệu PCA gần nhau để che tác dụng của thay đổi kiến trúc.
+6. Khóa gate macro+0,015, worst category−0,02, regular/shift không giảm; chỉ đánh giá public sau normal gates. Không chọn CLS weight theo public.
+
+## 3. Local subspace cần kiểm chứng trên foundation features
+
+[LocalSubspaceAD](https://arxiv.org/html/2611.32424v1) chia feature normal thành các cụm rồi lấy residual nhỏ nhất tới PCA của từng cụm. Thí nghiệm của bài dùng foundation features và few-shot; kết quả đó không thay thế phép đo AD2 của dự án.
+
+R8 đã bác bỏ cấu hình local PCA trên CNN đang thử. Một lượt mới trên7B chỉ hợp lý như giả thuyết thay biểu diễn: đối chứng global và local phải cùng7B/backend, cùng64 ảnh và cùng token sampling. Có thể đăng ký một K nhỏ cố định, ví dụ4, theo khả năng tính toán; không chọn K từ category public yếu.
+
+Fit centroid bằng subset normal cố định, sau đó phân toàn bộ token normal và cập nhật centered moments F64 theo cụm. Kiểm tra coverage theo ảnh gốc, sample tối thiểu, trực chuẩn, residual probe và energy trước public. Công thức ghép thay nguồn7B như mục2; thời gian fit, chấm và VRAM là metric phụ bắt buộc. Đây chưa phải lượt đã chạy.
+
+## 4. Decoder tiếp theo phải kiểm tra giả thuyết mới
+
+R19 chỉ là MLP pointwise trên CNN. Nó không kiểm tra decoder attention hay CLS của Dinomaly2, và không qua gate để mở rộng tự động. Một lượt mới cần lý do riêng: khả năng phân biệt của foundation features và tương tác giữa patch, thay vì kéo dài MLP hiện tại.
+
+Audit [mã tham chiếu đã pin](../reports/studies/modal/native-normal-models/source-audit.json) phát hiện các ràng buộc cần xử lý trước khi dùng: bản preview khác cấu hình bài, trainer chấm test định kỳ và resize mask256, model suy ra grid vuông từ căn bậc hai số token. Bản thích nghi AD2 phải truyền grid chữ nhật, chọn checkpoint bằng normal holdout và chấm native sau khi khóa checkpoint. Không sao chép lựa chọn epoch dựa vào test.
+
+Nếu đăng ký decoder foundation, tách từng yếu tố: feature supplier, noisy bottleneck, spatial mixer và objective. Bắt đầu bằng normal-only shape/backward/VRAM và full-frame coverage; giữ fold theo ảnh gốc. Không coi một cải thiện loss normal là bằng chứng phát hiện lỗi.
+
+ReConPatch đầy đủ cũng chưa được kiểm chứng: R18 dùng objective gain-pair riêng. Nếu quay lại hướng này, cần một protocol quan hệ pairwise/contextual có đối chứng phù hợp, thay vì mặc định mọi thay đổi gain phải bị loại khỏi feature.
+
+## 5. Khóa backend và cache trước khi giảm chi phí
+
+| GPU, cùng khung normal2448×2048 | Median forward | USD/1.000 lượt sau khởi động |
+|---|---:|---:|
+| A10 | 8,2239s | 4,1147 |
+| A10040GB | 2,8865s | 2,2460 |
+| A10080GB | 2,8453s | 2,5301 |
+| H100 | 1,4713s | 1,9009 |
+
+Đây là ba lần lặp trên một khung normal, gồm GPU+4CPU+64GiB trong giá theo giây; chưa gồm tải model, controller, build, storage và egress. Tải model biến động khoảng18–46s. Phép đo F64 PCA chỉ dùng một ảnh normal, không phải thời gian fit64 ảnh.
+
+H100 giảm khoảng24,9% chi phí forward so với A10080 ở phép đo này. Tuy nhiên R23 có6/8 layer-map vượt RMS1% khi dùng lại PCA A100, dù Pearson đều trên0,999. Không kết luận hai backend sai khác về accuracy chỉ từ phép đo đó, và không dùng chúng như cache thay thế lẫn nhau.
+
+Cache mới cần ghi GPU thực/compute capability, phiên bản torch/timm/CUDA, dtype, TF32/SDPA/determinism, chính sách RoPE và SHA trọng số. Một pipeline H100 mới phải fit và hiệu chuẩn nhất quán trên H100 rồi đánh giá có đối chứng. Thí nghiệm R20 đang giữ A10080 đã đăng ký.
+
+## 6. Ghép có học cần loại self-match từ mọi supplier
+
+Cache head cũ không đủ điều kiện ghép thẳng với CNN bank64: audit trước cho thấy16 ảnh head-train thuộc bank CNN. Score dùng học combiner cần được tạo theo fold, với query normal nằm ngoài bank hoặc tập fit của mọi supplier được đưa vào head. Chia ảnh gốc trước; mọi gain/window cùng ảnh giữ nguyên fold.
+
+Ưu tiên full-frame normal calibration và coverage của mọi cửa sổ. Với19 normal validation, số patch lớn không biến thành số quan sát ảnh độc lập lớn; không tuyên bố FPR ảnh1% chỉ từ histogram pixel hoặc lượng patch. Một cấu hình mặt nạ có ít false positive vẫn cần kiểm tra giữ recall lỗi mảnh/ít tương phản.
+
+Các thay đổi tiếp theo cần đăng ký trước khi chạy, cùng trần chi phí và điều kiện dừng. Không tự nộp private hoặc thay production từ các phép thử này.

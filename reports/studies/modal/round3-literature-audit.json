@@ -1,0 +1,47 @@
+{
+  "captured_at_utc": "2026-12-03T16:59:09.313610+00:00",
+  "papers": [
+    {
+      "title": "Target before Shooting: Accurate Anomaly Detection and Localization under One Millisecond via Cascade Patch Retrieval",
+      "url": "https://arxiv.org/abs/2308.06748",
+      "version": "v1",
+      "project_status": "R17 is an inspired ablation, no learned metric/foreground model; primary failed"
+    },
+    {
+      "title": "ReConPatch: Contrastive Patch Representation Learning for Industrial Anomaly Detection",
+      "url": "https://arxiv.org/abs/2305.16713v3",
+      "version": "v3,2024-01-10",
+      "project_status": "R18 uses own gain-pair objective; primary failed; not a reproduction"
+    },
+    {
+      "title": "Dinomaly2: A Unified Framework for Unsupervised Image Anomaly Detection",
+      "url": "https://arxiv.org/html/2510.17611v3",
+      "version": "v3,2026-09-26",
+      "project_status": "R19 only tests a CNN MLP bottleneck; no transformer/CLS; primary failed; not a reproduction"
+    },
+    {
+      "title": "One Subspace Is Not Enough: LocalSubspaceAD for Training-Free Few-Shot Anomaly Detection",
+      "url": "https://arxiv.org/html/2611.32424v1",
+      "version": "v1,2026-11-24",
+      "project_status": "R8 CNN adaptation failed; a same-foundation-backbone comparison is proposed, not executed"
+    }
+  ],
+  "official_dinomaly_source": {
+    "repository": "https://github.com/guojiajeremy/Dinomaly2",
+    "revision": "d03187ac76e167e81d4711dc0c4ae3bb0c8f5c17",
+    "verified_local_file_sha256": {
+      "Dinomaly2-README.md": "9fba5c1819faa718c375328bbac8b216c475ed58df0749add2cb1459d029855b",
+      "dinomaly_2D.py": "d0be43caab8712e1537d9471fd868a9ef1a964dd50c426fee5e9372703ad648f",
+      "models/uad.py": "e77525ead68a3570b670ba8d71f36806e11316723e1105a0c1ef77e8c190006d",
+      "utils.py": "4f3257d49b0414c6986db95c894950d5268a819f3d4abf7ccede0418321070d2"
+    },
+    "limitations": "Pinned preview differs from paper; original trainer test evaluations/256px masks and square grid require explicit adaptation"
+  },
+  "timm_eva_source": {
+    "version": "1.0.30",
+    "file_sha256": "a8c9807ef5e8dabc725c1e2a89439760a900d6af6cdafefea18fc121173643a2",
+    "observed_api": "forward_intermediates(return_prefix_tokens=True) returns paired spatial/prefix intermediates; retain actual native grid; prefix/register shapes require GPU gate"
+  },
+  "modal_gpu_docs": "https://modal.com/docs/guide/gpu",
+  "data": "No paper experiment numbers are used as AD2 project validation scores."
+}

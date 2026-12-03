@@ -1,0 +1,162 @@
+{
+  "remote_directory": "/round3-gpu-extension/962bcddb14b56e1820ae",
+  "call_id": "fc-01M8YC3QETXF3WTW2DQSWFVN99",
+  "payload": {
+    "prepared": {
+      "status": "prepared",
+      "checkpoint": "/cache/hf/hub/blobs/15/15c6c670829bf30ef636d01cf436f00b37c8a1421ddf17aa2af41d6a82b90668",
+      "resolved_blob_name": "15c6c670829bf30ef636d01cf436f00b37c8a1421ddf17aa2af41d6a82b90668",
+      "bytes": 26864183416,
+      "sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+      "test_images_opened": 0,
+      "gpu_calls": 0
+    },
+    "source": {
+      "id": "wallplugs/train/good/129_regular.png",
+      "split": "train",
+      "label": 0,
+      "sha256": "ddeedd7e04cf24086aa830e6c6f8841962f3b53d630d8e2190513f1f18c78a7a",
+      "mask": null,
+      "mask_sha256": null
+    },
+    "sources": {
+      "modal_round3_gpu_cost.py": "5a45009bb283f4cfe29c2f8bd76a68a50d07f2884faa1e2ebc9e06fdea5a4f86",
+      "modal_round3_common.py": "232b5475b4eae059f3e14b55adcde53d08ec6564c8b4bdfe2bdeb4ca17ee96bf",
+      "modal_dinov3_7b_maps.py": "e9039373ce9ed0d4aadbd6cd5fca8e821203a352d639b2f0b6c6823e0d0625df",
+      "modal_streaming_moments.py": "57bb2b7e340221e280a68a6f844eac75cea6f2c946f67f3929ca3ed419823e40",
+      "modal_round3_gpu_extension.py": "af92434dc331b86950d44fabfdd02ebf18fd63a558ed7dc0a1175e45047c31d4"
+    },
+    "contract": {
+      "stage": "R22 matched native7B A100-40GB and H100 normal cost probes",
+      "account": 3,
+      "budget_usd": 0.5,
+      "categories": [
+        "wallplugs"
+      ],
+      "seed": 0,
+      "source": "Exactly the frozen R21 normal image, weights, BF16 encoder, three repeated forwards and one-normal F64 PCA probe",
+      "gpu_arms": [
+        "A100-40GB",
+        "H100!"
+      ],
+      "hardware_policy": "Exact hardware; H100! disables automatic H200 upgrades; record actual torch device names",
+      "reference": "Completed R21 A10 and A100-80GB normal profiles; both source-pinned",
+      "account3_new_caps_including_this_usd": 6.85,
+      "unmetered_reserve_usd": 1,
+      "documentation": "https://modal.com/docs/guide/gpu",
+      "accuracy_evaluated": false,
+      "cross_gpu_equivalence_claim": false,
+      "test_images_opened": 0,
+      "production_promotion": false,
+      "private_submission": false
+    },
+    "reference": {
+      "status": "completed",
+      "passed": true,
+      "a10": {
+        "status": "completed",
+        "passed": true,
+        "device": "NVIDIA A10",
+        "native": [
+          2448,
+          2048
+        ],
+        "padded": [
+          2448,
+          2048
+        ],
+        "grid": [
+          153,
+          128
+        ],
+        "model_loading_seconds": 18.229686982,
+        "forward_seconds": [
+          8.223873490000003,
+          8.217640766999999,
+          8.232556896999995
+        ],
+        "median_forward_seconds": 8.223873490000003,
+        "one_normal_pca_probe_seconds": 5.724085516000002,
+        "peak_allocated_vram_gib": 14.53291368484497,
+        "pca_checks": [
+          {
+            "normal_tokens": 19584,
+            "rank": 340,
+            "orthogonality_error": 2.220446049250313e-15,
+            "probe_expected_025": 0.2500000000000001
+          },
+          {
+            "normal_tokens": 19584,
+            "rank": 217,
+            "orthogonality_error": 2.4424906541753444e-15,
+            "probe_expected_025": 0.24999999999999967
+          }
+        ],
+        "hourly_usd": 1.8012000000000001,
+        "steady_forward_usd_per_image": 0.004114678036163335,
+        "test_images_opened": 0,
+        "accuracy_evaluated": false,
+        "optimizer_steps": 0,
+        "scope": "Three repeated forwards of one normal frame; includes no storage/build/controller in per-image estimate; PCA probe fits one image only"
+      },
+      "a100": {
+        "status": "completed",
+        "passed": true,
+        "device": "NVIDIA A100-SXM4-80GB",
+        "native": [
+          2448,
+          2048
+        ],
+        "padded": [
+          2448,
+          2048
+        ],
+        "grid": [
+          153,
+          128
+        ],
+        "model_loading_seconds": 17.649454711,
+        "forward_seconds": [
+          2.8668603700000013,
+          2.8452567900000005,
+          2.8392740780000025
+        ],
+        "median_forward_seconds": 2.8452567900000005,
+        "one_normal_pca_probe_seconds": 0.7075295170000047,
+        "peak_allocated_vram_gib": 14.53291368484497,
+        "pca_checks": [
+          {
+            "normal_tokens": 19584,
+            "rank": 341,
+            "orthogonality_error": 6.772360450213455e-15,
+            "probe_expected_025": 0.2499999999999999
+          },
+          {
+            "normal_tokens": 19584,
+            "rank": 218,
+            "orthogonality_error": 3.9968028886505635e-15,
+            "probe_expected_025": 0.24999999999999997
+          }
+        ],
+        "hourly_usd": 3.2012,
+        "steady_forward_usd_per_image": 0.0025300655655966673,
+        "test_images_opened": 0,
+        "accuracy_evaluated": false,
+        "optimizer_steps": 0,
+        "scope": "Three repeated forwards of one normal frame; includes no storage/build/controller in per-image estimate; PCA probe fits one image only"
+      },
+      "a10_over_a100_forward_time": 2.8903800595094973,
+      "a10_over_a100_forward_cost": 1.6263128086931484,
+      "test_images_opened": 0,
+      "accuracy_evaluated": false
+    },
+    "identity": "962bcddb14b56e1820ae5804c934f2fc64cf779bc454bb8a04b03939fe9aebfe"
+  },
+  "rates": {
+    "a100_40gb": 2.8012,
+    "h100": 4.6512,
+    "controller": 0.009912500000000001
+  },
+  "planned_usd": 0.4372840625,
+  "gross_before_usd": 7.04581101
+}

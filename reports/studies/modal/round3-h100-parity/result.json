@@ -1,0 +1,110 @@
+{
+  "status": "completed",
+  "passed": false,
+  "categories": {
+    "sheet_metal": {
+      "records": [
+        {
+          "id": "sheet_metal/validation/good/000_regular.png",
+          "native": [
+            4224,
+            1056
+          ],
+          "layers": [
+            {
+              "relative_rms": 0.02009368352161996,
+              "pearson": 0.9995643158862758,
+              "mean_relative_bias": -0.0011058918559633257,
+              "passed": false
+            },
+            {
+              "relative_rms": 0.015901388215436855,
+              "pearson": 0.9996071266241321,
+              "mean_relative_bias": -0.0009268413633184425,
+              "passed": false
+            }
+          ],
+          "passed": false
+        },
+        {
+          "id": "sheet_metal/validation/good/001_regular.png",
+          "native": [
+            4224,
+            1056
+          ],
+          "layers": [
+            {
+              "relative_rms": 0.020059395948126477,
+              "pearson": 0.9995829071876874,
+              "mean_relative_bias": -0.0007307798766030826,
+              "passed": false
+            },
+            {
+              "relative_rms": 0.016161767349493702,
+              "pearson": 0.9996402747876276,
+              "mean_relative_bias": -0.0009303460350085224,
+              "passed": false
+            }
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    "wallplugs": {
+      "records": [
+        {
+          "id": "wallplugs/validation/good/000_regular.png",
+          "native": [
+            2448,
+            2048
+          ],
+          "layers": [
+            {
+              "relative_rms": 0.020601111804629486,
+              "pearson": 0.9995682516266045,
+              "mean_relative_bias": -0.00037589782090907686,
+              "passed": false
+            },
+            {
+              "relative_rms": 0.017467611059102123,
+              "pearson": 0.9994729648147429,
+              "mean_relative_bias": -0.0009379728403962062,
+              "passed": false
+            }
+          ],
+          "passed": false
+        },
+        {
+          "id": "wallplugs/validation/good/001_regular.png",
+          "native": [
+            2448,
+            2048
+          ],
+          "layers": [
+            {
+              "relative_rms": 0.009899497845346165,
+              "pearson": 0.999896712715981,
+              "mean_relative_bias": -2.789528978941469e-05,
+              "passed": true
+            },
+            {
+              "relative_rms": 0.00800915885363325,
+              "pearson": 0.9998904398711705,
+              "mean_relative_bias": 0.0008249141683471795,
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": false
+    }
+  },
+  "device": "NVIDIA H100 80GB HBM3",
+  "peak_vram_gib": 14.588287830352783,
+  "test_images_opened": 0,
+  "optimizer_steps": 0,
+  "accuracy_evaluated": false,
+  "scope": "Four normal images; compatibility of frozen PCA maps only, not anomaly accuracy equivalence"
+}

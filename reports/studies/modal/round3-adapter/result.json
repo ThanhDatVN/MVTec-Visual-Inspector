@@ -1,0 +1,96 @@
+{
+  "status": "completed",
+  "categories": {
+    "sheet_metal": {
+      "cnn": {
+        "all": 0.554306369578932,
+        "regular": 0.5955467068529376,
+        "shift": 0.5450510745684469
+      },
+      "control": {
+        "all": 0.621099516553395,
+        "regular": 0.6446580879858046,
+        "shift": 0.616091311228943
+      },
+      "f7": {
+        "all": 0.6885049018982384,
+        "regular": 0.6954411294543258,
+        "shift": 0.686655859385685
+      },
+      "cosine": {
+        "all": 0.4093266378553583,
+        "regular": 0.42880768670137465,
+        "shift": 0.41525123555565036
+      },
+      "adapter": {
+        "all": 0.32098942332972924,
+        "regular": 0.35901773448399793,
+        "shift": 0.3223271692847474
+      }
+    },
+    "wallplugs": {
+      "cnn": {
+        "all": 0.4720472262937504,
+        "regular": 0.5870517214117364,
+        "shift": 0.4673438718160545
+      },
+      "control": {
+        "all": 0.6202927130790487,
+        "regular": 0.7224371529033737,
+        "shift": 0.616286049986319
+      },
+      "f7": {
+        "all": 0.7183877028309854,
+        "regular": 0.7832577626658295,
+        "shift": 0.7185625294678261
+      },
+      "cosine": {
+        "all": 0.4144602963650501,
+        "regular": 0.5139833631073606,
+        "shift": 0.4143911839908951
+      },
+      "adapter": {
+        "all": 0.4767170740173955,
+        "regular": 0.5066240732498569,
+        "shift": 0.4787016566544178
+      }
+    }
+  },
+  "primary_gate": {
+    "means": {
+      "all": {
+        "control": 0.4118934671102042,
+        "candidate": 0.39885324867356237
+      },
+      "regular": {
+        "control": 0.47139552490436765,
+        "candidate": 0.4328209038669274
+      },
+      "shift": {
+        "control": 0.41482120977327275,
+        "candidate": 0.40051441296958257
+      }
+    },
+    "macro_deltas": {
+      "all": -0.013040218436641826,
+      "regular": -0.03857462103744025,
+      "shift": -0.01430679680369018
+    },
+    "per_category_deltas": {
+      "sheet_metal": -0.08833721452562904,
+      "wallplugs": 0.062256777652345385
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": false,
+      "worst_category": false,
+      "regular_shift": false,
+      "not_below_original_cnn": false
+    },
+    "passes_fusion_pilot": false
+  },
+  "fusion_evaluated": false,
+  "production_promotion": false,
+  "execution_revision": "reuse-R19-exact-control-replay-score-cached-candidates-v1"
+}

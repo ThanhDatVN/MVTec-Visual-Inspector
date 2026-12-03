@@ -9,6 +9,7 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,20 +31,26 @@ def main():
     if os.environ.get('MVI_MODAL_ACCOUNT') != str(account):
         raise ValueError('wrong account')
     remote = launch['remote_directory']
-    count = 0
+    names = []
     for entry in results.listdir(remote, recursive=True):
         name = entry.path.removeprefix(remote.lstrip('/') + '/').removeprefix(remote + '/')
         if not name.endswith(('.json', '.jsonl')) or '..' in Path(name).parts:
             continue
         if any(p in Path(name).parts for p in ('pairs', 'validation', 'test_public', 'maps', 'normal-candidates', 'image-checkpoints')):
             continue  # Per-image marker sidecars stay private with the map/feature blobs.
+        names.append(name)
+
+    def download(name):
         raw = b''.join(results.read_file(remote + '/' + name))
         if name.endswith('.json'):
             json.loads(raw)
         target = (Path('artifacts/modal') / args.study / name) if name.endswith('.jsonl') else root / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
-        count += 1
+        return 1
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        count = sum(pool.map(download, names))
     status_path = root / 'status.json'
     status = json.loads(status_path.read_text()) if status_path.exists() else {'status': 'pending'}
     if args.final:
@@ -63,7 +70,7 @@ def main():
         if not all(checks.values()):
             raise ValueError('registered source changed')
         receipt = {'captured_at_utc': datetime.now(timezone.utc).isoformat(), 'account': account,
-                   'root_call': result, 'apps': apps, 'source_checks': checks,
+                   'root_call_id': launch['call_id'], 'root_call': result, 'apps': apps, 'source_checks': checks,
                    'shutdown': {'app_id': args.app_id, 'exit_code': stopped.returncode, 'output': output.strip()},
                    'billing': dataclasses.asdict(modal.Workspace.from_context().billing.summary())}
         (root / 'final-billing-and-apps.json').write_text(json.dumps(receipt, indent=2, default=str))
@@ -71,7 +78,7 @@ def main():
         attempts = [json.loads(p.read_text()) for p in (root / 'attempts').glob('*.json')]
         attempt_actions = {p.stem for p in (root / 'attempts').glob('*.json')}
         stages = {r['stage'] for r in attempts}
-        unmatched = [r for r in ledger if r['action'] != 'controller' and r['action'] not in attempt_actions and r['action'] not in stages]
+        unmatched = [r for r in ledger if 'controller' not in r['action'] and r['action'] not in attempt_actions and r['action'] not in stages]
         budget = {'cap_usd': launch['payload']['contract']['budget_usd'],
                   'held_reservations_usd': sum(r['reserved_usd'] for r in ledger), 'attempts': attempts,
                   'reservations_without_attempt_receipt': unmatched,
