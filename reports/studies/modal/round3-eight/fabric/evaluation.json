@@ -1,0 +1,2007 @@
+{
+  "aupro_005": {
+    "cnn": {
+      "all": 0.43139978745815516,
+      "regular": 0.5000422236148373,
+      "shift": 0.4243250720687064
+    },
+    "control": {
+      "all": 0.5023851804835853,
+      "regular": 0.541685121837554,
+      "shift": 0.4996494934642082
+    },
+    "pca": {
+      "all": 0.4982112131186617,
+      "regular": 0.4711785470305059,
+      "shift": 0.5039099856722181
+    },
+    "replacement": {
+      "all": 0.4984564650709841,
+      "regular": 0.47201061135853306,
+      "shift": 0.5041146574568741
+    },
+    "bounded": {
+      "all": 0.6063696800482666,
+      "regular": 0.6128921927434505,
+      "shift": 0.6088000223159559
+    }
+  },
+  "masks": {
+    "control": {
+      "all": {
+        "segf1": 0.5802833925439708,
+        "classf1": 0.7317073170731707,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          2495489,
+          458063,
+          3151891
+        ],
+        "image_counts": [
+          90,
+          66,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.27024901430751525,
+        "classf1": 0.7317073170731707,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          155661,
+          55091,
+          785569
+        ],
+        "image_counts": [
+          15,
+          11,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.6282302874901832,
+        "classf1": 0.7317073170731707,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          2339828,
+          402972,
+          2366322
+        ],
+        "image_counts": [
+          75,
+          55,
+          0,
+          0
+        ]
+      }
+    },
+    "bounded": {
+      "all": {
+        "segf1": 0.8232569512549529,
+        "classf1": 0.7317073170731707,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          5625975,
+          2394249,
+          21405
+        ],
+        "image_counts": [
+          90,
+          66,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.8894905718930523,
+        "classf1": 0.7317073170731707,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          937266,
+          228926,
+          3964
+        ],
+        "image_counts": [
+          15,
+          11,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.8111825575064475,
+        "classf1": 0.7317073170731707,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          4688709,
+          2165323,
+          17441
+        ],
+        "image_counts": [
+          75,
+          55,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "control_replay": null,
+  "records": [
+    {
+      "id": "fabric/test_public/bad/000_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/000_overexposed_mask.png",
+      "path": "fabric/maps/e29135bb696341d159a53721.npz",
+      "key": "158846d110cb3483c2ef0140a64594e58f66003112a4b0c7617d64b8e71e5d5f",
+      "sha256": "0f4e928e579e4a590e4acde6a852d38ca3828ee92722914944c51465b8a4533c"
+    },
+    {
+      "id": "fabric/test_public/bad/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/000_regular_mask.png",
+      "path": "fabric/maps/ed3e9a008b4e62ac8547f009.npz",
+      "key": "11da7ac71d1aa1d066d362859bf0af0b5bb693f797950b78b60c6a9728fde3eb",
+      "sha256": "019b5ef1cf8ffc13f456a77687358b274448ac4b823a057968789fe3167f8bd1"
+    },
+    {
+      "id": "fabric/test_public/bad/000_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/000_shift_1_mask.png",
+      "path": "fabric/maps/7d2440fcf8d87706cfdfec17.npz",
+      "key": "9e7e5609661eb8703cbf1122e21ea8f60b3c532e7c420eda6bba82b820aa6f2f",
+      "sha256": "e744981916f6c5ad6761c09b0327ce99f13abf6e1af97389a81b6ec94496f551"
+    },
+    {
+      "id": "fabric/test_public/bad/000_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/000_shift_2_mask.png",
+      "path": "fabric/maps/65f8e0f925f8b4311b6bde67.npz",
+      "key": "57447e8e5d744fd13809a0cd05511d454ba95ff6af0a33e6384bc28db49eb1ac",
+      "sha256": "b6cf745dc558efde215139635e00c51ba6d0bc0a897965d7a8b0a584948d9695"
+    },
+    {
+      "id": "fabric/test_public/bad/000_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/000_shift_3_mask.png",
+      "path": "fabric/maps/e33f73e5dd049ff863bfe4dc.npz",
+      "key": "110b0f0abab8cb6e032a6e17952502fd07df5f66f5c2fe62431015eb30dc7fa4",
+      "sha256": "b12ffe13da51d6e120ca22f4947af32c3a51d7fe38ef78060300d02253ce2161"
+    },
+    {
+      "id": "fabric/test_public/bad/000_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/000_underexposed_mask.png",
+      "path": "fabric/maps/2a44777a2b13dcabd6fc7b48.npz",
+      "key": "ac38ffc2f94dbb685e8eaefabd1b4ee09933d5a14bab1303098bd2db13d8066a",
+      "sha256": "e38ca7858f433c6ee552972e845121c343cbfb8607d5ab5a99c5bed615666e34"
+    },
+    {
+      "id": "fabric/test_public/bad/001_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/001_overexposed_mask.png",
+      "path": "fabric/maps/d37fcd2cddc26fcbb9e6f5a6.npz",
+      "key": "5cff21c7e31316827893f1d37446f28112b72c3010ac201170018eb444b4df4d",
+      "sha256": "77123bd9b2732de82ae91d325415bbfe810e55d42a4e0cebf01ad77db230ae00"
+    },
+    {
+      "id": "fabric/test_public/bad/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/001_regular_mask.png",
+      "path": "fabric/maps/57a1446c4a53e5a4de3d0b6d.npz",
+      "key": "dfc270b84708ad1863a8044229d87ce8908fc866cf33ce833638a127a2e6525a",
+      "sha256": "ae13c2b600d7f3dfd8c1d9bca7ec38c04a5676a59d5082b3d770ae3f4053d6cb"
+    },
+    {
+      "id": "fabric/test_public/bad/001_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/001_shift_1_mask.png",
+      "path": "fabric/maps/267a8cbc82983b0ef90ea5e1.npz",
+      "key": "5935dd7dae7c6f95184d0017b2de53a01f636d0441984b0520a872b6be598712",
+      "sha256": "a9ad0cf494b15aa1ba78afa011cf1b7d904386fd1ccd164393146e14e3e9dfdb"
+    },
+    {
+      "id": "fabric/test_public/bad/001_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/001_shift_2_mask.png",
+      "path": "fabric/maps/dbfe49b7a2370dc7aa4cab28.npz",
+      "key": "72d38ca12e88a2e4ac41d1aa736d6c2931ba03813ad607a59165f593f2142150",
+      "sha256": "37765907a975981e9b02b09add970752d2032135d04ed1da69cbf135dc8e7f2e"
+    },
+    {
+      "id": "fabric/test_public/bad/001_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/001_shift_3_mask.png",
+      "path": "fabric/maps/57c66ad41d4a51dd40b35c3b.npz",
+      "key": "faba4124c8d88804ee1df95d73a186f54f61c3f5268a1c3fa7cb9344615f06df",
+      "sha256": "9131fa178ffc4173d22e09a36e87e8d4756c73ad0102e8772674828be4c2752b"
+    },
+    {
+      "id": "fabric/test_public/bad/001_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/001_underexposed_mask.png",
+      "path": "fabric/maps/692bf468c7e61f291cff6314.npz",
+      "key": "ae3ee63ac3ff924da1039be09b54d88fe8e72b03f888995674042022005851ca",
+      "sha256": "c1e7dc429973fda4730c591148570428bfab1d911d37978013d56215c1b0ad5c"
+    },
+    {
+      "id": "fabric/test_public/bad/002_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/002_overexposed_mask.png",
+      "path": "fabric/maps/c9eb687d65027634a3c4c922.npz",
+      "key": "0d99d364be4521153037489ccef8a06dfe68e7ff1fd1a3e7ef38914fcd75a554",
+      "sha256": "f3d5cd66ad510296e413e1050d67a21c0a73c1c136038386481122cef6d80e42"
+    },
+    {
+      "id": "fabric/test_public/bad/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/002_regular_mask.png",
+      "path": "fabric/maps/055f4348f32a9de9619e57da.npz",
+      "key": "ffb66f1f706ff1fed52ea6a2b0b956aa35d69f3fb556b826b5452440d1b586a7",
+      "sha256": "5b0339b3cf5ac26df6d78b9749da103a0879bda84cb51cf29dec8cdc2a89428e"
+    },
+    {
+      "id": "fabric/test_public/bad/002_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/002_shift_1_mask.png",
+      "path": "fabric/maps/8807a1164c9b841af746f975.npz",
+      "key": "cc2492a505d4f1dc8e0cfc62383f3ca8596958da9498ab3bd8e4006f49c50078",
+      "sha256": "3842234535ab87457df217f8f4ca09eb3e5b662dcf46e35b5dea1968ff5b4f31"
+    },
+    {
+      "id": "fabric/test_public/bad/002_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/002_shift_2_mask.png",
+      "path": "fabric/maps/350c877ee873b6a7da67fd74.npz",
+      "key": "aed3b117bec14941014b96925a6550ba4c37086c7d1b75858bfec6eb59eb8c92",
+      "sha256": "eabe7d3bce9fe47f56388e812ef1ffb3405bfc3a8241a15c3fbc5dc63a3fd34d"
+    },
+    {
+      "id": "fabric/test_public/bad/002_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/002_shift_3_mask.png",
+      "path": "fabric/maps/ab288153158ebae0c848c5a0.npz",
+      "key": "278ccbcd2442dfe25fd610d6ef62d3d8cba71060d981c7cf387a8920804ff042",
+      "sha256": "ba2684c1cafc07ce9c6589d0826c7a6ef3532e53eeedf918bbd649e7bea22fa8"
+    },
+    {
+      "id": "fabric/test_public/bad/002_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/002_underexposed_mask.png",
+      "path": "fabric/maps/9726313413d364c3c596bc77.npz",
+      "key": "f566b510def5aa543b8d152673bef0519c8f94bd81523b0216722075293ba616",
+      "sha256": "670563174f00854908c249e1df2d7e6342504e0735cba9d063b91b6b5d77f0d0"
+    },
+    {
+      "id": "fabric/test_public/bad/003_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/003_overexposed_mask.png",
+      "path": "fabric/maps/f7153a5168b2d42fe569b153.npz",
+      "key": "b5b061864c9dcb38b449f2b9b819fe7f7500c3a9b18c8200e8e2e4db2041e1ba",
+      "sha256": "fdd71fa761d2a46291d904bf2137770520e85c63a3e8e9a577c68b74f696871c"
+    },
+    {
+      "id": "fabric/test_public/bad/003_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/003_regular_mask.png",
+      "path": "fabric/maps/9eb5db4c5783971f98d48ed4.npz",
+      "key": "44eb1d2869dba850b0707976bc94b876407e0a462c561e90cb4d5a0dca94eccd",
+      "sha256": "a3cc3bfa3ecb4f3d9e35fd1c311500a08f4562b83c2fc87920ee9da1b879b4f3"
+    },
+    {
+      "id": "fabric/test_public/bad/003_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/003_shift_1_mask.png",
+      "path": "fabric/maps/e4cc68486b5b2005d24fc133.npz",
+      "key": "6d458f4f3f4f6b8c894f0b3ff242effa06d50bc5a6c847ad7144a0a9618e5528",
+      "sha256": "cc95b2f04e078b7b30ce6c7f70f96373863d969eb5f00d19eea3e2d5d3c76293"
+    },
+    {
+      "id": "fabric/test_public/bad/003_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/003_shift_2_mask.png",
+      "path": "fabric/maps/09eaf9c5143a4764104355b0.npz",
+      "key": "19f583e971363394f31091796649888c46b348cf56b819ad46f148d0d19b4671",
+      "sha256": "f2f5a9a97c167e9e6dd3de14bf906cde1beddf143ec4f82e4c88fa26f261b903"
+    },
+    {
+      "id": "fabric/test_public/bad/003_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/003_shift_3_mask.png",
+      "path": "fabric/maps/2eb5a1ffa3c9a2c950e1a172.npz",
+      "key": "21f1a23803420528c0d20509c4fbed28a08e45fa3fa155ef25ad9806054eba44",
+      "sha256": "b9e1c3967d086b1d86cfea3e7e18450f5e950873c74fb29f399380edd1f98151"
+    },
+    {
+      "id": "fabric/test_public/bad/003_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/003_underexposed_mask.png",
+      "path": "fabric/maps/cf54eb09963c12ea21b189e3.npz",
+      "key": "ffbd6a720d4b70f7d0da85be9527ef0c1ab4143d5489bd5faa2d26da35d6c77f",
+      "sha256": "d029cbad9dbc5aaeb3d2d55b4a5d36b146348a7edfeab77842674af6ea79c9d4"
+    },
+    {
+      "id": "fabric/test_public/bad/004_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/004_overexposed_mask.png",
+      "path": "fabric/maps/84523828dc0af248116ec3d3.npz",
+      "key": "2486046c9a8f39b5081ba523a000c543c0cffd72d7256712c8d1a364fb34862b",
+      "sha256": "05c8023161478d780e37f754277be4e5534980a48511850c998df19e1077ea4f"
+    },
+    {
+      "id": "fabric/test_public/bad/004_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/004_regular_mask.png",
+      "path": "fabric/maps/eaee2a59fc8df7a4d5fdd749.npz",
+      "key": "90fbe6d82a891286c4cf1fe91fa054919b4a33305efc3a85cb435ed931a8769b",
+      "sha256": "7bbd1c70456d67afd4fa93a9706bcdf9a85a9a76b09c698f654f812ac9d37144"
+    },
+    {
+      "id": "fabric/test_public/bad/004_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/004_shift_1_mask.png",
+      "path": "fabric/maps/22fd04dd941ef04d2b3cd2db.npz",
+      "key": "722967bfd7b733425fc4b16ddbb94adc39feb5fb90e74057d6c8913dc0229968",
+      "sha256": "9e57908892ec21c06585926c637604db648a518d55de763109abea61fb7b1b2b"
+    },
+    {
+      "id": "fabric/test_public/bad/004_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/004_shift_2_mask.png",
+      "path": "fabric/maps/f774d373b95827982308b7aa.npz",
+      "key": "9df24431285174f413e67079d6d2f208831576152234cd25a77983792c21f78c",
+      "sha256": "9d4ec672a1920ad8d971279d64ac5e7502a228c923781aa8b31a873ffd4e77cd"
+    },
+    {
+      "id": "fabric/test_public/bad/004_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/004_shift_3_mask.png",
+      "path": "fabric/maps/eea93b25be647e6e3651f4d2.npz",
+      "key": "c7409b81ac141ce6d74fe643a393a5134f9d65da56383df5083834cd754b7ef8",
+      "sha256": "76cdbce2ee5f823c240ced44db22467eea04efe370b78e3e113ea2749c33717c"
+    },
+    {
+      "id": "fabric/test_public/bad/004_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/004_underexposed_mask.png",
+      "path": "fabric/maps/ad66d1569e06a2475d855545.npz",
+      "key": "8bc79a9c5b4d3a14ee3a66fc5e929e15964d75f10d275f2feff9f75b9e2dd4f0",
+      "sha256": "576dd5d81776b19b32758eb31aa2e1440d2a7109989c4ae10cfcb95a664798cc"
+    },
+    {
+      "id": "fabric/test_public/bad/005_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/005_overexposed_mask.png",
+      "path": "fabric/maps/4e22cb0e9cda7ea83813ef8e.npz",
+      "key": "d7bbdb499b9a98dc891afdd2be75f2184f9e314c766604d4538b43a042334a02",
+      "sha256": "d65d07197e278186e949dc3af0dda55a8f6e48f5400bc18b8c7043380c0a2534"
+    },
+    {
+      "id": "fabric/test_public/bad/005_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/005_regular_mask.png",
+      "path": "fabric/maps/60d438d42b00c748c4efcbd3.npz",
+      "key": "b72c1b969847e4dadc359b359743ee3332dd364e12f0b312d66c2efb8b73546b",
+      "sha256": "e1f20bd9f9d0d5f86ed5472015bbb7a9b7181e83ec375eb5c30f72af65c7ef04"
+    },
+    {
+      "id": "fabric/test_public/bad/005_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/005_shift_1_mask.png",
+      "path": "fabric/maps/5493cb5044fe55bf11cd730e.npz",
+      "key": "a914a32ef7863f4f2a1c6751997c3181f751c98c774167211bd9f32cfd8c0a35",
+      "sha256": "05735ab270031756ca9b86fcca1ad8533e8af63d39dc8fb2b50466dcc8804d2f"
+    },
+    {
+      "id": "fabric/test_public/bad/005_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/005_shift_2_mask.png",
+      "path": "fabric/maps/b9ea2c3b0aafb0988c523183.npz",
+      "key": "c3861810c9b511955c96a46d080b4ebec0d7dad20fcff69842bbd0a6fb2c5568",
+      "sha256": "5a266957b9fa8720d4ec574c499ff0b2389d9469ef35da04859765121603c4eb"
+    },
+    {
+      "id": "fabric/test_public/bad/005_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/005_shift_3_mask.png",
+      "path": "fabric/maps/cb0d090b9775cd1ec5095178.npz",
+      "key": "39baaa716368f7cd9582addaf01666cb695c518dcb83744f34ce96e3827eba3e",
+      "sha256": "e95bb9d46ae003246ec92f4cc0ffbb12c94415244db6dec246b949bec3e1f723"
+    },
+    {
+      "id": "fabric/test_public/bad/005_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/005_underexposed_mask.png",
+      "path": "fabric/maps/49371c6c5da173c144d2c716.npz",
+      "key": "fa4806f96b39f5ad16e4f6626181b9e1c484d02ba27a68f0aa07f69a8fbd68d0",
+      "sha256": "c5a4d93d1208a7b0bff66efe9d4ae2fdca624537ceda866d381e8f08105d59f2"
+    },
+    {
+      "id": "fabric/test_public/bad/006_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/006_overexposed_mask.png",
+      "path": "fabric/maps/54aa985207f45088536a21a0.npz",
+      "key": "02e6dcf6f0073ae714757b9b249904de1631e1d5efdd0f0c99417ccdda5acff0",
+      "sha256": "7ac2ce4a78cf2c7d61d8ba4eab56cc1e89a83294378d75ce8ef6fd3cb68bf60d"
+    },
+    {
+      "id": "fabric/test_public/bad/006_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/006_regular_mask.png",
+      "path": "fabric/maps/7c5336023cb762e01490fffa.npz",
+      "key": "f9a4bdb64534e0f58c1ff9891f44fa6df71f792ee804eb483c85619048ae9404",
+      "sha256": "8acbc57f9002960a0e3c738aa1140585d27de5e7d15faafb307f165a22776c7b"
+    },
+    {
+      "id": "fabric/test_public/bad/006_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/006_shift_1_mask.png",
+      "path": "fabric/maps/4a90caf857b957909d4c91c2.npz",
+      "key": "f90d117b76d27fc2aba11b7ad6f0e845302c1dc87942078f2a737b9b1d44cf15",
+      "sha256": "6accafd6a603894cc6ceaae00265220f079b17c120f01df6d79dbca1fea2a637"
+    },
+    {
+      "id": "fabric/test_public/bad/006_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/006_shift_2_mask.png",
+      "path": "fabric/maps/8471ea46645294cdecbd23e0.npz",
+      "key": "2b1b5f5db484dc9f0e1a7e492d32761df5ccc8647d109f4bfaf7e9e4b0018aac",
+      "sha256": "ba31602faffa24f12da4675d9d40fda59f41aa2f525979720d1dbbe77b5efeea"
+    },
+    {
+      "id": "fabric/test_public/bad/006_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/006_shift_3_mask.png",
+      "path": "fabric/maps/847bb7e40cc63f2180adba03.npz",
+      "key": "406217f030f01d1172a26e88361cf056b97d49629d0f71bcd18ae7b4a67b5bf2",
+      "sha256": "abe42d23d474f2fa88025d98f33498d715521578b1684fe4997a49d04e9dca4d"
+    },
+    {
+      "id": "fabric/test_public/bad/006_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/006_underexposed_mask.png",
+      "path": "fabric/maps/d2ee6a957c0f8247f3e04878.npz",
+      "key": "2e8260d5b7b6d85df338fcd8473836509b254e8a1f47db421e4c5da2931605a1",
+      "sha256": "ae61dc0c0acb5d9099ea6cf0d070d6851594add94dfa83c8c8d6a315c4a2b30e"
+    },
+    {
+      "id": "fabric/test_public/bad/007_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/007_overexposed_mask.png",
+      "path": "fabric/maps/9fc700d499eb0e38541826f7.npz",
+      "key": "b01a9f858d8f25c04a5a9e157f6f0934479d01826e4b323e80a4665d034cd608",
+      "sha256": "e9b30a36a79dfe2c3c1987b3d5fc6fcbbfed00e0d10627d18530440986c2da15"
+    },
+    {
+      "id": "fabric/test_public/bad/007_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/007_regular_mask.png",
+      "path": "fabric/maps/e02ebfacb3e9cf0f2f805ec3.npz",
+      "key": "527d6adb9d9304d99a2f1590b83de8e4e8a5467f5fdd93c6abea5ea3c0db5239",
+      "sha256": "46e7caaf33fa74fc353a9c20bfb6c482eeb788e84f695cbb06284f0946fbcbac"
+    },
+    {
+      "id": "fabric/test_public/bad/007_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/007_shift_1_mask.png",
+      "path": "fabric/maps/9e6fe7bfea6f5f6b47e798ab.npz",
+      "key": "314c2e1c1c0f6865d0fe0a2227482d63ffab61b6aa362d2527ce774ebcf22e02",
+      "sha256": "be5eb323b874ef20e311488601cec16198341f3dbd997427b56721755e51d818"
+    },
+    {
+      "id": "fabric/test_public/bad/007_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/007_shift_2_mask.png",
+      "path": "fabric/maps/97d401b093921dbb82a2ca04.npz",
+      "key": "df5a264aa5bf58a2c8f230ffb76ee9d6945e04141372e4f39ba8c99c73eadb3d",
+      "sha256": "feb3ec2f8352923ba897322cd4985c6c2a6b9a9d4779f7b99896ad7ec440d783"
+    },
+    {
+      "id": "fabric/test_public/bad/007_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/007_shift_3_mask.png",
+      "path": "fabric/maps/c227c41caddabe166b83d9cc.npz",
+      "key": "83c1adc4a86e55a6caa57ed525ebaa81bf6ade748a1054c08ce17ec7277f77c4",
+      "sha256": "ba6499b5ccbcd5fdb05842378973fd7aa8999ae6d4d8ffb10f8ccf702ad9dc83"
+    },
+    {
+      "id": "fabric/test_public/bad/007_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/007_underexposed_mask.png",
+      "path": "fabric/maps/06c07a4e7887336fe07735df.npz",
+      "key": "1d97300b99aed7872b68cbb4ac1d3f48eb8308b0bc122ac53c82058d72ddc7c4",
+      "sha256": "65d281fdabafa0917afcb0404920a06d1a90502bf9dcc39cde53efb9cfae268b"
+    },
+    {
+      "id": "fabric/test_public/bad/008_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/008_overexposed_mask.png",
+      "path": "fabric/maps/80a3031fd967c8e3d607bc44.npz",
+      "key": "db615909639e6fc649eab22e293c99536f1f530fbfd93dbe81cdf4a9736c22f5",
+      "sha256": "69e57043e4d3a894a6904da3ef76c71fb972fbd65e7c546336b71a750be512d2"
+    },
+    {
+      "id": "fabric/test_public/bad/008_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/008_regular_mask.png",
+      "path": "fabric/maps/24b572a5d2fd2ac531de75c1.npz",
+      "key": "c464f4c2f43232903c22d9b90f6b3092f4fcb9e76a3942b367a20be6dc357aa7",
+      "sha256": "d6af6539d41864a1f1303e456c69eaf59959053f6b5264a1427404271e3d5236"
+    },
+    {
+      "id": "fabric/test_public/bad/008_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/008_shift_1_mask.png",
+      "path": "fabric/maps/142f56b1b6f86d7eeb4dfcbb.npz",
+      "key": "3b6cec3f01a571bd5ee28baea9f8a14bf0e0688208625d4c59a8dfd6021f412c",
+      "sha256": "6adb295f221bd76ca41860ed9a7c28789cafb93579e37e2518ce2c6ac71f35bc"
+    },
+    {
+      "id": "fabric/test_public/bad/008_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/008_shift_2_mask.png",
+      "path": "fabric/maps/c640f03790831c7455ff462a.npz",
+      "key": "7680410c2f27cb67b7144eba788685f582ebd5bc2d278ff77a790fc8814a3f8d",
+      "sha256": "3dededfb024ec6b1d3486dd13fa0e7fc09704215a22f66503df638f01691c644"
+    },
+    {
+      "id": "fabric/test_public/bad/008_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/008_shift_3_mask.png",
+      "path": "fabric/maps/77eb7bebb0ba7d0d6c8e392f.npz",
+      "key": "12db17fbf2d013081f8f8499cff60c44eb7bf027e2969a40dfbaec20491300ca",
+      "sha256": "e59f8d5b21afa120329164b9f63fc3ab276b6ac10ca1fa38d219053aee80d463"
+    },
+    {
+      "id": "fabric/test_public/bad/008_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/008_underexposed_mask.png",
+      "path": "fabric/maps/c652ef43cc73ec8b4071bd62.npz",
+      "key": "32e4d56235f51821de814d93ad3addd1eaf1a2972fab9f986330d035cd5e9589",
+      "sha256": "08367d0f42a971c2f4a6ff964232bc4ed09256ecd854a4f18488eb2dd70b53e2"
+    },
+    {
+      "id": "fabric/test_public/bad/009_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/009_overexposed_mask.png",
+      "path": "fabric/maps/3f0eca4e4e7e74fe637fd8f1.npz",
+      "key": "56cc6cafb54b0f1ac845dc6ba6c2dcbfa343c77b1b532dbc1f2b0eb624659ebb",
+      "sha256": "391d232e1d785d3d3b3f0cbbb9903a5c0511eba2368bf2d9001c849fe58ba0d1"
+    },
+    {
+      "id": "fabric/test_public/bad/009_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/009_regular_mask.png",
+      "path": "fabric/maps/c604601393b42680f96048c8.npz",
+      "key": "f3c087ab3d36851df9f04172ac763bee203dc540d5bdda5006963d64d288fc59",
+      "sha256": "34dc27b0c6b67525946be40d00c079966c206056baf9a245c0daf7224f297d66"
+    },
+    {
+      "id": "fabric/test_public/bad/009_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/009_shift_1_mask.png",
+      "path": "fabric/maps/8ee45879fd95ac1f2c485e81.npz",
+      "key": "d521a9f987ffce3a14d2bfa526a6dec92200957eac36f1eb0133f9ab989bd043",
+      "sha256": "5557ed918b39781ef0c85d6658c3af4f9e442fe24bb332e9916352e0247a89a1"
+    },
+    {
+      "id": "fabric/test_public/bad/009_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/009_shift_2_mask.png",
+      "path": "fabric/maps/69fb76f31780f9152c57b1ab.npz",
+      "key": "8f55a72fd26b88942b3ea29c8ea652e1c6ab35bc6fb4947bb8f82969ba15126b",
+      "sha256": "c92e02a67ce5a96a3690e5da83d7b7f53fcec260e37c29478ae0ff309950a9cf"
+    },
+    {
+      "id": "fabric/test_public/bad/009_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/009_shift_3_mask.png",
+      "path": "fabric/maps/07175a67283bc67d6eecd56f.npz",
+      "key": "6a5580f04154e266c319403cc55f257664a1492d702b159e61e9d565a83a95d8",
+      "sha256": "763f76a5bb966a5a21445123258cd25dcc3ab6eae4dfbcda9b0e9b07320a18b7"
+    },
+    {
+      "id": "fabric/test_public/bad/009_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/009_underexposed_mask.png",
+      "path": "fabric/maps/192a161d3b2e08193b553a96.npz",
+      "key": "d19fae89398674f35f21c44cd75977330786ca50166e88c8cb6b713d03fc0688",
+      "sha256": "8f4c4387f56c2be68d86ffc585fe20e6849ee0a937a8657189c9eba155679cc0"
+    },
+    {
+      "id": "fabric/test_public/bad/010_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/010_overexposed_mask.png",
+      "path": "fabric/maps/0bdfb1770b1af58326f4999b.npz",
+      "key": "8c8253b028c0ac2ac3b80f0d94f6f75965d2146731f961c4270ab8a7315c535c",
+      "sha256": "6852b2d2ea6177447cfa274bfa7eb263bd262f0d380c07f445c2b39cefc2d158"
+    },
+    {
+      "id": "fabric/test_public/bad/010_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/010_regular_mask.png",
+      "path": "fabric/maps/f8e29de037e6df32fc4fb491.npz",
+      "key": "f71a50d09e2d5365e312e7ef5705c21a0bf5464cddd9f6e98bb134de569e853c",
+      "sha256": "9da388104418d93d6ca898d6f863ae4f19fa358c4db8495a087f54a85f1e6624"
+    },
+    {
+      "id": "fabric/test_public/bad/010_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/010_shift_1_mask.png",
+      "path": "fabric/maps/18b1c19ada92fa5b2c33b853.npz",
+      "key": "85b978e7ea61144a23b741d7c5375578afc64fe33ee2ae03039cb4b9930a72a3",
+      "sha256": "24862fb8f5de3c11916dcf891281d200325d0847d208e4782b60142e7c8cbc09"
+    },
+    {
+      "id": "fabric/test_public/bad/010_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/010_shift_2_mask.png",
+      "path": "fabric/maps/00b79e58cefd476deecab237.npz",
+      "key": "36e50677eb2261566a6c2d8b92ef862662aecc52091daa1ba2a3b9d3f84e29ef",
+      "sha256": "490fbcd9ae6854776aa6e992f2d655321bfe8ecc7a4b4273e797aaf1e358c4c1"
+    },
+    {
+      "id": "fabric/test_public/bad/010_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/010_shift_3_mask.png",
+      "path": "fabric/maps/d271bb23796da20b11831a9f.npz",
+      "key": "c2474fee4a4f93bf99e318f28eb59b7b7f3ca9669d17df612eaf72b9a349d41c",
+      "sha256": "adb3c9df653af8ca5a066288bf7982983d064b45af498bc7c76d379eec1e3778"
+    },
+    {
+      "id": "fabric/test_public/bad/010_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/010_underexposed_mask.png",
+      "path": "fabric/maps/142caabcd0f5b81f0ed7a1b8.npz",
+      "key": "cdec9941229584eedfa39221eea6725ef6a6ae75a1ec81ea77a108dd84dacf23",
+      "sha256": "51b6bcacc29d2ad7023e9780bdbad2548c1f9b274a9ccf434af283da86dec6a8"
+    },
+    {
+      "id": "fabric/test_public/bad/011_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/011_overexposed_mask.png",
+      "path": "fabric/maps/25727fd218d1ff7b7d29e3d3.npz",
+      "key": "3e2f6520eed5f0291030373eedca9d52ea4dff6f72a36b03f6de446416370f26",
+      "sha256": "8c507e3f1444e014a9d7010dd68c1562b93546cf0ca16e61306ad1aa15385ad8"
+    },
+    {
+      "id": "fabric/test_public/bad/011_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/011_regular_mask.png",
+      "path": "fabric/maps/958290bbde42f09e6736ba93.npz",
+      "key": "a78e89beb547e019171f6d04fdb2953a9054fc3127cfc6217e90e85af4229f43",
+      "sha256": "55b753e98265b499a52ba720ca4e4144bdf7871100bfceea90792f42942e1915"
+    },
+    {
+      "id": "fabric/test_public/bad/011_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/011_shift_1_mask.png",
+      "path": "fabric/maps/a7ceb3f91e36acf29c285a5a.npz",
+      "key": "30645f7537b195f0a510d6266f89ff5a0a3cef0e2e83c25859e016dfc4de4241",
+      "sha256": "d960a888066fbd111b6a7a1ee755356ad5ec77ea16ffc50b91d5dd2f2558099b"
+    },
+    {
+      "id": "fabric/test_public/bad/011_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/011_shift_2_mask.png",
+      "path": "fabric/maps/b8c08947afc4286b75f42004.npz",
+      "key": "0908f58750f53572a79cf7289ae2318566d3607dad767b9a2ef82968d53b691d",
+      "sha256": "c007726b4a4d2cd43fe8a8feef0721b0dc9332c769726e7a55e1c552a62add5d"
+    },
+    {
+      "id": "fabric/test_public/bad/011_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/011_shift_3_mask.png",
+      "path": "fabric/maps/3c957c8deb8c6eec4a1437a0.npz",
+      "key": "88b3e94b3336dc9a3b4eeda7c28a0f7ba88a2fe383b02bc5d43d155f0777b824",
+      "sha256": "ab936bb5e2682e635a5f025eb691602b362c33ec59b736009148a307c95a2cc9"
+    },
+    {
+      "id": "fabric/test_public/bad/011_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/011_underexposed_mask.png",
+      "path": "fabric/maps/4de2cacb55239c4ac9f4e26f.npz",
+      "key": "3c2beca40f0ca528531b11b0223435283d83a355d51b7c7c8eca13f3fc8bf05d",
+      "sha256": "f8151bea1269aca0ef404f84e6c5f1b69f728b42481819081831327e61b97cca"
+    },
+    {
+      "id": "fabric/test_public/bad/012_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/012_overexposed_mask.png",
+      "path": "fabric/maps/a3d902870087db71cc0bbc31.npz",
+      "key": "9f7bb876dea069237542526362e77f8a186cc1465e26de5f0c44a341d223ee5d",
+      "sha256": "22ba557f8682d711f6a1a414540bab6b94ede5c9664658dda116de535315f084"
+    },
+    {
+      "id": "fabric/test_public/bad/012_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/012_regular_mask.png",
+      "path": "fabric/maps/e910b91bc0168a4ebbc96a63.npz",
+      "key": "3b4d0e7eff3319ab738d9e152ce21484d31b6c12855075a69435c1c2ce5c507f",
+      "sha256": "078255dd656623fb0f1ce935f68c94c6cfa437176b9a5b89f56c197bb6b74322"
+    },
+    {
+      "id": "fabric/test_public/bad/012_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/012_shift_1_mask.png",
+      "path": "fabric/maps/19522ba97d14d2fc9293d859.npz",
+      "key": "18671e00f8d56d918bc940e116322897c146c8415d106251e5e07d7f622f8aee",
+      "sha256": "8243abc093e0d1a6179d7be1f7c6cd2eaafd7e8b1ab06b421582e8605ba4afc7"
+    },
+    {
+      "id": "fabric/test_public/bad/012_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/012_shift_2_mask.png",
+      "path": "fabric/maps/75a91b9f2f54005e6b037a62.npz",
+      "key": "0067e7c5a7e62fb771499d1668d6c2434c29335b5dd78a8a58a2d6697783cc3b",
+      "sha256": "7d8b01b4b04c8a21a4fb326986beb69347079fc2ebba618a2686e8b3385bf312"
+    },
+    {
+      "id": "fabric/test_public/bad/012_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/012_shift_3_mask.png",
+      "path": "fabric/maps/17d743dfa60e677544be2e7f.npz",
+      "key": "f3ef38099a9eeb051575548bc5cdcaa6e8a9953b1a9fc291983992109a903f66",
+      "sha256": "babdd7e4cbe4b83f167f6582434e189412deb3b2ea32e2aa7112e75e58f37960"
+    },
+    {
+      "id": "fabric/test_public/bad/012_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/012_underexposed_mask.png",
+      "path": "fabric/maps/488fddb2b62e4de25db62d70.npz",
+      "key": "5ed0b0c19b3b989d0669078241471c132b43726efb3af6bc475524b5f7fc473e",
+      "sha256": "c85cdda3bb5d55a9602bbd254c150fe6f1294527fc79fa1bc14685b17ba7ae21"
+    },
+    {
+      "id": "fabric/test_public/bad/013_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/013_overexposed_mask.png",
+      "path": "fabric/maps/e144cf27c467a025992f93cd.npz",
+      "key": "71fb76c23efca6283419b50c486dd09a077f44a259e2fe0df3f3c0e807be584e",
+      "sha256": "10b16a197d78f089e41d61f208d39eb6fbfec1ea4892bf27b5dd2a495e154865"
+    },
+    {
+      "id": "fabric/test_public/bad/013_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/013_regular_mask.png",
+      "path": "fabric/maps/611f22a407ce219fd524097c.npz",
+      "key": "ce07117b5f72fed668f5f63be50781a3a56d9dfeda21da479e0d91878c33960b",
+      "sha256": "d73120adbc3cb2db1cce7961866e5ccd49519cac4fe54130ee36b4d8e65d1c2a"
+    },
+    {
+      "id": "fabric/test_public/bad/013_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/013_shift_1_mask.png",
+      "path": "fabric/maps/7aed0fbc54f6aec64039f23f.npz",
+      "key": "4d0da7bc3d4c0ed9831d46a9f1009f19650f415e03b74fa7e8886097c032f5c3",
+      "sha256": "9c15c2a21ab2792e3a1e9019e56150ec38c1d3f0be45eb46c2c20cacc18eea97"
+    },
+    {
+      "id": "fabric/test_public/bad/013_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/013_shift_2_mask.png",
+      "path": "fabric/maps/d4d80647e1acb122c91f7b09.npz",
+      "key": "fa3379c614a339a4e1ec738b5a1d69c0c88d7f7bf59c939adae444f60bacdeb0",
+      "sha256": "d93213da81318e307b9608be08e060b6e5405d90e42f13982061b9d7698b8c5e"
+    },
+    {
+      "id": "fabric/test_public/bad/013_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/013_shift_3_mask.png",
+      "path": "fabric/maps/36d8ad46303eb552bfcee6d7.npz",
+      "key": "01b4c5346fdba13a49d6812899256b11f3a6e398002524d46b6e4a69420d4317",
+      "sha256": "676797aae979eefaa4dfc89a9bbba0efe604f7209b5f996371a2db46770c8852"
+    },
+    {
+      "id": "fabric/test_public/bad/013_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/013_underexposed_mask.png",
+      "path": "fabric/maps/04bc12f463a8e05fe2d5f0e3.npz",
+      "key": "6e39278f96061cca51222710ce41e0932048135493786fdb5844ec0d6ce69de7",
+      "sha256": "88c278473bac77dcea26fe9bef90cdc3c402401da5bd53479cf50bf99c5732a4"
+    },
+    {
+      "id": "fabric/test_public/bad/014_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/014_overexposed_mask.png",
+      "path": "fabric/maps/a732a7191f7457522fe0ef1f.npz",
+      "key": "89ef701c8caa54adc3481972584ba11df0bc4ef9f373f4331bb556ff14b042a0",
+      "sha256": "573c12441680a7a0751246a719ebe9af69d80793707addf1d4b2f33e801caca7"
+    },
+    {
+      "id": "fabric/test_public/bad/014_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/014_regular_mask.png",
+      "path": "fabric/maps/8d3dcd587eede9b3c7b597ac.npz",
+      "key": "eedbcf81f4b5995acfdd8bbc86a464908d83752786dfa538fec33d902fc76d31",
+      "sha256": "8b56651a2933e0e1eb92a340230b5e0aa56c9f5d7158c9b6e87ac2f266b3a408"
+    },
+    {
+      "id": "fabric/test_public/bad/014_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/014_shift_1_mask.png",
+      "path": "fabric/maps/e480b0cad9e6ed0d3dd581e5.npz",
+      "key": "643485b11a284e7daf89375740c2b955aaf435127936ba26288e8f4c275c53a2",
+      "sha256": "e20fbee1ed8576331df8b3af6247b409b5f2171ef1f2309976e9314df229aed9"
+    },
+    {
+      "id": "fabric/test_public/bad/014_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/014_shift_2_mask.png",
+      "path": "fabric/maps/f7af31852c7b36115aeaa24d.npz",
+      "key": "23cad13ed9a6a1ad7edb60d29af4363f6f2ef8a8a3ba4dbda0bcb264feaf3e06",
+      "sha256": "67039ace820625511ccfdef2bc427a0afc6b5a2b46831ac30302b133631ad823"
+    },
+    {
+      "id": "fabric/test_public/bad/014_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/014_shift_3_mask.png",
+      "path": "fabric/maps/d515f242d029b8e35fde2059.npz",
+      "key": "5a4f677f8f378a2755719f7ebeb55350b86cb971e462af7deac7008f9141915f",
+      "sha256": "6cff38c4d88125a96abf69e53457e311b8e0ea6e4c73fbe76379b08470817e20"
+    },
+    {
+      "id": "fabric/test_public/bad/014_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/fabric/data/fabric/test_public/ground_truth/bad/014_underexposed_mask.png",
+      "path": "fabric/maps/c4d03694797387dab8689b09.npz",
+      "key": "96d0409da06c0dfd721ab01db2ae1f1014cf037401db1ce504469b63edb53c7a",
+      "sha256": "4b83c202077b481f59d788bd16e511cd5270388e7eff5c48f1f109b56ca9041f"
+    },
+    {
+      "id": "fabric/test_public/good/000_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/05c1246c41143b5722ddabeb.npz",
+      "key": "853e4cf881425684be63777cfba21715ad50b010a81fdf54146ec0de8cbedcad",
+      "sha256": "78f484a7e2b8040afcf8e30d897d312ec1203e278fcd0b15bc1e4dcbffb21045"
+    },
+    {
+      "id": "fabric/test_public/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/debba55a2e7bbfa0ba895d7f.npz",
+      "key": "686bea2a81536ba89b3a2a11c1f2d26a853ccd11556e337db55891e3d07619a9",
+      "sha256": "7b51a528538a4fc0c11240f8e098b872b3fa0ac88d17fce0323243003874d5e5"
+    },
+    {
+      "id": "fabric/test_public/good/000_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/a5d75c23c8f0b3d1a2d1116c.npz",
+      "key": "2659a24249ffac3e41101659fe10d88dae2c906f615385ddb29560b3e0ef0993",
+      "sha256": "0106ca1e2d4eb48b7341ab9896f557594343ffe3f003852b9c54ded09942f83d"
+    },
+    {
+      "id": "fabric/test_public/good/000_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/2c904b6c299b44ab6d0f868f.npz",
+      "key": "6a32bf364593369402b0dd3f367d5d845ceff40820760cc92fbbdfe9042b028c",
+      "sha256": "7481eaf580419553d6184d25676f94b0ba6f7bd84c3dafa7e17759f682b02f13"
+    },
+    {
+      "id": "fabric/test_public/good/000_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/8e87a8f93838fcd264fe9e17.npz",
+      "key": "e7dcd9abc58705bada37a6a15354f11cfe844b1ecc3e2f2dc3ddcac619ed8c5b",
+      "sha256": "13d3321765308887183030d10a4aa68cab562f7450aabf07811c36e38790cc69"
+    },
+    {
+      "id": "fabric/test_public/good/000_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/2c6b43d45d345ee894a86c5c.npz",
+      "key": "b7bf4570b2cb42d3ebbce3c0ddc46eb1dec86bfc0b6d4e39dd3de064cd0f7f75",
+      "sha256": "9d9c789f8d39a2044588d499a1c18a02aba9ae749d24d8e43f80e8b7176a3399"
+    },
+    {
+      "id": "fabric/test_public/good/001_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/76dca9daf43bcb2b6b115304.npz",
+      "key": "c5abe0435403194b7d6472e2be8673f816c09bb085278777db9f458d84a4b1d9",
+      "sha256": "4f6c7bb513e582dab2972090b8240ace9dabfe646983ccf657e7721152066201"
+    },
+    {
+      "id": "fabric/test_public/good/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/4baddb777e32d3ccda5a75fc.npz",
+      "key": "836a74111c838b8497ce1c599820a227c80b7593c5ab7aade2c92f4d9542ba3d",
+      "sha256": "89e10b29d80e05f1006fe9018b7f036a5a195b882a7003d62c60a3d986ace78a"
+    },
+    {
+      "id": "fabric/test_public/good/001_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/79e94abf36cd79a406e28c44.npz",
+      "key": "87ed8e39abde9589db96c7b09930d8bccc6ddf3e3a3f9c43f32b0e25e334d589",
+      "sha256": "a494a49cb21e8a0e57999f7e2680d9ebefd8da989dd7f2256308715cc02a12b2"
+    },
+    {
+      "id": "fabric/test_public/good/001_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/6bebe43650fa9aa3d61af358.npz",
+      "key": "c5d3dd01042b1854593a8b283b375d2708dbb4f130b1421cde5b39a90114a9b7",
+      "sha256": "300220a783fcf805da75317c9fa7dfbde2f6665d16bad8ffd167bd01a0274b8f"
+    },
+    {
+      "id": "fabric/test_public/good/001_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/2ce34e1710e58978e400e0bc.npz",
+      "key": "4ce97a09ced329d8f842f5aba2b7d169c5ef7c62451ffa9044ec77482bc4e4d9",
+      "sha256": "1906065eb590fdd52355796c62afb1d147cffbb61ba4aa44c1af21234d92ca28"
+    },
+    {
+      "id": "fabric/test_public/good/001_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/072d70098256a9b79cc0da53.npz",
+      "key": "6d99aff8808ade47c06f036af1f3a453e2f2b586d7661a8e80643794f1d1ea1b",
+      "sha256": "c6cf8f65176224d026bc4e90a6c75ffbf43d54714c2d6732495f94e2ef2fca24"
+    },
+    {
+      "id": "fabric/test_public/good/002_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/2f18c544dfc3f3805092aaf3.npz",
+      "key": "86db5b03f741372d4eb6bf3054e5853a1a09be9db955e24f12d79a96cdace01b",
+      "sha256": "1ba2c93db8222da7e37d004f0d27ebd627b5d12c8c03bd76f6442d488d508454"
+    },
+    {
+      "id": "fabric/test_public/good/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/595808e8bfc3c0700ce37ccf.npz",
+      "key": "611ffa852c37f8ac0145e80e1f0a7bc10e6eb8e008a547462153419c54651293",
+      "sha256": "0b77882c3cd6ef4042071863311153fbc62c78c504977ae10a8f7647da71feea"
+    },
+    {
+      "id": "fabric/test_public/good/002_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/44838d21f863939aa1b9aab2.npz",
+      "key": "9fdc070447d1307bf915140db3ff5e2458bfed5a71c26ff9c3fad13230adedda",
+      "sha256": "34811342d69bcd1035e60c2eaed113e7ce1c84beeff2ba17d1337d7c97a929ad"
+    },
+    {
+      "id": "fabric/test_public/good/002_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/23ed9eb218d588c370ed334c.npz",
+      "key": "c5fd0695641601379de5b0d1ea590e1e0ada13914e69b017abac57c60069b47b",
+      "sha256": "cbfdd73297b2362ea50146911040d1f2b32863e6b1c86c76ddabdd961839477a"
+    },
+    {
+      "id": "fabric/test_public/good/002_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/ba6427b322a154e28aeb25ff.npz",
+      "key": "a81b79517b1c1ae9149b4a62b8f5012f25d176940a616e44f6737f07a2b80963",
+      "sha256": "885244e3b054065fec7cc1a3620f5895173a31f6d0ed323f5b7ba7cd3bb26887"
+    },
+    {
+      "id": "fabric/test_public/good/002_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/95e4df323d02c4122c706b6f.npz",
+      "key": "db7677274e23d0d98cc60a2b53057fbfe4c30cc5e64f7787cc19077fb92fac81",
+      "sha256": "1038e8de1abdde2351f505fdf917493831ed270428bdf011a679934ef4a3521e"
+    },
+    {
+      "id": "fabric/test_public/good/003_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/07c2ca654126c41a8bd15042.npz",
+      "key": "f351202132f9faaf26e827011f9c1d37037a0620052d21764f906499a2a7a669",
+      "sha256": "4c046951c0ee96117f6ae4e34bb3a806aa87d45407b6e95947a9efd382a198d6"
+    },
+    {
+      "id": "fabric/test_public/good/003_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/00d580c6db131d8cc68aa818.npz",
+      "key": "e2c530b407ffe71667a93c30998a8922403220a489633195658809e1093fe5b6",
+      "sha256": "ced766dac2348c2ff3593e913eb8dc008a2d083baf999adf2d39a4c759e712fe"
+    },
+    {
+      "id": "fabric/test_public/good/003_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/fc4a3b646a892d854b2da7f0.npz",
+      "key": "b69433c7061379bf33b1ec15c7c1d71248343e09fcc87b4b0d6453569cb8024d",
+      "sha256": "4492c0c96c62bad59888729e2c880c0144ec1ab5a10fcce7c8cc07a5a885307b"
+    },
+    {
+      "id": "fabric/test_public/good/003_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/ef14ed3bcc385fc47e24abb0.npz",
+      "key": "59fd180f3a67388199a8cbd9718fafb2cf5d0367bdbc929dbe05087d4df00308",
+      "sha256": "df42ed42cc33bc0fa29cf692f2e693899bf15288683b1be322a18e91ad99e130"
+    },
+    {
+      "id": "fabric/test_public/good/003_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/75a7d79f2e1ce36f41b86b86.npz",
+      "key": "069c60711d37accf3d775d56eb0f748e3f9dbab6dc2b2770e34e60bdacf19992",
+      "sha256": "1a1d668dc6a6943e4433e04d288db5af0ed02bb7239662da4e59f457b47a1426"
+    },
+    {
+      "id": "fabric/test_public/good/003_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/61e2c6a049e4b135d9c21798.npz",
+      "key": "0ad5375f226a9fe13640d2e84f726323c1cadd9cb08eb214b559ec60ce32a4bb",
+      "sha256": "0fe727e101aca5e1a8321ffd8e732c76291f57769d8f7de17603a932986e531e"
+    },
+    {
+      "id": "fabric/test_public/good/004_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/5493e4a34589883b29d4e27c.npz",
+      "key": "130466fd89963b7a29fca9e70cd6f96b9ffae2886fd7199c4cf2ce6d34056cdd",
+      "sha256": "6631f00ef10270ca79fb936cc23f094aaf4c4278054ad8eafb6ef981bd34aaed"
+    },
+    {
+      "id": "fabric/test_public/good/004_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/a8d10dd973ab7c00115a8d4a.npz",
+      "key": "d7966d31a47071abe2f3d77c5fbb14d2bc3fd706e0e9218f48521767e4ceeaf9",
+      "sha256": "abb4af5e578ec0a6410929e2dadad8b487a80e93ba96a0774cdac5843c897a2d"
+    },
+    {
+      "id": "fabric/test_public/good/004_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/50e7f56fc03f717f33c8356a.npz",
+      "key": "9e8d755ae5ac59f78e0d8b5af421c784fe6189f8ee53a51a29340b8b38745785",
+      "sha256": "5b7a055804699a2c7b4d81a2d508714ce2d2b374b645334115f3f4a3a9225fde"
+    },
+    {
+      "id": "fabric/test_public/good/004_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/41957c57b215dd0100150a4d.npz",
+      "key": "62b35373173ba429154527be7414be6be3d8e07b6d4d0bf7939444a28da8b576",
+      "sha256": "e7c89a7d1734a9c4182f2c263020b6b2672e35558dfb9acc01a816a356b1c72c"
+    },
+    {
+      "id": "fabric/test_public/good/004_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/c022665e4f4b447c6a5d4a36.npz",
+      "key": "8cf9bfc832f6f9ba0f2ba325f13a05d500ba2af2f4f66d121e11f40057387d36",
+      "sha256": "fb22e28dfcc85192fe5d8d1aa3e9cac7a03af2037afaf45ae4e9e6c858598527"
+    },
+    {
+      "id": "fabric/test_public/good/004_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/e17a713a56d721b648d1f235.npz",
+      "key": "303f0697b67d597a7888a28a326220121da6722aff46ca60f49eaf332bc7e152",
+      "sha256": "455c3d3036982152d20aee8d871c6c788d8cec15270630bee1a2e9f591db72e2"
+    },
+    {
+      "id": "fabric/test_public/good/005_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/54af87c414316333c101300f.npz",
+      "key": "aad3d395093f5a4d0288be57723948d67248c19235dfab78473904dde254a7ac",
+      "sha256": "c6861fc7493eeedfbe4c4062bcc04aeb6fcee404d2199c3cd3e86fb4cf784b90"
+    },
+    {
+      "id": "fabric/test_public/good/005_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/4b4a62cf7f58e1337fdbc368.npz",
+      "key": "5c8bd4ff71b2b75ea31b42ea06e8b90360765b86030031af83250d020c3def16",
+      "sha256": "ae8bea98a44df3317fd25b79312d8b36c151ec032d2ba51b88457e7d43896414"
+    },
+    {
+      "id": "fabric/test_public/good/005_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/ce5a8c82151b2ab3875afb6e.npz",
+      "key": "4b07a74d9fb462964bc3bba01b33c65783d9b1a8fa5bf996656e8795b7e26f01",
+      "sha256": "33ca2018df52efffb291b52549be9ec199300b58210f8b18aa9568c9478191ec"
+    },
+    {
+      "id": "fabric/test_public/good/005_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/e60ce9207e52c081f905fc35.npz",
+      "key": "2966db1234aca782ad4e1dc732a9fce78dd6584d3f52e0deebba083a9ac9cd0b",
+      "sha256": "c79f1a3411641144fce0187fc48f750b58531269783fc9ad9b9051a011cd4054"
+    },
+    {
+      "id": "fabric/test_public/good/005_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/0c2f06dc4191b5e3c62f0db7.npz",
+      "key": "63759f0626be43a71f79263204703da5f88f03d26ea6970a653fd30e99ab61a0",
+      "sha256": "807a47b469b1c6ef326c3e66798ebac253e45a8ad5db67afa19b5ea48f178d12"
+    },
+    {
+      "id": "fabric/test_public/good/005_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/ec388ae09f4440f6d4b022e8.npz",
+      "key": "46eec38d8dd4eaaa6226f733b3fdc9c2a02f3621b03451c9d15121094608fc99",
+      "sha256": "5d086f10dff82dc523f783ea1532ff32ba25317dbd61df546c72ec266d2713f7"
+    },
+    {
+      "id": "fabric/test_public/good/006_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/f24f26f6f3ba2d1d4eb1019c.npz",
+      "key": "702d2e21100c6156a479522491989be9eecec3c5ca63503c55a2c0fe8e1d2924",
+      "sha256": "4ac6c069eaa5246b5a85a7071f2dc3c459619fc2d200991160f06b73ae02b4fb"
+    },
+    {
+      "id": "fabric/test_public/good/006_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/9c670e475dbe7c0a9472c1c9.npz",
+      "key": "d4de7e0e4c7da7181dc4c0856d46a991087766f3570c866df913d536fa76c83e",
+      "sha256": "00522d238b2e1756598579e3cabf095cf486209cc0344281a5104f5a722a89f9"
+    },
+    {
+      "id": "fabric/test_public/good/006_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/3db1b7117f18300da2838237.npz",
+      "key": "9de311a30b0b0c066f1ac51f8ee6ee26b4ec5947566fae73e0bf509618fe5f97",
+      "sha256": "ccad8cc1661cfcf3aec0394af36eac18dfc70f68dc3e0e2f67eb18709100d8bf"
+    },
+    {
+      "id": "fabric/test_public/good/006_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/54070e86c3179412e87eda8a.npz",
+      "key": "2d6d2d84404094ee36c560ac4a9c7a0a98f79434d2146ced1b742aaf4b8055e5",
+      "sha256": "dafeb673a49f6d84aa42ba2aec4f80968be6a7aad95cb9bcbb42d4eac61de16f"
+    },
+    {
+      "id": "fabric/test_public/good/006_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/6c0cfa38acacf8b06d347a50.npz",
+      "key": "72f05c2f0ead55d2a4f8ddf7991bc3bcef19c7e3f21f88c96ad038b8d10b6cdc",
+      "sha256": "62e5c5d451b87e4af987b473ba4158b46e4ef1c0755e0c1ea3489c04be670ff8"
+    },
+    {
+      "id": "fabric/test_public/good/006_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/d9706bce96673274230103ff.npz",
+      "key": "d8c2655addc4bef3d645e287cf6aa2353c2c0ead934e60ffaf49f75ab7fa7df5",
+      "sha256": "87068b2465b079a494d9b241eda4c5bbaacfd2f28145dbdca8bfad42601df3c7"
+    },
+    {
+      "id": "fabric/test_public/good/007_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/1e5c10a06b5a6bf8dfb9795c.npz",
+      "key": "ec76a2691d0eed2925f77ac61a7ad6cf49b1a131efd75567d6096685885759ee",
+      "sha256": "2417a12857a2fa1f0868374aaac65fc50470c9dd500c64bb739c092d57c3fe67"
+    },
+    {
+      "id": "fabric/test_public/good/007_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/fbe4a28b7a91b3e9e1537f08.npz",
+      "key": "264dc7ef6ba70fbb50243af2825c2928c75c2ae346092927b6715748d9a59990",
+      "sha256": "1c2a726932f286456b2fa1b9ea6e24d318d44c9657f3109be311c4770e3383ed"
+    },
+    {
+      "id": "fabric/test_public/good/007_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/480b1976fec468c2d929ac62.npz",
+      "key": "9cb318414d4b6c830e585e0d544a1ea3beeef65a4f3569f3ac8ee4926ec95b24",
+      "sha256": "6a4360fa73ee56fc7ae2ac3e399ec26c06bbaa1600b61e40d90152d26cb07bb3"
+    },
+    {
+      "id": "fabric/test_public/good/007_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/52025e6042f6e11ccc45d8ce.npz",
+      "key": "fe816a2c7c2525a2f680d54b59416f2ba008a71ed65e80119cc4b9d9b6263fae",
+      "sha256": "5595282dedf3e31725aafaa42281f3e4d2f64446dc96d3a70258165499762228"
+    },
+    {
+      "id": "fabric/test_public/good/007_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/fa6af9470cc79dc79571629c.npz",
+      "key": "ff498f777607241665116fba8aa8cceff52bb7462e0782b902886702886c048d",
+      "sha256": "d06efabedb9c25a6d6cf0ba328143bb1681fc939243eed2c2136fb7157db3bcd"
+    },
+    {
+      "id": "fabric/test_public/good/007_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/cf6793c0ec6cad3c6765049b.npz",
+      "key": "b4d662314c2015b37201d465c2d9a12022ef363e2c2fa08d7d5deaa05a374f41",
+      "sha256": "dda3702bfb9e13a840a48d22d168eb0361689c1e460f5cdecc2ce0d5cbc4a55b"
+    },
+    {
+      "id": "fabric/test_public/good/008_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/b1a06921f3bc580d3c27d2fe.npz",
+      "key": "e8afe9d4e768175cbb91574a2e35e6d79ace170880be39a2dc19661cd8cf9b32",
+      "sha256": "9cbdd8b7beb893852055b7167514a6d2393fe94ebbb6b95fc952d995fed281fd"
+    },
+    {
+      "id": "fabric/test_public/good/008_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/20b2a51f9336793c9ba156c3.npz",
+      "key": "3237297a6b339f7904c2209c3f83355fbd8e7fcdfd0091bfa8eb7837bd3ec805",
+      "sha256": "6be0a551ce4cb54512298f6d5b6b7aa8226f8dfe36e9e2caaa7319def0ed7845"
+    },
+    {
+      "id": "fabric/test_public/good/008_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/8eae57b971a3ea646814894e.npz",
+      "key": "f62a84a3a250f5a6e303e64fe467a6d7b2d26ce30d0cd7f298e96e1b2283e8e8",
+      "sha256": "9aeedc6aa267ce7ea885f92335c184239e2e3eab826cf097b29def452b0c364a"
+    },
+    {
+      "id": "fabric/test_public/good/008_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/d94577c3ade826cab11421b9.npz",
+      "key": "d3bd4d561de00948ca03fe104e110c2472c0fadcacd2fc8286ceaf66b050908f",
+      "sha256": "850b36b8e3cf429af8b496fae07d7b2676945edf4cbe9a9e2e190ba829ee5f7c"
+    },
+    {
+      "id": "fabric/test_public/good/008_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/0c80ba2fa4a8e56be0ae556d.npz",
+      "key": "16f041a5967df81f9606a4a3ae2d154763375e0ec3ad17ae83355b345cddab0b",
+      "sha256": "01699724d3e5e1f610c9bb824a52d98f0a71b59e51d655ceae5ceab89cf58a1a"
+    },
+    {
+      "id": "fabric/test_public/good/008_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/0102bc75139fd414ca13b6d8.npz",
+      "key": "10ebaf52788782f2651e679577d7f819dbf25074f1c733cf4ab74146bf17bfca",
+      "sha256": "f7ad48746d566015965597f7d915a11c77d64f47a83cac0cf82524a4e30ad9f9"
+    },
+    {
+      "id": "fabric/test_public/good/009_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/a3d8d28292fbbdbfaa7eab0d.npz",
+      "key": "4352ae33952e50acb190cbbb45f9068e769e77f23aca7d624447387c9f2541ff",
+      "sha256": "74db2b1d41f869aa3bfb66fd85030ff8e845262d654df83ff30b6641357bade3"
+    },
+    {
+      "id": "fabric/test_public/good/009_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/42171c25cccaba10506d5d1b.npz",
+      "key": "b13d22134ac9348843ca048b866257b2c3ba5533433aa0f9538711aea70bcb1e",
+      "sha256": "05b88eedee4a3015fd0cf58edc2adf19e419701c041bcfe842ad2cc897f158ca"
+    },
+    {
+      "id": "fabric/test_public/good/009_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/b0b12fb7474fe9513814ddca.npz",
+      "key": "65a1a4ce345a0cdfe84c66b6938670a0281973e1b4a88d6cde2b824ad2b5463e",
+      "sha256": "54a141393c479a33e25191869c03af9f596d47e9f66b8c703ad9ff2dcf3af7b6"
+    },
+    {
+      "id": "fabric/test_public/good/009_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/d9edfb85f1a939eac2ae9d6f.npz",
+      "key": "3bd2aeeffcae6822570a1e23dbdeefb22b7542a3611460209d922bd83f0a926f",
+      "sha256": "b5fcbe7f4cb2afe98b658e65973d6c4fc38f974a28f7c4490232b2c4310d32ca"
+    },
+    {
+      "id": "fabric/test_public/good/009_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/99b55941a4b1a19b64a0935e.npz",
+      "key": "89d1d7f6fca827faa6581737180822ad6006b8d17c1b4337475b5ae3d0120753",
+      "sha256": "37ad762cf00d038f4a3c2fc2a86ad995590c7fa5a66fb655d1e3385f162b5be9"
+    },
+    {
+      "id": "fabric/test_public/good/009_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/3c9b583054897adfc255deb7.npz",
+      "key": "1afc38eb587e0c7b06a10d2093864faf030aa8a0cb6816dd114f3ace2e564809",
+      "sha256": "19b61275c90ff4dc8948670f62e83770dbfcead494073fb0039880a5d5228335"
+    },
+    {
+      "id": "fabric/test_public/good/010_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/58875ecabbb97d3d2009689c.npz",
+      "key": "4e58b85b810adc55b8716b089e465c5ed2e6b87a634a9a99c2df0b13a6bfeeed",
+      "sha256": "07d454f25ec6bd7982d8b53214908d274b659f727a6a067e603dc84f3bf19272"
+    },
+    {
+      "id": "fabric/test_public/good/010_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/3561fb9ddf69888ebf43494c.npz",
+      "key": "e6a10abc68c106e813227f4b218a979aa144306a8ab4ae73a3771b4c6a79e18f",
+      "sha256": "bf66df3c81d30e3738a8585e0238b8b642267ba8fb30dfd995007019e3bac912"
+    },
+    {
+      "id": "fabric/test_public/good/010_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/e12e86945f9c58ac1a58128a.npz",
+      "key": "a81359f7a1262be0366fd59169e8bc662c6cc69ec84a8cce1827e675fcfb0885",
+      "sha256": "527d44738526999e450fc7def90a2cf2c89973c2041fa228453ffcb12bd69c63"
+    },
+    {
+      "id": "fabric/test_public/good/010_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/3c059dc1f5b3f14bca6a49e7.npz",
+      "key": "1e0942a737921529d1cffe3866a42e80fa8e91c1d71b269bcc37d25c5041436a",
+      "sha256": "e7a6279f6d26209ba905613f569983ed2819388c6797ef7d6794ef9c513fcf0c"
+    },
+    {
+      "id": "fabric/test_public/good/010_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/47d6d0e4f16d6fa2ac601a93.npz",
+      "key": "e1c8a54c4ee83c4e83885e72894e9248a99a52e3266cd1f0e295d1b3cba5b5f8",
+      "sha256": "c19fda5932bf9623f725e4b28df01f5f30db43e87caa2816b978bfe971b1231a"
+    },
+    {
+      "id": "fabric/test_public/good/010_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "fabric/maps/672e49526c812d507327de1d.npz",
+      "key": "b8e135f88c3ed4c8cbddf482dad50cefd8f23aba2c6518ea698f16c0179c10b5",
+      "sha256": "d272d18c39f9065ae7e7bcb89eec215bcdb0b3a1f0405e41e9d8b740af4c0213"
+    }
+  ],
+  "production_promotion": false
+}

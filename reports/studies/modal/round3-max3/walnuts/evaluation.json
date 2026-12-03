@@ -1,0 +1,190 @@
+{
+  "aupro_005": {
+    "cnn": {
+      "all": 0.5861045562296733,
+      "regular": 0.6567729888984919,
+      "shift": 0.5728600590401601
+    },
+    "control": {
+      "all": 0.639524573998918,
+      "regular": 0.7011538214690096,
+      "shift": 0.6278270618802676
+    },
+    "pca": {
+      "all": 0.798969699846821,
+      "regular": 0.8365497777873661,
+      "shift": 0.7918654999156836
+    },
+    "replacement": {
+      "all": 0.7987236327379943,
+      "regular": 0.8362746788669841,
+      "shift": 0.7916310958603223
+    },
+    "bounded": {
+      "all": 0.7500169233807182,
+      "regular": 0.7809361389726649,
+      "shift": 0.7438837497576051
+    },
+    "max3": {
+      "all": 0.7986781817466047,
+      "regular": 0.83489092377334,
+      "shift": 0.7916111609748685
+    }
+  },
+  "masks": {
+    "control": {
+      "all": {
+        "segf1": 0.7478237030017841,
+        "classf1": 0.7787610619469026,
+        "normal_image_fpr": 0.8,
+        "pixel_counts": [
+          5319098,
+          650166,
+          2937178
+        ],
+        "image_counts": [
+          88,
+          48,
+          2,
+          12
+        ]
+      },
+      "regular": {
+        "segf1": 0.7706914579695457,
+        "classf1": 0.7567567567567568,
+        "normal_image_fpr": 0.8,
+        "pixel_counts": [
+          886689,
+          38287,
+          489357
+        ],
+        "image_counts": [
+          14,
+          8,
+          1,
+          2
+        ]
+      },
+      "shift": {
+        "segf1": 0.7434110125038178,
+        "classf1": 0.783068783068783,
+        "normal_image_fpr": 0.8,
+        "pixel_counts": [
+          4432409,
+          611879,
+          2447821
+        ],
+        "image_counts": [
+          74,
+          40,
+          1,
+          10
+        ]
+      }
+    },
+    "bounded": {
+      "all": {
+        "segf1": 0.6683709193773598,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          6210274,
+          4116766,
+          2046002
+        ],
+        "image_counts": [
+          90,
+          60,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.77936661495487,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1030378,
+          237718,
+          345668
+        ],
+        "image_counts": [
+          15,
+          10,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.6499578961870922,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          5179896,
+          3879048,
+          1700334
+        ],
+        "image_counts": [
+          75,
+          50,
+          0,
+          0
+        ]
+      }
+    },
+    "max3": {
+      "all": {
+        "segf1": 0.3401170296329799,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          7226674,
+          27012270,
+          1029602
+        ],
+        "image_counts": [
+          90,
+          60,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.4654389721627409,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1200914,
+          2583390,
+          175132
+        ],
+        "image_counts": [
+          15,
+          10,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.32279528494407506,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          6025760,
+          24428880,
+          854470
+        ],
+        "image_counts": [
+          75,
+          50,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "normal_threshold": 1.4026203816878025,
+  "control_metrics": "Reused audited R20 metrics with unchanged source map/GT inventories and SHA checks",
+  "new_feature_queries": 0,
+  "optimizer_steps": 0
+}

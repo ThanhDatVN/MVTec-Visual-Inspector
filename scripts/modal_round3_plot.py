@@ -92,7 +92,37 @@ def main():
     fig.savefig(target / 'round3-comparison.png', dpi=160)
     fig.savefig(target / 'round3-comparison.svg', metadata={'Date': None})
     plt.close(fig)
-    print('Exported reports/figures/round3-comparison.png and .svg')
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5.3), constrained_layout=True)
+    mask_delta = [100 * (r['masks']['bounded']['all']['segf1'] - r['masks']['control']['all']['segf1']) for r in eight['categories'].values()]
+    bars = axes[0].barh(cats, mask_delta, color=['#338f75' if d >= 0 else '#ce674e' for d in mask_delta])
+    axes[0].bar_label(bars, fmt='%+.2f', padding=3, fontsize=9)
+    axes[0].invert_yaxis()
+    axes[0].axvline(0, color='#3f4a52', linewidth=.8)
+    axes[0].set(xlabel='SegF1 change (percentage points)', xlim=(-32, 32), title='A. Bounded 7B mask changes versus B')
+    studies = [('B control', eight, 'control'), ('Bounded 7B', eight, 'bounded')]
+    extra_path = Path('reports/studies/modal/round3-max3/result.json')
+    if extra_path.exists():
+        studies.append(('Max of 3', read('round3-max3'), 'max3'))
+    colors = ['#4f738d', '#dd8742', '#7c9d79']
+    x = np.arange(len(studies))
+    for i, metric in enumerate(('aupro', 'segf1', 'classf1')):
+        values = []
+        for _label, data, key in studies:
+            if metric == 'aupro':
+                values.append(np.mean([r['aupro_005'][key]['all'] for r in data['categories'].values()]))
+            else:
+                values.append(np.mean([r['masks'][key]['all'][metric] for r in data['categories'].values()]))
+        bars = axes[1].bar(x + (i - 1) * .24, values, .23, label={'aupro': 'AU-PRO', 'segf1': 'SegF1', 'classf1': 'ClassF1'}[metric], color=colors[i])
+        axes[1].bar_label(bars, fmt='%.3f', padding=3, fontsize=8)
+    axes[1].set(xticks=x, xticklabels=[s[0] for s in studies], ylim=(0, 1), ylabel='Eight-category macro', title='B. Ranking and binary-mask metrics')
+    axes[1].legend(frameon=False, ncol=3, fontsize=9)
+    fig.suptitle('Mask-quality tradeoff: fixed normal-calibrated P95 x 1.3 and v5 morphology', fontsize=14)
+    fig.savefig(target / 'round3-mask-tradeoff.png', dpi=160)
+    fig.savefig(target / 'round3-mask-tradeoff.svg', metadata={'Date': None})
+    plt.close(fig)
+    for path in target.glob('round3-*.svg'):
+        path.write_text('\n'.join(line.rstrip() for line in path.read_text(encoding='utf-8').splitlines()) + '\n', encoding='utf-8', newline='\n')
+    print('Exported Round3 comparison and mask-tradeoff figures (.png and .svg)')
 
 
 if __name__ == '__main__':

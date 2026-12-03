@@ -1,0 +1,190 @@
+{
+  "aupro_005": {
+    "cnn": {
+      "all": 0.2939285208552669,
+      "regular": 0.33979720777979394,
+      "shift": 0.2861789197410082
+    },
+    "control": {
+      "all": 0.1856405427789997,
+      "regular": 0.21291297421830946,
+      "shift": 0.18187486524284988
+    },
+    "pca": {
+      "all": 0.2209506822571193,
+      "regular": 0.26491500635234805,
+      "shift": 0.2144367659614499
+    },
+    "replacement": {
+      "all": 0.22260951839053914,
+      "regular": 0.28973111474853763,
+      "shift": 0.2156976877696987
+    },
+    "bounded": {
+      "all": 0.24749851319448754,
+      "regular": 0.2824623062133345,
+      "shift": 0.2403078243574426
+    },
+    "max3": {
+      "all": 0.2223350517831039,
+      "regular": 0.27884166817256245,
+      "shift": 0.21554275528552966
+    }
+  },
+  "masks": {
+    "control": {
+      "all": {
+        "segf1": 0.0015433579297313305,
+        "classf1": 0.7142857142857143,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          740,
+          942860,
+          14608
+        ],
+        "image_counts": [
+          90,
+          72,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.0326175591193259,
+        "classf1": 0.7142857142857143,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          120,
+          4680,
+          2438
+        ],
+        "image_counts": [
+          15,
+          12,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.0013030822097752184,
+        "classf1": 0.7142857142857143,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          620,
+          938180,
+          12170
+        ],
+        "image_counts": [
+          75,
+          60,
+          0,
+          0
+        ]
+      }
+    },
+    "bounded": {
+      "all": {
+        "segf1": 0.0032647327138145906,
+        "classf1": 0.7142857142857143,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          2956,
+          1792564,
+          12392
+        ],
+        "image_counts": [
+          90,
+          72,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.03668038168607196,
+        "classf1": 0.7142857142857143,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          419,
+          19869,
+          2139
+        ],
+        "image_counts": [
+          15,
+          12,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.002837772689597779,
+        "classf1": 0.7142857142857143,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          2537,
+          1772695,
+          10253
+        ],
+        "image_counts": [
+          75,
+          60,
+          0,
+          0
+        ]
+      }
+    },
+    "max3": {
+      "all": {
+        "segf1": 0.0008480667922417396,
+        "classf1": 0.7142857142857143,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          6043,
+          14229845,
+          9305
+        ],
+        "image_counts": [
+          90,
+          72,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.0016026480188255604,
+        "classf1": 0.7142857142857143,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1010,
+          1256846,
+          1548
+        ],
+        "image_counts": [
+          15,
+          12,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.0007748547397539586,
+        "classf1": 0.7142857142857143,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          5033,
+          12972999,
+          7757
+        ],
+        "image_counts": [
+          75,
+          60,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "normal_threshold": 1.5175526279166662,
+  "control_metrics": "Reused audited R20 metrics with unchanged source map/GT inventories and SHA checks",
+  "new_feature_queries": 0,
+  "optimizer_steps": 0
+}

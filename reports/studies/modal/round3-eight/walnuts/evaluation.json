@@ -1,0 +1,1935 @@
+{
+  "aupro_005": {
+    "cnn": {
+      "all": 0.5861045562296733,
+      "regular": 0.6567729888984919,
+      "shift": 0.5728600590401601
+    },
+    "control": {
+      "all": 0.639524573998918,
+      "regular": 0.7011538214690096,
+      "shift": 0.6278270618802676
+    },
+    "pca": {
+      "all": 0.798969699846821,
+      "regular": 0.8365497777873661,
+      "shift": 0.7918654999156836
+    },
+    "replacement": {
+      "all": 0.7987236327379943,
+      "regular": 0.8362746788669841,
+      "shift": 0.7916310958603223
+    },
+    "bounded": {
+      "all": 0.7500169233807182,
+      "regular": 0.7809361389726649,
+      "shift": 0.7438837497576051
+    }
+  },
+  "masks": {
+    "control": {
+      "all": {
+        "segf1": 0.7478237030017841,
+        "classf1": 0.7787610619469026,
+        "normal_image_fpr": 0.8,
+        "pixel_counts": [
+          5319098,
+          650166,
+          2937178
+        ],
+        "image_counts": [
+          88,
+          48,
+          2,
+          12
+        ]
+      },
+      "regular": {
+        "segf1": 0.7706914579695457,
+        "classf1": 0.7567567567567568,
+        "normal_image_fpr": 0.8,
+        "pixel_counts": [
+          886689,
+          38287,
+          489357
+        ],
+        "image_counts": [
+          14,
+          8,
+          1,
+          2
+        ]
+      },
+      "shift": {
+        "segf1": 0.7434110125038178,
+        "classf1": 0.783068783068783,
+        "normal_image_fpr": 0.8,
+        "pixel_counts": [
+          4432409,
+          611879,
+          2447821
+        ],
+        "image_counts": [
+          74,
+          40,
+          1,
+          10
+        ]
+      }
+    },
+    "bounded": {
+      "all": {
+        "segf1": 0.6683709193773598,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          6210274,
+          4116766,
+          2046002
+        ],
+        "image_counts": [
+          90,
+          60,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.77936661495487,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1030378,
+          237718,
+          345668
+        ],
+        "image_counts": [
+          15,
+          10,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.6499578961870922,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          5179896,
+          3879048,
+          1700334
+        ],
+        "image_counts": [
+          75,
+          50,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "control_replay": null,
+  "records": [
+    {
+      "id": "walnuts/test_public/bad/000_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/000_overexposed_mask.png",
+      "path": "walnuts/maps/677b3d9fafd3845ca1beb385.npz",
+      "key": "2e8a2c764b01fde68d3cfe609a7067a85f13808978ac69a05dc2d696448d7491",
+      "sha256": "1b716f49c685b0e8593e9b87930a442a735f8a360e42a5fb3dc4e19aed2e3e79"
+    },
+    {
+      "id": "walnuts/test_public/bad/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/000_regular_mask.png",
+      "path": "walnuts/maps/215ea70475450e5d223dd0e0.npz",
+      "key": "cd946b68fab8cc220a9a9dffa42af05128f0995e57e7267aad776c0979802d45",
+      "sha256": "ce2a4531991055892be6ef1a2ed5e72572c37c469b9a2af2f8fe27872fa20070"
+    },
+    {
+      "id": "walnuts/test_public/bad/000_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/000_shift_1_mask.png",
+      "path": "walnuts/maps/0fd6c7014f27683acf598c2a.npz",
+      "key": "f1598f994bafe73554e068cd9189c5da781da1f1335b540772a669ba9e37f5f7",
+      "sha256": "8afe7117327ac2949647a05e38d14b480959e74b4b1b4111ef4f5dffd01ac356"
+    },
+    {
+      "id": "walnuts/test_public/bad/000_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/000_shift_2_mask.png",
+      "path": "walnuts/maps/cecfc3e84ed32a6720faebb5.npz",
+      "key": "50b20dbb8da142fc2e56711f3b1440d1ab6ac1692a4517d80cf77d1b765a202c",
+      "sha256": "c47f9c95947ce677588cf5641fd2427c4d31695fdca66a56ecf162e54e5b4754"
+    },
+    {
+      "id": "walnuts/test_public/bad/000_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/000_shift_3_mask.png",
+      "path": "walnuts/maps/bd8a9bfdc2429f1585169292.npz",
+      "key": "b3d780260d57558869b353948cd4749f58d207cb2a997730e6aa267aa257c67e",
+      "sha256": "ae6340ae1672b920258495c1a4dfe68608dd3b70494a56388c8e17499d695d87"
+    },
+    {
+      "id": "walnuts/test_public/bad/000_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/000_underexposed_mask.png",
+      "path": "walnuts/maps/b3cb332db23756036daea8ad.npz",
+      "key": "16e8fdb1c2bad0a32505b552b0c327abf6b955278f4a71739548abbad35dd85c",
+      "sha256": "244ca6cbced0452a0092a113850ed244d8313914394dd1ca5292f8e572a37190"
+    },
+    {
+      "id": "walnuts/test_public/bad/001_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/001_overexposed_mask.png",
+      "path": "walnuts/maps/735577a1586fc42f3e31fee8.npz",
+      "key": "cf9fb69be53d00b6eb57bd0f4b5349ea8b1d493dcdf857745a9c296b60b868e8",
+      "sha256": "fddedf9b8047c58e183ecf5b48213e64ba64112fd76a799994f10d53925dcdd0"
+    },
+    {
+      "id": "walnuts/test_public/bad/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/001_regular_mask.png",
+      "path": "walnuts/maps/a2aa5940dfa46fe2971447bb.npz",
+      "key": "6db93a07a0a50a501390ee1177b8da491671728931ac09f5a3dd2d369a144fac",
+      "sha256": "302d71489d6fbf0a0954ff968a8afa2d3a745a07ecda9b23f4a5fa04c9131fba"
+    },
+    {
+      "id": "walnuts/test_public/bad/001_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/001_shift_1_mask.png",
+      "path": "walnuts/maps/19e3d629a075d6629653c37b.npz",
+      "key": "125a9230f42071aeb5da0a71a87976ca3794e3857c1439d0dc781df90df79ef8",
+      "sha256": "762fc4c92a5d1c320b7ca1a30917df0165d97a5c308bddfe03d43ca5a61f7adc"
+    },
+    {
+      "id": "walnuts/test_public/bad/001_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/001_shift_2_mask.png",
+      "path": "walnuts/maps/3efaece2c47bee473e208c77.npz",
+      "key": "4808727049a2ce1e7b753d451a305e696ea0d5ac32813721168954c50247c89b",
+      "sha256": "3a61a08048437ad1f25ac8285ef7eb9a7b93dde2a8e33fe23be9ebb378240721"
+    },
+    {
+      "id": "walnuts/test_public/bad/001_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/001_shift_3_mask.png",
+      "path": "walnuts/maps/0cb8a31d8757d9036790d790.npz",
+      "key": "c3f209e21325058c530bc11ff590243ff53e854e6db4aef53383d1d54994003a",
+      "sha256": "bb8c77dc047f7852d70ca8eded2d5728da8b3f46960fbb7595ae2e38a168015f"
+    },
+    {
+      "id": "walnuts/test_public/bad/001_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/001_underexposed_mask.png",
+      "path": "walnuts/maps/609b911923b4bf58eb5f859e.npz",
+      "key": "2fe5356b39882caefc8c0825c85e96b8cea0773f8c9bb7e1b4421b63f3d0ebee",
+      "sha256": "29207f3c1ec98ed02438930717ba9428bfc66151c23092d8889615fa8c35bfc9"
+    },
+    {
+      "id": "walnuts/test_public/bad/002_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/002_overexposed_mask.png",
+      "path": "walnuts/maps/82a7589eabdf761229a90b10.npz",
+      "key": "d883889c59d40d10ad7079ace83379922f40a92c1a05842f83992d2298fe679b",
+      "sha256": "03347e3904873b81c4bbba79db6f6c4bc4698c0abf3439d73ee3c15556d56409"
+    },
+    {
+      "id": "walnuts/test_public/bad/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/002_regular_mask.png",
+      "path": "walnuts/maps/6ce04a4e0033e8f1940bb553.npz",
+      "key": "49f8b846a7417eb19ff7e1d8c0292b8558c7f353901ab6d8fd30826a5944aba1",
+      "sha256": "60c9d901f509f83ee53c9f2ab7335f476aa8ce8a3df7ce0d29465309b36f3dfc"
+    },
+    {
+      "id": "walnuts/test_public/bad/002_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/002_shift_1_mask.png",
+      "path": "walnuts/maps/d3408ce695ad0f65e552f7df.npz",
+      "key": "d32e8a037a531383eb573914c10af9f9019e367b4e8c6b6d38201e3e74673cbd",
+      "sha256": "10fe39a430beace535909dd8097d006d13689d50a298a0c2afc0e6f48006724e"
+    },
+    {
+      "id": "walnuts/test_public/bad/002_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/002_shift_2_mask.png",
+      "path": "walnuts/maps/5499ce8fc3bffe976c516215.npz",
+      "key": "68404729ee27439bd6cd145ce462d58ef2ee4211ee2ad32a4f6e406b2955bfe6",
+      "sha256": "8e6e5f3a5749cdd506dc68335d9718daca3783321a2ff4bc2463651ae5c919d4"
+    },
+    {
+      "id": "walnuts/test_public/bad/002_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/002_shift_3_mask.png",
+      "path": "walnuts/maps/c5406ca89b9e2bd0c83fde95.npz",
+      "key": "01933112dd930856905326507758e49e5b7dbe02a5caa85c4401bc89af7bf4c1",
+      "sha256": "1f51ce1df6293454e428b87b9beeb0e82915eeb3a507189ef5f18ea09618c8e1"
+    },
+    {
+      "id": "walnuts/test_public/bad/002_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/002_underexposed_mask.png",
+      "path": "walnuts/maps/9ceb825e1db7591c146bd298.npz",
+      "key": "a005686d01479f8eb1229935737f60fd037125f7f945b9189c640c4504ae731f",
+      "sha256": "c6a3d94bd2fd0f4beb75b326391c1b84b5cb35f4daac94f2c8e6c4ea9a0279ee"
+    },
+    {
+      "id": "walnuts/test_public/bad/003_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/003_overexposed_mask.png",
+      "path": "walnuts/maps/61438003d4500e32682111a1.npz",
+      "key": "5864e02ad2c373c44142f7848125029c7ba5bb5d87d50cb278ef91fc35dc9abe",
+      "sha256": "3e85e5b78abaa00555a1a290db6479704c1a63837f6f4061597a35b5bada7893"
+    },
+    {
+      "id": "walnuts/test_public/bad/003_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/003_regular_mask.png",
+      "path": "walnuts/maps/19cbc69ec53ec5939591772a.npz",
+      "key": "3abe76bd93cb0a89c52c69f9a8ca6bf3d2c97fbb92c6d444ae60beb76893056a",
+      "sha256": "3c987e3dc71a04e27ba0d249f13885e7efc9f003b5a9ec6eec5646482b59b009"
+    },
+    {
+      "id": "walnuts/test_public/bad/003_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/003_shift_1_mask.png",
+      "path": "walnuts/maps/e9e9d316e87f176c146a48a6.npz",
+      "key": "521fff31d51c35c0c1f25e6191c9ea34cf02153ad2906b7bdc046b63396c4617",
+      "sha256": "b316af8110b1f9605a3969af0e1a09889a7f13dacba6cd2c2057e4089450f67c"
+    },
+    {
+      "id": "walnuts/test_public/bad/003_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/003_shift_2_mask.png",
+      "path": "walnuts/maps/889f4c624f749b52aa888264.npz",
+      "key": "bcaea675a28462421688b46a204475bcd1c6a464e3442c2c3d61ed652b289129",
+      "sha256": "4ff8512f2e39ee3eab71dedb6a48c24e899afbd95bf46916e98d19f8c8739def"
+    },
+    {
+      "id": "walnuts/test_public/bad/003_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/003_shift_3_mask.png",
+      "path": "walnuts/maps/1af4b36af6943a8238b8863b.npz",
+      "key": "0038ac63befcfbd86c22ec374bd4988b523eded7dfced0d8b7b0612685f73b1b",
+      "sha256": "3610da2496d2a0b7940ca144e3ec306fd93513beb86f10068c75359567d948a2"
+    },
+    {
+      "id": "walnuts/test_public/bad/003_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/003_underexposed_mask.png",
+      "path": "walnuts/maps/6d967ab90961d12c9e69d717.npz",
+      "key": "548527f642a2057257bd7476dd67932e4077c75f06d1bc99b07da07ba1031eb6",
+      "sha256": "d721c6749c3361b3b20f520528c5761d4615702c6aad446c8067b3bcf0490e6d"
+    },
+    {
+      "id": "walnuts/test_public/bad/004_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/004_overexposed_mask.png",
+      "path": "walnuts/maps/9a40fa4384a12eb96e776606.npz",
+      "key": "3e26416ea9118815ed16d620d7582b2c341a4c3292e92ceaf51a47aa246621fe",
+      "sha256": "7559882874944e89be1d3c3670afaacecae47f546d159784e9efafa0f231f7a8"
+    },
+    {
+      "id": "walnuts/test_public/bad/004_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/004_regular_mask.png",
+      "path": "walnuts/maps/2fe80ca3e9f21b9c181938f5.npz",
+      "key": "e0094659faaade2753930edf92d16e0cb5e1d99f820a138ee000d9f839b7c059",
+      "sha256": "af38414dd153cec9218c64aed2fbf12afa6bbc31b07b86794ef0b4be0587a729"
+    },
+    {
+      "id": "walnuts/test_public/bad/004_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/004_shift_1_mask.png",
+      "path": "walnuts/maps/0f3d2f04c97344aed767142b.npz",
+      "key": "17dc7858f5227c42077c39b2907baa3dd7f2a60dbbde145579e518a912388e15",
+      "sha256": "0be4ccb1a605ec5ffd35f85e7dbfece60403048adcecdcdea7b56da718c11f50"
+    },
+    {
+      "id": "walnuts/test_public/bad/004_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/004_shift_2_mask.png",
+      "path": "walnuts/maps/105ebc390008bdaf9404b3a3.npz",
+      "key": "2c0987bf70ecbd000a756a32c1d5814f95e455e5b82ef73d6ea473674e638d44",
+      "sha256": "ad0ec8d0496c26f81ea08a9a20621ced60d2fec6b5ee51c0f1c9c19afdc0dca9"
+    },
+    {
+      "id": "walnuts/test_public/bad/004_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/004_shift_3_mask.png",
+      "path": "walnuts/maps/20c506f479c0667e959e7db9.npz",
+      "key": "57a044f1dd84fc8464bcf8428cf4040cb3fa05e96f749dbcb5a4a05b4c97390b",
+      "sha256": "e779e474ca0d04dca993ee6930bbeb9571189997ab3da7f80ea5c3e2f43570aa"
+    },
+    {
+      "id": "walnuts/test_public/bad/004_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/004_underexposed_mask.png",
+      "path": "walnuts/maps/9512299a674dfc520a115c3d.npz",
+      "key": "23789ee3c55eb1a2b40bfebedc2115c79b9f5e0850ab1124ad8562c39e22529a",
+      "sha256": "2f9e2f7f7920fee8d1b446b1b63f69753b01867356f7a188393de7c1058ee34c"
+    },
+    {
+      "id": "walnuts/test_public/bad/005_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/005_overexposed_mask.png",
+      "path": "walnuts/maps/a96dff702235975b5b23df7f.npz",
+      "key": "e3d945190e8f1880d64c9e59f14668f504aba0e2aa79c9a440478b6f88ee7cd2",
+      "sha256": "f5a22c21ebec4ef144b2b901bc0d419fe8d7c7ecadb273b0c8ef47bd55b34bac"
+    },
+    {
+      "id": "walnuts/test_public/bad/005_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/005_regular_mask.png",
+      "path": "walnuts/maps/32769175dfb9af40e31c50d2.npz",
+      "key": "ea269c5faac45ee8fac14290e87d9893c2b32fa1a39e7f5c2ef81b5e048b4197",
+      "sha256": "922589351a21123389e8f21e719ade0f49e03a6dd1ec1a679b39ab7861af1e02"
+    },
+    {
+      "id": "walnuts/test_public/bad/005_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/005_shift_1_mask.png",
+      "path": "walnuts/maps/dc779b5b8e38267afd003e81.npz",
+      "key": "78d2a250ba8f863a5f34a15929562e17bdbedbec4bccb0a7ed965f86a8993506",
+      "sha256": "e9d6b24786a6f71348a93bf43fdc3764d3d513ff556caa66b706fd8cb6d76506"
+    },
+    {
+      "id": "walnuts/test_public/bad/005_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/005_shift_2_mask.png",
+      "path": "walnuts/maps/c75b79c2b36cc3d30acc85dc.npz",
+      "key": "1a4d81ed075552d747a9d50cd2bb05a07af0156f7ca6d9accca02d043b762246",
+      "sha256": "064072e2774ca29bf5f3f54b76299963f4633ca188c08d1d8b20aa45b3152638"
+    },
+    {
+      "id": "walnuts/test_public/bad/005_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/005_shift_3_mask.png",
+      "path": "walnuts/maps/cb7d3f0825707c4f688db354.npz",
+      "key": "3be2e92d5cc515d4fa04ea192b83446f17c59181a70830a4a926f296ecdd5265",
+      "sha256": "9ba1b88e4317f7574eb72647f93d2124cdc3f51e40b2adae41c9679d56766fc5"
+    },
+    {
+      "id": "walnuts/test_public/bad/005_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/005_underexposed_mask.png",
+      "path": "walnuts/maps/ea090c73933af114e2f31bdd.npz",
+      "key": "c925f3bc83cef62923b8b4ab1bb348cb50cbb5a1487719fce5dcc93eb54c1010",
+      "sha256": "dd402eef14e8ecdaf55afaa873fdd87b0f3ead06932e086211a69cffb3e07101"
+    },
+    {
+      "id": "walnuts/test_public/bad/006_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/006_overexposed_mask.png",
+      "path": "walnuts/maps/2d3525268ecc20be18ff2c44.npz",
+      "key": "9efb92177ba2852e21a52d80f5fc1fa6c162b8f7cb1b5758c7632fbae82d8a52",
+      "sha256": "e007cb8133406b1eab138b225654bd268ae17d876d2402d15330c2e94f671537"
+    },
+    {
+      "id": "walnuts/test_public/bad/006_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/006_regular_mask.png",
+      "path": "walnuts/maps/d7f00d695253c5afbe0d89fb.npz",
+      "key": "b11fe275f99b0c357957675c26a0d1e9c6e1898dcccdffe059d883abc98600a1",
+      "sha256": "90209e26449c81bcaa24ba596ff1cc3293169dc8ad1896184f150e9e912c0eb6"
+    },
+    {
+      "id": "walnuts/test_public/bad/006_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/006_shift_1_mask.png",
+      "path": "walnuts/maps/b886d2a70634aa673cc91473.npz",
+      "key": "69a64df93665824a99840d2fcd476e3f035eb34b8f4d671392d94d24154faf87",
+      "sha256": "8ef6695c6d1ee91f6d220891c15ab6dc142df34ab0e7bfe23fe24065e8b03d05"
+    },
+    {
+      "id": "walnuts/test_public/bad/006_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/006_shift_2_mask.png",
+      "path": "walnuts/maps/235b9f2713758a1b14f2b142.npz",
+      "key": "4386bcc01eba2d62de0e28799f30617667731408c00f43e587c79b13c10d2912",
+      "sha256": "62f56ff6ca45fbf55dd4d36acc10073dcea13b28192fc3c608af0e69d1c97c8d"
+    },
+    {
+      "id": "walnuts/test_public/bad/006_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/006_shift_3_mask.png",
+      "path": "walnuts/maps/6feae47ea50f1c46345a5433.npz",
+      "key": "0cc9eb91842174c7cf5d3626b5af3764a7ccd44eab3640cd9dcb4470ec9fa0f3",
+      "sha256": "358a2815689ba38bd73a1c9475b3252828661766fec3f582e2475e042c12e78a"
+    },
+    {
+      "id": "walnuts/test_public/bad/006_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/006_underexposed_mask.png",
+      "path": "walnuts/maps/1abbdcfc3e1343ebba6cb91e.npz",
+      "key": "3f3f8ccd92ac210b4a0f9e79417a7ae797c5d1ff4f2c5ab3d47fceee9cc2e6f1",
+      "sha256": "063718d8079f988320ad78cc023c3072b19e84624e9446d438436592554776a3"
+    },
+    {
+      "id": "walnuts/test_public/bad/007_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/007_overexposed_mask.png",
+      "path": "walnuts/maps/02ff1c7a963ce6549684c5e4.npz",
+      "key": "471852094034c973af57e545869cc75c38af97c20e203ddbce1f8e8de7f24691",
+      "sha256": "ddf13d8785bf37ba31ef2da1dfa8316269393ec0bebef9815671eb10249e34da"
+    },
+    {
+      "id": "walnuts/test_public/bad/007_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/007_regular_mask.png",
+      "path": "walnuts/maps/7234056ee26b5edd92f2615c.npz",
+      "key": "ed7f743280f381a281a9056e6f5f92a4558efb519b04cf234b2f111ee774e45d",
+      "sha256": "bc8bf8aef4fe9eb6a2aa8f8d8396240cb33a7b9e6ae8cd1796d3cc0e4ff263df"
+    },
+    {
+      "id": "walnuts/test_public/bad/007_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/007_shift_1_mask.png",
+      "path": "walnuts/maps/74d018c7b2427672f87766ac.npz",
+      "key": "0f70a42eef90ed94d0375ecb3f5c13e6b78d8783ff5be058eefc978d8a3e2ec2",
+      "sha256": "1a94e7044f1a09b67bb68962897d16cd9e6f08211d54f12abb24166b1941e9fb"
+    },
+    {
+      "id": "walnuts/test_public/bad/007_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/007_shift_2_mask.png",
+      "path": "walnuts/maps/abc2fdaa72808b56621daad1.npz",
+      "key": "15d3ffc15b3873ab87076252e41b349271bf47629e39a07e61dc9ef147f7fb49",
+      "sha256": "bf894484fd79ea3c226394c3bda17fe9319ef73180e815645d4dc46c4868f2b1"
+    },
+    {
+      "id": "walnuts/test_public/bad/007_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/007_shift_3_mask.png",
+      "path": "walnuts/maps/bfc21e7ea6b82096d36b3bb5.npz",
+      "key": "e01cc927f90ec7d865884ada526c61fd86f34c3ad31a8c6892ffa747cc3cda8d",
+      "sha256": "30107fb0c238c33a87ce6cab4ebd8de1a2111befc5ae79c21e96dedb2e68b571"
+    },
+    {
+      "id": "walnuts/test_public/bad/007_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/007_underexposed_mask.png",
+      "path": "walnuts/maps/29c72d28ff0309327fd7aae6.npz",
+      "key": "3ee13417f21715265025116738b8566b2113126e002fcff437df68f525829b84",
+      "sha256": "d5378ac6754b74460e54a5158631c9c0e4afebb0e93e1153927332d2da41a561"
+    },
+    {
+      "id": "walnuts/test_public/bad/008_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/008_overexposed_mask.png",
+      "path": "walnuts/maps/ae3d4a2ee8e033ce8d948b5f.npz",
+      "key": "fb90e9dc43aa42e8303bfe9cb26a52994dcbf64b80f90af1a5add7412dd71e26",
+      "sha256": "501658dab092c433a19f21ba104182c3c596e4d3c80af5d5c35a3e886aa94382"
+    },
+    {
+      "id": "walnuts/test_public/bad/008_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/008_regular_mask.png",
+      "path": "walnuts/maps/74f103a9e51d4cc69f0f988e.npz",
+      "key": "838c26df482d0ea68515d596f5ea0a1940cdbe70c69f202fb258c12387313f1e",
+      "sha256": "329a7efc18d1542adc9684cbb472b1eecfc908972c8fd585bd8008815811944d"
+    },
+    {
+      "id": "walnuts/test_public/bad/008_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/008_shift_1_mask.png",
+      "path": "walnuts/maps/8ce8a7abb77ae33460e3353c.npz",
+      "key": "6efc0f87de3fb5bac7ec6c068717c65db94b472ed430c07a18a216dc89ac63e1",
+      "sha256": "018a7ac7f292d00e76d5e0b2231ed68110ff3dc37179deb9c070cff9635af46d"
+    },
+    {
+      "id": "walnuts/test_public/bad/008_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/008_shift_2_mask.png",
+      "path": "walnuts/maps/8bc00b3f2bb486e8d4bb76b2.npz",
+      "key": "c74bed500cc3f7bb31fea155ac65821b183edb6e11590b700683408c4c36ac61",
+      "sha256": "4b7bbced02e009fa1fd305cdb325b471c5f8c389e012e1d319dfa17174cf9bc4"
+    },
+    {
+      "id": "walnuts/test_public/bad/008_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/008_shift_3_mask.png",
+      "path": "walnuts/maps/0f8eff69bb5a72f5841c9e13.npz",
+      "key": "417a04248ab0d4001372e345fb034dbea1160ef224ff551e7e90828263cc5163",
+      "sha256": "2210a9a951cd381c3fed95e0715771a49a75740bf3229bdd5d2601e8c0cca676"
+    },
+    {
+      "id": "walnuts/test_public/bad/008_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/008_underexposed_mask.png",
+      "path": "walnuts/maps/688ec4eafcc5b1f0206b1361.npz",
+      "key": "3043b67e3e5609dbe57b8353cc98d22e15fef8a52358fcdf16a2c4258ae32dc1",
+      "sha256": "482707b3fefcaab0d5124d42f2e605b6d68f11577906321206dddc87ba5a373d"
+    },
+    {
+      "id": "walnuts/test_public/bad/009_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/009_overexposed_mask.png",
+      "path": "walnuts/maps/311676c339e9484d76677c2a.npz",
+      "key": "92734f152ae174e131d4b230490f7154d00194ca39acc0d9b0769aa7fc770cec",
+      "sha256": "373b8f8dc85c244f5a9ee87d10dccefd4b1c01f4fb21d56326f17a0c0503cef8"
+    },
+    {
+      "id": "walnuts/test_public/bad/009_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/009_regular_mask.png",
+      "path": "walnuts/maps/8f0986f3501e68d2087e5a72.npz",
+      "key": "46224a37b41ef21fd7fa484b819a34044ead28c8616a7da2120f0479a2801cf5",
+      "sha256": "12f17fc38add894079366af92fc7b967013693f93b25c2de56ce8e4d2d580f58"
+    },
+    {
+      "id": "walnuts/test_public/bad/009_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/009_shift_1_mask.png",
+      "path": "walnuts/maps/46ceb5acc6825c4d4328f76b.npz",
+      "key": "63a0b17945338264f7a7ae5c8426a98a7efb419a2e8fc39a65d25a28986e216d",
+      "sha256": "01ed0951dace9b85fee6031ba895a959438247fe1e2dc251c5b7e64b62ac383e"
+    },
+    {
+      "id": "walnuts/test_public/bad/009_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/009_shift_2_mask.png",
+      "path": "walnuts/maps/c7bd2371166550c4793fec34.npz",
+      "key": "4087c11543a73c0a38f4c12e55b69610299265e00df97e4f2ca16d526e66d6a6",
+      "sha256": "9fc47c689091907df9e306aad5a175bfcf6332be62853668b1eac7efde6c850a"
+    },
+    {
+      "id": "walnuts/test_public/bad/009_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/009_shift_3_mask.png",
+      "path": "walnuts/maps/8d2289eac2fbe656b98ad065.npz",
+      "key": "dbaa9b6ea3eacb93e57e19e025acabab4c9c5e2e2e2fd773503ca1990f94a268",
+      "sha256": "1d29f6de6df08a2254c28704c4ee3ba1ce9524357ff33241bad5545c395633ff"
+    },
+    {
+      "id": "walnuts/test_public/bad/009_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/009_underexposed_mask.png",
+      "path": "walnuts/maps/5e91603376b6667d78bf4fbc.npz",
+      "key": "35b1214e6e6484c0cec2600eca8be50b261127ab45a96b2779851e77f6da0529",
+      "sha256": "82f37e0f6f473a6e1934920a20c6eeff4db0ace9dc080fd18074fa22edccfd95"
+    },
+    {
+      "id": "walnuts/test_public/bad/010_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/010_overexposed_mask.png",
+      "path": "walnuts/maps/697ec91dcd1dc295fe6593aa.npz",
+      "key": "d1f35e4e2b7f349b621175210d117d32b1e390734b2643e6acdf3b4fb64ff4f4",
+      "sha256": "78453f449b1646b1d254f0337891dea69a86e52d72d2ae56edc36ba120a00ad0"
+    },
+    {
+      "id": "walnuts/test_public/bad/010_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/010_regular_mask.png",
+      "path": "walnuts/maps/714bec7aa73813b828058c24.npz",
+      "key": "b43d6ce5dcba7cb2f29af681e7b58249a70bb903bf95b13decbcfab7990bf4fb",
+      "sha256": "a7f91f3c3650a0d96b02c562bd4106a6d82611fd54b97a1293c2f6e06762c26c"
+    },
+    {
+      "id": "walnuts/test_public/bad/010_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/010_shift_1_mask.png",
+      "path": "walnuts/maps/92e68738777ee410459cabfc.npz",
+      "key": "aff0b6680ee4ce0a4af71bac12159856ef5485f2fe4431a0e3a9d716a6eba00d",
+      "sha256": "1a881c118555727358df710211153a72d5ecf587d45ef487c757829d0bbd4ad2"
+    },
+    {
+      "id": "walnuts/test_public/bad/010_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/010_shift_2_mask.png",
+      "path": "walnuts/maps/540bef7cdd774de4821b4191.npz",
+      "key": "4cae7a6c7cbe594718fd1ad7e62f5b333a0be935f71796f426d627ebd8a23aba",
+      "sha256": "c668eaa1a4e7e7cbea36aa77a19978765832c9a8697a8fd835b6497acf396acc"
+    },
+    {
+      "id": "walnuts/test_public/bad/010_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/010_shift_3_mask.png",
+      "path": "walnuts/maps/d389e87d59b493646f7c365c.npz",
+      "key": "041c6645a00ff5354765f36a00384b5289bff2cc3a9d05515de13768b14cc72e",
+      "sha256": "99c6154d0bdf68b9a91d265b000f7e14c430c1cc04c09aaecf5070e1b9258c96"
+    },
+    {
+      "id": "walnuts/test_public/bad/010_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/010_underexposed_mask.png",
+      "path": "walnuts/maps/ba00f816ad3934c74b9505d6.npz",
+      "key": "b178812590ce196d0fa29954b0cdaaef0ce1fc43b7d31aeb561dc99470276b06",
+      "sha256": "5e8aedb556bb306251e312844e28a75e03791cd9479d79e89778a97c7025498d"
+    },
+    {
+      "id": "walnuts/test_public/bad/011_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/011_overexposed_mask.png",
+      "path": "walnuts/maps/c55864488b0e7d2486e634a9.npz",
+      "key": "1570a873b06c6a9f5b059d0d751970a8b35f7cab59d64532873cd20d0ed06202",
+      "sha256": "7dfcdcc6a2980d80d9631eefbf8b4c1cfbb014fd84cec8ec1c95e99932b3703b"
+    },
+    {
+      "id": "walnuts/test_public/bad/011_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/011_regular_mask.png",
+      "path": "walnuts/maps/a7b9178b3f211c8032abb524.npz",
+      "key": "175c076251f8a3ffaf9b0d75e4273af52a7d531ebf1902601ecfd0d0b25b5bd0",
+      "sha256": "cac3516e1313f24c4e67ec821c0bc86c7b6db73ad2bd0831dfa6f774b21378b4"
+    },
+    {
+      "id": "walnuts/test_public/bad/011_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/011_shift_1_mask.png",
+      "path": "walnuts/maps/c168c3891dde05e942daf3c7.npz",
+      "key": "8a1ea44062c636d7d4257085370b609e8ce9c7709031bd71f142c17dc9cedb90",
+      "sha256": "032db6ae170b86ad3d0591bd620a0d07165ecb762f90b3d5cd19305f81880ec0"
+    },
+    {
+      "id": "walnuts/test_public/bad/011_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/011_shift_2_mask.png",
+      "path": "walnuts/maps/741c2d5da5b63ad78fd8b69c.npz",
+      "key": "8be87e78cda46fd37e3abf975aeac88c711dff73e86fc53930f3303107742f06",
+      "sha256": "ba3f8564c91d4a54aadd27c198f382bedd9e7e8d0c8ee38dbd8344b22bd8949c"
+    },
+    {
+      "id": "walnuts/test_public/bad/011_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/011_shift_3_mask.png",
+      "path": "walnuts/maps/b5e62e9702f97f28e2a70451.npz",
+      "key": "9874a75d2dcfe6ce2924ff5e27c3fb383708af3e1cf9266a7d6c55afa34a942a",
+      "sha256": "077ba3d00fd2e7fc80f0f90993c11d5adef71e1b6a3d3437e11f001251b34883"
+    },
+    {
+      "id": "walnuts/test_public/bad/011_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/011_underexposed_mask.png",
+      "path": "walnuts/maps/9b4db1072f56e4c0b66bb8f4.npz",
+      "key": "65f8698c2aef32cb7b67392a80b0abc2865ba31fe6e7e13adb92b95eb23247a5",
+      "sha256": "4dfca19613a883fc71fb1e1f8386adb6ac9d176ca92d3b5ad3f33c46b504d0ed"
+    },
+    {
+      "id": "walnuts/test_public/bad/012_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/012_overexposed_mask.png",
+      "path": "walnuts/maps/ef0ac6bbc9f8a7166b8bc8e1.npz",
+      "key": "334a6c83aa6967949a8792067b2a0537a8d7188a101a5035f169f0ebfac9bab6",
+      "sha256": "d6199b5c7a2719f1be9ac87a9b74a1b563b0414ddbcf6570497577fa22f2f405"
+    },
+    {
+      "id": "walnuts/test_public/bad/012_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/012_regular_mask.png",
+      "path": "walnuts/maps/e149506ae9f13dd094980950.npz",
+      "key": "a7c3e280f2063497ef9df47d5acb09646b8a78d12d80411547fa836ce3739096",
+      "sha256": "a5ce67897ff24d7f9ece4c3410097fd208414abced4067fd7adb5307d36aebad"
+    },
+    {
+      "id": "walnuts/test_public/bad/012_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/012_shift_1_mask.png",
+      "path": "walnuts/maps/f5c7d9fa373c965dc755923b.npz",
+      "key": "c6d4d4d7c6fe96fe700d799a31531fe20011760e608fcb378bac27a32f537899",
+      "sha256": "4f053da5573d5a0fa2cb864bb26d4d3c88041c4bf6cf78546016f104aaaf588b"
+    },
+    {
+      "id": "walnuts/test_public/bad/012_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/012_shift_2_mask.png",
+      "path": "walnuts/maps/d26efde304fd17c98f839251.npz",
+      "key": "fc322be2453d6cd4df77ed004227e756969cc7c96acbcbdaeeb40c90ccc8cef1",
+      "sha256": "b2d817390360ed4b303944dd336ba03a58aff005cfaf4660edf0a09d3d143650"
+    },
+    {
+      "id": "walnuts/test_public/bad/012_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/012_shift_3_mask.png",
+      "path": "walnuts/maps/84e95c99cd8c19e6c452e54e.npz",
+      "key": "53a33e4c83ca2b49e00e6acc034e1a5edc31cd40481e2a353156fd4803d9bb0f",
+      "sha256": "8a8cab7a5a641414655832768c8d9d1f7bbae7b2da20b3198ca54b2430e6e962"
+    },
+    {
+      "id": "walnuts/test_public/bad/012_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/012_underexposed_mask.png",
+      "path": "walnuts/maps/912f8f76b06e91cfb6caeb28.npz",
+      "key": "bf7d56c894ebfd0b368f4b7a2fe2a9ba1d8a55b4f7e10bad662bb0e946b6f538",
+      "sha256": "7d2449a626073a4e14fd2ccc0e81a1fecbfc231ec8a2a29734ffd80e97da5bfb"
+    },
+    {
+      "id": "walnuts/test_public/bad/013_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/013_overexposed_mask.png",
+      "path": "walnuts/maps/9262dbaf1bf58572a51da8ab.npz",
+      "key": "6255bff902a4a79bd882f8b17cd9a0d7d48242951b7ef42bf5c3576f6aa8cab0",
+      "sha256": "3f27fad544fa5e28929a6ab07602510f4515479fde7c12e3c026642b71dd6a4f"
+    },
+    {
+      "id": "walnuts/test_public/bad/013_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/013_regular_mask.png",
+      "path": "walnuts/maps/33de81338e0d5f336587ad6e.npz",
+      "key": "c5115703281c8c6aa15f7cc52e86af4ada749994f9d01eb397835318aac4e6ab",
+      "sha256": "7de3bee4c66076f61890901c6cfddb8588bb4581be00c2b75960445ba3ee883f"
+    },
+    {
+      "id": "walnuts/test_public/bad/013_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/013_shift_1_mask.png",
+      "path": "walnuts/maps/9246598716dbebd5b0837c4b.npz",
+      "key": "69b4e0c69b2ec8a311ee9c644b26172a12c785bd1a5004e92c4737089b75ddb9",
+      "sha256": "be4b2c35b2593d587c9f25053d529774a4c343bed57b283e3361e7c6cf30c1f6"
+    },
+    {
+      "id": "walnuts/test_public/bad/013_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/013_shift_2_mask.png",
+      "path": "walnuts/maps/ee5156e6be69ee1c8e31c802.npz",
+      "key": "bf2921d9a22b745bc2301242c3df406be5a1b74963620fc5181fbe3cc3374f5e",
+      "sha256": "26b945c8a49061573dba99c3040dec0cfd349701f5ca2888175938cf19d8adc9"
+    },
+    {
+      "id": "walnuts/test_public/bad/013_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/013_shift_3_mask.png",
+      "path": "walnuts/maps/ae893042d21ee5d26435318d.npz",
+      "key": "855e75ffa8295df2b012e5d2c01dc1a62d218b56590ec8219710b0f5f63d51ad",
+      "sha256": "f293ed2f7d3f5432b25404a319bb0ab8629df3808c3e2ebccf84c07f8c6a7f50"
+    },
+    {
+      "id": "walnuts/test_public/bad/013_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/013_underexposed_mask.png",
+      "path": "walnuts/maps/2b64e3105818bba21f652524.npz",
+      "key": "3666da3d75a1edaeac9b129cb55fbeb7f993abfa11d6e298af86c05cb93859a0",
+      "sha256": "f417393d5eca9449be31d698a352fad403ef7547f978eb1e91cd416dacd4fcbf"
+    },
+    {
+      "id": "walnuts/test_public/bad/014_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/014_overexposed_mask.png",
+      "path": "walnuts/maps/c6a4b612963e07ca6bef50c7.npz",
+      "key": "4f1caf9d4d6a32941a2bf5baf19ffe4022b77d965c88c2615c05c6366ae148ab",
+      "sha256": "df2d62a1329565e8ba75e2ef4093a3b0d210674f5e7b32f15061db2ea7141f03"
+    },
+    {
+      "id": "walnuts/test_public/bad/014_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/014_regular_mask.png",
+      "path": "walnuts/maps/37c1a08412e2d504c23ecf7e.npz",
+      "key": "6227d093d674246cdc99f2c63bac38090e276642fc19fa219c894a70bc2f466d",
+      "sha256": "4050dbb171fdbeb61251c91fa17e112abc61e5e07c1856216ce2e79ea04f0f8e"
+    },
+    {
+      "id": "walnuts/test_public/bad/014_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/014_shift_1_mask.png",
+      "path": "walnuts/maps/41bda14680424f206e125593.npz",
+      "key": "67c7b279400daad0ab165924f9b31c6f478ee701ea895894a3c0b714a0bedbd1",
+      "sha256": "c564f2e03a181e761d881196aa722f9432707a4e7f2e2bbe4e69ee849346dfad"
+    },
+    {
+      "id": "walnuts/test_public/bad/014_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/014_shift_2_mask.png",
+      "path": "walnuts/maps/949fdd7a8968cbcdf27de740.npz",
+      "key": "26a63b3d90aa96800a66191d160461afb5239db2f6868bfcaeb6604849f0c36c",
+      "sha256": "3fb7325303d7392d848cee4923a33a28d8672c711a09faa75c06c602759ee165"
+    },
+    {
+      "id": "walnuts/test_public/bad/014_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/014_shift_3_mask.png",
+      "path": "walnuts/maps/4b0b505bd311471cbc2a341c.npz",
+      "key": "23a6fa6de7ce88b241bf63a93252212d0d47419abd73aa10bd120126eaef000b",
+      "sha256": "55c96480aa0dff7775a7751566e91a7556ddd6a6f983ed2cbabfcf7e5906469c"
+    },
+    {
+      "id": "walnuts/test_public/bad/014_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/walnuts/data/walnuts/test_public/ground_truth/bad/014_underexposed_mask.png",
+      "path": "walnuts/maps/770f8027a22c0b9159b525b2.npz",
+      "key": "52c670947f85957d8f9b3ac4b3e84dacaa46c35ba91d6009d66b642b0b127600",
+      "sha256": "383951aef9710def9b2b9a6e30c48549936109954364c10a4a46994e30cf70f7"
+    },
+    {
+      "id": "walnuts/test_public/good/000_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/c8df863aebe76c685f5ed35a.npz",
+      "key": "a45ead671af86f8c0aead69509d68079ddf87ce50ae152c4e472f3c247a1ca21",
+      "sha256": "b718257213f87159fc817b0ea067e720822e12719fd6a9d3ecd01412de70068b"
+    },
+    {
+      "id": "walnuts/test_public/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/9bd7abab9754d5a38d77e805.npz",
+      "key": "0a16b921fa6e0570a6484ea223ecda6f075483733f1fbbe8fa37d98ad3c231d0",
+      "sha256": "442249d2359b566afd286efd6dad9bae3ffa0f59f9434e44192a1a445876c654"
+    },
+    {
+      "id": "walnuts/test_public/good/000_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/b7392547a027d0609b21ebba.npz",
+      "key": "e6ff455686a7bdd82bccde0299313f6c212be6a866de66a65f87244ab44d6789",
+      "sha256": "0cf2d838bc5a5cea64ccab4e9a2862913c98bad79d1490354350df3c8145d1a9"
+    },
+    {
+      "id": "walnuts/test_public/good/000_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/c60d6ad9ea8512ef58bfd248.npz",
+      "key": "9ea0e6a5ccf801b807ce8c1ece8df20c55b11fced8235073d2ca609fe6a51ba4",
+      "sha256": "bfb3351e26aaa7980eadd4e1b4a284091d5837d9fea361098cfcf5a4a376d045"
+    },
+    {
+      "id": "walnuts/test_public/good/000_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/e8d15aea02a6b391c8b8f00b.npz",
+      "key": "7d2858bbbd572d2b3c0efb576d3649a58df2d04bee427812764124ee3af57680",
+      "sha256": "dae87c3e78cbd02569251e60a129e88d725e66b2cd139eb38f092114b49ad1c1"
+    },
+    {
+      "id": "walnuts/test_public/good/000_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/3128fa9155f92a5bad8e2c98.npz",
+      "key": "29824ccb7cb4b0e05ac0861ddc13c063c43a4e6c94d3949f3ad2cad2233cbd5f",
+      "sha256": "2f60e552a483d4a604c83286fe675f97234710b778ff67addce6ba1999bd53d5"
+    },
+    {
+      "id": "walnuts/test_public/good/001_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/6c75a0e4ed32dad2078acbd1.npz",
+      "key": "852de3923324b759dffbe476da4cc0606f1d18a47ed23cd6e36be6e98ac67574",
+      "sha256": "35d8e362c9614c11aa7a61a896c1ee0992ee858fad5bb2aedf70a2104f6d1090"
+    },
+    {
+      "id": "walnuts/test_public/good/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/fbed7182fc0dda706f0740d5.npz",
+      "key": "3f7b0d9f4d759afb252bdfdd7af4911c7f47174a175226719a583512c26166c5",
+      "sha256": "4bd60857e90638b79141914100d5192ca1f9dbeeaf10342d49fa98f9c89e35a3"
+    },
+    {
+      "id": "walnuts/test_public/good/001_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/023d7bf10ec19bc5313eb117.npz",
+      "key": "134ecb9d8afe0fb88088326bfa02de4db472747c2fc96b2658054d825a2a2e69",
+      "sha256": "3329cc44f399c3dcfaeac471b12715828594483df16df4b2e4ab85b7b5e879cd"
+    },
+    {
+      "id": "walnuts/test_public/good/001_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/6d26256aef7058cf02d60a45.npz",
+      "key": "ba97c553f70da50e3e598e42a832800833e26d305c4cf5391b65e790121cc898",
+      "sha256": "a64199ac69128262e8e765cb1b1831bfd8e18d132e6bb4b7dd555c78d1759f26"
+    },
+    {
+      "id": "walnuts/test_public/good/001_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/2ad11c6d1d9f7b20f4f9a15a.npz",
+      "key": "f995df82f56e8d862507e7566f203a05cc319c166ad2387b3e0b38fbcdca9ade",
+      "sha256": "e27159bb4a80052852dae8ceeb9117118d156095ff3b5404763085a7a3e1d257"
+    },
+    {
+      "id": "walnuts/test_public/good/001_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/b14cc218c7889d5dad22ee92.npz",
+      "key": "3184cf7b1a31d70737700a5939e8dc1c8cef499affe7b22c35284e173b698aa1",
+      "sha256": "10f409b76b00038d34c2b157cca72a39f488755458ca12224b8564e6fef847c8"
+    },
+    {
+      "id": "walnuts/test_public/good/002_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/32178131e2c078d8543c440d.npz",
+      "key": "176bbf9e52ae84e910305933eb87fa739f0f5015989c3c57562b1debfc9bb2fa",
+      "sha256": "e1761ef3799d52af86dce2a9124413d2a193dd8f6e125355810bef24f35eb6e0"
+    },
+    {
+      "id": "walnuts/test_public/good/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/1b8d75a65df512298749a582.npz",
+      "key": "4eef320738d2460689cff3f1b46e9509d74ec25b8da73869d9a16439c6f825e0",
+      "sha256": "5976940845c5c0515f975dc96077c93e05f5ca40445d340058404d2b1909e0dc"
+    },
+    {
+      "id": "walnuts/test_public/good/002_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/11905c86527ec2f706b078dd.npz",
+      "key": "9972a1aa43bb25f246b0b7f3865e4a0dd9b8d03ec78970ea15793a51927c4461",
+      "sha256": "e9352e288214c9df353531640a86c9cdac7c0fb28518b57a2c9e1dd137053bda"
+    },
+    {
+      "id": "walnuts/test_public/good/002_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/694e527aef907fe2b044e3cb.npz",
+      "key": "3334ddf9e0f156eac248fcf8319c67004c9a3311c9bcac0a63d5cc1b3d124bae",
+      "sha256": "c8975e9e62b984192c782de3853d4a6470b905f4823dc94733c1a6c55bc55ac9"
+    },
+    {
+      "id": "walnuts/test_public/good/002_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/8cb5f49c9d9609af88406cd1.npz",
+      "key": "269cb456b8a54a601b7df89fd0bb41ce1962a790da1c8e549b471d085d80c6ac",
+      "sha256": "420a2aa1875f941122e092a25636d167098073648167ccfa418297fe6e1a8763"
+    },
+    {
+      "id": "walnuts/test_public/good/002_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/ba932fe939f1882c377b2766.npz",
+      "key": "a724cefe986c356e592310b22a4dca092ec534bc5d8a55d1dec9cdcd48b103bf",
+      "sha256": "05e9842b1d791b8cd5564d7192cd6cb6bed75c1a29a0762a0e90780baf06df0e"
+    },
+    {
+      "id": "walnuts/test_public/good/003_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/64c567bc430dbfaa1655e9b0.npz",
+      "key": "9faa272c12430c4665d47f66d45a48376ff3b629dc0980b03ddb6d9cb80bd4d8",
+      "sha256": "0e417af7d9b2c27c78ad6949c8a428010d99e1fe64b97e8737fe8d33ceaf7e88"
+    },
+    {
+      "id": "walnuts/test_public/good/003_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/b29579145a28c64b3e90c219.npz",
+      "key": "f61ed4c572017a20c591ee159cec9e7d0739fe14dd105bb46e1e99536ee2e612",
+      "sha256": "4a90e77a6f419a5b6da73c7614d7e553ad80bf1ab4beedf382ef155340ab90b7"
+    },
+    {
+      "id": "walnuts/test_public/good/003_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/d27b4acb75a04e6b86ad061a.npz",
+      "key": "29daf681b10c7daf828096225e2646bfd8043c305eabd33934918fb82fa77954",
+      "sha256": "e4b7105cee98983316e5baae53fa745c4eee1bf84510067dae557774c0080cee"
+    },
+    {
+      "id": "walnuts/test_public/good/003_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/c7ed7d531c38dcbaf5cfd1d2.npz",
+      "key": "e23703539757a1940a13a10d8c5846a95da010e88d975890e709874e8c8bd6f9",
+      "sha256": "1a9c08831ae94f141d23262b70854f8973af9f10656a36f2cb9eee4935f8efd6"
+    },
+    {
+      "id": "walnuts/test_public/good/003_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/e892a05f7c320e5790fb2a1c.npz",
+      "key": "71de62aa2c2de0cb4cf95c3feb785d1399900f04910f28504b509e3d030fdcae",
+      "sha256": "250f9cd0130e05a925eebef2b19091be9bd8fbad37bda4a4b7430fd306217d8b"
+    },
+    {
+      "id": "walnuts/test_public/good/003_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/6dd8509b03b6e91800deba74.npz",
+      "key": "362fee2dead8f0eb6cec5f8c0ef8bb7aa08e12d266a7456e74646832684703ab",
+      "sha256": "f1de28ee00456d3b1d380474e8f416f889cffe4cc61d49d11add64870c2a84cd"
+    },
+    {
+      "id": "walnuts/test_public/good/004_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/88a0841c68f62e70e773040f.npz",
+      "key": "8b966cc909853bae2d58e2bccef8e830b396dba180b146280ad005913fb5c6cc",
+      "sha256": "82d268f0abbeed21e4e49df379471e651a5880b2c48fe5ef732fee359132d896"
+    },
+    {
+      "id": "walnuts/test_public/good/004_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/515fdc45906ffcff632ae49e.npz",
+      "key": "69ab8f20e4acea344284feebb30d3e50fda5798be3335b24693d0d2868491beb",
+      "sha256": "8a9499d03970d03c1066175f1b537c1f1ee4546122c58dd0d74cc57e3d7c5111"
+    },
+    {
+      "id": "walnuts/test_public/good/004_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/76d525a3e3fb9a45fe1b9dab.npz",
+      "key": "7f73de45c91b98f589e8b7390db11bcb19b95a479ce605bbd6f1410c358103ed",
+      "sha256": "6c11c0bf3c5efeaa582551de683e2e8b7f20a7ffeef91f707cb81c595183f2f9"
+    },
+    {
+      "id": "walnuts/test_public/good/004_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/e188182b75f0985e00a7dc4b.npz",
+      "key": "3ce4b8ca8948df6137fa818093848a6167b0bbe9d4bae86d7cb613377b7079c0",
+      "sha256": "dc94afff81e97b0b7bc2d3efd6399416f730c565ce1a68c855f8673cc02e61f4"
+    },
+    {
+      "id": "walnuts/test_public/good/004_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/c920443f01a8073c23c6dee7.npz",
+      "key": "d80cde0ac5bcd329590ca69d46fc16b576549dfaaed3036eecce5402e680cfe3",
+      "sha256": "444c2e5d0ba9c1dca0e9bb53588851cdf008c3fe3b84deae184a78a5937f622c"
+    },
+    {
+      "id": "walnuts/test_public/good/004_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/a9f197536274c2525c4665fc.npz",
+      "key": "11d5d5d963e92db16b03bc1db8d9cc5732300bf18f887dab8bc4de77fdf13843",
+      "sha256": "e0f32645ca1838ab58b58215a105e92351c3fd7d9dd36425151a2c11cff905ce"
+    },
+    {
+      "id": "walnuts/test_public/good/005_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/a7f9725cd6b1e4219ff0c232.npz",
+      "key": "c98663679a344bf1104b7c581dcfa5b76cd746bc09dba07f56ab9762ee6a7564",
+      "sha256": "6c6c550cb04e62d6de91f853dec089cfb68c312f4494b2efc5e6b73755d8bfd2"
+    },
+    {
+      "id": "walnuts/test_public/good/005_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/3dc0c50f2a4fe6dd4bb6a76f.npz",
+      "key": "50cb475503533843f91caa9ceb935f81a38c8bd0717d6af85c27c6481820d999",
+      "sha256": "910a23589a37194928fb46f78be5ffa44d090165d0363a6eed490de27c36cb26"
+    },
+    {
+      "id": "walnuts/test_public/good/005_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/ae94d46e235bbec35c546c56.npz",
+      "key": "523deb1cf16da2faeb8c5ade00f9093d3ea4fe83d054a882d17a675ab0385949",
+      "sha256": "e88783f918cf9fea894f68c789e2a61014eb35d696656688ceeb5c7771f79edf"
+    },
+    {
+      "id": "walnuts/test_public/good/005_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/30d220d222bda6c9b9f039eb.npz",
+      "key": "fadf07ca40b268c9e8cdfe476ecc62353df926a9a7fed0d7253b0dc411689af3",
+      "sha256": "532ddc320f10e9aa9049d8e361bea4ac04f0d4fc7a5caeed7e1fcf0d40256e9d"
+    },
+    {
+      "id": "walnuts/test_public/good/005_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/87b2ff68ffbfa0e497d71777.npz",
+      "key": "700054eb2ef2ae3c14a8244d087f47eb9ac21e5d4db9f793dfc06334f498091c",
+      "sha256": "9b30d482770feea5cc7601b22a1b0781654b365458f687a536fafc0cfc21e02c"
+    },
+    {
+      "id": "walnuts/test_public/good/005_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/24c2011f36a1561ec93ab97f.npz",
+      "key": "3cae2e6c25bce7a327b2ed1243e199fa2ac1867ac519913bb66441a26086e7e7",
+      "sha256": "6051ca40eeaa4b843d1861a7434c9b0b17db326f54ca17a0e5478ccbf7b84727"
+    },
+    {
+      "id": "walnuts/test_public/good/006_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/1396399d5795304f93d0b9dc.npz",
+      "key": "e0c33fc0219e6cebbbe85bcabe8619a491570f637db54c775c43a36ff138863b",
+      "sha256": "96f759c3eb84ab9a7944412d2a9fd4e7c6093f8bf21049f4c0932e9775fbcd2c"
+    },
+    {
+      "id": "walnuts/test_public/good/006_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/dee9146736298e03cfc2a441.npz",
+      "key": "4a2d08a59a4399aba71613ccb17ce6c32049cb03bc83ceea1e58b642a7bfb30f",
+      "sha256": "2efeb94720e1a0cd16f746673f9594a0eb2a63c707a71e85a9da72f397f81a3e"
+    },
+    {
+      "id": "walnuts/test_public/good/006_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/e0379f93c60b73cbb0fca5ab.npz",
+      "key": "7fc31e387d7aacce3d9f35ad7617655017db620dec73b39ce782ce02f667ff0a",
+      "sha256": "acc883e8291fcb468b1d6a70ae7af5a43f99d4f975971e2ee3feebc52cda7061"
+    },
+    {
+      "id": "walnuts/test_public/good/006_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/9dda8e563d174462baffb984.npz",
+      "key": "d62f8f5978b1167d19c2369a84e3edbb84af910583cefd5a9849dee78a29e08b",
+      "sha256": "633c6d801c541b7068db1b0bb822f54cb3e14edce84dc9ea8ee97eaee40d8cd4"
+    },
+    {
+      "id": "walnuts/test_public/good/006_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/b3239cea9287d4add0706699.npz",
+      "key": "2bbf5bb5b309101c3591681abf9af93e589d83ea30963bfe2077ced4082e7b5f",
+      "sha256": "e8a3add23ffff54152ca997c8f28e3aefe99b208a3bbeccfa9c3c1c6d618f444"
+    },
+    {
+      "id": "walnuts/test_public/good/006_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/c564a8d0f5cbdf6b7904bf40.npz",
+      "key": "d7d78a3fe10a3db0bcc2f2db3399617150cf991608601f406ca37db2284067f7",
+      "sha256": "6b6fbe3319918cc223315de8c46e69717cd1df0d2fe665936cf41079036b51ce"
+    },
+    {
+      "id": "walnuts/test_public/good/007_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/d95785d72cc000fdce86545a.npz",
+      "key": "d194bb4a25ad0fc7c95e70d38ff0fb688905310156e3397a50f77263f2c25c78",
+      "sha256": "8d700ab216588f1d04fdc968543e4a2533f02dd0cceaebd9816963c72e51b250"
+    },
+    {
+      "id": "walnuts/test_public/good/007_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/b88a4a2a04332fdf2a3485cf.npz",
+      "key": "e4e90746f71ac9e8e998ec332ebfcdc3fc7ebddeddff8f3f7729971ed4f61cae",
+      "sha256": "daae3c42e6ef8f4bf140635103e99dd95343040c4cca10d446c3d17ec1995dca"
+    },
+    {
+      "id": "walnuts/test_public/good/007_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/9e5ef2456da6cffb9126fee3.npz",
+      "key": "49c157770b1015e6c7778918a02a3104b4bd1b9d47ff421e2e188e6d3f848b01",
+      "sha256": "a30fdbbfae8daa184a05e6df23200c9992e4dd85d3b0a31bb24d16222247bf27"
+    },
+    {
+      "id": "walnuts/test_public/good/007_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/a732d17992ff6683563097ba.npz",
+      "key": "a2e65998a2460a0185a31482ba2638547d675cab8925b610df00f3c73fa30a57",
+      "sha256": "8f07dbb15c3e8468576ea8cbd6b2d2c727a9cdf94d24fcb9e3b91e559a92a1e1"
+    },
+    {
+      "id": "walnuts/test_public/good/007_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/1bf1d5aad79bcc23a58b2f18.npz",
+      "key": "8f7964103f64bcfd943210fc8f939d74a034d9b7a8673f39b23a1250fe8df457",
+      "sha256": "693f18f1fdf47d0842e7f7ceb4e9753e8d9fa74ccaf692c14cfb3f7b64a1044d"
+    },
+    {
+      "id": "walnuts/test_public/good/007_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/d5f24c86ae37e55366ef0b60.npz",
+      "key": "9ee2ae85e2af6c851433f90ffede141f52970d9565b50ef5e87ea45204550da8",
+      "sha256": "a9ecd7df951b2e3ce166f96586d79964f92a82394e207e7a3a688891f0127a57"
+    },
+    {
+      "id": "walnuts/test_public/good/008_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/00b7fb5425c19cd71d7a363e.npz",
+      "key": "4a89b9247de2053071e2496311fab85d7226b4a1121bddec944d9bc5b8d53943",
+      "sha256": "7b2e883fdd7e745c4ee60619c164c66819923a0b6334650214802a462fcfb8ca"
+    },
+    {
+      "id": "walnuts/test_public/good/008_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/7689f4f4ab7179e5c14293c5.npz",
+      "key": "91199905748c11a023297ff125aadcc7744d90b56163612e6fc574e0628fc52b",
+      "sha256": "695a98448f7d8141a02d4cd01fbe5a4d0223a27672e7d5bbdb9e3ee63e6357d0"
+    },
+    {
+      "id": "walnuts/test_public/good/008_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/d4ec50416af3db0a5cc87662.npz",
+      "key": "5f6826dc0dff53978af3f8e5bdc942c2528c0a718a69da8ff7e8bb930e140417",
+      "sha256": "b9bad0b6012ffdb42a41b6a5485beeda5bcdd6077926bc7e2ea70e1508103c9d"
+    },
+    {
+      "id": "walnuts/test_public/good/008_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/63a8175ae30a3c06c63242f0.npz",
+      "key": "1365de0444485bbe57313f77ea941ed777d3835351ffbdb60006519e17ba7941",
+      "sha256": "7808a16bc73819250c9dd39777f2578b4e8a4db893902d9a69cb630414eeee8e"
+    },
+    {
+      "id": "walnuts/test_public/good/008_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/74fccfd9052b9479a3b92c4e.npz",
+      "key": "d26cf2935f12a22c986e5fea581f022cc488db75a7dde6a1dc7c687d126cb5e7",
+      "sha256": "aba2fa84f088fb297e795557c316bf1c750f92b11412e79df9474a5eba4a8813"
+    },
+    {
+      "id": "walnuts/test_public/good/008_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/c4ae396eef4c7642dfa6e3f7.npz",
+      "key": "ef5693ccb183b7592f8983d18c65e9ddd2f85601aa2a98c49cd60cea00151268",
+      "sha256": "524e4f521191f8631d4907227ec5463f8bce822ab1c31c231717f0c1ea76e1a5"
+    },
+    {
+      "id": "walnuts/test_public/good/009_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/2ff20f557bcf7cd92c3fce48.npz",
+      "key": "a59dda94f0019ca69e7cd4262a7ed652e8a719af2f1073eb76dc96eac9ce0ca0",
+      "sha256": "dd150e5dc5a6db5f3204159e1ee312577e24aa548c72c3672bc9616a4fda998e"
+    },
+    {
+      "id": "walnuts/test_public/good/009_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/28c6504ce2f209d3b4640a73.npz",
+      "key": "220c28968b3e6ecf303a77dceb75c4a212b07034af3b2658c1c971f122a58977",
+      "sha256": "3404c25d02d037fa1419ed044d48b6082340644d106796418dc5976f951b601c"
+    },
+    {
+      "id": "walnuts/test_public/good/009_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/4bb8b20da818465c5868ece6.npz",
+      "key": "469aa9e8d8c8ebf986ba3142acb438c1130f2ebe5b9d4a7d53c83f02df9417d4",
+      "sha256": "cadb0eda48c2d7fb1a6a0bdaeece11a68b30ddd6aeabb7585f4170d3bcb6c8de"
+    },
+    {
+      "id": "walnuts/test_public/good/009_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/1d957254e494098196a74d34.npz",
+      "key": "10c5d703f097ebea3697ba5b5488ca6040b3d09ef6397a93e6a3eef59188a8ac",
+      "sha256": "5f93fbf9b87ec8ca26efe1c93b58c5898d09fd359e681028a4c0ebd9b917d24c"
+    },
+    {
+      "id": "walnuts/test_public/good/009_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/04770eb768116415fbe8cf96.npz",
+      "key": "818d9afd2c7d7361eb53aa8ee5ca4cefec23b741bcfefe466ce182003270649f",
+      "sha256": "3ebfb029c1f9499d5c64273b99000903f7741f5a450ff18732e1dda0cae6c240"
+    },
+    {
+      "id": "walnuts/test_public/good/009_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "walnuts/maps/ca593acb789ce191eb468a6c.npz",
+      "key": "c8ad235e4dc1ada0e848d9ba2aea4429abe71da559f63122cb9e9686322f0bd4",
+      "sha256": "7bdd89fdb404185f5f554588fe3aad0a8facb3798bae37e3c6bbdb54c0f42744"
+    }
+  ],
+  "production_promotion": false
+}
