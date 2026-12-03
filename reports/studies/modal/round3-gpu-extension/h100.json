@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "passed": true,
+  "device": "NVIDIA H100 80GB HBM3",
+  "native": [
+    2448,
+    2048
+  ],
+  "padded": [
+    2448,
+    2048
+  ],
+  "grid": [
+    153,
+    128
+  ],
+  "model_loading_seconds": 28.047337986000002,
+  "forward_seconds": [
+    1.561922379000002,
+    1.4712516539999996,
+    1.4649105330000012
+  ],
+  "median_forward_seconds": 1.4712516539999996,
+  "one_normal_pca_probe_seconds": 0.618852136000001,
+  "peak_allocated_vram_gib": 14.534706592559814,
+  "pca_checks": [
+    {
+      "normal_tokens": 19584,
+      "rank": 341,
+      "orthogonality_error": 4.773959005888173e-15,
+      "probe_expected_025": 0.25
+    },
+    {
+      "normal_tokens": 19584,
+      "rank": 218,
+      "orthogonality_error": 5.329070518200751e-15,
+      "probe_expected_025": 0.24999999999999997
+    }
+  ],
+  "hourly_usd": 4.6512,
+  "steady_forward_usd_per_image": 0.0019008571369679996,
+  "test_images_opened": 0,
+  "accuracy_evaluated": false,
+  "optimizer_steps": 0,
+  "scope": "Three repeated forwards of one normal frame; includes no storage/build/controller in per-image estimate; PCA probe fits one image only"
+}

@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 
 ROOT = Path('reports/studies/modal')
-STUDIES = ['round3-eight-preflight', 'round3-normal-pairs', 'round3-context', 'round3-adapter', 'round3-decoder', 'round3-eight']
+STUDIES = ['round3-eight-preflight', 'round3-normal-pairs', 'round3-context', 'round3-adapter', 'round3-decoder',
+           'round3-eight', 'round3-gpu-cost', 'round3-gpu-extension', 'round3-h100-parity']
 
 
 def read(path):
@@ -32,6 +33,11 @@ def main():
             receipt = read(path)
             if not all(receipt['source_checks'].values()) or any(int(a['tasks']) for a in receipt['apps']):
                 raise ValueError('source or shutdown audit failed')
+            if args.require_complete:
+                launch = read(ROOT / study / 'launch.json')
+                expected_sources = set(launch['payload']['sources']) | set(launch.get('execution_sources', {}))
+                if not expected_sources.issubset(receipt['source_checks']) or receipt['root_call']['status'] != 'completed':
+                    raise ValueError('final source receipt belongs to an older execution: ' + study)
         elif args.require_complete:
             raise ValueError('missing final shutdown/source receipt: ' + study)
     lines = ['# Round 3: contextual retrieval, normal adaptation, reconstruction and eight-category 7B confirmation', '',
@@ -104,6 +110,43 @@ def main():
             for name in ('f7', 'combined'):
                 lines.append(f'- {name}: macro AU-PRO {macro(result["fusion"], name):.10f}.')
             lines += [f'Fusion gate: `{json.dumps(result["fusion_gate"], sort_keys=True)}`.', '']
+    lines += ['## Execution recoveries', '',
+              'R18 original sheet_metal CPU scoring reached its400s timeout. Its reservation and incomplete attempt remain held. No model fit, features, maps or chosen checkpoints were changed.',
+              'The recovery recomputes only candidate AU-PRO arrays. It reuses independently and exactly replayed R19 CNN/B/F7 metrics after requiring identical control/GT inventories, checking the R19 result SHA and every current source blob SHA, and checking the completed source/shutdown audit.',
+              'R20 initial serial preparation reached600s before numerical model work. All original42 slots remain held. The I/O-only revision checks all2,652 consumed RGB/GT/DINO/WRN files in8 threads; it reuses the completed R15 SHA verification of the same7B CAS path/size, and skips unused training originals.',
+              'Revised preparation completed in28.778385439s. The scope of repeated checks changed, so this is not an isolated parallelism speedup estimate.',
+              'Two additional CPU/controller slots fit within the original$14 cap: total held$13.9950477083. Original CNN/PCA/evaluation workers, formulas and registered numerical slots are unchanged.', '']
+    resources = ROOT / 'round3-gpu-extension/result.json'
+    if resources.exists():
+        result = read(resources)
+        summary['resource_profiles'] = result
+        lines += ['## Matched normal GPU cost probes', '',
+                  'Same R3 wallplugs normal2448x2048, pinned weights/native BF16 encoder,256px warmup and three full-frame synchronized forwards. Live GPU+4CPU+64GiB hourly rates.',
+                  'A one-normal F64 covariance/eigendecomposition/PCA probe checks feasibility/precision separately. It is not a full training run.',
+                  '[Modal GPU documentation](https://modal.com/docs/guide/gpu) specifies exact A100 variants and `H100!` to prevent an automatic H200 upgrade. Actual observed torch device names are retained.', '',
+                  '| Requested/observed GPU | Median forward s | Forward USD/image | Model loading s | One-normal F64 PCA s | Peak GiB |',
+                  '|---|---:|---:|---:|---:|---:|']
+        for key in ('a10_reference', 'a100_40gb', 'a100_80gb_reference', 'h100'):
+            r = result[key]
+            lines.append(f'| {r["device"]} | {r["median_forward_seconds"]:.6f} | {r["steady_forward_usd_per_image"]:.8f} | {r["model_loading_seconds"]:.4f} | {r["one_normal_pca_probe_seconds"]:.4f} | {r["peak_allocated_vram_gib"]:.4f} |')
+        a, h = result['a100_80gb_reference'], result['h100']
+        saving = 1 - h['steady_forward_usd_per_image'] / a['steady_forward_usd_per_image']
+        lines += ['', f'H100 observed steady forward cost is {saving:.2%} lower than A10080 on this one repeated normal frame. Startup varies18-46s and is excluded from that per-image figure, as are controller/build/storage/egress.',
+                  'A10 is feasible in VRAM but costs1.6263x A10080 per steady forward and its F64 PCA probe is much slower. A lower hourly price does not imply a lower experiment cost.',
+                  'Cross-GPU BF16 results are not assumed identical: one-frame99%-PCA ranks differ between hardware. Main eight-category accuracy evaluation remains on registered A10080; no GPU switch is selected from public scores.', '']
+    parity = ROOT / 'round3-h100-parity/result.json'
+    if parity.exists():
+        result = read(parity)
+        summary['h100_normal_map_parity'] = result
+        lines += ['### H100 reuse of frozen A100 PCA', '',
+                  'First two R11 normal validation records per category, unchanged fitted A100 PCA and raw per-layer quarter maps. No public image, refit or recalibration.',
+                  'Registered gate per image/layer: relative RMS<=0.01 and Pearson>=0.999. A pass covers four normals only, not anomaly accuracy.', '',
+                  '| Category/image | Layer | Relative RMS | Pearson | Mean relative bias | Pass |', '|---|---:|---:|---:|---:|---|']
+        for group in result['categories'].values():
+            for row in group['records']:
+                for i, check in enumerate(row['layers']):
+                    lines.append(f'| {row["id"]} | {38+i} | {check["relative_rms"]:.8f} | {check["pearson"]:.8f} | {check["mean_relative_bias"]:+.8f} | {check["passed"]} |')
+        lines += ['', f'Normal-map compatibility gate: **{result["passed"]}**. A failure prevents treating the hardware/cache suppliers as interchangeable; any future H100 recipe needs its own complete fit/calibration and matched accuracy validation.', '']
     path = ROOT / 'round3-eight/result.json'
     if path.exists():
         result = read(path)
@@ -129,7 +172,7 @@ def main():
             a, b = row['masks']['control']['all'], row['masks']['bounded']['all']
             lines.append(f'| {c} | {a["segf1"]:.8f} | {b["segf1"]:.8f} | {a["classf1"]:.8f} | {b["classf1"]:.8f} |')
     lines += ['', '## Budget and shutdown', '',
-              'Account3 reconciliation retains every historical reservation, including failed/unmatched calls: $15.3668334028 held, $6 new stage caps, plus $1 unmetered reserve, within the $24 allocation and $25 main guard.',
+              'Account3 reconciliation retains every historical reservation, including failed/unmatched calls: $15.3668334028 held, $6 model/pair stage caps plus$1.25 resource/compatibility caps, plus$1 unmetered reserve: $23.6168334028, within the$24 allocation and$25 main guard.',
               'The R10 failure snapshot is already in its combined receipt and is not counted twice. Closed unspent experiment caps are released; reservations are retained.', '',
               '| Study | Cap USD | Held USD | Completed worker active USD | Failed worker active USD | Unmatched reservations | Zero tasks verified |', '|---|---:|---:|---:|---:|---:|---|']
     for study in STUDIES:
@@ -137,7 +180,12 @@ def main():
         if not path.exists():
             continue
         row = read(path)
+        audit_path = ROOT / study / 'budget-audit.json'
+        if 'reservations_without_attempt_receipt' not in row and audit_path.exists():
+            row['reservations_without_attempt_receipt'] = read(audit_path)['reservations_without_attempt_receipt']
         final = ROOT / study / 'final-billing-and-apps.json'
+        if status[study]['status'] != 'completed':
+            continue
         lines.append(f'| {study} | {row["cap_usd"]:.2f} | {row["held_reservations_usd"]:.6f} | {row["measured_active_usd"]["completed"]:.6f} | {row["measured_active_usd"]["failed"]:.6f} | {len(row.get("reservations_without_attempt_receipt", []))} | {final.exists()} |')
     lines += ['', 'Worker active costs exclude controller, startup/build, storage and egress and are not invoices. SDK metered gross is separately preserved in each final receipt. Unmatched reservations are not evidence of zero cost.', '',
               '## Validation and limits', '',
