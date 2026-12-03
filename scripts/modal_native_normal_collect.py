@@ -25,7 +25,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--phase', choices=('fit', 'query'), required=True)
-    parser.add_argument('--study', choices=('normal-models', 'whitened-knn', '7b-profile'), default='normal-models')
+    parser.add_argument('--study', choices=('normal-models', 'whitened-knn', '7b-profile', '7b-maps'), default='normal-models')
     parser.add_argument('--final', action='store_true')
     parser.add_argument('--app-id')
     args = parser.parse_args()
@@ -37,6 +37,8 @@ def main():
             raise ValueError('whitened KNN reuses the existing fit')
     if args.study == '7b-profile':
         ROOT = Path('reports/studies/modal/dinov3-7b-normal-profile')
+    if args.study == '7b-maps':
+        ROOT = Path('reports/studies/modal/dinov3-7b-map-pilot')
     artifact_root = Path('artifacts/modal') / ROOT.name
     launch_name = 'launch.json' if args.study != 'normal-models' else args.phase + '-launch.json'
     launch = json.loads((ROOT / launch_name).read_text())
@@ -49,6 +51,8 @@ def main():
     else:
         for cat in launch['payload']['contract']['categories']:
             names += [cat + '/' + n + '.json' for n in (('fit',) if args.phase == 'fit' else ('normal', 'inference', 'evaluation', 'fusion'))]
+            if args.study == '7b-maps':
+                names.append(cat + '/fit.json')
     with suppress(*MISSING):
         names += ['attempts/' + Path(e.path).name for e in results.listdir(remote + '/attempts')]
     for name in names:

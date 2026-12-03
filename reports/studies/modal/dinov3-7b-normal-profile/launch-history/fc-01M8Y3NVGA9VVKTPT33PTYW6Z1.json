@@ -1,0 +1,66 @@
+{
+  "remote_directory": "/dinov3-7b-normal-profile/4384e1e7d1b67f77fcd1",
+  "call_id": "fc-01M8Y3NVGA9VVKTPT33PTYW6Z1",
+  "payload": {
+    "contract": {
+      "stage": "R10 public timm DINOv3 7B normal-only feasibility",
+      "account": 3,
+      "budget_usd": 2.5,
+      "prior_account_caps_usd": 19.5,
+      "account_allocation_usd": 24,
+      "account_main_usd": 25,
+      "categories": [
+        "sheet_metal",
+        "wallplugs"
+      ],
+      "checkpoint_repository": "timm/vit_7b_patch16_dinov3.lvd1689m",
+      "checkpoint_revision": "b40f6c827cb02b13c7a23a76cf598489bb0f94e5",
+      "checkpoint_sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+      "checkpoint_bytes": 26864183416,
+      "gpu": "A100-80GB",
+      "dtype": "bfloat16",
+      "geometry": "R3 largest normal within selected train64 plus validation per category; native RGB, edge-pad at most15px to multiple16, preserve rectangular grid",
+      "feature_policy": "Last two block outputs, norm=True, NCHW4096, no feature bank, PCA or public images",
+      "rope_policy": "Round model.rope.periods to bf16 then retain fp32, as timm model card's original-period compatibility option",
+      "gates": {
+        "maximum_allocated_vram_gib": 73,
+        "maximum_full_frame_seconds": 120,
+        "finite_nonconstant_features": true
+      },
+      "warmup": "One256x256crop from first registered normal",
+      "training": false,
+      "test_access": false,
+      "accuracy_claim": false,
+      "production_promotion": false,
+      "private_submission": false
+    },
+    "normals": [
+      {
+        "category": "sheet_metal",
+        "id": "sheet_metal/train/good/009_regular.png",
+        "split": "train",
+        "label": 0,
+        "sha256": "acc91d03b9bf05392a932d5d5373abacff588ba2473baf24beb327a3ae7c4cba",
+        "mask": null,
+        "mask_sha256": null
+      },
+      {
+        "category": "wallplugs",
+        "id": "wallplugs/train/good/129_regular.png",
+        "split": "train",
+        "label": 0,
+        "sha256": "ddeedd7e04cf24086aa830e6c6f8841962f3b53d630d8e2190513f1f18c78a7a",
+        "mask": null,
+        "mask_sha256": null
+      }
+    ],
+    "worker_sha256": "0c87c7d1d9cfa4bb1e5850faf8575eda80271cdb67d51efd2d24f4aec9065f7b",
+    "identity": "4384e1e7d1b67f77fcd125c9856c0e45c30caeaa3ac1e8289fd603704c512eac"
+  },
+  "rates": {
+    "cpu": 0.2532,
+    "gpu": 3.2012,
+    "controller": 0.009912500000000001
+  },
+  "planned_reservations_usd": 0.6356151041666667
+}

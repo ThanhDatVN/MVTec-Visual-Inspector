@@ -47,3 +47,17 @@ def test_degenerate_normals_are_rejected():
         fit_oas(np.ones((10, 3)))
     with pytest.raises(ValueError, match='distinct'):
         cluster_normal(np.ones((10, 3)), clusters=2)
+
+
+def test_whitened_nearest_neighbors_match_direct_mahalanobis_bank_distances():
+    rng = np.random.default_rng(81)
+    bank = rng.normal(size=(80, 8)) * np.arange(1, 9)
+    bank[40:, 0] += 20
+    mu, whitener, covariance, _ = fit_oas(bank)
+    query = bank[[3, 45, 70]] + rng.normal(size=(3, 8)) * .1
+    white_query, white_bank = (query - mu) @ whitener, (bank - mu) @ whitener
+    observed = np.square(white_query[:, None] - white_bank[None]).sum(2)
+    delta = (query[:, None] - bank[None]).reshape(-1, 8)
+    direct = np.einsum('nd,dn->n', delta, np.linalg.solve(covariance, delta.T)).reshape(3, 80)
+    np.testing.assert_allclose(observed, direct, atol=1e-10)
+    np.testing.assert_array_equal(observed.argmin(1), [3, 45, 70])

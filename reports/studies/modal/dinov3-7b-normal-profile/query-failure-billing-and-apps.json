@@ -1,0 +1,47 @@
+{
+  "captured_at_utc": "2026-12-03T14:11:14.625863+00:00",
+  "account": 3,
+  "apps": [
+    {
+      "app_id": "ap-vYMCGNIHytrpjVBkH1uj5m",
+      "description": "mvi-dinov3-7b-normal-profile",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 21:06:58+07:00",
+      "stopped_at": "2026-12-03 21:09:16+07:00"
+    }
+  ],
+  "root_call_status": {
+    "status": "failed",
+    "phase": "profile",
+    "error_type": "RuntimeError",
+    "error": "TypeError: Eva.__init__() got an unexpected keyword argument 'weight_init'"
+  },
+  "source_checks": {
+    "modal_dinov3_7b_profile.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-vYMCGNIHytrpjVBkH1uj5m",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-03 21:09:16+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "4.33093239",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.01084000",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "3.77427392",
+      "Volumes": "0.55009238"
+    },
+    "adjustments": {
+      "Credits": "-3.77000000",
+      "Free Storage": "-0.55009238",
+      "Network Egress Allowance": "-0.01084000",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

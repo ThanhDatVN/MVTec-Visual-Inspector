@@ -2,6 +2,8 @@
 
 Cập nhật **03/12/2026**, Asia/Saigon.
 
+**Cập nhật sau kiểm chứng:** các adaptation PCA/OAS trên CNN và full whitening KNN trong kế hoạch này đã chạy và không đạt gate; xem [vòng scorer](../reports/28-native-normal-scorer-pilot.md) và [vòng metric](../reports/29-native-whitened-knn.md). Không tiếp tục xem chúng là ứng viên cải thiện đã được ủng hộ. [Phương án nghiên cứu hiện tại](21-paper-guided-improvements.md) chuyển ưu tiên sang feature, ngữ cảnh và tính khả thi của backbone 7B; các bước dưới đây giữ vai trò ghi lại thiết kế ban đầu.
+
 Ưu tiên tiếp theo là **mô hình hóa normal theo từng nhóm đặc trưng ở độ phân giải native**, rồi kết hợp với tín hiệu DINO sau khi hiệu chuẩn trên ảnh normal đầy đủ. Chẩn đoán mới xác nhận DINO có giá trị: CNN riêng đạt AU-PRO macro 0,51318; CNN+DINO đạt 0,62070; CNN+PCA đạt 0,46929 trên cùng hai nhóm. Giữ DINO trong đối chứng tiếp theo và đổi scorer trước khi ghép thêm nhánh. Xem [báo cáo đóng góp từng nguồn](../reports/27-frozen-fusion-source-contributions.md).
 
 ## Những kết quả chi phối lựa chọn
