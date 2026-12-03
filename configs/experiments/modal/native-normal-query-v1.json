@@ -1,0 +1,23 @@
+{
+  "stage": "R8 native CNN normal scorer query pilot",
+  "account": 3,
+  "budget_usd": 2.0,
+  "prior_account_caps_usd": 16.0,
+  "account_allocation_usd": 24,
+  "account_main_usd": 25,
+  "categories": ["sheet_metal", "wallplugs"],
+  "query_chunk": 1024,
+  "normal_gate": {"maximum_vram_gib": 20, "knn_relative_rms_max": 0.001, "scorer_cpu_gpu_relative_rms_max": 0.0001, "all_categories_before_public": true},
+  "primary": "local PCA alone vs R7 native CNN alone, AU-PRO@.05 all/regular/shift, same 2M negative budget seed0 and512thresholds",
+  "secondary": ["global PCA alone", "OAS Mahalanobis alone"],
+  "map_policy": "fp32 squared feature scores; native interpolation then sigma4 native Gaussian and quarter INTER_AREA; full-frame normal histogram P95 for fusion only",
+  "standalone_gate": {"macro_delta_min": 0.015, "worst_category_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "conditional_fusion": "Only if primary local standalone gate passes on both categories: B + .1*min(max(local/P95-1,0),3)*(B>=1), where B is the frozen R6 CNN+DINO map. One fixed policy; no weight selection.",
+  "fusion_gate": {"macro_delta_min": 0.015, "worst_category_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "source_reference": "Frozen R3 WRN layer2 native features and R6 control maps. Both-category R8 CPU fit passed; query metrics unknown at registration.",
+  "no_automatic_retry": true,
+  "training": false,
+  "masks_generated": 0,
+  "production_promotion": false,
+  "private_submission": false
+}
