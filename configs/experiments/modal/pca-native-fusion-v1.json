@@ -1,0 +1,21 @@
+{
+  "stage": "R6-PCA-native-CNN-map-fusion",
+  "account": 3,
+  "budget_usd": 0.6,
+  "prior_account_caps_usd": 14.4,
+  "account_allocation_usd": 24,
+  "account_main_usd": 25,
+  "categories": ["sheet_metal", "wallplugs"],
+  "known_before_registration": "R5 PCA beats matched subset KNN but remains below M02 fused context. R3 native CNN+DINO macro AU-PRO 0.620696. Both source studies reused public data; this is a post-result exploratory composition, not independent confirmation.",
+  "control": "rebuild R3 native CNN+DINO from pinned raw predictions, original normal P95 and quarter/native interpolation",
+  "candidate": "max(same native-CNN quarter map / frozen R3 normal P95, quarter(R5 PCA four-block normalized mean map)); no weights, thresholds, smoothing or rank changes",
+  "replay_gate": {"all_category_aupro_absolute_tolerance": 0.002, "normal_p95_relative_tolerance": 0.00000001, "must_pass_before_candidate_map_access": true},
+  "primary": "AU-PRO@0.05 on native float32 maps, 2M negative budget, 512 thresholds; all/regular/shift",
+  "decision": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "timeouts": {"worker": 900, "controller": 7200},
+  "no_new_training": true,
+  "masks_generated": 0,
+  "production_promotion": false,
+  "private_submission": false,
+  "baseline_scope": "R3 matched native CNN control. Historical v6/LR2 means are context only; original local LR2 component caches are absent on this machine. No v6 improvement is established by this comparison alone."
+}
