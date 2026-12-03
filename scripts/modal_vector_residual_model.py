@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import numpy as np
 from modal_round2_common import axis_windows, normal_selection
 
 
@@ -16,6 +15,8 @@ def windows(height, width, tile=1024, overlap=256):
 
 
 def crop_window(image, window, tile=1024):
+    import numpy as np
+
     y, x = window
     cropped = image[y[0]:y[1], x[0]:x[1]]
     if min(cropped.shape[:2]) <= 0:
