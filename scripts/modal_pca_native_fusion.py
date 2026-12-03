@@ -31,7 +31,7 @@ def add_scores(acc, quarter_map, row, expected):
     import numpy as np
     from PIL import Image
 
-    from inspector.data.transforms import postprocess_map
+    from inspector.models.base import postprocess_map
     from inspector.utils.hashing import hash_file
 
     size = tuple(row['native'])
@@ -239,7 +239,7 @@ def pipeline(payload, directory, rates, resume=False):
 
 
 @app.local_entrypoint()
-def main(resume: bool = False):
+def main(resume: bool = False, execution_revision: str = ''):
     if os.environ.get('MVI_MODAL_ACCOUNT') != '3':
         raise ValueError('use account 3')
     cfg = json.loads((baseline.REPO / 'configs/experiments/modal/pca-native-fusion-v1.json').read_text())
@@ -269,10 +269,20 @@ def main(resume: bool = False):
     if resume:
         old = json.loads(LAUNCH.read_text())
         if old['payload'] != payload:
-            raise ValueError('worker/payload changed; cannot silently resume')
+            fix = json.loads((baseline.REPO / 'configs/experiments/modal/pca-native-fusion-execution-fix-v1.json').read_text())
+            def causal(p):
+                return {k: v for k, v in p.items() if k not in ('worker_sha256', 'identity')}
+            if execution_revision != fix['revision'] or causal(payload) != causal(old['payload']) or old['payload']['worker_sha256'] != fix['old_worker_sha256'] or payload['worker_sha256'] != fix['new_worker_sha256']:
+                raise ValueError('worker/payload changed outside the registered import-only execution revision')
+            baseline.write_json(ROOT / 'execution-revision.json', fix)
+            payload = old['payload']
+        baseline.write_json(ROOT / 'launch-history' / (old['call_id'] + '.json'), old)
+        directory = '/results' + old['remote_directory']
     call = pipeline.spawn(payload, directory, rates, resume=resume)
     baseline.write_json(LAUNCH, {'remote_directory': directory.removeprefix('/results'), 'call_id': call.object_id,
-                               'payload': payload, 'rates': rates, 'planned_reservations_usd': planned})
+                               'payload': payload, 'rates': rates, 'planned_reservations_usd': planned,
+                               'execution_worker_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                               'execution_revision': execution_revision})
     print(json.dumps({'call_id': call.object_id, 'cap_usd': cfg['budget_usd'], 'planned_reservations_usd': planned}))
 
 
