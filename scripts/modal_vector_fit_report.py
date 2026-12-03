@@ -48,9 +48,12 @@ def main():
     reservations = [json.loads(line) for line in ledger.read_text().splitlines()] if ledger.exists() else []
     (ROOT / 'budget-ledger.json').write_text(json.dumps(reservations, indent=2), encoding='utf-8')
     attempts = [read(p) for p in (ROOT / 'attempts').glob('*.json')]
+    attempt_ids = {p.stem for p in (ROOT / 'attempts').glob('*.json')}
+    unreceipted = [r for r in reservations if not r['action'].startswith('controller-') and r['action'] not in attempt_ids]
     measured = {s: sum(r['seconds'] * r['hourly_usd'] / 3600 for r in attempts if r['status'] == s) for s in ('completed', 'failed')}
     summary = {'status': status, 'budget_usd': cfg['budget_usd'], 'parent_vector_cap_usd': cfg['parent_vector_cap_usd'],
                'reserved_usd': sum(r['reserved_usd'] for r in reservations), 'measured_active_compute_usd': measured,
+               'worker_reservations_without_terminal_timing_receipt': unreceipted,
                'production_promotion': False, 'historical_rice_gate': 'failed', 'top100_rank_established': False,
                'protocol_commit': '83cf6f6', 'implementation_commit': '0a11158'}
     lines = ['# Trained scalar and vector residual pilot', '',
@@ -86,8 +89,11 @@ def main():
         for name in ('scalar', 'vector'):
             c, b = fit['calibration'][name], fit['best'][name]
             fpr = f"{c['normal_image_fpr']:.4g} / {c['normal_pixel_fpr']:.4g}" if 'normal_image_fpr' in c else 'no feasible threshold'
-            lines.append(f"| {cat} | {name} | {fit['optimizer_steps_per_head']} | {b['step']} | {b['loss']:.5f} | {c['threshold']} | {c.get('worst_family_f1', 0):.4f} | {fpr} | {c['reason']} |")
+            worst = f"{c['worst_family_f1']:.4f}" if 'worst_family_f1' in c else 'n/a'
+            lines.append(f"| {cat} | {name} | {fit['optimizer_steps_per_head']} | {b['step']} | {b['loss']:.5f} | {c['threshold']} | {worst} | {fpr} | {c['reason']} |")
     lines += ['', 'Empirical FPR is measured on this small calibration set and does not establish a population-level false-alarm guarantee.', '']
+    if Path('reports/figures/vector_residual_training.png').exists():
+        lines += ['![Held-out loss and native calibration](figures/vector_residual_training.png)', '']
     if result:
         decision = decisions(result, cfg)
         summary['decision'] = decision
@@ -124,10 +130,26 @@ def main():
         for cat, groups in audit['summary'].items():
             for key, row in groups.items():
                 lines.append(f"| {cat} | {key} | {row['unchanged_mask_fraction']:.2%} | {row['low_contrast_lt8_mask_fraction']:.2%} | {row['entirely_invisible_records']} / {row['records']} |")
+    coverage = read(ROOT / 'can/normal-coverage.json')
+    if coverage:
+        summary['can_normal_coverage'] = coverage['summary']
+        lines += ['', '## Frozen can normal coverage diagnosis', '',
+                  'Registered after the vector calibration failure as `c8cfbb9`; same weights, bank, normalization and probability thresholds.',
+                  'Sixteen original-separated training normals are compared as selected cached crops and as complete native images.',
+                  'Zero optimizer updates, zero public images, and no new operating point. Threshold 0.95 is only the highest registered diagnostic value.', '',
+                  '| Head | Crop normal FP images / 16 | Full-frame normal FP images / 16 | Crop / full FP pixels | Selected-owner probability max error |',
+                  '|---|---:|---:|---|---:|']
+        for name, row in coverage['summary'].items():
+            a, b = row['crop'], row['full']
+            lines.append(f"| {name} | {a['false_positive_images_at_095']} | {b['false_positive_images_at_095']} | {a['false_positive_pixels_at_095']} / {b['false_positive_pixels_at_095']} | {row['owner_parity_max_abs_difference']:.6g} |")
+        lines += ['', 'Owner parity compares the same output pixels from the same 1,024-pixel model context.',
+                  'A larger full-frame false-alarm count can reveal unseen spatial coverage; remaining validation differences are not identified as lighting effects by this probe.', '']
     lines += ['', '## Practical next experiments', '',
-              '1. If either head fails calibration, first inspect the frozen normal/synthetic curves and generator visibility.',
-              '   A new generator can use actual changed-pixel masks, an explicit minimum local contrast, foreground-aware placement,',
-              '   and balanced thin-defect sampling. Freeze its specification and a truly untouched synthetic family before another run.',
+              '1. Prioritize normal spatial coverage when calibration fails: sample all native windows of each training normal while',
+              '   retaining the original 40% normal/gain and 60% synthetic step mixture. Keep bank, channel statistics and head fixed',
+              '   to isolate coverage; calibrate both controls on full-frame holdout and true-validation normals.',
+              '   Audit generator labels against actual changed pixels and stratify weak/medium/strong contrast and thin defects.',
+              '   Preserve weak-defect coverage rather than making every synthetic defect easy. Reserve an untouched third family.',
               '2. Test a constrained feature-space synthesis arm inspired by GLASS: frozen encoder, bounded gradient-ascent perturbations',
               '   around normal features, then a small discriminator. Pair it with image-space defects and compare to image synthesis alone.',
               '   This is a proposed adaptation, not a reproduced GLASS result or an established improvement on AD 2.',
@@ -145,11 +167,28 @@ def main():
               'Banks, residual caches, optimizer states, fitted weights and any native public PNGs remain in the private account-3 results volume.',
               'Source under src/, production recipes and v6 are unchanged. The historical rice gate remains failed.',
               'No private submission or verified top-100 leaderboard position is produced by this development pilot.', '']
+    if result:
+        lines += ['A separate future hypothesis is a calibration-driven expert router: choose a head only when its normal/synthetic gate passes,',
+                  'then use a frozen fallback otherwise. Can favors scalar feasibility while wallplugs favors vector feasibility in this run.',
+                  'Any such router needs a newly registered global selection rule and independent calibration checks; it is not a waiver of this failed paired pilot.', '']
+    if unreceipted:
+        lines += [f"**{len(unreceipted)} worker reservation(s)** have no terminal timing receipt; their full timeout reservations remain included.",
+                  'This includes preempted work, which cannot be priced from completed-worker timings alone.', '']
     billing = read(ROOT / 'final-billing-and-apps.json')
     if billing:
         summary['final_active_pilot_tasks'] = sum(int(a['tasks']) for a in billing['apps'])
         summary['workspace_gross_metered_usd'] = float(billing['billing']['metered_cost'])
         lines += [f"Final snapshot: **{summary['final_active_pilot_tasks']} active pilot tasks**; workspace gross **{summary['workspace_gross_metered_usd']:.4f} USD**.", '']
+    provenance = read(ROOT / 'artifact-audit.json')
+    if provenance:
+        summary['artifact_audit_status'] = provenance['status']
+        lines += [f"Collected provenance/curve/count consistency audit: **{provenance['status']}**.",
+                  'The audit checks registered source hashes, 224 record roles per category, 10k bank receipts, NN replay, fitted statistics IDs,',
+                  'calibration reproduction and any per-image count totals. It does not download or independently rehash private binary model artifacts.', '']
+    validation = read(ROOT / 'local-validation.json')
+    if validation:
+        summary['local_validation'] = validation
+        lines += [f"Local targeted checks: **{validation['checks_passed']} passed**; Ruff: **{validation['ruff']}**.", '']
     (ROOT / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     Path('reports/23-trained-vector-residual-pilot.md').write_text('\n'.join(lines).rstrip() + '\n', encoding='utf-8')
     print(json.dumps(summary, indent=2))

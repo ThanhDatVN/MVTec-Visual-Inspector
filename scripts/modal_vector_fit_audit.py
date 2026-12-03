@@ -56,6 +56,17 @@ def main():
                 result = calibrate(curves['normal'], curves['synthetic'], payload['contract']['calibration'])
                 if result != fit['calibration'][name]:
                     raise ValueError('collected curves do not reproduce frozen calibration')
+                unconstrained = calibrate(curves['normal'], curves['synthetic'], {
+                    **payload['contract']['calibration'], 'normal_image_fpr_max': 1., 'normal_pixel_fpr_max': 1.})
+                normal_groups = {}
+                for entry in curves['normal']:
+                    source = 'validation' if '/validation/' in entry['id'] else 'holdout'
+                    group = normal_groups.setdefault(source + '/' + entry['family'], {'images': 0, 'false_positive_images_at_095': 0,
+                                                                                     'false_positive_pixels_at_095': 0, 'pixels': 0})
+                    group['images'] += 1
+                    group['false_positive_images_at_095'] += int(entry['above'][-1] > 0)
+                    group['false_positive_pixels_at_095'] += entry['above'][-1]
+                    group['pixels'] += entry['pixels']
                 families = {}
                 if result['threshold'] is not None:
                     index = payload['contract']['calibration']['thresholds'].index(result['threshold'])
@@ -67,7 +78,10 @@ def main():
                         positives = sum(r['positives'] for r in members)
                         families[family] = {'tp': tp, 'fp': fp, 'positive_pixels': positives,
                                             'f1': 2 * tp / max(1, tp + fp + positives)}
-                row['calibration'][name] = {'frozen_selection_reproduced': True, 'families_at_selected_threshold': families}
+                row['calibration'][name] = {'frozen_selection_reproduced': True, 'families_at_selected_threshold': families,
+                                            'diagnostic_without_normal_constraints': unconstrained,
+                                            'normal_groups_at_max_registered_threshold': normal_groups,
+                                            'diagnostic_is_not_an_approved_operating_point': True}
             row['calibration_passed'] = fit['calibration_passed']
             if not fit['calibration_passed'] and (ROOT / f'{cat}-infer.json').exists():
                 raise ValueError('public features were opened after calibration failure')

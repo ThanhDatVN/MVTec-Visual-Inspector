@@ -29,7 +29,7 @@ def main():
 
     volume = results
     directory = launch['remote_directory']
-    paths = ['status.json', 'prepare.json', 'result.json', 'calls.json', 'ledger.jsonl']
+    paths = ['status.json', 'prepare.json', 'result.json', 'calls.json', 'ledger.jsonl', 'can/normal-coverage.json']
     for cat in launch['payload']['contract']['categories']:
         paths += [f'{cat}-{s}.json' for s in ('cache', 'train', 'infer', 'evaluate')]
         paths += [f'{cat}/{name}.json' for name in (
@@ -44,6 +44,11 @@ def main():
             raw = b''.join(volume.read_file(directory + '/' + name))
         except FileNotFoundError:
             continue
+        if name.endswith('.json'):
+            try:
+                json.loads(raw)
+            except json.JSONDecodeError:
+                continue
         target = Path('artifacts/modal/vector-residual-fit/ledger.jsonl') if name.endswith('.jsonl') else ROOT / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
@@ -53,7 +58,7 @@ def main():
         if status['status'] != 'completed':
             raise ValueError('pipeline must reach a terminal completed state before final snapshot')
         apps = json.loads(subprocess.check_output([sys.executable, '-m', 'modal', 'app', 'list', '--json'], text=True))
-        apps = [a for a in apps if a['description'] == 'mvi-vector-residual-fit']
+        apps = [a for a in apps if a['description'] in ('mvi-vector-residual-fit', 'mvi-vector-normal-coverage')]
         if not apps or any(int(a['tasks']) for a in apps):
             raise ValueError('trained pilot still has active tasks; collect again after shutdown')
         receipt = {'account': 3, 'captured_at_utc': datetime.now(timezone.utc).isoformat(),

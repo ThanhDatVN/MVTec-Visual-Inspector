@@ -204,6 +204,15 @@ component-preserving erosion fails the eight-category gain gate (SegF1 0.609422 
 with identical classifications/maps and 2,168 native PNGs independently audited.
 The full-dimensional residual decoder passes normal-only A10 arithmetic/geometry checks
 at 2.425 GiB peak with 580,097 parameters; no head training or new head accuracy is claimed.
+The following [trained scalar/vector pilot](reports/23-trained-vector-residual-pilot.md)
+completed six heads with 1,000 optimizer steps each and full-dimensional 10k banks.
+No category passed both calibration gates, so all three stopped before head public inference.
+A frozen can normal probe showed vector false-alarm captures rise from 1/16 crops to 4/16
+full images with exact same-context probability replay; scalar stayed at 0/16.
+The [public leaderboard snapshot](reports/24-mvtec-leaderboard-targets.md) distinguishes
+the current top-100 private SegF1 cutoff (54.87) from the default AU-PRO cutoff (77.25).
+An independent [PCA/KNN map pilot](reports/25-subspace-map-pilot.md) uses the same H+ normal
+banks to test an additional map supplier; it changes no production mask or recipe.
 
 | where | hardware | used for |
 |---|---|---|
