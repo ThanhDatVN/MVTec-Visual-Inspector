@@ -58,7 +58,8 @@ def main():
         apps = [a for a in apps if a['app_id'] == args.app_id]
         if any(int(a['tasks']) for a in apps):
             raise ValueError('tasks remain active')
-        checks = {n: hashlib.sha256((Path('scripts') / n).read_bytes()).hexdigest() == h for n, h in launch['payload']['sources'].items()}
+        sources = {**launch['payload']['sources'], **launch.get('execution_sources', {})}
+        checks = {n: hashlib.sha256((Path('scripts') / n).read_bytes()).hexdigest() == h for n, h in sources.items()}
         if not all(checks.values()):
             raise ValueError('registered source changed')
         receipt = {'captured_at_utc': datetime.now(timezone.utc).isoformat(), 'account': account,
