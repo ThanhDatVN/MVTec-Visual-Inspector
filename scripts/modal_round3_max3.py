@@ -79,7 +79,7 @@ def compute(cat, payload):
             pm = (z['layer0'] / normal['layer_p95'][0] + z['layer1'] / normal['layer_p95'][1]) / 2 / normal['aggregate_p95']
         val_maps.append(np.maximum(np.maximum(cm, dm[identity]), pm))
     name, gains, rule = mask_policy(load_config('/workspace/configs/recipes/candidate-v5-fusion.yaml'))
-    if name != 'p95x1.3' or gains != (1.3,):
+    if name != 'p95x1.3' or gains != (1.3,) or rule.as_dict() != calibration['rule']:
         raise ValueError('fixed mask policy changed')
     threshold = p95(replace(cnn, raw_maps=val_maps, input_sizes=list(cnn.native_sizes)), 0.) * 1.3
     expected = {r['id']: r for r in payload['manifests'][cat]['entries'] if r['split'] == 'test_public'}
@@ -191,7 +191,8 @@ def main():
     if final['root_call']['status'] != 'completed' or any(int(a['tasks']) for a in final['apps']) or not all(final['source_checks'].values()):
         raise ValueError('R20 must finish with a source/shutdown audit')
     cfg = json.loads((baseline.REPO / 'configs/experiments/modal/round3-max3-v1.json').read_text())
-    names = ['modal_round3_max3.py', 'modal_pca_native_fusion.py', 'modal_pca_native_fusion_report.py']
+    names = ['modal_round3_max3.py', 'modal_pca_native_fusion.py', 'modal_pca_native_fusion_report.py',
+             'ad2_e21_fusion.py', 'server_export_submission.py']
     payload = {'contract': cfg, 'reference_directory': old['remote_directory'], 'reference': json.loads((prior / 'result.json').read_text()),
                'reference_sha256': hashlib.sha256((prior / 'result.json').read_bytes()).hexdigest(),
                'manifests': old['payload']['manifests'],
