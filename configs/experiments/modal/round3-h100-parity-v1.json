@@ -1,0 +1,20 @@
+{
+  "stage": "R23 normal-map H100 compatibility with frozen A100 PCA",
+  "account": 3,
+  "budget_usd": 0.4,
+  "categories": ["sheet_metal", "wallplugs"],
+  "seed": 0,
+  "query_chunk": 512,
+  "selection": "First two normal validation records/category in the frozen R11 order",
+  "reference": "Frozen R11 A10080 F64 PCA parameters and raw per-layer quarter normal maps, SHA/marker verified",
+  "candidate": "Exact H100, same frozen R11 BF16 weights/native feature and score functions, no refit or renormalization",
+  "gate": {"maximum_relative_rms_per_layer": 0.01, "minimum_pearson_per_layer": 0.999},
+  "account3_new_caps_including_this_usd": 7.25,
+  "unmetered_reserve_usd": 1,
+  "failure_action": "Do not treat GPU/cache suppliers as interchangeable; a future H100 recipe requires complete fit/calibration and matched accuracy validation",
+  "accuracy_evaluated": false,
+  "test_images_opened": 0,
+  "optimizer_steps": 0,
+  "production_promotion": false,
+  "private_submission": false
+}
