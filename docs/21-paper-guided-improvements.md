@@ -1,10 +1,18 @@
 # Phối hợp biểu diễn đặc trưng và mô hình normal
 
-Cập nhật **03/12/2026**, Asia/Saigon.
+Cập nhật **04/12/2026**, Asia/Saigon.
 
-Ứng viên ưu tiên hiện tại là **giữ CNN+DINO và bổ sung điểm PCA native DINOv3 7B có giới hạn**. Trên 264 ảnh public của hai category, công thức đã khóa tăng AU-PRO macro **0,62070 → 0,70345**, đồng thời tăng regular và shift. Phép thay DINO bằng7B cũng qua gate, đạt **0,65854**, nhưng yếu hơn phép bổ sung. Đây là kết quả phát triển trên public dùng lặp lại; cần xác nhận tám category và đối chứng v6/LR2 thực trước khi phát hành hoặc kết luận về top100.
+Ứng viên tốt nhất về **AU-PRO trong đợt này** là giữ CNN+DINO và bổ sung PCA native DINOv3 7B có giới hạn. Trên đủ **8 category, 1.084 ảnh public**, macro tăng **0,57017 → 0,63982**, tức **+6,96 điểm phần trăm**; cả8 nhóm, regular và shift đều tăng. Đối chứng CNN/B của hai nhóm R11 phát lại đúng. Đây là dữ liệu phát triển đã dùng lặp lại; chưa xác nhận top100 private hoặc tái lập v6/LR2.
 
-Các thử nghiệm PCA/OAS trên CNN và full whitening KNN đã thất bại. Vì vậy, hướng phát triển chuyển sang chất lượng feature và ngữ cảnh; không tiếp tục quét covariance theo những điểm public đó. [Báo cáo map7B và hai phép ghép](../reports/31-native-7b-pca-compositions.md) lưu đầy đủ primary/secondary gate, nguồn và chi phí.
+**Mặt nạ còn yếu:** với chính sách P95×1,3 và morphology cũ, SegF1 macro giảm **0,52036 → 0,47077**, ClassF1 **0,79778 → 0,79418**. FPR ảnh normal trên public rất cao. Chưa thay production từ kết quả này.
+
+Max cả ba nguồn từ cache đạt AU-PRO **0,60803**, SegF1 **0,20575**, thấp hơn công thức có giới hạn. Ba nhánh CNN mới cũng không qua gate: truy hồi ngữ cảnh **0,51749 → 0,36027**; adapter gain-pair **0,41189 → 0,39885**; decoder dropout tăng **0,33470 → 0,36555** nhưng vẫn dưới CNN **0,51318**. Không ghép các nhánh đó theo protocol hiện tại.
+
+Phép đo normal trên cùng frame cho thấy H100 có chi phí forward sau khởi động thấp hơn A10080 khoảng25%. Khi dùng lại PCA A100,6/8 layer-map H100 vượt RMS1%; cần fit/hiệu chuẩn và kiểm chứng nhất quán theo backend. Thí nghiệm accuracy chính vẫn dùng A10080.
+
+[Báo cáo vòng3 và biểu đồ](../reports/32-round3-multibranch.md) lưu đủ kết quả, gate, checksum và chi phí. [Thiết kế kiến trúc tiếp theo](22-round3-next-architecture.md) ưu tiên global context/CLS, domain shift và mặt nạ, đồng thời tách kiểm chứng foundation local subspace khỏi các adaptation CNN đã thất bại. Bài báo và mã tham chiếu đã được [audit nguồn](../reports/studies/modal/round3-literature-audit.json).
+
+Các thử nghiệm PCA/OAS trên CNN và full whitening KNN đã thất bại. Không tiếp tục quét covariance theo những điểm public đó. [Báo cáo R11 hai category](../reports/31-native-7b-pca-compositions.md) lưu đăng ký ban đầu; các phần dưới giữ diễn tiến giả thuyết và đăng ký cũ. Trạng thái hiện tại nằm ở đầu tài liệu và báo cáo vòng3.
 
 ## Bài báo và điểm yếu cần xử lý
 

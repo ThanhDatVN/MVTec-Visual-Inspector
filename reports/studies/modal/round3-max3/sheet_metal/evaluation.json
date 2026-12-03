@@ -1,0 +1,190 @@
+{
+  "aupro_005": {
+    "cnn": {
+      "all": 0.554306369578932,
+      "regular": 0.5955467068529376,
+      "shift": 0.5450510745684469
+    },
+    "control": {
+      "all": 0.621099516553395,
+      "regular": 0.6446580879858046,
+      "shift": 0.616091311228943
+    },
+    "pca": {
+      "all": 0.6337576152075849,
+      "regular": 0.6236295818914825,
+      "shift": 0.635663274961368
+    },
+    "replacement": {
+      "all": 0.6338412885886554,
+      "regular": 0.6236702585679648,
+      "shift": 0.6357575241432193
+    },
+    "bounded": {
+      "all": 0.6885049018982384,
+      "regular": 0.6954411294543258,
+      "shift": 0.686655859385685
+    },
+    "max3": {
+      "all": 0.634793334357788,
+      "regular": 0.6243496316999437,
+      "shift": 0.6367696996860035
+    }
+  },
+  "masks": {
+    "control": {
+      "all": {
+        "segf1": 0.5611360096171476,
+        "classf1": 0.8823529411764706,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1759759,
+          2190545,
+          562067
+        ],
+        "image_counts": [
+          90,
+          24,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.5178897363112202,
+        "classf1": 0.8823529411764706,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          274943,
+          399697,
+          112199
+        ],
+        "image_counts": [
+          15,
+          4,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.5699488786545543,
+        "classf1": 0.8823529411764706,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1484816,
+          1790848,
+          449868
+        ],
+        "image_counts": [
+          75,
+          20,
+          0,
+          0
+        ]
+      }
+    },
+    "bounded": {
+      "all": {
+        "segf1": 0.3880400282825704,
+        "classf1": 0.8823529411764706,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          2012466,
+          6038174,
+          309360
+        ],
+        "image_counts": [
+          90,
+          24,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.3950280143859981,
+        "classf1": 0.8823529411764706,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          321712,
+          919952,
+          65430
+        ],
+        "image_counts": [
+          15,
+          4,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.38673827664845156,
+        "classf1": 0.8823529411764706,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1690754,
+          5118222,
+          243930
+        ],
+        "image_counts": [
+          75,
+          20,
+          0,
+          0
+        ]
+      }
+    },
+    "max3": {
+      "all": {
+        "segf1": 0.12130484615386748,
+        "classf1": 0.8823529411764706,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          2187110,
+          31550794,
+          134716
+        ],
+        "image_counts": [
+          90,
+          24,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.13722347608117322,
+        "classf1": 0.8823529411764706,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          357203,
+          4461805,
+          29939
+        ],
+        "image_counts": [
+          15,
+          4,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.11861877940906695,
+        "classf1": 0.8823529411764706,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1829907,
+          27088989,
+          104777
+        ],
+        "image_counts": [
+          75,
+          20,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "normal_threshold": 1.4191410932141935,
+  "control_metrics": "Reused audited R20 metrics with unchanged source map/GT inventories and SHA checks",
+  "new_feature_queries": 0,
+  "optimizer_steps": 0
+}

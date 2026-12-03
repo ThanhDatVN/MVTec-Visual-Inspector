@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path('reports/studies/modal')
 STUDIES = ['round3-eight-preflight', 'round3-normal-pairs', 'round3-context', 'round3-adapter', 'round3-decoder',
-           'round3-eight', 'round3-gpu-cost', 'round3-gpu-extension', 'round3-h100-parity']
+           'round3-eight', 'round3-gpu-cost', 'round3-gpu-extension', 'round3-h100-parity', 'round3-max3']
 
 
 def read(path):
@@ -41,7 +41,7 @@ def main():
         elif args.require_complete:
             raise ValueError('missing final shutdown/source receipt: ' + study)
     lines = ['# Round 3: contextual retrieval, normal adaptation, reconstruction and eight-category 7B confirmation', '',
-             'Registered and executed on 2026-12-03, Asia/Saigon. Read dates in individual receipts for later completion.', '',
+             'Registered and executed on 2026-12-03 and 2026-12-04, Asia/Saigon. Individual receipts retain precise dates and times.', '',
              'Research only: production `src/` and recipes are unchanged. No private submission or top-100 claim.',
              'Historical M02 rice reproduction gate remains FAIL (delta -0.0030538, 7/8 passed); no v6/LR2 cache reproduction has been established.', '',
              '## Scope and preregistration', '',
@@ -171,6 +171,32 @@ def main():
         for c, row in result['categories'].items():
             a, b = row['masks']['control']['all'], row['masks']['bounded']['all']
             lines.append(f'| {c} | {a["segf1"]:.8f} | {b["segf1"]:.8f} | {a["classf1"]:.8f} | {b["classf1"]:.8f} |')
+        lines += ['', 'Aggregate binary-mask metrics must be assessed separately from AU-PRO:', '',
+                  '| Composition | Macro SegF1 | Macro ClassF1 | Macro normal-image FPR |', '|---|---:|---:|---:|']
+        for name in ('control', 'bounded'):
+            means = {m: sum(r['masks'][name]['all'][m] for r in result['categories'].values()) / len(rows) for m in ('segf1', 'classf1', 'normal_image_fpr')}
+            lines.append(f'| {name} | {means["segf1"]:.10f} | {means["classf1"]:.10f} | {means["normal_image_fpr"]:.10f} |')
+        lines += ['', 'The AU-PRO gate passes while the unchanged binary-mask policy regresses in macro SegF1. This is not a production promotion gate. Public normal-image false positives remain a major weakness.', '']
+    path = ROOT / 'round3-max3/result.json'
+    if path.exists():
+        result = read(path)
+        summary['max3_cached_composition'] = result
+        rows = {c: r['aupro_005'] for c, r in result['categories'].items()}
+        lines += ['## Parameter-free maximum of three suppliers', '',
+                  'R24 was registered as another development composition after R11 and partial R20 category results: `max(B,PCA7B)`, with unchanged normalized R20 arrays. No weight search, model refit or new feature query.',
+                  'Primary control is the stronger R20 bounded composition. Control metrics reuse its completed source-audited result after result/map/GT SHA checks; the new candidate is scored independently on native pixels.',
+                  'Mask policy remains v5 morphology and normal-validation P95x1.3, recalibrated for the maximum map before public GT scoring.', '',
+                  '| Category | Bounded AU-PRO | Max3 AU-PRO | Delta | Bounded SegF1 | Max3 SegF1 |', '|---|---:|---:|---:|---:|---:|']
+        for c, row in result['categories'].items():
+            a, b = row['aupro_005']['bounded']['all'], row['aupro_005']['max3']['all']
+            lines.append(f'| {c} | {a:.10f} | {b:.10f} | {b-a:+.10f} | {row["masks"]["bounded"]["all"]["segf1"]:.8f} | {row["masks"]["max3"]["all"]["segf1"]:.8f} |')
+        lines += ['', '| Composition | Macro AU-PRO | Macro regular | Macro shift | Macro SegF1 | Macro ClassF1 | Macro normal-image FPR |',
+                  '|---|---:|---:|---:|---:|---:|---:|']
+        for name in ('control', 'bounded', 'max3'):
+            means = {m: sum(r['masks'][name]['all'][m] for r in result['categories'].values()) / len(rows) for m in ('segf1', 'classf1', 'normal_image_fpr')}
+            lines.append(f'| {name} | {macro(rows,name):.10f} | {macro(rows,name,"regular"):.10f} | {macro(rows,name,"shift"):.10f} | {means["segf1"]:.10f} | {means["classf1"]:.10f} | {means["normal_image_fpr"]:.10f} |')
+        lines += ['', f'Primary max3-versus-bounded gate: `{json.dumps(result["primary_gate"], sort_keys=True)}`.',
+                  'All public data are reused development data. This comparison does not establish an independent confirmation or private leaderboard rank.', '']
     lines += ['', '## Budget and shutdown', '',
               'Account3 reconciliation retains every historical reservation, including failed/unmatched calls: $15.3668334028 held, $6 model/pair stage caps plus$1.25 resource/compatibility caps, plus$1 unmetered reserve: $23.6168334028, within the$24 allocation and$25 main guard.',
               'The R10 failure snapshot is already in its combined receipt and is not counted twice. Closed unspent experiment caps are released; reservations are retained.', '',
@@ -187,12 +213,17 @@ def main():
         if status[study]['status'] != 'completed':
             continue
         lines.append(f'| {study} | {row["cap_usd"]:.2f} | {row["held_reservations_usd"]:.6f} | {row["measured_active_usd"]["completed"]:.6f} | {row["measured_active_usd"]["failed"]:.6f} | {len(row.get("reservations_without_attempt_receipt", []))} | {final.exists()} |')
-    lines += ['', 'Worker active costs exclude controller, startup/build, storage and egress and are not invoices. SDK metered gross is separately preserved in each final receipt. Unmatched reservations are not evidence of zero cost.', '',
+    lines += ['', 'The completed-worker active estimate across the ten studies is $7.367257; unmatched reservations retain $0.158808. These are not invoices. Worker active estimates exclude controller, startup/build, storage and egress. Unmatched active costs are not assumed zero.',
+              'Account-wide closeout snapshots in `studies/modal/round3-account-closeout/` verify zero active MVI tasks on accounts1/3. Their metered workspace gross includes older work and can lag; it is not this round alone.', '',
               '## Validation and limits', '',
               'Local Ruff checks pass. Sixteen targeted tests cover streaming moments, PCA/OAS numerical checks, native lattice geometry, fusion gates and budget helpers.',
               'An AST scope check confirms that the two eight-category numerical forks contain only the registered routing/stage changes. A42-slot reservation simulation holds $13.9295426042 under the $14 cap and rejects an extra900s A100 slot.',
               'Cloud checks include gain1 descriptor replay, R3 normal NN replay, full-frame finite maps, normal-only checkpoint selection, matched initialization, frozen CNN/B/F7 map/metric replay and source SHA checks.',
+              'All51 registered source checks across10 launches pass. Production source/recipes and the frozen baseline worker remain unchanged. Every study has a completed root-call/source/shutdown receipt.',
               'Single training seed0; reused public development data; no confidence interval for private performance. These results cannot establish a private leaderboard rank or reproduce missing historical v6/LR2 caches.', '']
+    if Path('reports/figures/round3-comparison.png').exists():
+        lines += ['## Figures', '', '![Paired metrics and normal GPU checks](figures/round3-comparison.png)', '',
+                  '![Binary-mask quality tradeoff](figures/round3-mask-tradeoff.png)', '']
     Path('reports/32-round3-multibranch.md').write_text('\n'.join(lines), encoding='utf-8')
     (ROOT / 'round3-summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(json.dumps({'report': 'reports/32-round3-multibranch.md', 'all_completed': complete, 'finished_metric_branches': list(summary['branches'])}))

@@ -1,6 +1,6 @@
 # Hướng kiến trúc sau kiểm chứng vòng 3
 
-Đăng ký nghiên cứu ngày 03/12/2026, Asia/Saigon. Kết quả và trạng thái cuối của các lượt đã chạy nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md). Các thiết kế mới bên dưới là đề xuất cho một lượt đăng ký riêng; chưa có số đo chất lượng cho chúng.
+Cập nhật ngày 04/12/2026, Asia/Saigon; đợt thử nghiệm bắt đầu ngày03/12. Kết quả và trạng thái cuối của các lượt đã chạy nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md). Các thiết kế mới bên dưới là đề xuất cho một lượt đăng ký riêng; chưa có số đo chất lượng cho chúng.
 
 ## Bằng chứng quyết định hướng đi
 
@@ -17,13 +17,23 @@ R17 làm giảm điểm cả regular và shift. Metadata đủ coverage và fall
 
 ## 1. Giữ thí nghiệm 7B có đối chứng đầy đủ
 
-R20 giữ nguyên công thức `B + 0.1*clip(PCA7B-1,0,3)*(B>=1)` trên toàn bộ1.084 ảnh public và8 category. Báo cáo phải tách hai nhóm phát triển R11 khỏi sáu nhóm mở rộng, regular khỏi shift, AU-PRO khỏi SegF1/ClassF1. Không đổi công thức hoặc loại nhóm yếu sau khi xem điểm rồi gọi kết quả đó là xác nhận.
+R20 giữ nguyên công thức `B + 0.1*clip(PCA7B-1,0,3)*(B>=1)` trên toàn bộ1.084 ảnh public và8 category. AU-PRO macro tăng **0,570173→0,639820**, tăng cả8 nhóm và cả regular/shift; gate AU-PRO đạt. Cùng chính sách mặt nạ cố định, SegF1 macro giảm **0,520359→0,470773**, ClassF1 **0,797775→0,794180** và FPR ảnh normal tăng **0,975→1,0**. Cấu hình chưa đủ điều kiện thay production.
 
-Nếu R20 qua gate, bước tiếp theo là xác nhận độ ổn định với draw ảnh normal/seed đã đăng ký, kiểm tra mặt nạ, và đối chiếu pipeline v6/LR2 thực khi tìm lại được cache hoặc tái tạo đúng. Nếu gate thất bại, giữ kết quả âm tính và đăng ký giả thuyết mới. Mốc private/top100 cần phép chấm phù hợp; public đã dùng nhiều lần không xác nhận thứ hạng đó.
+Báo cáo tách hai nhóm phát triển R11 khỏi sáu nhóm mở rộng. Không đổi công thức hoặc loại nhóm yếu sau khi xem điểm rồi gọi kết quả đó là xác nhận. R24 kiểm tra thêm đúng một phép `max(B,PCA7B)` không có trọng số từ cache đã khóa; đó vẫn là phát triển trên public dùng lại.
+
+R24 đã hoàn tất: AU-PRO **0,608032**, SegF1 **0,205746**, thấp hơn tổ hợp có giới hạn. Giữ công thức R20 làm ứng viên scorer; không chọn max ba nguồn. Điều này không khắc phục được vấn đề mặt nạ của R20.
+
+Bước tiếp theo cần ưu tiên mặt nạ và domain shift, xác nhận độ ổn định với draw ảnh normal/seed đã đăng ký, và đối chiếu pipeline v6/LR2 thực khi tìm lại được cache hoặc tái tạo đúng. Mốc private/top100 cần phép chấm phù hợp; public đã dùng nhiều lần không xác nhận thứ hạng đó.
+
+Normal-image FPR cao cả ở B cho thấy đây là điểm yếu sẵn có, không chỉ phát sinh từ7B. Cần tách kiểm chứng scorer, hiệu chuẩn pixel và quyết định ảnh. Một lượt mới có thể kiểm tra global photometric context và calibration bằng ảnh normal giữ riêng dưới biến thiên sáng; mọi gain/window của cùng ảnh vẫn thuộc cùng fold. Các lỗi đổi tương phản cục bộ phải được giữ làm kiểm tra riêng để tránh lặp lại giả định gain-invariance của R18.
+
+Với mask head, cần kiểm tra full-frame false positive trước public, đối chiếu lại các kết quả morphology R1 đã âm tính và không tiếp tục quét radius/threshold theo các điểm vừa thấy. Việc tăng AU-PRO không đủ để chấp nhận giảm SegF1 hoặc luôn reject ảnh normal.
 
 ## 2. Thử ngữ cảnh bằng CLS trên cùng backbone mạnh
 
 [Dinomaly2](https://arxiv.org/html/2510.17611v3) dùng CLS làm mốc ngữ cảnh cho target tái tạo, cùng bottleneck có nhiễu, linear attention và ràng buộc tái tạo theo nhóm. Đây là cơ sở kỹ thuật cho một giả thuyết riêng: trừ CLS khỏi patch trước khi fit PCA, nhằm điều kiện hóa biến thiên normal theo từng ảnh. Chưa có bằng chứng rằng phép trừ này cải thiện AU-PRO AD2.
+
+Giả thuyết nối các kết quả hiện tại: một adapter chỉ nhìn patch có thể khó phân biệt thay đổi sáng toàn cảnh với thay đổi tương phản cục bộ do lỗi. R18 giảm loss gain-pair nhưng giảm AU-PRO; điều này gợi ý cần kiểm tra điều kiện hóa bằng ngữ cảnh toàn ảnh, thay vì tiếp tục ép bất biến mọi patch. Đây là suy luận để thiết kế phép thử, chưa phải nguyên nhân đã được cô lập của thất bại R18.
 
 Thiết kế đề xuất:
 

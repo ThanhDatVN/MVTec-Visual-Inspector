@@ -1,0 +1,1133 @@
+{
+  "status": "completed",
+  "categories": {
+    "can": {
+      "aupro_005": {
+        "cnn": {
+          "all": 0.2939285208552669,
+          "regular": 0.33979720777979394,
+          "shift": 0.2861789197410082
+        },
+        "control": {
+          "all": 0.1856405427789997,
+          "regular": 0.21291297421830946,
+          "shift": 0.18187486524284988
+        },
+        "pca": {
+          "all": 0.2209506822571193,
+          "regular": 0.26491500635234805,
+          "shift": 0.2144367659614499
+        },
+        "replacement": {
+          "all": 0.22260951839053914,
+          "regular": 0.28973111474853763,
+          "shift": 0.2156976877696987
+        },
+        "bounded": {
+          "all": 0.24749851319448754,
+          "regular": 0.2824623062133345,
+          "shift": 0.2403078243574426
+        }
+      },
+      "masks": {
+        "control": {
+          "all": {
+            "segf1": 0.0015433579297313305,
+            "classf1": 0.7142857142857143,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              740,
+              942860,
+              14608
+            ],
+            "image_counts": [
+              90,
+              72,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.0326175591193259,
+            "classf1": 0.7142857142857143,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              120,
+              4680,
+              2438
+            ],
+            "image_counts": [
+              15,
+              12,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.0013030822097752184,
+            "classf1": 0.7142857142857143,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              620,
+              938180,
+              12170
+            ],
+            "image_counts": [
+              75,
+              60,
+              0,
+              0
+            ]
+          }
+        },
+        "bounded": {
+          "all": {
+            "segf1": 0.0032647327138145906,
+            "classf1": 0.7142857142857143,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              2956,
+              1792564,
+              12392
+            ],
+            "image_counts": [
+              90,
+              72,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.03668038168607196,
+            "classf1": 0.7142857142857143,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              419,
+              19869,
+              2139
+            ],
+            "image_counts": [
+              15,
+              12,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.002837772689597779,
+            "classf1": 0.7142857142857143,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              2537,
+              1772695,
+              10253
+            ],
+            "image_counts": [
+              75,
+              60,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "control_replay": null
+    },
+    "fabric": {
+      "aupro_005": {
+        "cnn": {
+          "all": 0.43139978745815516,
+          "regular": 0.5000422236148373,
+          "shift": 0.4243250720687064
+        },
+        "control": {
+          "all": 0.5023851804835853,
+          "regular": 0.541685121837554,
+          "shift": 0.4996494934642082
+        },
+        "pca": {
+          "all": 0.4982112131186617,
+          "regular": 0.4711785470305059,
+          "shift": 0.5039099856722181
+        },
+        "replacement": {
+          "all": 0.4984564650709841,
+          "regular": 0.47201061135853306,
+          "shift": 0.5041146574568741
+        },
+        "bounded": {
+          "all": 0.6063696800482666,
+          "regular": 0.6128921927434505,
+          "shift": 0.6088000223159559
+        }
+      },
+      "masks": {
+        "control": {
+          "all": {
+            "segf1": 0.5802833925439708,
+            "classf1": 0.7317073170731707,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              2495489,
+              458063,
+              3151891
+            ],
+            "image_counts": [
+              90,
+              66,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.27024901430751525,
+            "classf1": 0.7317073170731707,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              155661,
+              55091,
+              785569
+            ],
+            "image_counts": [
+              15,
+              11,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.6282302874901832,
+            "classf1": 0.7317073170731707,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              2339828,
+              402972,
+              2366322
+            ],
+            "image_counts": [
+              75,
+              55,
+              0,
+              0
+            ]
+          }
+        },
+        "bounded": {
+          "all": {
+            "segf1": 0.8232569512549529,
+            "classf1": 0.7317073170731707,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              5625975,
+              2394249,
+              21405
+            ],
+            "image_counts": [
+              90,
+              66,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.8894905718930523,
+            "classf1": 0.7317073170731707,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              937266,
+              228926,
+              3964
+            ],
+            "image_counts": [
+              15,
+              11,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.8111825575064475,
+            "classf1": 0.7317073170731707,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              4688709,
+              2165323,
+              17441
+            ],
+            "image_counts": [
+              75,
+              55,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "control_replay": null
+    },
+    "fruit_jelly": {
+      "aupro_005": {
+        "cnn": {
+          "all": 0.38222673506266625,
+          "regular": 0.3856360477758447,
+          "shift": 0.38300932558464595
+        },
+        "control": {
+          "all": 0.4773888165734639,
+          "regular": 0.47477871972873037,
+          "shift": 0.4794159140356155
+        },
+        "pca": {
+          "all": 0.482807120891561,
+          "regular": 0.47908268301205326,
+          "shift": 0.48426080429447166
+        },
+        "replacement": {
+          "all": 0.48941548833400195,
+          "regular": 0.4851778494475859,
+          "shift": 0.4912382982252947
+        },
+        "bounded": {
+          "all": 0.517674741005433,
+          "regular": 0.5146024823802255,
+          "shift": 0.519468280996706
+        }
+      },
+      "masks": {
+        "control": {
+          "all": {
+            "segf1": 0.5250770317821015,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1334645,
+              1190171,
+              1224155
+            ],
+            "image_counts": [
+              60,
+              20,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.5459966999874215,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              332064,
+              244576,
+              307655
+            ],
+            "image_counts": [
+              15,
+              5,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.5184972190883615,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1002581,
+              945595,
+              916500
+            ],
+            "image_counts": [
+              45,
+              15,
+              0,
+              0
+            ]
+          }
+        },
+        "bounded": {
+          "all": {
+            "segf1": 0.4614983991576776,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1718177,
+              3169103,
+              840623
+            ],
+            "image_counts": [
+              60,
+              20,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.4724079290621714,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              426552,
+              739592,
+              213167
+            ],
+            "image_counts": [
+              15,
+              5,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.45800542780534864,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1291625,
+              2429511,
+              627456
+            ],
+            "image_counts": [
+              45,
+              15,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "control_replay": null
+    },
+    "rice": {
+      "aupro_005": {
+        "cnn": {
+          "all": 0.2667319373514022,
+          "regular": 0.28493497451689725,
+          "shift": 0.2634491800806714
+        },
+        "control": {
+          "all": 0.6741173653377189,
+          "regular": 0.6699334079625102,
+          "shift": 0.6756895330664412
+        },
+        "pca": {
+          "all": 0.6765824095341746,
+          "regular": 0.6622405533374243,
+          "shift": 0.6788332408724774
+        },
+        "replacement": {
+          "all": 0.6767932447367527,
+          "regular": 0.6625802695839529,
+          "shift": 0.6790176145395336
+        },
+        "bounded": {
+          "all": 0.7248934971210202,
+          "regular": 0.7056107586793227,
+          "shift": 0.7291135131580218
+        }
+      },
+      "masks": {
+        "control": {
+          "all": {
+            "segf1": 0.720688979306534,
+            "classf1": 0.8108108108108109,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              915564,
+              442356,
+              267318
+            ],
+            "image_counts": [
+              90,
+              42,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.7188056554219957,
+            "classf1": 0.8108108108108109,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              151351,
+              72633,
+              45783
+            ],
+            "image_counts": [
+              15,
+              7,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.7210631396000536,
+            "classf1": 0.8108108108108109,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              764213,
+              369723,
+              221535
+            ],
+            "image_counts": [
+              75,
+              35,
+              0,
+              0
+            ]
+          }
+        },
+        "bounded": {
+          "all": {
+            "segf1": 0.6279195787970953,
+            "classf1": 0.8108108108108109,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1008123,
+              1019989,
+              174759
+            ],
+            "image_counts": [
+              90,
+              42,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.6388866410022235,
+            "classf1": 0.8108108108108109,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              165793,
+              156079,
+              31341
+            ],
+            "image_counts": [
+              15,
+              7,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.6258051670364058,
+            "classf1": 0.8108108108108109,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              842330,
+              863910,
+              143418
+            ],
+            "image_counts": [
+              75,
+              35,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "control_replay": null
+    },
+    "sheet_metal": {
+      "aupro_005": {
+        "cnn": {
+          "all": 0.554306369578932,
+          "regular": 0.5955467068529376,
+          "shift": 0.5450510745684469
+        },
+        "control": {
+          "all": 0.621099516553395,
+          "regular": 0.6446580879858046,
+          "shift": 0.616091311228943
+        },
+        "pca": {
+          "all": 0.6337576152075849,
+          "regular": 0.6236295818914825,
+          "shift": 0.635663274961368
+        },
+        "replacement": {
+          "all": 0.6338412885886554,
+          "regular": 0.6236702585679648,
+          "shift": 0.6357575241432193
+        },
+        "bounded": {
+          "all": 0.6885049018982384,
+          "regular": 0.6954411294543258,
+          "shift": 0.686655859385685
+        }
+      },
+      "masks": {
+        "control": {
+          "all": {
+            "segf1": 0.5611360096171476,
+            "classf1": 0.8823529411764706,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1759759,
+              2190545,
+              562067
+            ],
+            "image_counts": [
+              90,
+              24,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.5178897363112202,
+            "classf1": 0.8823529411764706,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              274943,
+              399697,
+              112199
+            ],
+            "image_counts": [
+              15,
+              4,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.5699488786545543,
+            "classf1": 0.8823529411764706,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1484816,
+              1790848,
+              449868
+            ],
+            "image_counts": [
+              75,
+              20,
+              0,
+              0
+            ]
+          }
+        },
+        "bounded": {
+          "all": {
+            "segf1": 0.3880400282825704,
+            "classf1": 0.8823529411764706,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              2012466,
+              6038174,
+              309360
+            ],
+            "image_counts": [
+              90,
+              24,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.3950280143859981,
+            "classf1": 0.8823529411764706,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              321712,
+              919952,
+              65430
+            ],
+            "image_counts": [
+              15,
+              4,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.38673827664845156,
+            "classf1": 0.8823529411764706,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1690754,
+              5118222,
+              243930
+            ],
+            "image_counts": [
+              75,
+              20,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "control_replay": {
+        "errors": {
+          "cnn": {
+            "all": 0.0,
+            "regular": 0.0,
+            "shift": 0.0
+          },
+          "control": {
+            "all": 0.0,
+            "regular": 0.0,
+            "shift": 0.0
+          }
+        },
+        "passed": true
+      }
+    },
+    "vial": {
+      "aupro_005": {
+        "cnn": {
+          "all": 0.3775598739342804,
+          "regular": 0.3893666322105119,
+          "shift": 0.37889332993284797
+        },
+        "control": {
+          "all": 0.8409326556903052,
+          "regular": 0.8422116046263062,
+          "shift": 0.8406408007512247
+        },
+        "pca": {
+          "all": 0.8542120703128814,
+          "regular": 0.8580678680896903,
+          "shift": 0.8537707340768604
+        },
+        "replacement": {
+          "all": 0.8539974545898223,
+          "regular": 0.8574221629205506,
+          "shift": 0.8535921971781874
+        },
+        "bounded": {
+          "all": 0.8652134580062678,
+          "regular": 0.8645433628544937,
+          "shift": 0.8654106883121873
+        }
+      },
+      "masks": {
+        "control": {
+          "all": {
+            "segf1": 0.5607508028140462,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              4039930,
+              2459110,
+              3870033
+            ],
+            "image_counts": [
+              105,
+              35,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.57150526697897,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              580161,
+              320015,
+              549954
+            ],
+            "image_counts": [
+              15,
+              5,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.5589869123702046,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              3459769,
+              2139095,
+              3320079
+            ],
+            "image_counts": [
+              90,
+              30,
+              0,
+              0
+            ]
+          }
+        },
+        "bounded": {
+          "all": {
+            "segf1": 0.5818000512142738,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              5817515,
+              6270853,
+              2092448
+            ],
+            "image_counts": [
+              105,
+              35,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.5943495010738598,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              849992,
+              880136,
+              280123
+            ],
+            "image_counts": [
+              15,
+              5,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.5797056241046259,
+            "classf1": 0.8571428571428571,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              4967523,
+              5390717,
+              1812325
+            ],
+            "image_counts": [
+              90,
+              30,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "control_replay": null
+    },
+    "wallplugs": {
+      "aupro_005": {
+        "cnn": {
+          "all": 0.4720472262937504,
+          "regular": 0.5870517214117364,
+          "shift": 0.4673438718160545
+        },
+        "control": {
+          "all": 0.6202927130790487,
+          "regular": 0.7224371529033737,
+          "shift": 0.616286049986319
+        },
+        "pca": {
+          "all": 0.6829856075871594,
+          "regular": 0.7495680426381535,
+          "shift": 0.6771050570551076
+        },
+        "replacement": {
+          "all": 0.6832462607842108,
+          "regular": 0.7609966262707465,
+          "shift": 0.6772848102501674
+        },
+        "bounded": {
+          "all": 0.7183877028309854,
+          "regular": 0.7832577626658295,
+          "shift": 0.7185625294678261
+        }
+      },
+      "masks": {
+        "control": {
+          "all": {
+            "segf1": 0.46556983356589676,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              816944,
+              1478368,
+              397181
+            ],
+            "image_counts": [
+              90,
+              60,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.7564434456491602,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              129592,
+              10728,
+              72723
+            ],
+            "image_counts": [
+              15,
+              10,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.4340985006324993,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              687352,
+              1467640,
+              324458
+            ],
+            "image_counts": [
+              75,
+              50,
+              0,
+              0
+            ]
+          }
+        },
+        "bounded": {
+          "all": {
+            "segf1": 0.21203278236858575,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              990454,
+              7137882,
+              223671
+            ],
+            "image_counts": [
+              90,
+              60,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.7319725230623007,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              160956,
+              76516,
+              41359
+            ],
+            "image_counts": [
+              15,
+              10,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.18634805677485214,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              829498,
+              7061366,
+              182312
+            ],
+            "image_counts": [
+              75,
+              50,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "control_replay": {
+        "errors": {
+          "cnn": {
+            "all": 0.0,
+            "regular": 0.0,
+            "shift": 0.0
+          },
+          "control": {
+            "all": 0.0,
+            "regular": 0.0,
+            "shift": 0.0
+          }
+        },
+        "passed": true
+      }
+    },
+    "walnuts": {
+      "aupro_005": {
+        "cnn": {
+          "all": 0.5861045562296733,
+          "regular": 0.6567729888984919,
+          "shift": 0.5728600590401601
+        },
+        "control": {
+          "all": 0.639524573998918,
+          "regular": 0.7011538214690096,
+          "shift": 0.6278270618802676
+        },
+        "pca": {
+          "all": 0.798969699846821,
+          "regular": 0.8365497777873661,
+          "shift": 0.7918654999156836
+        },
+        "replacement": {
+          "all": 0.7987236327379943,
+          "regular": 0.8362746788669841,
+          "shift": 0.7916310958603223
+        },
+        "bounded": {
+          "all": 0.7500169233807182,
+          "regular": 0.7809361389726649,
+          "shift": 0.7438837497576051
+        }
+      },
+      "masks": {
+        "control": {
+          "all": {
+            "segf1": 0.7478237030017841,
+            "classf1": 0.7787610619469026,
+            "normal_image_fpr": 0.8,
+            "pixel_counts": [
+              5319098,
+              650166,
+              2937178
+            ],
+            "image_counts": [
+              88,
+              48,
+              2,
+              12
+            ]
+          },
+          "regular": {
+            "segf1": 0.7706914579695457,
+            "classf1": 0.7567567567567568,
+            "normal_image_fpr": 0.8,
+            "pixel_counts": [
+              886689,
+              38287,
+              489357
+            ],
+            "image_counts": [
+              14,
+              8,
+              1,
+              2
+            ]
+          },
+          "shift": {
+            "segf1": 0.7434110125038178,
+            "classf1": 0.783068783068783,
+            "normal_image_fpr": 0.8,
+            "pixel_counts": [
+              4432409,
+              611879,
+              2447821
+            ],
+            "image_counts": [
+              74,
+              40,
+              1,
+              10
+            ]
+          }
+        },
+        "bounded": {
+          "all": {
+            "segf1": 0.6683709193773598,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              6210274,
+              4116766,
+              2046002
+            ],
+            "image_counts": [
+              90,
+              60,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.77936661495487,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1030378,
+              237718,
+              345668
+            ],
+            "image_counts": [
+              15,
+              10,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.6499578961870922,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              5179896,
+              3879048,
+              1700334
+            ],
+            "image_counts": [
+              75,
+              50,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "control_replay": null
+    }
+  },
+  "primary_gate": {
+    "means": {
+      "all": {
+        "control": 0.5701726705619293,
+        "candidate": 0.6398199271856772
+      },
+      "regular": {
+        "control": 0.6012213613414499,
+        "candidate": 0.6549682667454559
+      },
+      "shift": {
+        "control": 0.5671843787069837,
+        "candidate": 0.6390253084689287
+      }
+    },
+    "macro_deltas": {
+      "all": 0.06964725662374782,
+      "regular": 0.05374690540400606,
+      "shift": 0.071840929761945
+    },
+    "per_category_deltas": {
+      "can": 0.06185797041548785,
+      "fabric": 0.10398449956468137,
+      "fruit_jelly": 0.0402859244319691,
+      "rice": 0.050776131783301315,
+      "sheet_metal": 0.06740538534484342,
+      "vial": 0.024280802315962635,
+      "wallplugs": 0.09809498975193676,
+      "walnuts": 0.11049234938180019
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": true,
+      "worst_category": true,
+      "regular_shift": true
+    },
+    "passes_fusion_pilot": true
+  },
+  "control_replay_passed": true,
+  "public_role": "All1084 public images; two reused development categories plus six category extensions, all previously used by older research. No untouched holdout claim.",
+  "historical_rice_gate": "FAIL, unchanged; not a v6 reproduction",
+  "top100_established": false,
+  "production_promotion": false
+}

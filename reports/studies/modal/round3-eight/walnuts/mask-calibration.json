@@ -1,0 +1,19 @@
+{
+  "thresholds": {
+    "control": 1.335846389747394,
+    "bounded": 1.3377960475256714
+  },
+  "rule": {
+    "lower": 0.8,
+    "closing_radius": 26,
+    "closing_angles": 16,
+    "erosion": 1,
+    "work_downscale": 4,
+    "fill": true,
+    "mark": 0.9,
+    "min_area": 0
+  },
+  "cnn_p95": 1.4162542221920376,
+  "dino_p95": 0.8221210315823555,
+  "source": "normal validation only, fixed P95x1.3; no threshold search"
+}
