@@ -1,0 +1,34 @@
+{
+  "scope": "Overlap applies to a proposed learned fusion using both caches; R4 did not use the R3 CNN bank.",
+  "fit_launch_sha256": "011e4d26e8b26f832a6d615b09e082b424b5c5e851a37ef106b54afe247af136",
+  "categories": {
+    "sheet_metal": {
+      "cnn_receipt_sha256": "3af71d2fa01780a6eacec281d1ec45e859167d48664e0374f999f288719bdee3",
+      "cnn_bank_count": 64,
+      "role_sizes": {
+        "bank": 48,
+        "head_train": 32,
+        "head_holdout": 16
+      },
+      "overlap_with_cnn_bank": {
+        "bank": 48,
+        "head_train": 16,
+        "head_holdout": 0
+      }
+    },
+    "wallplugs": {
+      "cnn_receipt_sha256": "6baacab1730fc6ce2fcddc4526bfe51988bd1e6ffb03f8cbeb2baf519a80fb1c",
+      "cnn_bank_count": 64,
+      "role_sizes": {
+        "bank": 48,
+        "head_train": 32,
+        "head_holdout": 16
+      },
+      "overlap_with_cnn_bank": {
+        "bank": 48,
+        "head_train": 16,
+        "head_holdout": 0
+      }
+    }
+  }
+}
