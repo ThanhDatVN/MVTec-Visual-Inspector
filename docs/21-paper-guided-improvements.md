@@ -1,0 +1,81 @@
+# Phối hợp biểu diễn đặc trưng và mô hình normal
+
+Cập nhật **03/12/2026**, Asia/Saigon.
+
+Kiến trúc nên có hai nguồn tín hiệu bổ sung: **chi tiết native từ CNN** và **ngữ nghĩa từ DINO**. Cải tiến cần xác định đang sửa feature, mô hình phân bố normal, hay cách ghép điểm; mỗi vòng chỉ thay một thành phần chính và giữ đối chứng tương ứng. Vòng scorer CNN đã hoàn tất với kết quả âm tính; vòng tiếp theo giữ KNN và chỉ đổi metric bằng covariance.
+
+## Bài báo và điểm yếu cần xử lý
+
+| Nguồn gốc kỹ thuật | Cơ chế có thể sử dụng | Điểm yếu trong dự án và phép kiểm chứng |
+|---|---|---|
+| [LocalSubspaceAD](https://arxiv.org/html/2611.32424v1) | PCA riêng cho các nhóm patch normal; so residual với các nhóm | Kiểm tra liệu PCA toàn cục chấp nhận quá rộng các kiểu bề mặt. Pilot WRN native dùng tám nhóm cố định, không phải tái lập backbone của bài |
+| [OAS](https://scikit-learn.org/stable/modules/generated/oas-function.html), [PaDiM](https://arxiv.org/abs/2011.08785) | Covariance có regularization, tính Mahalanobis trên đặc trưng CNN | Đối chứng bổ sung cho scorer residual. Covariance pooled của pilot khác covariance theo vị trí của PaDiM |
+| [ReConPatch](https://arxiv.org/abs/2305.16713v3) | Học điều biến tuyến tính của feature bằng contrastive learning với quan hệ pairwise/contextual | Kiểm tra khoảng cách feature có đang nhạy với biến thiên không liên quan đến lỗi; cần đánh giá cả giữ nhạy với lỗi nhỏ lẫn ổn định với ánh sáng |
+| [Dinomaly2](https://arxiv.org/html/2510.17611v3) | Bottleneck có nhiễu, tái tạo feature và điều kiện theo ngữ cảnh | Hướng normal-only để kiểm tra cách học khác với decoder phân loại synthetic hiện tại |
+| [Cascade Patch Retrieval](https://arxiv.org/abs/2308.06748) | Chọn ảnh normal tham chiếu trước khi tìm patch tại vùng tương ứng | Kiểm tra lỗi bị khớp với patch normal ở bề mặt/vị trí không liên quan |
+
+Các số điểm MVTec AD, VisA hoặc image AUROC trong bài không thay thế AU-PRO@0,05 của AD2. Chỉ số của pipeline dự án phải tính lại trên native pixels và cùng ID/capture.
+
+## Vòng đang kiểm chứng mô hình normal
+
+Mỗi category dùng 64 ảnh normal đã khóa, mỗi ảnh 1.024 vector CNN 512 chiều trước coreset. Đối chứng KNN dùng bank cũ. PCA toàn cục, PCA cục bộ và OAS dùng cùng pool vector, nhờ vậy sự khác biệt giữa ba scorer không đến từ thay backbone hoặc lấy thêm ảnh normal.
+
+Fit đã qua kiểm tra trực chuẩn, probe trực giao, năng lượng residual và whitening. Hai category đều có đủ mẫu ở tám cụm. Số chiều giữ lại không mặc định thấp hơn khi chia cụm: sheet_metal có PCA toàn cục rank 346, local rank 287–347; wallplugs có global rank 318, local rank 264–328. Hiệu quả phải được quyết định bằng query, không suy ra từ rank.
+
+OAS cho condition number khoảng **101.218** và **311.386**, dù phép whitening float64 đạt kiểm tra. Các patch trong cùng ảnh tương quan nên 65.536 vector không tương đương 65.536 quan sát độc lập. Vì vậy cần kiểm chứng sai số CPU/GPU trước khi đọc public; covariance ổn định về số học chưa bảo đảm phân biệt lỗi tốt.
+
+Lượt query đăng ký PCA cục bộ làm primary; PCA toàn cục và OAS là secondary, không chọn scorer cao nhất rồi gọi là xác nhận. Cả hai category phải qua gate số học và hình học trên full-frame validation normal trước khi mở public. Gate này không phải chứng nhận FPR trên normal.
+
+Kết quả query đã có: macro CNN KNN **0,51318**, PCA toàn cục **0,11333**, PCA cục bộ **0,10445**, OAS tới mean **0,06406**. Primary thất bại ở cả hai category và cả regular/shift; phép ghép điều kiện bên dưới đã được bỏ qua theo protocol. [Báo cáo kiểm chứng](../reports/28-native-normal-scorer-pilot.md) có replay, gate và chi phí. Kết quả này loại adaptation trên feature WRN đang thử, không bác bỏ cấu hình foundation model của các bài báo.
+
+Phép ghép chỉ chạy nếu PCA cục bộ vượt gate đứng riêng: macro AU-PRO hơn CNN ít nhất 0,015, không category nào giảm quá 0,02 và macro regular/shift không giảm. Khi đó dùng đúng một công thức đã khóa:
+
+```text
+B = frozen max(CNN/P95, DINO/P95)
+F = B + 0.1 * min(max(local/P95 - 1, 0), 3) * (B >= 1)
+```
+
+Công thức giữ cả hai nguồn cũ và giới hạn phần cộng thêm tối đa 0,3 đơn vị điểm. Nó vẫn có thể giảm AU-PRO vì đổi thứ tự điểm; kết quả phải so với chính B, không so với KNN yếu hơn. Nếu primary thất bại, dừng phép ghép này theo protocol.
+
+## Kết hợp covariance với KNN thay vì khoảng cách tới mean
+
+Phép thử kế tiếp đã đăng ký giữ bank R3 và đổi cả bank lẫn query sang tọa độ whitened bằng OAS đã fit. Điểm mới là khoảng cách tới **láng giềng normal gần nhất**, không phải khoảng cách tới mean của toàn bộ normal. Giả thuyết riêng của dự án là phép biến đổi covariance có thể điều chỉnh độ quan trọng từng hướng feature trong khi bank vẫn giữ các kiểu normal rời nhau.
+
+Không đổi coreset, không fit lại covariance, không thêm ảnh hoặc quét mức whitening. Trước khi đọc public, kiểm khoảng cách GPU với Mahalanobis tính bằng cách giải covariance float64 trực tiếp trên normal. So sánh với KNN Euclidean cũ, sau đó chỉ chạy công thức ghép giới hạn nếu standalone gate đạt. Đây là thử nghiệm mới sau kết quả PCA/OAS âm tính, không phải xác nhận độc lập hay tái lập ReConPatch.
+
+## Nếu điểm yếu nằm ở biểu diễn đặc trưng
+
+ReConPatch là cơ sở để thử **adapter nhỏ trên feature đã đóng băng**. Phương án riêng của dự án là tạo cặp cùng vị trí từ normal gốc và biến đổi gain vừa phải, đồng thời giữ quan hệ với các láng giềng normal khác. Cần một ablation chỉ đổi adapter, cùng bank và scorer, để biết lợi ích đến từ feature thay vì calibration.
+
+Các cặp gain không được mặc định luôn hợp lệ: màu sắc hoặc tương phản có thể chính là lỗi cần phát hiện. Khóa mức gain bằng dữ liệu normal, đo riêng lỗi mảnh/ít tương phản bằng synthetic chưa dùng học, rồi đánh giá public một lần sau khi cấu hình đã chốt. Chia theo ảnh gốc; các phiên bản gain cùng ảnh thuộc cùng fold. Đây là adaptation đề xuất, không phải tuyên bố ReConPatch đã giải quyết illumination shift trên AD2.
+
+## Nếu cần thay cách học decoder
+
+Dinomaly2 xử lý tái tạo quá tốt cả bất thường bằng bottleneck có nhiễu và thiết kế attention/loss; phép recenter dùng CLS làm ngữ cảnh. Mã tham chiếu đã được pin tại revision **d03187ac76e167e81d4711dc0c4ae3bb0c8f5c17**. README ghi rõ đây là preview và có cấu hình khác bài. [Audit nguồn](../reports/studies/modal/native-normal-models/source-audit.json) lưu SHA của README, trainer, model và utility đã đọc.
+
+Trainer tham chiếu có đánh giá test định kỳ và gọi `evaluation_batch(... resize_mask=256)`. Pipeline của dự án cần thay bằng checkpoint selection trên normal holdout và đánh giá native sau khi khóa checkpoint. Không dùng điểm test định kỳ để chọn epoch, không so điểm mask 256 với đối chứng native.
+
+Model tham chiếu còn suy ra `side = int(sqrt(số patch))` để tạo lưới vuông, phù hợp với input vuông của nó. Nếu đưa nguyên frame sheet_metal 4:1 vào mà giữ phép reshape đó, lưới 264×66 của patch16 có thể thành 132×132 mà không báo lỗi kích thước. Cần truyền `(grid_h, grid_w)` thật vào decoder/map, hoặc dùng tile vuông rồi ghép bằng tọa độ và ownership native đã kiểm chứng. Đây là ràng buộc của bản thích nghi AD2, không phải lỗi của cấu hình vuông tham chiếu.
+
+Đề xuất phép thử đầu tiên nhỏ hơn một bản triển khai Dinomaly2 đầy đủ: frozen encoder, bottleneck 512→128→512 có dropout, học tái tạo normal và dùng sai số cosine làm điểm. Dùng cache CNN hiện có, chia 48 ảnh fit/16 ảnh holdout, chọn checkpoint bằng loss normal holdout. Đây chỉ kiểm chứng giả thuyết bottleneck normal-only, chưa có attention hay CLS và không được đặt tên là tái lập Dinomaly2.
+
+Nếu phép thử nhỏ có ích, mới mở rộng sang token DINO và attention. Với DINO, phải lấy và lưu CLS tương ứng từng ảnh/tile để thử recenter; feature hoặc map hiện tại không chứa đủ thông tin đó. Cần profile cửa sổ normal lớn nhất trước khi huấn luyện và phủ đủ cửa sổ khi chọn checkpoint/calibration.
+
+## Phối hợp các nhánh sau khi có kết quả
+
+1. **Nhánh chi tiết:** CNN native với scorer đã chứng minh tốt hơn trên cùng feature. Giữ ngân sách độ phân giải cho lỗi nhỏ thay vì thu toàn ảnh xuống hình vuông.
+2. **Nhánh ngữ nghĩa:** DINO hiện tại làm đối chứng hữu ích. Chỉ đổi sang backbone/layer lớn hơn trong một thử nghiệm tách biệt; không gộp thay backbone với thay scorer rồi quy gain cho một yếu tố.
+3. **Ngữ cảnh normal:** chỉ thêm truy hồi ảnh/vị trí nếu kiểm tra normal cho thấy layout ổn định; giữ đối chứng global retrieval để đo chi phí mất coverage.
+4. **Hiệu chuẩn và ghép:** dùng normal ngoài bank, tách ảnh gốc, kiểm tra full frame. Bộ ghép có học cần điểm tính theo fold từ mọi supplier để tránh self-match; cache head hiện tại không được ghép thẳng với bank CNN cũ.
+
+Không cần chạy tất cả cùng lúc. Một nhánh yếu trên toàn bộ tập có thể vẫn bổ sung tín hiệu, nhưng phải đăng ký phép kiểm chứng phần bổ sung đó trước khi thử nhiều công thức. Sau một vòng public âm tính, ưu tiên thay giả thuyết kỹ thuật thay vì tiếp tục quét tham số trên cùng tập.
+
+## Khả năng dùng backbone lớn
+
+Đã kiểm tra quyền truy cập [checkpoint DINOv3 ViT 7B chính thức](https://huggingface.co/facebook/dinov3-vit7b16-pretrain-lvd1689m), revision `b80367753773648a6793235ab9c65cdbb029506f`, bằng credential đang cấu hình. Cả config GET và HEAD shard đầu đều trả **HTTP 403**; chưa tải trọng số và chưa thuê GPU cho nhánh này. [Biên nhận kiểm tra](../reports/studies/modal/native-normal-models/dinov3-7b-access-probe.json) không chứa token. Nhánh tái lập RIIPS dùng checkpoint này cần quyền tải tương ứng trước khi profile; các hướng CNN/adapter hiện có vẫn thực hiện được độc lập.
+
+## Điều kiện xác nhận cải thiện
+
+Giữ nguyên v6 production trong các pilot. So sánh scorer, map fusion và mask policy riêng; AU-PRO tăng chưa có nghĩa SegF1/ClassF1 tăng. Ứng viên qua hai category vẫn cần đánh giá tám category, replay LR2/v6 thật và kiểm tra các capture của cùng vật thể theo nhóm. Historical rice gate vẫn thất bại và không được bỏ qua.
+
+Trần đã đăng ký là **0,75 USD fit CPU + 2 USD query/evaluation**, sau đó thêm **1,50 USD** cho vòng whitened KNN; tổng cap account 3 đạt **19,5/24 USD**. Lần lỗi marker đã được giữ nguyên reservation trong trần query; việc khôi phục chỉ sửa metadata, có kiểm SHA nhị phân và đọc lại marker. Các hướng adapter/decoder ở trên mới là kế hoạch nghiên cứu, chưa được chạy hoặc cấp thêm ngân sách trong vòng này.
