@@ -1,0 +1,18 @@
+{
+  "stage": "R24 parameter-free max of CNN, old DINO and native7B PCA",
+  "account": 1,
+  "budget_usd": 0.5,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "formula": "max(B,PCA7B) where B=max(normalizedCNN,normalizedOldDINO), all unchanged R20 quarter maps",
+  "primary_control": "R20 bounded composition, not weaker CNN alone",
+  "decision": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "mask": "unchanged v5 morphology, P95x1.3 computed on normal validation max3 maps only",
+  "known_before_registration": "R11 two-category results; partial R20 can bounded delta+.061858, fruit_jelly+.040286; R20 full eight-category result not used to select formula or weights",
+  "public_role": "Post-R11 development composition on reused public data; no independent confirmation claim",
+  "reference_policy": "Require completed audited R20, preserve exact cached arrays and GT identities; reuse its metrics after SHA checks",
+  "new_feature_queries": 0,
+  "optimizer_steps": 0,
+  "unmetered_reserve_usd": 1,
+  "production_promotion": false,
+  "private_submission": false
+}
