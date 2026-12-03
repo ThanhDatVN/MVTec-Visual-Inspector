@@ -27,6 +27,7 @@ git history of these files is therefore part of the evidence.
 | 16 | [Architecture research and ranking roadmap](16-deep-architecture-research.md) | Verified ranking metrics, DINOv3/INP residual decoder, native CNN, calibration, bounded experiments and revised resource proposal |
 | 17 | [Eight-category unchanged-mask screen](17-eight-category-mask-screen.md) | Prospective ClassF1/FPR/regression safeguards, object-paired uncertainty, two-GPU execution and per-lane caps |
 | 18 | [Matched native CNN pilot](18-native-cnn-pilot.md) | Same normals, lattice and bank size at resize1280/native; native-pixel smoothing, fixed DINO supplier and a 4 USD workspace-3 cap |
+| 19 | [Mask improvement research](19-mask-improvement-research.md) | Label-aware FP/geometry diagnosis, component-preserving erosion prototype, full-dimensional retrieval residual decoder and bounded next steps |
 
 [templates/model-card.md](templates/model-card.md) is the template behind
 [MODEL_CARD.md](../MODEL_CARD.md).

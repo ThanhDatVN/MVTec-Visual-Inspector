@@ -1,0 +1,365 @@
+{
+  "role": "label-aware development diagnosis only; no model or threshold selected",
+  "counts": {
+    "sheet_metal": {
+      "resize1280": {
+        "segf1": 0.5592839733062847,
+        "normal_false_positive_pixels": 656,
+        "anomalous_image_false_positive_pixels": 2207073,
+        "fraction_fp_inside_anomalous_images": 0.9997028620813515,
+        "oracle_remove_all_normal_masks_segf1": 0.5593423278098938,
+        "groups": {
+          "normal_regular": {
+            "images": 4,
+            "counts": [
+              0,
+              48,
+              0,
+              0,
+              3,
+              0,
+              1
+            ]
+          },
+          "normal_shift": {
+            "images": 20,
+            "counts": [
+              0,
+              608,
+              0,
+              0,
+              19,
+              0,
+              1
+            ]
+          },
+          "anomalous_regular": {
+            "images": 15,
+            "counts": [
+              276107,
+              400693,
+              111035,
+              15,
+              0,
+              0,
+              0
+            ]
+          },
+          "anomalous_shift": {
+            "images": 75,
+            "counts": [
+              1482260,
+              1806380,
+              452424,
+              75,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "native": {
+        "segf1": 0.5611360096171476,
+        "normal_false_positive_pixels": 992,
+        "anomalous_image_false_positive_pixels": 2189553,
+        "fraction_fp_inside_anomalous_images": 0.9995471446603471,
+        "oracle_remove_all_normal_masks_segf1": 0.5612247729200027,
+        "groups": {
+          "normal_regular": {
+            "images": 4,
+            "counts": [
+              0,
+              64,
+              0,
+              0,
+              4,
+              0,
+              0
+            ]
+          },
+          "normal_shift": {
+            "images": 20,
+            "counts": [
+              0,
+              928,
+              0,
+              0,
+              20,
+              0,
+              0
+            ]
+          },
+          "anomalous_regular": {
+            "images": 15,
+            "counts": [
+              274943,
+              399633,
+              112199,
+              15,
+              0,
+              0,
+              0
+            ]
+          },
+          "anomalous_shift": {
+            "images": 75,
+            "counts": [
+              1484816,
+              1789920,
+              449868,
+              75,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "wallplugs": {
+      "resize1280": {
+        "segf1": 0.5580817772724785,
+        "normal_false_positive_pixels": 281216,
+        "anomalous_image_false_positive_pixels": 546563,
+        "fraction_fp_inside_anomalous_images": 0.6602764747595675,
+        "oracle_remove_all_normal_masks_segf1": 0.6196036125596779,
+        "groups": {
+          "normal_regular": {
+            "images": 10,
+            "counts": [
+              0,
+              2656,
+              0,
+              0,
+              10,
+              0,
+              0
+            ]
+          },
+          "normal_shift": {
+            "images": 50,
+            "counts": [
+              0,
+              278560,
+              0,
+              0,
+              50,
+              0,
+              0
+            ]
+          },
+          "anomalous_regular": {
+            "images": 15,
+            "counts": [
+              127908,
+              23020,
+              74407,
+              15,
+              0,
+              0,
+              0
+            ]
+          },
+          "anomalous_shift": {
+            "images": 75,
+            "counts": [
+              662393,
+              523543,
+              349417,
+              75,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "native": {
+        "segf1": 0.46556983356589676,
+        "normal_false_positive_pixels": 731792,
+        "anomalous_image_false_positive_pixels": 746576,
+        "fraction_fp_inside_anomalous_images": 0.5050001082274508,
+        "oracle_remove_all_normal_masks_segf1": 0.5882277972887104,
+        "groups": {
+          "normal_regular": {
+            "images": 10,
+            "counts": [
+              0,
+              5712,
+              0,
+              0,
+              10,
+              0,
+              0
+            ]
+          },
+          "normal_shift": {
+            "images": 50,
+            "counts": [
+              0,
+              726080,
+              0,
+              0,
+              50,
+              0,
+              0
+            ]
+          },
+          "anomalous_regular": {
+            "images": 15,
+            "counts": [
+              129592,
+              5016,
+              72723,
+              15,
+              0,
+              0,
+              0
+            ]
+          },
+          "anomalous_shift": {
+            "images": 75,
+            "counts": [
+              687352,
+              741560,
+              324458,
+              75,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "boundaries": {
+    "sheet_metal": {
+      "resize1280": {
+        "fp_distance_bands_0to4_4to16_16to64_over64": [
+          298685,
+          609021,
+          621731,
+          677636
+        ],
+        "normal_small_mask_images_le64px": 21,
+        "normal_rejected_images": 22
+      },
+      "native": {
+        "fp_distance_bands_0to4_4to16_16to64_over64": [
+          300606,
+          594635,
+          599657,
+          694655
+        ],
+        "normal_small_mask_images_le64px": 21,
+        "normal_rejected_images": 24
+      }
+    },
+    "wallplugs": {
+      "resize1280": {
+        "fp_distance_bands_0to4_4to16_16to64_over64": [
+          10317,
+          2838,
+          0,
+          533408
+        ],
+        "normal_small_mask_images_le64px": 17,
+        "normal_rejected_images": 60
+      },
+      "native": {
+        "fp_distance_bands_0to4_4to16_16to64_over64": [
+          17081,
+          13242,
+          14353,
+          701900
+        ],
+        "normal_small_mask_images_le64px": 13,
+        "normal_rejected_images": 60
+      }
+    }
+  },
+  "geometry": {
+    "can": {
+      "anomalous_images": 90,
+      "ground_truth_pixels": 15348,
+      "connected_components": 96,
+      "component_area_quantiles_10_50_90": [
+        25.0,
+        121.5,
+        409.0
+      ],
+      "fraction_components_area_le16": 0.0625,
+      "fraction_components_bbox_short_side_le4": 0.125,
+      "oracle_arbitrary_quarter_grid_segf1": 0.7884972170686456,
+      "perfect_binary_gt_score_v5_rule_tau05_replay_segf1": 0.2894211576846307,
+      "perfect_score_replay_pixel_counts": [
+        2610,
+        78,
+        12738
+      ],
+      "test_manifest_sha256": "cc324c6bcf7bc31e93d4216f8566fbfa8229c1680153ecc29062adfd8ad541cf"
+    },
+    "sheet_metal": {
+      "anomalous_images": 90,
+      "ground_truth_pixels": 2321826,
+      "connected_components": 450,
+      "component_area_quantiles_10_50_90": [
+        329.0,
+        876.0,
+        4298.0
+      ],
+      "fraction_components_area_le16": 0.013333333333333334,
+      "fraction_components_bbox_short_side_le4": 0.013333333333333334,
+      "oracle_arbitrary_quarter_grid_segf1": 0.9533961543911971,
+      "perfect_binary_gt_score_v5_rule_tau05_replay_segf1": 0.8628052281008239,
+      "perfect_score_replay_pixel_counts": [
+        1780962,
+        25518,
+        540864
+      ],
+      "test_manifest_sha256": "fd768c6e265df942b125984abdcef9cdae20a50ec963fb8b64ef05366f336f5a"
+    },
+    "wallplugs": {
+      "anomalous_images": 90,
+      "ground_truth_pixels": 1214125,
+      "connected_components": 90,
+      "component_area_quantiles_10_50_90": [
+        281.0,
+        1928.0,
+        69140.0
+      ],
+      "fraction_components_area_le16": 0.0,
+      "fraction_components_bbox_short_side_le4": 0.0,
+      "oracle_arbitrary_quarter_grid_segf1": 0.984973496784556,
+      "perfect_binary_gt_score_v5_rule_tau05_replay_segf1": 0.9489954153911806,
+      "perfect_score_replay_pixel_counts": [
+        1096354,
+        78,
+        117771
+      ],
+      "test_manifest_sha256": "d0b5f961b2bb20afcfcc258f7d6d8ec8bca928a0bb48b475a3fdb4ffc9928b7c"
+    }
+  },
+  "new_cloud_compute_usd": 0.0,
+  "promotion": false,
+  "can_perfect_score_ablation": {
+    "v5_without_erosion": {
+      "segf1": 0.7867067217423958,
+      "pixel_counts": [
+        12570,
+        4038,
+        2778
+      ]
+    },
+    "quarter_threshold_only": {
+      "segf1": 0.768297783354245,
+      "pixel_counts": [
+        11022,
+        2322,
+        4326
+      ]
+    }
+  }
+}

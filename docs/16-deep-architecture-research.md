@@ -11,6 +11,10 @@ Thử từng thay đổi riêng trước khi ghép. Đây là thiết kế v7 đ
 Các pilot thực thi R1/R2 và kiểm tra ngữ cảnh suy luận được ghi riêng trong
 [báo cáo 18](../reports/18-modal-reference-and-residual-pilot.md); chúng không xác lập thứ hạng top 100.
 
+Cập nhật 03/12/2026 sau pilot native: [kế hoạch cải thiện mask](19-mask-improvement-research.md)
+ưu tiên bảo vệ component bị erosion xóa hết và decoder từ retrieval residual đủ chiều trước
+khi mở rộng reconstruction. Hướng map-only được giữ riêng vì không trực tiếp tăng SegF1.
+
 ## 1 Mốc xếp hạng và khoảng cách điểm
 
 VAND 4.0 regular track có **9 bài hợp lệ đầy đủ code và report**, không có mốc hạng 100 trong
