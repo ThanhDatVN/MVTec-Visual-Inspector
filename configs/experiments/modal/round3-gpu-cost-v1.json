@@ -1,0 +1,20 @@
+{
+  "stage": "R21 matched native7B GPU compute/cost feasibility",
+  "account": 3,
+  "budget_usd": 0.35,
+  "categories": ["wallplugs"],
+  "seed": 0,
+  "images": "First frozen R3 normal training ID, 2448x2048; no public RGB",
+  "encoder": "Same frozen R11 native BF16 7B blocks38/39, no resize, no quantization",
+  "gpu_arms": ["A10", "A100-80GB"],
+  "normal_forwards": "256px warmup then three full native forwards; median elapsed CUDA-synchronized seconds",
+  "precision_probe": "One normal frame per layer, F64 Chan covariance/eigendecomposition/PCA99%, orthogonality and residual0.25 checks <=1e-8",
+  "cost": "live GPU+4CPU+64GiB rates times median forward seconds; record model load and F64 PCA timings separately",
+  "weight_provenance": "Reuse completed R10 CPU SHA verification; same CAS path, size and pinned checkpoint metadata",
+  "account3_new_caps_including_this_usd": 6.35,
+  "unmetered_reserve_usd": 1,
+  "accuracy_evaluated": false,
+  "test_images_opened": 0,
+  "production_promotion": false,
+  "private_submission": false
+}
