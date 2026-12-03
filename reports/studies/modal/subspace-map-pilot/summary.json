@@ -1,0 +1,74 @@
+{
+  "status": {
+    "status": "completed",
+    "phase": "paired_map_development_result",
+    "promotion": false
+  },
+  "budget_usd": 2.4,
+  "reserved_usd": 1.780180104166667,
+  "active_compute_usd": {
+    "completed": 0.8761685329325574,
+    "failed": 0
+  },
+  "unreceipted_worker_reservations": [],
+  "production_promotion": false,
+  "historical_rice_gate": "failed",
+  "top100_rank_established": false,
+  "protocol_implementation_commit": "c907a28",
+  "decision": {
+    "means": {
+      "all": {
+        "knn": 0.09489385003329713,
+        "pca": 0.29059067514317594
+      },
+      "regular": {
+        "knn": 0.11076508507586454,
+        "pca": 0.34812729171713236
+      },
+      "shift": {
+        "knn": 0.09346341443433687,
+        "pca": 0.28494636165672405
+      }
+    },
+    "macro_deltas": {
+      "all": 0.1956968251098788,
+      "regular": 0.23736220664126784,
+      "shift": 0.19148294722238718
+    },
+    "per_category_deltas": {
+      "can": 0.0,
+      "sheet_metal": 0.27860595571728475,
+      "wallplugs": 0.3084845196123517
+    },
+    "checks": {
+      "all_categories": true,
+      "macro_aupro": true,
+      "worst_category": true,
+      "regular_shift": true
+    },
+    "passes_matched_map_pilot": true
+  },
+  "m02_fused_full_bank_context_macro": {
+    "all": 0.410928641763846,
+    "regular": 0.43185696519377065,
+    "shift": 0.40866250063797493
+  },
+  "can_artifact_probe": {
+    "checkpoints_checked": 4,
+    "original_objects": 2,
+    "all_selected_checkpoints_and_gt_sha_verified": true
+  },
+  "final_active_tasks": 0,
+  "workspace_gross_metered_usd": 3.7919226,
+  "artifact_audit_status": "passed",
+  "local_validation": {
+    "checks_passed": 46,
+    "ruff": "passed",
+    "numeric_pca_bases_checked": 12,
+    "full_bank_nn_replay_cases": 12,
+    "paired_public_images": 426,
+    "stored_map_dtype": "float32",
+    "new_binary_masks": 0,
+    "private_submissions": 0
+  }
+}

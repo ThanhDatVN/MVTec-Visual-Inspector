@@ -144,6 +144,13 @@ def main():
             lines.append(f"| {name} | {a['false_positive_images_at_095']} | {b['false_positive_images_at_095']} | {a['false_positive_pixels_at_095']} / {b['false_positive_pixels_at_095']} | {row['owner_parity_max_abs_difference']:.6g} |")
         lines += ['', 'Owner parity compares the same output pixels from the same 1,024-pixel model context.',
                   'A larger full-frame false-alarm count can reveal unseen spatial coverage; remaining validation differences are not identified as lighting effects by this probe.', '']
+        selected = read(ROOT / 'can-train.json')['calibration']['scalar']['threshold']
+        index = coverage['thresholds'].index(selected)
+        chosen = {mode: {'false_positive_images': sum(r['heads']['scalar'][mode + '_above'][index] > 0 for r in coverage['rows']),
+                         'false_positive_pixels': sum(r['heads']['scalar'][mode + '_above'][index] for r in coverage['rows'])} for mode in ('crop', 'full')}
+        summary['can_normal_probe_at_frozen_scalar_threshold'] = {'threshold': selected, **chosen}
+        lines += [f"At the scalar head's actual frozen threshold **{selected:.2f}**, normal false-alarm captures are **{chosen['crop']['false_positive_images']}/16 crop -> {chosen['full']['false_positive_images']}/16 full-frame**.",
+                  'This is the same 16 normal originals with added spatial coverage, not an independent accuracy test or a threshold retune.', '']
     lines += ['', '## Practical next experiments', '',
               '1. Prioritize normal spatial coverage when calibration fails: sample all native windows of each training normal while',
               '   retaining the original 40% normal/gain and 60% synthetic step mixture. Keep bank, channel statistics and head fixed',

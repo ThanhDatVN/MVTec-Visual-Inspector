@@ -1,0 +1,348 @@
+{
+  "status": "completed",
+  "categories": {
+    "can": {
+      "status": "evaluated",
+      "category": "can",
+      "aupro_005": {
+        "knn": {
+          "all": 0.0,
+          "regular": 0.0,
+          "shift": 0.0
+        },
+        "pca": {
+          "all": 0.0,
+          "regular": 0.0,
+          "shift": 0.0
+        }
+      },
+      "images": 162,
+      "anchor_context": {
+        "all": {
+          "segf1": 0.00011072496276426655,
+          "aupro_005": 0.11187736469047027,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            62,
+            1104482,
+            15286
+          ],
+          "image_counts": [
+            90,
+            72,
+            0,
+            0
+          ]
+        },
+        "regular": {
+          "segf1": 0.005833029529711994,
+          "aupro_005": 0.1354241666167381,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            16,
+            2912,
+            2542
+          ],
+          "image_counts": [
+            15,
+            12,
+            0,
+            0
+          ]
+        },
+        "shift": {
+          "segf1": 8.255519083709169e-05,
+          "aupro_005": 0.1074590903170083,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            46,
+            1101570,
+            12744
+          ],
+          "image_counts": [
+            75,
+            60,
+            0,
+            0
+          ]
+        }
+      },
+      "profile": {
+        "pca_profile": [
+          {
+            "rank": 561,
+            "orthogonality_error": 3.4416913763379853e-15,
+            "orthogonal_probe_score_expected_025": 0.25,
+            "discarded_energy_relative_error": 1.2361781090806057e-15,
+            "retained_ev": 0.9900061665338165
+          },
+          {
+            "rank": 758,
+            "orthogonality_error": 3.3306690738754696e-15,
+            "orthogonal_probe_score_expected_025": 0.24999999999999992,
+            "discarded_energy_relative_error": 1.0830658527892177e-15,
+            "retained_ev": 0.9900319584929652
+          },
+          {
+            "rank": 904,
+            "orthogonality_error": 3.552713678800501e-15,
+            "orthogonal_probe_score_expected_025": 0.2500000000000001,
+            "discarded_energy_relative_error": 1.9220042126677553e-15,
+            "retained_ev": 0.9900372646514807
+          },
+          {
+            "rank": 583,
+            "orthogonality_error": 3.9968028886505635e-15,
+            "orthogonal_probe_score_expected_025": 0.24999999999999994,
+            "discarded_energy_relative_error": 3.6279220611030207e-16,
+            "retained_ev": 0.9900046985900126
+          }
+        ],
+        "peak_vram_gib": 1.8796181678771973,
+        "knn_replay_rms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pca_sha256": "5f8b9c495c84cdbd9759bf85a57a984c41f6faee8c8496fc964cbc3a8a9cfda3",
+        "bank_sha256": "ecd7d5ff07beca42099fdfe8df6ff20d168f5c33dc2c52c7f7b4535c1ba8f193"
+      },
+      "all_maps_verified_before_scoring": true,
+      "map_precision": "float32",
+      "production_promotion": false
+    },
+    "sheet_metal": {
+      "status": "evaluated",
+      "category": "sheet_metal",
+      "aupro_005": {
+        "knn": {
+          "all": 0.23612360017157616,
+          "regular": 0.261361568620734,
+          "shift": 0.2339083931428253
+        },
+        "pca": {
+          "all": 0.5147295558888609,
+          "regular": 0.6096589698998117,
+          "shift": 0.5063797945355409
+        }
+      },
+      "images": 114,
+      "anchor_context": {
+        "all": {
+          "segf1": 0.551040242537009,
+          "aupro_005": 0.5727202566592998,
+          "classf1": 0.9137055837563451,
+          "normal_image_fpr": 0.7083333333333334,
+          "pixel_counts": [
+            1789960,
+            2384872,
+            531866
+          ],
+          "image_counts": [
+            90,
+            17,
+            0,
+            7
+          ]
+        },
+        "regular": {
+          "segf1": 0.5175362231554433,
+          "aupro_005": 0.5861604870507178,
+          "classf1": 0.9090909090909091,
+          "normal_image_fpr": 0.75,
+          "pixel_counts": [
+            283570,
+            425134,
+            103572
+          ],
+          "image_counts": [
+            15,
+            3,
+            0,
+            1
+          ]
+        },
+        "shift": {
+          "segf1": 0.55783833986445,
+          "aupro_005": 0.5701506954716721,
+          "classf1": 0.9146341463414634,
+          "normal_image_fpr": 0.7,
+          "pixel_counts": [
+            1506390,
+            1959738,
+            428294
+          ],
+          "image_counts": [
+            75,
+            14,
+            0,
+            6
+          ]
+        }
+      },
+      "profile": {
+        "pca_profile": [
+          {
+            "rank": 598,
+            "orthogonality_error": 3.3306690738754696e-15,
+            "orthogonal_probe_score_expected_025": 0.25000000000000006,
+            "discarded_energy_relative_error": 2.105104214551736e-15,
+            "retained_ev": 0.9900030181919023
+          },
+          {
+            "rank": 761,
+            "orthogonality_error": 3.6637359812630166e-15,
+            "orthogonal_probe_score_expected_025": 0.2499999999999998,
+            "discarded_energy_relative_error": 1.02072028858263e-15,
+            "retained_ev": 0.9900120795815055
+          },
+          {
+            "rank": 936,
+            "orthogonality_error": 2.9906632725840154e-15,
+            "orthogonal_probe_score_expected_025": 0.25,
+            "discarded_energy_relative_error": 1.0707782437379282e-15,
+            "retained_ev": 0.9900356674471876
+          },
+          {
+            "rank": 470,
+            "orthogonality_error": 3.3306690738754696e-15,
+            "orthogonal_probe_score_expected_025": 0.2500000000000002,
+            "discarded_energy_relative_error": 3.5644333413297225e-15,
+            "retained_ev": 0.9900109775614179
+          }
+        ],
+        "peak_vram_gib": 1.8754253387451172,
+        "knn_replay_rms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pca_sha256": "f8f4b604ccc2ef0f34f8eca44488beaf16f0f69d35eabb15b4e8912843e88fcd",
+        "bank_sha256": "d393ec8d7ca45a3c95484f2ff0cff872351ecad7cbb5fe7f8b56737baba275f1"
+      },
+      "all_maps_verified_before_scoring": true,
+      "map_precision": "float32",
+      "production_promotion": false
+    },
+    "wallplugs": {
+      "status": "evaluated",
+      "category": "wallplugs",
+      "aupro_005": {
+        "knn": {
+          "all": 0.04855794992831522,
+          "regular": 0.0709336866068596,
+          "shift": 0.04648185016018528
+        },
+        "pca": {
+          "all": 0.3570424695406669,
+          "regular": 0.4347229052515855,
+          "shift": 0.34845929043463125
+        }
+      },
+      "images": 150,
+      "anchor_context": {
+        "all": {
+          "segf1": 0.7426018350185529,
+          "aupro_005": 0.548188303941768,
+          "classf1": 0.7557603686635944,
+          "normal_image_fpr": 0.75,
+          "pixel_counts": [
+            811431,
+            159817,
+            402694
+          ],
+          "image_counts": [
+            82,
+            45,
+            8,
+            15
+          ]
+        },
+        "regular": {
+          "segf1": 0.7798910054199978,
+          "aupro_005": 0.5739862419138559,
+          "classf1": 0.75,
+          "normal_image_fpr": 0.5,
+          "pixel_counts": [
+            131157,
+            2875,
+            71158
+          ],
+          "image_counts": [
+            12,
+            5,
+            3,
+            5
+          ]
+        },
+        "shift": {
+          "segf1": 0.7358187499797191,
+          "aupro_005": 0.5483777161252444,
+          "classf1": 0.7567567567567568,
+          "normal_image_fpr": 0.8,
+          "pixel_counts": [
+            680274,
+            156942,
+            331536
+          ],
+          "image_counts": [
+            70,
+            40,
+            5,
+            10
+          ]
+        }
+      },
+      "profile": {
+        "pca_profile": [
+          {
+            "rank": 516,
+            "orthogonality_error": 3.3306690738754696e-15,
+            "orthogonal_probe_score_expected_025": 0.25000000000000006,
+            "discarded_energy_relative_error": 9.275655644301748e-16,
+            "retained_ev": 0.9900129886181387
+          },
+          {
+            "rank": 717,
+            "orthogonality_error": 4.218847493575595e-15,
+            "orthogonal_probe_score_expected_025": 0.24999999999999992,
+            "discarded_energy_relative_error": 2.100099748785059e-15,
+            "retained_ev": 0.9900314792188739
+          },
+          {
+            "rank": 876,
+            "orthogonality_error": 2.7547408798511697e-15,
+            "orthogonal_probe_score_expected_025": 0.25000000000000006,
+            "discarded_energy_relative_error": 1.5214635432859889e-15,
+            "retained_ev": 0.9900152001581879
+          },
+          {
+            "rank": 605,
+            "orthogonality_error": 4.218847493575595e-15,
+            "orthogonal_probe_score_expected_025": 0.24999999999999986,
+            "discarded_energy_relative_error": 3.391537096475757e-15,
+            "retained_ev": 0.990010589111108
+          }
+        ],
+        "peak_vram_gib": 1.875126838684082,
+        "knn_replay_rms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pca_sha256": "561759e2a6ae53356f66f935af063edce8bc3c7675bf54fea00b92dfbe8b2bf2",
+        "bank_sha256": "c72d963b26903aebdea4577036a51c208df18120c0609c9a09d14e358dc1e88b"
+      },
+      "all_maps_verified_before_scoring": true,
+      "map_precision": "float32",
+      "production_promotion": false
+    }
+  },
+  "promotion": false
+}

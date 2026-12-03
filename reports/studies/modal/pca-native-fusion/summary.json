@@ -1,0 +1,61 @@
+{
+  "status": {
+    "status": "completed",
+    "phase": "fixed_fusion_development_result",
+    "promotion": false
+  },
+  "budget_usd": 0.6,
+  "reserved_usd": 0.2856452083333334,
+  "active_compute_usd": {
+    "completed": 0.026580887443722445,
+    "failed": 0.004158459609738778
+  },
+  "production_promotion": false,
+  "top100_rank_established": false,
+  "historical_rice_gate": "failed",
+  "protocol_commit": "bde6ab2",
+  "import_fix_commit": "75d9e07",
+  "replay_passed": true,
+  "decision": {
+    "means": {
+      "all": {
+        "control": 0.6206961148162218,
+        "candidate": 0.46929197352762675
+      },
+      "regular": {
+        "control": 0.6835476204445892,
+        "candidate": 0.6209609864441072
+      },
+      "shift": {
+        "control": 0.616188680607631,
+        "candidate": 0.45644028732148717
+      }
+    },
+    "macro_deltas": {
+      "all": -0.15140414128859503,
+      "regular": -0.06258663400048192,
+      "shift": -0.15974839328614382
+    },
+    "per_category_deltas": {
+      "sheet_metal": -0.08857949642327834,
+      "wallplugs": -0.2142287861539119
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": false,
+      "worst_category": false,
+      "regular_shift": false
+    },
+    "passes_fusion_pilot": false
+  },
+  "final_active_tasks": 0,
+  "workspace_gross_metered_usd": 3.83195014,
+  "artifact_audit_status": "passed",
+  "local_validation": {
+    "checks_passed": 47,
+    "ruff": "passed",
+    "frozen_src_recipe_diff": "empty",
+    "actual_R3_postprocess_import_and_geometry": "passed"
+  }
+}

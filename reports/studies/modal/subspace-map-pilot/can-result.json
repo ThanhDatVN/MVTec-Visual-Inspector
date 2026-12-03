@@ -1,0 +1,114 @@
+{
+  "status": "evaluated",
+  "category": "can",
+  "aupro_005": {
+    "knn": {
+      "all": 0.0,
+      "regular": 0.0,
+      "shift": 0.0
+    },
+    "pca": {
+      "all": 0.0,
+      "regular": 0.0,
+      "shift": 0.0
+    }
+  },
+  "images": 162,
+  "anchor_context": {
+    "all": {
+      "segf1": 0.00011072496276426655,
+      "aupro_005": 0.11187736469047027,
+      "classf1": 0.7142857142857143,
+      "normal_image_fpr": 1.0,
+      "pixel_counts": [
+        62,
+        1104482,
+        15286
+      ],
+      "image_counts": [
+        90,
+        72,
+        0,
+        0
+      ]
+    },
+    "regular": {
+      "segf1": 0.005833029529711994,
+      "aupro_005": 0.1354241666167381,
+      "classf1": 0.7142857142857143,
+      "normal_image_fpr": 1.0,
+      "pixel_counts": [
+        16,
+        2912,
+        2542
+      ],
+      "image_counts": [
+        15,
+        12,
+        0,
+        0
+      ]
+    },
+    "shift": {
+      "segf1": 8.255519083709169e-05,
+      "aupro_005": 0.1074590903170083,
+      "classf1": 0.7142857142857143,
+      "normal_image_fpr": 1.0,
+      "pixel_counts": [
+        46,
+        1101570,
+        12744
+      ],
+      "image_counts": [
+        75,
+        60,
+        0,
+        0
+      ]
+    }
+  },
+  "profile": {
+    "pca_profile": [
+      {
+        "rank": 561,
+        "orthogonality_error": 3.4416913763379853e-15,
+        "orthogonal_probe_score_expected_025": 0.25,
+        "discarded_energy_relative_error": 1.2361781090806057e-15,
+        "retained_ev": 0.9900061665338165
+      },
+      {
+        "rank": 758,
+        "orthogonality_error": 3.3306690738754696e-15,
+        "orthogonal_probe_score_expected_025": 0.24999999999999992,
+        "discarded_energy_relative_error": 1.0830658527892177e-15,
+        "retained_ev": 0.9900319584929652
+      },
+      {
+        "rank": 904,
+        "orthogonality_error": 3.552713678800501e-15,
+        "orthogonal_probe_score_expected_025": 0.2500000000000001,
+        "discarded_energy_relative_error": 1.9220042126677553e-15,
+        "retained_ev": 0.9900372646514807
+      },
+      {
+        "rank": 583,
+        "orthogonality_error": 3.9968028886505635e-15,
+        "orthogonal_probe_score_expected_025": 0.24999999999999994,
+        "discarded_energy_relative_error": 3.6279220611030207e-16,
+        "retained_ev": 0.9900046985900126
+      }
+    ],
+    "peak_vram_gib": 1.8796181678771973,
+    "knn_replay_rms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pca_sha256": "5f8b9c495c84cdbd9759bf85a57a984c41f6faee8c8496fc964cbc3a8a9cfda3",
+    "bank_sha256": "ecd7d5ff07beca42099fdfe8df6ff20d168f5c33dc2c52c7f7b4535c1ba8f193"
+  },
+  "all_maps_verified_before_scoring": true,
+  "map_precision": "float32",
+  "production_promotion": false
+}

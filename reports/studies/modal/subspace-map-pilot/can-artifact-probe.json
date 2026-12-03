@@ -1,0 +1,105 @@
+{
+  "role": "post-result map/GT validity diagnostic, not a new detector or operating threshold",
+  "checkpoints_checked": 4,
+  "original_objects": 2,
+  "all_selected_checkpoints_and_gt_sha_verified": true,
+  "rows": [
+    {
+      "id": "can/test_public/good/000_overexposed.png",
+      "map_sha256": "07c7534d7b9d95101d02b9dd3a74a59fd87d9a987cc952cbbf712356f06d257c",
+      "ground_truth_sha256": null,
+      "gt_pixels": 0,
+      "scores": {
+        "knn": {
+          "min": 0.28686994314193726,
+          "max": 1.0029618740081787,
+          "std": 0.12346743792295456,
+          "negative_p95": 0.9752463698387146,
+          "positive_max": null,
+          "positive_pixels_over_image_negative_p95": 0
+        },
+        "pca": {
+          "min": 0.11706380546092987,
+          "max": 1.2150603532791138,
+          "std": 0.24051044881343842,
+          "negative_p95": 0.9458909034729004,
+          "positive_max": null,
+          "positive_pixels_over_image_negative_p95": 0
+        }
+      }
+    },
+    {
+      "id": "can/test_public/good/000_regular.png",
+      "map_sha256": "5fa0538a1306693d89bfb098bd3bd04c59ab38cb21e52c630121a3c359d5170c",
+      "ground_truth_sha256": null,
+      "gt_pixels": 0,
+      "scores": {
+        "knn": {
+          "min": 0.27221348881721497,
+          "max": 1.0058997869491577,
+          "std": 0.12415125221014023,
+          "negative_p95": 0.9751038551330566,
+          "positive_max": null,
+          "positive_pixels_over_image_negative_p95": 0
+        },
+        "pca": {
+          "min": 0.1140693724155426,
+          "max": 1.2034848928451538,
+          "std": 0.23735979199409485,
+          "negative_p95": 0.9253311157226562,
+          "positive_max": null,
+          "positive_pixels_over_image_negative_p95": 0
+        }
+      }
+    },
+    {
+      "id": "can/test_public/bad/000_overexposed.png",
+      "map_sha256": "74841cb613cbef4162ccdced582d1fc6a272dfa75171d1e64661b7376f41e8b9",
+      "ground_truth_sha256": "a4beca921f397780c701f49e17929543d37ec5a34e6bbc161dfe795af3db0313",
+      "gt_pixels": 60,
+      "scores": {
+        "knn": {
+          "min": 0.23548108339309692,
+          "max": 1.0229073762893677,
+          "std": 0.13224300742149353,
+          "negative_p95": 0.9869531989097595,
+          "positive_max": 0.5762279629707336,
+          "positive_pixels_over_image_negative_p95": 0
+        },
+        "pca": {
+          "min": 0.1542985737323761,
+          "max": 1.2382066249847412,
+          "std": 0.25679779052734375,
+          "negative_p95": 0.9920633435249329,
+          "positive_max": 0.27405402064323425,
+          "positive_pixels_over_image_negative_p95": 0
+        }
+      }
+    },
+    {
+      "id": "can/test_public/bad/000_regular.png",
+      "map_sha256": "cd04a2591e1a6cd0cb422c01640057bb337ca47542669713a341edbfad1bf972",
+      "ground_truth_sha256": "a4beca921f397780c701f49e17929543d37ec5a34e6bbc161dfe795af3db0313",
+      "gt_pixels": 60,
+      "scores": {
+        "knn": {
+          "min": 0.23356974124908447,
+          "max": 1.0160250663757324,
+          "std": 0.13075055181980133,
+          "negative_p95": 0.9796570539474487,
+          "positive_max": 0.5774498581886292,
+          "positive_pixels_over_image_negative_p95": 0
+        },
+        "pca": {
+          "min": 0.1587098091840744,
+          "max": 1.2266043424606323,
+          "std": 0.24800164997577667,
+          "negative_p95": 0.9596080780029297,
+          "positive_max": 0.2708388864994049,
+          "positive_pixels_over_image_negative_p95": 0
+        }
+      }
+    }
+  ],
+  "scope": "first two normal and two anomalous captures; repeated captures belong to the same original object"
+}

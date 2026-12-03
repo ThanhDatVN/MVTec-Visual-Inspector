@@ -5,8 +5,8 @@ Ngày cập nhật: **03/12/2026**, Asia/Saigon.
 Các phép thử morphology và decoder residual đã chạy. Morphology không đạt gain gate;
 pilot decoder hoàn tất 6 head × 1.000 bước nhưng không có cặp scalar/vector nào cùng vượt
 hiệu chuẩn normal. Ưu tiên cho decoder tiếp theo là **phủ đủ cửa sổ normal**, rồi đo riêng
-độ mịn mask và cơ chế chọn expert bằng calibration. Với mục tiêu AU-PRO, pilot PCA đang
-được đo như một nhánh map riêng. Nhánh native CNN có giá trị làm tín hiệu chi tiết, nhưng
+độ mịn mask và cơ chế chọn expert bằng calibration. Với mục tiêu AU-PRO, pilot PCA đã
+qua gate so với KNN cùng bank nhưng chưa vượt anchor có CNN. Nhánh native CNN có giá trị làm tín hiệu chi tiết, nhưng
 phép max-fusion cùng mask rule cũ đã thất bại.
 
 Đích kỹ thuật là SegF1 trên đủ tám category, đồng thời kiểm soát ClassF1 và ảnh shift.
@@ -237,19 +237,49 @@ sau khi vượt cả scalar và anchor; không lấy riêng category thắng đ�
 
 ## Thứ tự công việc và ngân sách đề xuất
 
+### Kết luận sau PCA và phép ghép với CNN
+
+[R5](../reports/25-subspace-map-pilot.md) vượt KNN cùng bank: macro AU-PRO ba nhóm
+0,0949 → 0,2906, nhưng vẫn dưới M02 fused context 0,4109. [R6](../reports/26-pca-native-cnn-fusion.md)
+replay đúng cả hai đối chứng R3 rồi thay nguồn DINO bằng PCA trong max-fusion với CNN native.
+Macro hai nhóm giảm **0,6207 → 0,4693**; shift giảm 0,6162 → 0,4564. Dừng policy này, không
+giữ riêng sheet_metal regular hoặc quét tiếp hệ số theo public. Vì R6 vừa bỏ nguồn DINO cũ
+vừa thêm PCA, kết quả chưa tách được mất tín hiệu DINO khỏi tác động của đuôi điểm PCA.
+
+Các bước tiếp theo đáng ưu tiên:
+
+1. **Map native và đối chứng đầy đủ.** Nhánh R3 CNN+DINO vẫn tốt nhất trong phép so trực tiếp
+   vừa replay. Tách câu hỏi continuous-map khỏi mask, khôi phục cache LR2/v6 gốc hoặc đăng ký
+   một control mới có tên riêng. Kiểm đủ tám nhóm trước khi nâng thành ứng viên sản xuất.
+2. **Reference 7B hoặc ISVL++ đúng cấu hình tác giả.** PCA trên H+ tiled/bank 10k không đại diện
+   cho DINOv3 7B native/all-normal-token. Trước GPU lớn, kiểm quyền tải và SHA checkpoint trên CPU,
+   pin source/image rồi profile normal lớn nhất với trần nhỏ; giữ hai block cuối và EV 0,99 cho
+   reference PCA. Chỉ mở public khi fit RAM/VRAM/runtime. Các workspace chia job độc lập, không
+   ghép VRAM cho một model.
+3. **Normal phủ toàn ảnh trước khi train lại head.** Giữ tỷ lệ 40/60 bước như thiết kế phía trên;
+   thử coverage riêng trước stride 1 hoặc tăng capacity. Một router expert có thể chọn head theo
+   gate normal/synthetic và fallback theo cùng luật cho mọi category, nhưng cần calibration tách
+   biệt. Không lấy lựa chọn từ category thắng trên public.
+4. **Chẩn đoán fusion trước khi học thêm tham số.** Đo CNN-alone và vùng DINO/PCA chi phối để
+   tách mất cue với thêm FP. Nếu học fusion ba nguồn, phải có cache cross-fit theo original cho
+   cả ba backbone/bank; tránh train trên normal đã tự xuất hiện trong bank. Hiệu chuẩn cả đuôi
+   điểm normal thay vì giả định P95 làm các nguồn tương đương ở vùng FPR thấp. Khóa phép thử mới
+   trước khi xem điểm; đây là giả thuyết tiếp theo, chưa phải cải thiện đã xác nhận.
+
 | Workspace | Công việc | Trần mới đề xuất | Điều kiện trước bước sau |
 |---|---|---:|---|
 | 1 | Component-preserving erosion trên cache cố định | 0,60 USD | Đã chạy và dừng do không đạt screen; tổng cap round 2 thành 15,7/16 USD |
 | 3 | Smoke rồi pilot scalar/vector residual trên ba nhóm | 8 USD | Vượt cả scalar control và anchor ít nhất 0,015 macro SegF1; không nhóm giảm quá 0,03; regular/shift không giảm |
 | 3 | Pilot map PCA EV 0,99 so với KNN trên cùng bank H+ | 2,40 USD | Protocol riêng `c907a28`; tăng macro AU-PRO ít nhất 0,03, worst category không dưới −0,03, regular/shift không giảm; sau đó mới so LR2/v6 thật |
+| 3 | Ghép PCA với CNN native đã fit | 0,60 USD | Replay R3 trước khi mở map ứng viên; một policy max-fusion cố định, không train hoặc chọn lại tau |
 | 2 | Đối chứng checkpoint ISVL++ đầy đủ | 6 USD | Pin code/weights/threshold, normal parity và dự toán trước inference; cap cộng dồn 19,5/24 USD |
 | 4 | Đánh giá đủ tám nhóm cho một ứng viên mask đạt pilot | 6 USD | Tính lại dự toán từ runtime pilot; khóa cùng policy trước chạy |
 | 5 | Dự phòng refinement hoặc một seed lặp lại | 4 USD | Chỉ mở khi có ứng viên vượt gate, không chạy sweep diện rộng |
 
-Tổng envelope mới đề xuất sau khi bổ sung PCA là **27,00 USD**. Phần CPU 0,60 USD và smoke
+Tổng envelope mới đề xuất sau khi bổ sung PCA và fusion là **27,60 USD**. Phần CPU 0,60 USD và smoke
 0,80 USD thuộc trần vector 8 USD đã được mở trong báo cáo 22. Phần train 7,20 USD còn lại
 được mở ở báo cáo 23; PCA có trần riêng 2,40 USD ở báo cáo 25. Tổng cap native trước đó 4 USD,
-vector 8 USD và PCA 2,40 USD trên workspace 3 là **14,40/24 USD**. Đối chứng ISVL++ đầy đủ,
+vector 8 USD, PCA 2,40 USD và fusion 0,60 USD trên workspace 3 là **15,00/24 USD**. Đối chứng ISVL++ đầy đủ,
 full tám nhóm cho ứng viên mới và reserve trên workspace khác vẫn chưa khởi chạy. Compute,
 reservation và SDK metering được ghi riêng trong từng báo cáo; chúng không phải hóa đơn.
 Workspace 3 đã có data của hai nhóm pilot và WRN checkpoint, nên ưu tiên tái sử dụng thay vì

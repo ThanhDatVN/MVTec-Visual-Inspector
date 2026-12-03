@@ -84,6 +84,9 @@ Zero optimizer updates, zero public images, and no new operating point. Threshol
 Owner parity compares the same output pixels from the same 1,024-pixel model context.
 A larger full-frame false-alarm count can reveal unseen spatial coverage; remaining validation differences are not identified as lighting effects by this probe.
 
+At the scalar head's actual frozen threshold **0.85**, normal false-alarm captures are **0/16 crop -> 0/16 full-frame**.
+This is the same 16 normal originals with added spatial coverage, not an independent accuracy test or a threshold retune.
+
 
 ## Practical next experiments
 
