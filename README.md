@@ -199,6 +199,11 @@ boundary errors and identifies small-component erosion loss with label-aware dia
 The [next mask research plan](docs/19-mask-improvement-research.md) proposes a tested
 component-preserving erosion prototype and a full-dimensional retrieval-residual decoder.
 These diagnostics are not new detector accuracy results; no additional cloud job was launched.
+The subsequent [bounded R4 execution](reports/22-mask-improvement-experiments.md) completed:
+component-preserving erosion fails the eight-category gain gate (SegF1 0.609422 to 0.609411),
+with identical classifications/maps and 2,168 native PNGs independently audited.
+The full-dimensional residual decoder passes normal-only A10 arithmetic/geometry checks
+at 2.425 GiB peak with 580,097 parameters; no head training or new head accuracy is claimed.
 
 | where | hardware | used for |
 |---|---|---|

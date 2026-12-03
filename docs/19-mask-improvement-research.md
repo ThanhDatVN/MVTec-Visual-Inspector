@@ -49,7 +49,12 @@ Trước public, chạy trên normal validation thật và fixture hình mảnh 
 Dừng nếu pixel FPR tăng quá 0,00001. Sau đó chỉ chấm **một policy chung trên cả tám nhóm**,
 giữ continuous-map files giống byte với đối chứng. Yêu cầu macro SegF1 tăng ít nhất 0,01,
 không nhóm nào giảm quá 0,03 và cận dưới CI paired theo vật thể lớn hơn zero. Không giữ riêng
-nhóm thắng. Trần dự kiến **0,60 USD**, CPU trên workspace 1; chưa khởi chạy.
+nhóm thắng. Trần **0,60 USD**, CPU trên workspace 1.
+
+Đã thực thi: [báo cáo 22](../reports/22-mask-improvement-experiments.md). Cả tám normal gate
+đều pass, nhưng macro SegF1 public 0,609422 → 0,609411; ClassF1 giữ nguyên và map giống byte. Ứng viên
+không đạt gate và đã dừng. Lợi ích của replay score GT không chuyển sang map model thật:
+chỉ thêm 80 TP nhưng thêm 2.192 FP pixel trên 1.084 ảnh. Không tiếp tục sweep policy này.
 
 ## Kiến trúc chính decoder từ retrieval residual
 
@@ -122,7 +127,10 @@ khi đổi capture.
 Trước GPU training, cần hoàn thiện worker, generator holdout, lịch optimizer và manifest
 cache rồi commit cấu hình thực thi. Smoke normal phải đo VRAM, bytes/crop, replay NN-distance,
 căn chỉnh residual/RGB và phủ tile. Dùng số đo đó để quyết định có đủ trần 8 USD cho ba nhóm.
-Đây là thiết kế, chưa phải worker đã triển khai hay lượt train đã chạy.
+Phần indexed NN và decoder đã có worker smoke chạy thật trên A10 ở cả ba nhóm: RMS replay
+bằng 0 trên 12 trường hợp, head vector 580.097 tham số, peak khoảng 2,425 GiB và output
+512×512 cho tile 1024. Chỉ dùng sáu ảnh train normal; chưa có bước optimizer, full bank 10k,
+cache synthetic hay lượt train/evaluate head. Các phần đó vẫn là công việc tiếp theo.
 
 ## Các đối chứng phụ và hướng chưa ưu tiên
 
@@ -146,13 +154,15 @@ wallplugs đòi hỏi thông tin phân biệt vùng; sửa biên đơn thuần k
 
 | Workspace | Công việc | Trần mới đề xuất | Điều kiện trước bước sau |
 |---|---|---:|---|
-| 1 | Component-preserving erosion trên cache cố định | 0,60 USD | Normal gate và screen đủ tám nhóm cùng pass; tổng cap round 2 thành 15,7/16 USD |
+| 1 | Component-preserving erosion trên cache cố định | 0,60 USD | Đã chạy và dừng do không đạt screen; tổng cap round 2 thành 15,7/16 USD |
 | 3 | Smoke rồi pilot scalar/vector residual trên ba nhóm | 8 USD | Vượt cả scalar control và anchor ít nhất 0,015 macro SegF1; không nhóm giảm quá 0,03; regular/shift không giảm |
 | 2 | Đối chứng checkpoint ISVL++ đầy đủ | 6 USD | Pin code/weights/threshold, normal parity và dự toán trước inference; cap cộng dồn 19,5/24 USD |
 | 4 | Đánh giá đủ tám nhóm cho một ứng viên mask đạt pilot | 6 USD | Tính lại dự toán từ runtime pilot; khóa cùng policy trước chạy |
 | 5 | Dự phòng refinement hoặc một seed lặp lại | 4 USD | Chỉ mở khi có ứng viên vượt gate, không chạy sweep diện rộng |
 
-Tổng envelope mới đề xuất **24,60 USD**; chưa được tiêu trong lượt nghiên cứu này.
+Tổng envelope mới đề xuất **24,60 USD**. Phần CPU 0,60 USD và smoke 0,80 USD thuộc trần vector
+8 USD đã được mở trong báo cáo 22; các nhánh còn lại chưa khởi chạy. Compute đo được của hai
+bước khoảng 0,082 USD, không phải hóa đơn; reservation và SDK metering được ghi riêng.
 Workspace 3 đã có data của hai nhóm pilot và WRN checkpoint, nên ưu tiên tái sử dụng thay vì
 chia cùng một job sang nhiều tài khoản. Các workspace không ghép VRAM cho một model.
 Rate A10 4 core/32 GiB đã ghi ở pilot là 1,5452 USD/giờ; truy vấn lại SDK trước job và giữ

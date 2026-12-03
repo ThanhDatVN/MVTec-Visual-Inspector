@@ -1,0 +1,1801 @@
+{
+  "remote_directory": "/component-preserving-mask/aa434ef2120833638cff",
+  "function_call_id": "fc-01M8X2RB1YKX2S4CA81PH40X1J",
+  "payload": {
+    "contract": {
+      "stage": "R4-component-preserving-erosion",
+      "registered_local_date": "2026-12-03",
+      "account": 1,
+      "budget_usd": 0.6,
+      "prior_round2_cap_usd": 15.1,
+      "round2_allocation_usd": 16,
+      "account_main_usd": 25,
+      "categories": [
+        "can",
+        "fabric",
+        "fruit_jelly",
+        "rice",
+        "sheet_metal",
+        "vial",
+        "wallplugs",
+        "walnuts"
+      ],
+      "policy": "Restore a pre-erosion connected component only when erosion deletes every pixel; all other v5 settings fixed.",
+      "normal_gate": {
+        "maximum_category_pixel_fpr_increase": 1e-05,
+        "all_categories_before_any_public_candidate_scoring": true,
+        "image_decisions_identical": true
+      },
+      "decision": {
+        "macro_segf1_delta_min": 0.01,
+        "worst_category_segf1_delta_min": -0.03,
+        "macro_classf1_delta_min": 0,
+        "image_decisions_identical": true,
+        "maps_byte_identical": true,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261203,
+        "ci95_lower_must_be_positive": true
+      },
+      "timeouts": {
+        "normal_category": 180,
+        "public_category": 480,
+        "controller": 7200
+      },
+      "known_before_registration": "GT-score can replay and old R1/R3 failures are known. This candidate has not been scored on actual public model maps.",
+      "control": "Frozen current M02/v5-style masks from report 19, with exact per-image counts rechecked; historical rice gate remains failed.",
+      "no_tuning": "No gain/threshold/radius/category selection; a failed normal gate stops before any candidate public scoring.",
+      "promotion": false,
+      "private_submission": false
+    },
+    "controls": {
+      "can": {
+        "manifest_hash": "2c45b5ef47aaaaff7b2aa5273920091dc3a7c32d4ae16e6011fd25dffcb4fddb",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "fabric": {
+        "manifest_hash": "cbc4c624a3784fe98cbed6c0a74913d8d06c0ac68540e4808da1a444336611e7",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "fruit_jelly": {
+        "manifest_hash": "70f67c0c47572a3a71a69c8fce3e27598a7b6980d5af38f95d56fe9966c476dc",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "rice": {
+        "manifest_hash": "aa16b80d32ba11dbf15d9fb53f5654d53b560427f49f3102c72a92ff7994c200",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "sheet_metal": {
+        "manifest_hash": "71cc81abff3949c6c10b4596340b877469c56a56acf86f9264d7443581a393c2",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "b9b2aa1feb37ff28d4c0d8a16119f5c95886d6600d28beb4727b8ceca6de7c68",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "vial": {
+        "manifest_hash": "616727a870424a36f69d8424f02df11b7f12c4c00d2c11c62f973829afb61feb",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "wallplugs": {
+        "manifest_hash": "6fc083b1816deacf02e994d0aac801adf6aeabec2456d21c6f3d30075d10b042",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "walnuts": {
+        "manifest_hash": "bc69bdf05116659db1a6c14b1cc342e8a896fe1d334551a3d6110133128f21bb",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      }
+    },
+    "anchor": {
+      "can": {
+        "all": {
+          "segf1": 0.00011072496276426655,
+          "aupro_005": 0.11187736469047027,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            62,
+            1104482,
+            15286
+          ],
+          "image_counts": [
+            90,
+            72,
+            0,
+            0
+          ]
+        },
+        "regular": {
+          "segf1": 0.005833029529711994,
+          "aupro_005": 0.1354241666167381,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            16,
+            2912,
+            2542
+          ],
+          "image_counts": [
+            15,
+            12,
+            0,
+            0
+          ]
+        },
+        "shift": {
+          "segf1": 8.255519083709169e-05,
+          "aupro_005": 0.1074590903170083,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            46,
+            1101570,
+            12744
+          ],
+          "image_counts": [
+            75,
+            60,
+            0,
+            0
+          ]
+        }
+      },
+      "fabric": {
+        "all": {
+          "segf1": 0.9499605182547121,
+          "aupro_005": 0.49478203813524346,
+          "classf1": 0.7532467532467533,
+          "normal_image_fpr": 0.09090909090909091,
+          "pixel_counts": [
+            5560440,
+            498856,
+            86940
+          ],
+          "image_counts": [
+            58,
+            6,
+            32,
+            60
+          ]
+        },
+        "regular": {
+          "segf1": 0.9602422521804462,
+          "aupro_005": 0.4859943471377959,
+          "classf1": 0.72,
+          "normal_image_fpr": 0.09090909090909091,
+          "pixel_counts": [
+            924044,
+            59332,
+            17186
+          ],
+          "image_counts": [
+            9,
+            1,
+            6,
+            10
+          ]
+        },
+        "shift": {
+          "segf1": 0.9479376042085161,
+          "aupro_005": 0.4980040260613087,
+          "classf1": 0.7596899224806202,
+          "normal_image_fpr": 0.09090909090909091,
+          "pixel_counts": [
+            4636396,
+            439524,
+            69754
+          ],
+          "image_counts": [
+            49,
+            5,
+            26,
+            50
+          ]
+        }
+      },
+      "fruit_jelly": {
+        "all": {
+          "segf1": 0.5472061091183439,
+          "aupro_005": 0.5573889676626775,
+          "classf1": 0.8571428571428571,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            1322943,
+            953521,
+            1235857
+          ],
+          "image_counts": [
+            60,
+            20,
+            0,
+            0
+          ]
+        },
+        "regular": {
+          "segf1": 0.5746251872435577,
+          "aupro_005": 0.553210863733289,
+          "classf1": 0.8571428571428571,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            330862,
+            180994,
+            308857
+          ],
+          "image_counts": [
+            15,
+            5,
+            0,
+            0
+          ]
+        },
+        "shift": {
+          "segf1": 0.5386345047043873,
+          "aupro_005": 0.5582519521350737,
+          "classf1": 0.8571428571428571,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            992081,
+            772527,
+            927000
+          ],
+          "image_counts": [
+            45,
+            15,
+            0,
+            0
+          ]
+        }
+      },
+      "rice": {
+        "all": {
+          "segf1": 0.7230325849119833,
+          "aupro_005": 0.6517278912943117,
+          "classf1": 0.8505747126436781,
+          "normal_image_fpr": 0.23809523809523808,
+          "pixel_counts": [
+            916968,
+            436600,
+            265914
+          ],
+          "image_counts": [
+            74,
+            10,
+            16,
+            32
+          ]
+        },
+        "regular": {
+          "segf1": 0.716849489373578,
+          "aupro_005": 0.6476937005823996,
+          "classf1": 0.8275862068965517,
+          "normal_image_fpr": 0.2857142857142857,
+          "pixel_counts": [
+            151547,
+            74133,
+            45587
+          ],
+          "image_counts": [
+            12,
+            2,
+            3,
+            5
+          ]
+        },
+        "shift": {
+          "segf1": 0.7242694579388315,
+          "aupro_005": 0.6533959017937997,
+          "classf1": 0.8551724137931035,
+          "normal_image_fpr": 0.22857142857142856,
+          "pixel_counts": [
+            765421,
+            362467,
+            220327
+          ],
+          "image_counts": [
+            62,
+            8,
+            13,
+            27
+          ]
+        }
+      },
+      "sheet_metal": {
+        "all": {
+          "segf1": 0.551040242537009,
+          "aupro_005": 0.5727202566592998,
+          "classf1": 0.9137055837563451,
+          "normal_image_fpr": 0.7083333333333334,
+          "pixel_counts": [
+            1789960,
+            2384872,
+            531866
+          ],
+          "image_counts": [
+            90,
+            17,
+            0,
+            7
+          ]
+        },
+        "regular": {
+          "segf1": 0.5175362231554433,
+          "aupro_005": 0.5861604870507178,
+          "classf1": 0.9090909090909091,
+          "normal_image_fpr": 0.75,
+          "pixel_counts": [
+            283570,
+            425134,
+            103572
+          ],
+          "image_counts": [
+            15,
+            3,
+            0,
+            1
+          ]
+        },
+        "shift": {
+          "segf1": 0.55783833986445,
+          "aupro_005": 0.5701506954716721,
+          "classf1": 0.9146341463414634,
+          "normal_image_fpr": 0.7,
+          "pixel_counts": [
+            1506390,
+            1959738,
+            428294
+          ],
+          "image_counts": [
+            75,
+            14,
+            0,
+            6
+          ]
+        }
+      },
+      "vial": {
+        "all": {
+          "segf1": 0.5977592086446174,
+          "aupro_005": 0.8569185251779751,
+          "classf1": 0.8571428571428571,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            5330796,
+            4595172,
+            2579167
+          ],
+          "image_counts": [
+            105,
+            35,
+            0,
+            0
+          ]
+        },
+        "regular": {
+          "segf1": 0.6169397475972818,
+          "aupro_005": 0.8606688569783522,
+          "classf1": 0.8571428571428571,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            785612,
+            631076,
+            344503
+          ],
+          "image_counts": [
+            15,
+            5,
+            0,
+            0
+          ]
+        },
+        "shift": {
+          "segf1": 0.5945641896647081,
+          "aupro_005": 0.8561408937628192,
+          "classf1": 0.8571428571428571,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            4545184,
+            3964096,
+            2234664
+          ],
+          "image_counts": [
+            90,
+            30,
+            0,
+            0
+          ]
+        }
+      },
+      "wallplugs": {
+        "all": {
+          "segf1": 0.7426018350185529,
+          "aupro_005": 0.548188303941768,
+          "classf1": 0.7557603686635944,
+          "normal_image_fpr": 0.75,
+          "pixel_counts": [
+            811431,
+            159817,
+            402694
+          ],
+          "image_counts": [
+            82,
+            45,
+            8,
+            15
+          ]
+        },
+        "regular": {
+          "segf1": 0.7798910054199978,
+          "aupro_005": 0.5739862419138559,
+          "classf1": 0.75,
+          "normal_image_fpr": 0.5,
+          "pixel_counts": [
+            131157,
+            2875,
+            71158
+          ],
+          "image_counts": [
+            12,
+            5,
+            3,
+            5
+          ]
+        },
+        "shift": {
+          "segf1": 0.7358187499797191,
+          "aupro_005": 0.5483777161252444,
+          "classf1": 0.7567567567567568,
+          "normal_image_fpr": 0.8,
+          "pixel_counts": [
+            680274,
+            156942,
+            331536
+          ],
+          "image_counts": [
+            70,
+            40,
+            5,
+            10
+          ]
+        }
+      },
+      "walnuts": {
+        "all": {
+          "segf1": 0.7636651748826152,
+          "aupro_005": 0.6472106275076901,
+          "classf1": 0.7395833333333334,
+          "normal_image_fpr": 0.5166666666666667,
+          "pixel_counts": [
+            5303088,
+            329152,
+            2953188
+          ],
+          "image_counts": [
+            71,
+            31,
+            19,
+            29
+          ]
+        },
+        "regular": {
+          "segf1": 0.7678461451596791,
+          "aupro_005": 0.6946633509566416,
+          "classf1": 0.7142857142857143,
+          "normal_image_fpr": 0.3,
+          "pixel_counts": [
+            883956,
+            42428,
+            492090
+          ],
+          "image_counts": [
+            10,
+            3,
+            5,
+            7
+          ]
+        },
+        "shift": {
+          "segf1": 0.7628343169557001,
+          "aupro_005": 0.6382885994088002,
+          "classf1": 0.7439024390243902,
+          "normal_image_fpr": 0.56,
+          "pixel_counts": [
+            4419132,
+            286724,
+            2461098
+          ],
+          "image_counts": [
+            61,
+            28,
+            14,
+            22
+          ]
+        }
+      }
+    },
+    "anchor_audit": {
+      "can": {
+        "map_files_sha256": {
+          "maps.npz": "a805327b8e27a3fd76d6a2dd335043f453b8a5932cfcfb90b6c082cacdbfb222",
+          "predictions.json": "05ae36eab7a1e13e6097a093e649fcc5309c0856e3503b2889adb27f342b38fc"
+        },
+        "copied_maps_byte_identical": true,
+        "images": 162,
+        "threshold": 1.3774163409756512,
+        "rule": {
+          "lower": 0.8,
+          "closing_radius": 26,
+          "closing_angles": 16,
+          "erosion": 1,
+          "work_downscale": 4,
+          "fill": true,
+          "mark": 0.9,
+          "min_area": 0
+        }
+      },
+      "fabric": {
+        "map_files_sha256": {
+          "maps.npz": "55d070978aec4a82555e1430f597f6305dd269a698420da4347afb78999f7a5b",
+          "predictions.json": "2d098b65ad34c0bb27e9420a45aa1c5e8d40ddf5f092e20bc03b864da2b754c6"
+        },
+        "copied_maps_byte_identical": true,
+        "images": 156,
+        "threshold": 1.3272171077531312,
+        "rule": {
+          "lower": 0.8,
+          "closing_radius": 26,
+          "closing_angles": 16,
+          "erosion": 1,
+          "work_downscale": 4,
+          "fill": true,
+          "mark": 0.9,
+          "min_area": 0
+        }
+      },
+      "fruit_jelly": {
+        "map_files_sha256": {
+          "maps.npz": "30d7fca205ed95e395edb9d08e1b615e49854260d1fdd0e5376597be77c12fdc",
+          "predictions.json": "0247481582589653a71a687379aa1840362dda26eaafd66335ee061b7f1837ea"
+        },
+        "copied_maps_byte_identical": true,
+        "images": 80,
+        "threshold": 1.3498396858779416,
+        "rule": {
+          "lower": 0.8,
+          "closing_radius": 26,
+          "closing_angles": 16,
+          "erosion": 1,
+          "work_downscale": 4,
+          "fill": true,
+          "mark": 0.9,
+          "min_area": 0
+        }
+      },
+      "rice": {
+        "map_files_sha256": {
+          "maps.npz": "996d5b9445c8643feeffc243f9cf3740a0a2e196f7ba27605a920999d326589a",
+          "predictions.json": "2428bd572f480e2b5252e912f7dcecde883b31defdd4496253dc6d150b3a22a2"
+        },
+        "copied_maps_byte_identical": true,
+        "images": 132,
+        "threshold": 1.3204824400105282,
+        "rule": {
+          "lower": 0.8,
+          "closing_radius": 26,
+          "closing_angles": 16,
+          "erosion": 1,
+          "work_downscale": 4,
+          "fill": true,
+          "mark": 0.9,
+          "min_area": 0
+        }
+      },
+      "sheet_metal": {
+        "map_files_sha256": {
+          "maps.npz": "a64b45b28183f1ef92f6e31eee134e4b270065d336528beb061c9bd2a4910c51",
+          "predictions.json": "0010957983428ea8915ca1d0148f97d06d5223860a9ca85f0ccac101c0c6106e"
+        },
+        "copied_maps_byte_identical": true,
+        "images": 114,
+        "threshold": 1.3366451436184434,
+        "rule": {
+          "lower": 0.8,
+          "closing_radius": 26,
+          "closing_angles": 16,
+          "erosion": 1,
+          "work_downscale": 4,
+          "fill": true,
+          "mark": 0.9,
+          "min_area": 0
+        }
+      },
+      "vial": {
+        "map_files_sha256": {
+          "maps.npz": "99e1d973b1db548d8bda608acab45cdca4c2d64d9bb61534026c4740deccaa21",
+          "predictions.json": "827039ba0d896c5f00c4082e9d4f29a23afaad14d8277a361cacaa8675057b25"
+        },
+        "copied_maps_byte_identical": true,
+        "images": 140,
+        "threshold": 1.3452185716809255,
+        "rule": {
+          "lower": 0.8,
+          "closing_radius": 26,
+          "closing_angles": 16,
+          "erosion": 1,
+          "work_downscale": 4,
+          "fill": true,
+          "mark": 0.9,
+          "min_area": 0
+        }
+      },
+      "wallplugs": {
+        "map_files_sha256": {
+          "maps.npz": "692a239c371b8e2138c3824798a6aee56e7b1aae9fd40432a230b620e77eae28",
+          "predictions.json": "c4b7243e2cca9fdd5f8c15ad29577b101169219dcaf5835ea8bbb6c1c2cb9ccf"
+        },
+        "copied_maps_byte_identical": true,
+        "images": 150,
+        "threshold": 1.3397269370276264,
+        "rule": {
+          "lower": 0.8,
+          "closing_radius": 26,
+          "closing_angles": 16,
+          "erosion": 1,
+          "work_downscale": 4,
+          "fill": true,
+          "mark": 0.9,
+          "min_area": 0
+        }
+      },
+      "walnuts": {
+        "map_files_sha256": {
+          "maps.npz": "c94bf20cb4b4516713c959b8dac18e5b8892b311f8236ea315926624cdf3a8c6",
+          "predictions.json": "d6cdb93c350aad5c62a137d126d10dc4cc3ed3673d8f0a7546b68143fe7bbf31"
+        },
+        "copied_maps_byte_identical": true,
+        "images": 150,
+        "threshold": 1.3335918090991983,
+        "rule": {
+          "lower": 0.8,
+          "closing_radius": 26,
+          "closing_angles": 16,
+          "erosion": 1,
+          "work_downscale": 4,
+          "fill": true,
+          "mark": 0.9,
+          "min_area": 0
+        }
+      }
+    },
+    "canonical_maps": {
+      "can": "/full-mask-screen/bdb2ad42358362c1ffd3/compositions/can/can/control",
+      "fabric": "/full-mask-screen/bdb2ad42358362c1ffd3/compositions/fabric/fabric/control",
+      "fruit_jelly": "/round2-mask-composition/9765d12f609aa33a8f49/fruit_jelly/control",
+      "rice": "/full-mask-screen/bdb2ad42358362c1ffd3/compositions/rice/rice/control",
+      "sheet_metal": "/round2-mask-composition/9765d12f609aa33a8f49/sheet_metal/control",
+      "vial": "/round2-mask-composition/9765d12f609aa33a8f49/vial/control",
+      "wallplugs": "/full-mask-screen/bdb2ad42358362c1ffd3/compositions/wallplugs/wallplugs/control",
+      "walnuts": "/round2-mask-composition/9765d12f609aa33a8f49/walnuts/control"
+    },
+    "candidate_source_sha256": "60d9ed1adecf9c5657741a7e25605151211e69431dc5d1b1101fdec7a7e08e38"
+  },
+  "rates": {
+    "cpu": 0.31720000000000004,
+    "controller": 0.009912500000000001
+  },
+  "execution_worker_sha256": "ae5f86e8c4cb620d10a8c5b8a4c525cda6cb0d552189dcc3fe843890ae2343ba"
+}
