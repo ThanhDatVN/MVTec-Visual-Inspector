@@ -36,7 +36,8 @@ def prepare(payload, directory, hourly):
         if path.stat().st_size != cfg['checkpoint_bytes'] or hash_file(path) != cfg['checkpoint_sha256']:
             raise ValueError('public checkpoint failed pinned size/SHA check')
         cache.commit()
-        result = {'status': 'prepared', 'checkpoint': str(path), 'resolved_blob_name': path.resolve().name,
+        canonical = Path('/cache') / path.resolve().relative_to(Path('/cache').resolve())
+        result = {'status': 'prepared', 'checkpoint': str(canonical), 'resolved_blob_name': path.resolve().name,
                   'bytes': path.stat().st_size, 'sha256': cfg['checkpoint_sha256'], 'test_images_opened': 0, 'gpu_calls': 0}
         baseline.write_json(Path(directory) / 'prepare.json', result)
         baseline.results.commit()
@@ -73,9 +74,9 @@ def profile(payload, directory, hourly):
         torch.backends.cudnn.allow_tf32 = False
         started = time.perf_counter()
         model = timm.create_model('vit_7b_patch16_dinov3', pretrained=False, num_classes=0,
-                                  dynamic_img_size=True, weight_init='skip')
+                                  dynamic_img_size=True, device='cuda', dtype=torch.bfloat16)
         state = load_file(str(path), device='cpu')
-        model.load_state_dict(state, strict=True, assign=True)
+        model.load_state_dict(state, strict=True)
         del state
         model.eval().to(device='cuda', dtype=torch.bfloat16)
         model.rope.periods = model.rope.periods.to(torch.bfloat16).to(torch.float32)
@@ -155,7 +156,7 @@ def pipeline(payload, directory, rates):
 
 
 @app.local_entrypoint()
-def main():
+def main(execution_revision: str = ''):
     if os.environ.get('MVI_MODAL_ACCOUNT') != '3':
         raise ValueError('use account 3')
     cfg = json.loads((baseline.REPO / 'configs/experiments/modal/dinov3-7b-normal-profile-v1.json').read_text())
@@ -175,10 +176,22 @@ def main():
     cpu, mem, gpu = (float(live[k]) for k in ('cpu_hour_cost', 'mem_gib_hour_cost', 'gpu_hour_cost_a100_80gb'))
     rates = {'cpu': 4 * cpu + 8 * mem, 'gpu': gpu + 4 * cpu + 64 * mem, 'controller': .125 * cpu + .5 * mem}
     planned = rates['cpu'] * 930 / 3600 + rates['gpu'] * 630 / 3600 + rates['controller'] * 3630 / 3600
-    if planned > cfg['budget_usd'] or (ROOT / 'launch.json').exists():
-        raise ValueError('planned slots exceed cap or existing launch requires inspection')
+    old, prior_budget = None, {}
+    if (ROOT / 'launch.json').exists():
+        old = json.loads((ROOT / 'launch.json').read_text())
+        fix = json.loads((baseline.REPO / 'configs/experiments/modal/dinov3-7b-profile-execution-fix-v1.json').read_text())
+        if execution_revision != fix['revision'] or old['payload']['worker_sha256'] != fix['old_worker_sha256'] or payload['worker_sha256'] != fix['new_worker_sha256']:
+            raise ValueError('explicit registered constructor-only revision required')
+        if old['payload']['contract'] != cfg or old['payload']['normals'] != normals or modal.FunctionCall.from_id(old['call_id']).get(timeout=0)['status'] != 'failed':
+            raise ValueError('recovery must preserve contract and normals and follow a failed root')
+        prior_budget = json.loads((ROOT / 'query-failure-budget-ledger.json').read_text())
+    if planned + prior_budget.get('held_reservations_usd', 0) > cfg['budget_usd']:
+        raise ValueError('failed reservations plus new planned slots exceed cap')
+    if old:
+        baseline.write_json(ROOT / 'launch-history' / (old['call_id'] + '.json'), old)
     directory = '/results/dinov3-7b-normal-profile/' + payload['identity'][:20]
     invocation = pipeline.spawn(payload, directory, rates)
     baseline.write_json(ROOT / 'launch.json', {'remote_directory': directory.removeprefix('/results'), 'call_id': invocation.object_id,
-                         'payload': payload, 'rates': rates, 'planned_reservations_usd': planned})
+                         'payload': payload, 'rates': rates, 'planned_reservations_usd': planned,
+                         'execution_revision': execution_revision, 'prior_budget': prior_budget})
     print(json.dumps({'call_id': invocation.object_id, 'cap_usd': cfg['budget_usd'], 'planned_usd': planned}))
