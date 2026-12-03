@@ -1,0 +1,32 @@
+{
+  "stage": "R4-component-preserving-erosion",
+  "registered_local_date": "2026-12-03",
+  "account": 1,
+  "budget_usd": 0.6,
+  "prior_round2_cap_usd": 15.1,
+  "round2_allocation_usd": 16,
+  "account_main_usd": 25,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "policy": "Restore a pre-erosion connected component only when erosion deletes every pixel; all other v5 settings fixed.",
+  "normal_gate": {
+    "maximum_category_pixel_fpr_increase": 0.00001,
+    "all_categories_before_any_public_candidate_scoring": true,
+    "image_decisions_identical": true
+  },
+  "decision": {
+    "macro_segf1_delta_min": 0.01,
+    "worst_category_segf1_delta_min": -0.03,
+    "macro_classf1_delta_min": 0,
+    "image_decisions_identical": true,
+    "maps_byte_identical": true,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261203,
+    "ci95_lower_must_be_positive": true
+  },
+  "timeouts": {"normal_category": 180, "public_category": 480, "controller": 7200},
+  "known_before_registration": "GT-score can replay and old R1/R3 failures are known. This candidate has not been scored on actual public model maps.",
+  "control": "Frozen current M02/v5-style masks from report 19, with exact per-image counts rechecked; historical rice gate remains failed.",
+  "no_tuning": "No gain/threshold/radius/category selection; a failed normal gate stops before any candidate public scoring.",
+  "promotion": false,
+  "private_submission": false
+}
