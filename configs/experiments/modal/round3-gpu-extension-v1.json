@@ -1,0 +1,19 @@
+{
+  "stage": "R22 matched native7B A100-40GB and H100 normal cost probes",
+  "account": 3,
+  "budget_usd": 0.5,
+  "categories": ["wallplugs"],
+  "seed": 0,
+  "source": "Exactly the frozen R21 normal image, weights, BF16 encoder, three repeated forwards and one-normal F64 PCA probe",
+  "gpu_arms": ["A100-40GB", "H100!"],
+  "hardware_policy": "Exact hardware; H100! disables automatic H200 upgrades; record actual torch device names",
+  "reference": "Completed R21 A10 and A100-80GB normal profiles; both source-pinned",
+  "account3_new_caps_including_this_usd": 6.85,
+  "unmetered_reserve_usd": 1,
+  "documentation": "https://modal.com/docs/guide/gpu",
+  "accuracy_evaluated": false,
+  "cross_gpu_equivalence_claim": false,
+  "test_images_opened": 0,
+  "production_promotion": false,
+  "private_submission": false
+}
