@@ -1,0 +1,81 @@
+{
+  "status": {
+    "status": "completed",
+    "phase": "trained_vector_development_result",
+    "promotion": false
+  },
+  "budget_usd": 7.2,
+  "parent_vector_cap_usd": 8,
+  "reserved_usd": 4.3650476041666675,
+  "measured_active_compute_usd": {
+    "completed": 1.8931785520868702,
+    "failed": 0
+  },
+  "worker_reservations_without_terminal_timing_receipt": [
+    {
+      "account": 3,
+      "action": "sheet_metal-cache-4efc6fd83845",
+      "hourly_usd": 1.5452000000000001,
+      "reserved_usd": 0.5279433333333334,
+      "started_utc": 1796276793.483874
+    }
+  ],
+  "production_promotion": false,
+  "historical_rice_gate": "failed",
+  "top100_rank_established": false,
+  "protocol_commit": "83cf6f6",
+  "implementation_commit": "0a11158",
+  "decision": {
+    "passes_development_pilot": false,
+    "checks": {
+      "all_three_paired_public_evaluations": false,
+      "all_normal_synthetic_calibrations": false
+    },
+    "public_categories": [],
+    "missing_public_categories": [
+      "can",
+      "sheet_metal",
+      "wallplugs"
+    ]
+  },
+  "can_normal_coverage": {
+    "scalar": {
+      "crop": {
+        "false_positive_images_at_095": 0,
+        "false_positive_pixels_at_095": 0
+      },
+      "full": {
+        "false_positive_images_at_095": 0,
+        "false_positive_pixels_at_095": 0
+      },
+      "owner_parity_max_abs_difference": 0.0,
+      "owner_parity_passed": true
+    },
+    "vector": {
+      "crop": {
+        "false_positive_images_at_095": 1,
+        "false_positive_pixels_at_095": 256
+      },
+      "full": {
+        "false_positive_images_at_095": 4,
+        "false_positive_pixels_at_095": 1936
+      },
+      "owner_parity_max_abs_difference": 0.0,
+      "owner_parity_passed": true
+    }
+  },
+  "final_active_pilot_tasks": 0,
+  "workspace_gross_metered_usd": 3.19519287,
+  "artifact_audit_status": "passed",
+  "local_validation": {
+    "checks_passed": 46,
+    "ruff": "passed",
+    "frozen_baseline_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+    "src_and_production_recipe_diff_from_ab54dd9": "empty",
+    "trained_heads": 6,
+    "optimizer_steps_per_head": 1000,
+    "full_bank_nn_replay_cases": 12,
+    "head_public_images_opened": 0,
+    "normal_coverage_probe_originals": 16
+  }
+}
