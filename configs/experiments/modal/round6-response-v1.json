@@ -1,0 +1,23 @@
+{
+  "stage": "R29 deep PCA-residual illumination correction versus raw and energy-matched scalar",
+  "account": 1,
+  "budget_usd": 3.4,
+  "categories": ["sheet_metal", "wallplugs"],
+  "category_role": "Original development pair; reused public data, no independent confirmation claim",
+  "seed": 0,
+  "backend": "Exact H100!, frozen7B, blocks38/39, native rectangular pad16, BF16 encoder and F64 residual/projection; same backend and raw PCA fit as R25",
+  "response_fit": "Every fourth original from fixed64 R25 train normals gives16 fit originals. Original plus gain080/gain120/gradient/shadow, same256 patch positions per original. Fit centered F64 covariance of paired deepest-layer PCA-residual changes; fixed top64 response directions",
+  "projection": "Only correct block39 residual r by r-(r@U)@U.T. Block38 and PCA mean/bases remain unchanged. Response basis must be orthonormal and orthogonal to raw PCA basis within1e-8",
+  "scales": "Use frozen R25 raw per-layer and aggregate normal P95 for every arm; no recalibration that cancels scalar attenuation",
+  "scalar": "alpha_squared = mean(original-normal corrected deep residual energy)/mean(original-normal raw deep residual energy), with equal image weights across validation. Apply the same alpha_squared to every query deep squared residual; normal only, no fitting to public",
+  "normal_diagnostics": "Four evenly spaced validation originals outside global-PCA and response training. Mean retained energy of gain080/gain120/gradient/shadow response <=0.8; mean retained central-patch local-contrast change energy >=0.8. These are proxy gates, not anomaly-quality evidence. Every category must pass before any public query",
+  "normal_control": "Recompute every validation raw-layer map and require RMS<=1e-5 against R25. All public raw maps replay with the same tolerance. Bounded raw AU-PRO must replay to1e-10",
+  "fusion": "Same R20 B+.1*clip(PCA-1,0,3)*(B>=1) for raw/directional/scalar; no weights selected by public",
+  "mask": "All arms retain the same R28 B masks; mask metrics inherited with pinned receipt/SHA, no new mask policy or ClassF1 claim",
+  "decision": {"macro_aupro_delta_min": 0.01, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0},
+  "directionality_gate": "Primary directional versus raw gate AND macro directional versus scalar AU-PRO gain>=0.003; otherwise do not attribute improvement to learned directions",
+  "paper": "https://www.mdpi.com/2079-9292/15/23/5488",
+  "scope": "TRAC-inspired fixed-PCA-reference residual test, not paper reproduction:7B/PCA instead of DINOv2 nearest-neighbor L4, four fixed transforms and rank64 instead of seven families/parallel-analysis rank",
+  "production_promotion": false,
+  "private_submission": false
+}
