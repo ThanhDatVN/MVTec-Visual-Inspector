@@ -1,0 +1,14 @@
+{
+  "stage": "Conditional R31 raw-only NN versus transferred H100 PCA anchor",
+  "account": 3,
+  "budget_usd": 2.4,
+  "activation": "Only if R30b reaches completed normal records but fails the projection proxy gate; after its app is stopped and receipts audited. Registered before reading R30b normal outcomes",
+  "categories": ["sheet_metal", "wallplugs"],
+  "model": "Reuse exact frozen R30b unit bank, point IDs, normal raw-NN P95 and PCA anchor. No bank retraining, new sampling or parameter choice",
+  "query": "Original fused-space exhaustive F64 nearest index, shared two-layer residual norm mean only. Do NOT load/use the response basis or compute rejected directional/scalar candidates on public",
+  "normal_gate": "Both normal model receipts finite/bank/PCA-calibration valid, regardless of projection diagnostics; independently replay two normal raw-NN maps/category to<=1e-5 before public",
+  "decision": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "scope": "Separate standalone architecture test of raw NN against PCA; does not waive failed projection gate or create public results for the rejected candidate",
+  "production_promotion": false,
+  "private_submission": false
+}
