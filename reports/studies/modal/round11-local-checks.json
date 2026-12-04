@@ -1,0 +1,12 @@
+{
+  "date_local": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "numeric_unit_tests": {"command": ".venv/Scripts/python.exe -m pytest tests/test_modal_residual_statistics.py tests/test_modal_robust_location.py -q", "passed": 7},
+  "license_guard": {"command": ".venv/Scripts/python.exe -m pytest tests/test_license_guard.py -q --noconftest", "passed": 6},
+  "ruff": "All new worker/statistics/report modules and both new numeric test files passed",
+  "figures": "Both authored PNGs visually inspected; both SVGs parsed as XML",
+  "cloud_numeric_evidence": "R37 GPU-vs-NumPy errors below3e-6; R39 stable-sort max-abs2.98e-8. Normal maps/P95 and all historical metric replay errors0. Numerical checks ran on Modal, no local Torch claim",
+  "source_checks": {"round11-residual-scoring": 29, "round12-robust-location": 31, "round12-robust-location-stable": 33},
+  "production_diff_from_6108496_empty": true,
+  "quality_note": "Passing infrastructure/numeric checks does not turn the failed anomaly-quality gates into passes. Two original CUDA median failure receipts remain preserved"
+}

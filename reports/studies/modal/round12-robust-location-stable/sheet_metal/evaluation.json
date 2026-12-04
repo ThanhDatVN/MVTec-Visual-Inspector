@@ -1,0 +1,205 @@
+{
+  "aupro_005": {
+    "robust_location": {
+      "all": 0.6286170311551522,
+      "regular": 0.6330958680170956,
+      "shift": 0.6269891742927288
+    },
+    "residual_z": {
+      "all": 0.6231842407663936,
+      "regular": 0.6249729278354077,
+      "shift": 0.6220907979986314
+    },
+    "cosine": {
+      "all": 0.7836669674360954,
+      "regular": 0.7869340163843694,
+      "shift": 0.782091533371938
+    },
+    "mean": {
+      "all": 0.7012461977143888,
+      "regular": 0.6902244910509994,
+      "shift": 0.703387800342902
+    },
+    "anchor64_s0": {
+      "all": 0.6338509288082169,
+      "regular": 0.6222055530468693,
+      "shift": 0.6360570207328803
+    }
+  },
+  "diagnostics": {
+    "robust_location": {
+      "normal_regular": {
+        "images": 4,
+        "pixels": 17842176,
+        "gt_pixels": 0,
+        "background_pixels": 17842176,
+        "tp": 0,
+        "fp": 791464,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 11833648.454778552,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.044359163366620755,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.6632402042653627,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "normal_shift": {
+        "images": 20,
+        "pixels": 89210880,
+        "gt_pixels": 0,
+        "background_pixels": 89210880,
+        "tp": 0,
+        "fp": 3924916,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 59055821.39627677,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.04399593412821396,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.6619800342321113,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_regular": {
+        "images": 15,
+        "pixels": 66908160,
+        "gt_pixels": 387142,
+        "background_pixels": 66521018,
+        "tp": 212595,
+        "fp": 3287691,
+        "fn": 174547,
+        "gt_score_sum": 395391.8252438605,
+        "background_score_sum": 43621420.97340986,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          90387,
+          135974,
+          127230,
+          2934100
+        ],
+        "background_false_positive_rate": 0.049423341657218775,
+        "positive_pixel_recall": 0.5491395921909791,
+        "mean_gt_score": 1.0213095588798438,
+        "mean_background_score": 0.6557539599500697,
+        "anomalous_fp_fraction_over64px": 0.8924500508107361
+      },
+      "anomalous_shift": {
+        "images": 75,
+        "pixels": 334540800,
+        "gt_pixels": 1934684,
+        "background_pixels": 332606116,
+        "tp": 1052649,
+        "fp": 14934815,
+        "fn": 882035,
+        "gt_score_sum": 1950683.579699397,
+        "background_score_sum": 215695459.6071475,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          439362,
+          623852,
+          541590,
+          13330011
+        ],
+        "background_false_positive_rate": 0.04490240642478144,
+        "positive_pixel_recall": 0.5440935057094596,
+        "mean_gt_score": 1.0082698671717951,
+        "mean_background_score": 0.6485011827237341,
+        "anomalous_fp_fraction_over64px": 0.8925461078694312
+      },
+      "normal_all": {
+        "images": 24,
+        "pixels": 107053056,
+        "gt_pixels": 0,
+        "background_pixels": 107053056,
+        "tp": 0,
+        "fp": 4716380,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 70889469.85105532,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.04405647233461509,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.6621900625709866,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_all": {
+        "images": 90,
+        "pixels": 401448960,
+        "gt_pixels": 2321826,
+        "background_pixels": 399127134,
+        "tp": 1265244,
+        "fp": 18222506,
+        "fn": 1056582,
+        "gt_score_sum": 2346075.4049432576,
+        "background_score_sum": 259316880.58055735,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          529749,
+          759826,
+          668820,
+          16264111
+        ],
+        "background_false_positive_rate": 0.04565589369326115,
+        "positive_pixel_recall": 0.544934891761915,
+        "mean_gt_score": 1.0104441094824752,
+        "mean_background_score": 0.6497099758207803,
+        "anomalous_fp_fraction_over64px": 0.892528777326236
+      }
+    }
+  },
+  "public_images": 114,
+  "diagnostic_scope": "Native fixed normalized score>=1, label-privileged attribution; no deployed masks or F1/threshold selection",
+  "geometry_exposure": {
+    "groups": {
+      "regular": {
+        "images": 15,
+        "gt_pixels": 387142,
+        "background_pixels": 66521018,
+        "background_distance_bands_le4_le16_le64_over64": [
+          143984,
+          463551,
+          2040781,
+          63872702
+        ]
+      },
+      "shift": {
+        "images": 75,
+        "gt_pixels": 1934684,
+        "background_pixels": 332606116,
+        "background_distance_bands_le4_le16_le64_over64": [
+          719020,
+          2315232,
+          10204973,
+          319366891
+        ]
+      },
+      "all": {
+        "images": 90,
+        "gt_pixels": 2321826,
+        "background_pixels": 399127134,
+        "background_distance_bands_le4_le16_le64_over64": [
+          863004,
+          2778783,
+          12245754,
+          383239593
+        ]
+      }
+    },
+    "scope": "Post-hoc descriptive GT geometry denominators; prevents interpreting FP mass as spatial preference without exposure. No model, metric, threshold or decision change"
+  }
+}

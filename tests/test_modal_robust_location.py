@@ -33,3 +33,8 @@ def test_local_feature_error_survives_but_uniform_global_fault_is_erased():
 def test_bad_spatial_geometry_is_rejected():
     with pytest.raises(ValueError, match="token count"):
         MODULE.numpy_location(np.zeros((1, 16, 3)), (5, 3))
+
+
+def test_even_block_count_uses_lower_order_statistic_instead_of_average_median():
+    r = np.repeat(np.arange(64, dtype=float)[None, :, None], 3, axis=2)
+    np.testing.assert_array_equal(MODULE.numpy_location(r, (8, 8)), np.full((1, 3), 31.))
