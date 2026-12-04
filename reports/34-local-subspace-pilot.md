@@ -23,3 +23,13 @@ Smoke chỉ dùng normal để kiểm H100/backend, native geometry, bản đồ
 Trần **5 USD, account1**. Trước launch cần gross hiện tại +5 USD cap +1 USD dự phòng không vượt trần chính25 USD. Worker giữ slot trước mọi cuộc gọi; timeout300s smoke,600s/nhóm fit+calibration,600s/nhóm query,600s/nhóm CPU metric. Không retry slot đã bắt đầu; reservation thiếu receipt vẫn giữ lại để kiểm tra.
 
 Đăng ký nguồn/cấu hình và10 kiểm thử local trước launch. Kết quả, source SHA, chi phí và shutdown receipt được bổ sung khi hoàn tất. Production, baseline, recipe và lần nộp private giữ nguyên; rice M02 gate vẫn FAIL.
+
+## Gói đầu ra tách map và mask R28
+
+Đăng ký riêng một lượt CPU cap0,40 USD, không GPU, trên8 nhóm R20. Map lấy đúng mảng `bounded` đã chấm; mask lấy nguồn `control B`, ngưỡng và morphology cũ. Worker tạo mask PNG native, đọc lại, tính lại pixel/image counts trên từng ảnh và yêu cầu phát lại chính xác kết quả B. Đối chiếu SHA/ID/capture/GT cho1.084 ảnh; map liên tục giữ nguyên và AU-PRO được kế thừa, không gọi đây là chấm scorer mới.
+
+Đây là khắc phục regression mask của tổ hợp7B bằng cơ chế tách hai file đầu ra mà dự án đã dùng ở v6; không phải kiến trúc mới. Điểm tổng hợp của hai nguồn đã biết trước. Việc chạy chỉ xác minh gói ghép đúng và tạo artifact cụ thể, không phải xác nhận độc lập. Báo toàn bộ8 nhóm, không chọn mask supplier theo category. Paired bootstrap giữ các capture cùng vật thể, so với mask `bounded` cũ.
+
+Tổng cap mới R27+R28 là5,40 USD, thêm1 USD dự phòng trên gross lúc bắt đầu R27; envelope phải≤25 USD. Hai job dùng ledger/attempt riêng và giữ reservation thiếu receipt. Gói chỉ chứa dự đoán public; không tạo hoặc gửi submission private.
+
+Nhánh quyết định ảnh riêng trong kế hoạch tương lai phải chuyển quyết định thành mask rỗng/mark theo format server rồi kiểm chứng cả SegF1 và ClassF1. Không xuất một nhãn ảnh độc lập rồi coi nó thay thế được ClassF1 server. E14 đã thử top0,1/1/5% score và không sửa được các nhóm yếu; không lặp lại phép quét đó trong lượt này.
