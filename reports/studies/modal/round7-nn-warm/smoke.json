@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "categories": {
+    "sheet_metal": {
+      "raw_layer_probe_replay_rms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "full_frame_forward_PCA_NN_seconds": [
+        1.4002515490000036,
+        1.3912979079999985
+      ],
+      "passed": true
+    },
+    "wallplugs": {
+      "raw_layer_probe_replay_rms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "full_frame_forward_PCA_NN_seconds": [
+        1.6611153460000025,
+        1.6759747479999945
+      ],
+      "passed": true
+    }
+  },
+  "peak_vram_gib": 14.995792865753174,
+  "passed": true,
+  "test_images_opened": 0,
+  "scope": "Normal replay, original-reference fixture and full16384-point head profile; self-image probe bank is not an accuracy model",
+  "warmup_policy": "One complete normal-only warm-up pass; unchanged3.2s maximum over all four measured probes. Cold overhead remains recorded and covered by startup reserve."
+}
