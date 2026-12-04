@@ -1,0 +1,49 @@
+{
+  "captured_at_utc": "2026-12-04T04:35:43.837765+00:00",
+  "account": 1,
+  "root_call_id": "fc-01M8ZN1FAWW0Y1RKGS9ZBX6F0J",
+  "root_call": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-5AGflAbfMjK9QQcL8co9bk",
+      "description": "mvi-round5-outputsplit",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 11:29:36+07:00",
+      "stopped_at": "2026-12-04 11:33:22+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round5_outputsplit.py": true,
+    "modal_round4_common.py": true,
+    "modal_mask_statistics.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-5AGflAbfMjK9QQcL8co9bk",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-04 11:33:22+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "19.92523885",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.03263876",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "19.54712006",
+      "Volumes": "0.34260009"
+    },
+    "adjustments": {
+      "Credits": "-19.55000000",
+      "Free Storage": "-0.34260009",
+      "Network Egress Allowance": "-0.03263876",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

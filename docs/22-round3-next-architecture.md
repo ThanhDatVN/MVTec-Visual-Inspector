@@ -1,6 +1,6 @@
 # Hướng kiến trúc sau kiểm chứng vòng 3
 
-Cập nhật ngày 04/12/2026, Asia/Saigon; đợt thử nghiệm bắt đầu ngày03/12. Kết quả vòng3 nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md). R25/R26 tiếp tục kiểm tra CLS và mặt nạ trong [báo cáo vòng4](../reports/33-cls-and-component-evidence.md). Các thiết kế local subspace/decoder/residual correction còn là giả thuyết chưa chạy.
+Cập nhật ngày 04/12/2026, Asia/Saigon; đợt thử nghiệm bắt đầu ngày03/12. Kết quả vòng3 nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md); CLS/mặt nạ trong [vòng4](../reports/33-cls-and-component-evidence.md). [R27/R28](../reports/34-local-subspace-pilot.md) đã kiểm local PCA và gói map/mask tách nguồn. Decoder foundation và residual correction còn là giả thuyết chưa chạy.
 
 ## Bằng chứng quyết định hướng đi
 
@@ -50,9 +50,9 @@ Thiết kế đã đăng ký và thực thi trong R25:
 
 R8 đã bác bỏ cấu hình local PCA trên CNN đang thử. Một lượt mới trên7B chỉ hợp lý như giả thuyết thay biểu diễn: đối chứng global và local phải cùng7B/backend, cùng64 ảnh và cùng token sampling. Có thể đăng ký một K nhỏ cố định, ví dụ4, theo khả năng tính toán; không chọn K từ category public yếu.
 
-Fit centroid bằng subset normal cố định, sau đó phân toàn bộ token normal và cập nhật centered moments F64 theo cụm. Kiểm tra coverage theo ảnh gốc, sample tối thiểu, trực chuẩn, residual probe và energy trước public. Công thức ghép thay nguồn7B như mục2; thời gian fit, chấm và VRAM là metric phụ bắt buộc. Đây chưa phải lượt đã chạy.
+R27 đã thực thi: fit centroid bằng subset normal cố định, phân toàn bộ token normal và cập nhật centered moments F64 theo cụm. Coverage của mỗi cụm đủ64 ảnh;16 PCA fit qua numerical gates. Map global phát lại sai số0 trên52 normal và264 public. Tuy nhiên AU-PRO macro **0,703441→0,691565**, SegF1 **0,299824→0,258060**; regular/shift cùng giảm và worst category−0,027585. Tổng gate FAIL; dừng cấu hình K4, không quét K theo public này.
 
-Thiết kế thực thi kế tiếp có thể giữ K=4/seed0 và cùng danh sách64 normal của R25. Một lượt lấy mẫu token cân bằng theo ảnh để fit centroid; lượt tiếp theo tích lũy moments theo nhóm mà không giữ toàn bộ token. Khi query, đo residual tới từng subspace và lấy nhỏ nhất; đối chứng vẫn là global PCA trên cùng raw features và backend, không chọn thêm nhánh CLS theo category. Giữ bonus R20, khóa các gate trước query. Phải profile bước fit/query4 subspace trước khi chốt timeout/cap; không dùng thời gian global PCA làm dự toán chắc chắn cho K=4.
+Thiết kế đã khóa K4/seed0 và64 normal R25: lấy256 token/ảnh để fit centroid ở block38 rồi tích lũy moments theo nhóm qua lượt encoder thứ hai. Hai layer phải dùng cùng component khi query; mean residual theo layer trước min component. Chuẩn hóa P95 thay vì pooled-noise của bài; không gọi đây là tái lập LocalSubspaceAD. Giữ global PCA7B làm đối chứng tiếp theo.
 
 ## 4. Decoder tiếp theo phải kiểm tra giả thuyết mới
 
@@ -87,6 +87,8 @@ Cache head cũ không đủ điều kiện ghép thẳng với CNN bank64: audit
 
 R26 đã chạy bộ lọc component-mass normal-only trên đúng8 nhóm R20: SegF1 **0,470773→0,502846**, FPR normal **1,0→0,194949**, nhưng ClassF1 **0,794180→0,750168**. Tổng gate FAIL. Phần normal giữ riêng chỉ độc lập với cutoff mới; P95/ngưỡng pixel cũ từng dùng toàn bộ validation, nên không phải holdout toàn pipeline. Không quét cutoff theo các kết quả public này.
 
+R28 đã dựng và đọc lại1.084 mask PNG: giữ map7B, dùng mask B cũ trên toàn bộ8 nhóm. AU-PRO kế thừa0,639820; SegF1 trở lại0,520359, ClassF1 0,797775, FPR normal0,975. Đây là xác minh gói ghép hai nguồn đã đo, không phải kiến trúc mới. Nhánh ảnh tương lai vẫn phải chuyển quyết định sang mask rỗng/mark cho server; một nhãn ảnh riêng không thay thế ClassF1 từ mask.
+
 ## 7. Ưu tiên phép thử tiếp theo theo cơ chế
 
 | Cơ chế | Phép so sánh cần khóa | Điều kiện dừng trước mở rộng |
@@ -94,7 +96,7 @@ R26 đã chạy bộ lọc component-mass normal-only trên đúng8 nhóm R20: S
 | Quyết định ảnh riêng | Giữ scorer; huấn luyện nhánh ảnh trên normal ngoài fit của mọi supplier và synthetic full-frame; giữ fold theo ảnh gốc | Không qua full-frame normal/recall chẩn đoán thì dừng; không dùng `mask.any()` làm bằng chứng classifier |
 | Sửa hướng residual ánh sáng | Cùng feature/bank và nearest index; chỉ sửa residual layer sâu nhất bằng basis normal | Không giảm lỗi normal hoặc mất phản ứng local contrast thì dừng; chấm AU-PRO, SegF1, ClassF1 riêng |
 | Re-encoding vùng lỗi nhỏ |4 ROI cố định, đối chứng cùng crop budget, giữ native geometry và chính sách chọn vùng đã khóa | Không qua coverage/finite/chi phí hoặc làm tăng false positive full-frame thì dừng |
-| Normal nhiều mode trên7B | Cùng backend/pool; K nhỏ đã đăng ký, PCA từng nhóm so với global | Nhóm thiếu ảnh gốc/coverage, covariance không qua gate thì dừng trước public |
+| Normal nhiều mode trên7B | R27 K4 đã FAIL; chỉ quay lại nếu có giả thuyết cơ chế và đối chứng mới | Không đổi K/layer để chọn lại bằng các điểm public vừa thấy |
 
 Nguồn mới: [TRAC-AD](https://www.mdpi.com/2079-9292/15/23/5488) gợi ý giữ retrieval gốc và hiệu chỉnh hướng residual; đây khác adapter feature R18. [HiFRA-AD](https://www.mdpi.com/2073-8994/18/11/1922) gợi ý re-encoding chọn vùng; điểm AD2 trong bài dùng @0,30 nên không dùng làm đích số cho @0,05. Chi tiết và các regression trong nguồn nằm ở [audit vòng4](../reports/studies/modal/round4-literature-audit.json). Cả hai chưa được triển khai/cấp reservation trong vòng4; các bảng trên là thiết kế của dự án, không tuyên bố tái lập bài.
 
