@@ -1,0 +1,103 @@
+{
+  "status": "completed",
+  "key": "93babb55e75087b86a6f14251b906e50f78acd67034a255b621829abad7c1a22",
+  "sha256": "0253b9ab0f83f7a813d6001960d8520f4309b8943fc550cc502d3a8c614c4d3f",
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "checks": [
+    [
+      {
+        "normal_tokens": 245722,
+        "rank": 898,
+        "orthogonality_error": 5.995204332975845e-15,
+        "probe_expected_025": 0.25000000000000006,
+        "energy_relative_error": 8.036265186241294e-15
+      },
+      {
+        "normal_tokens": 185810,
+        "rank": 208,
+        "orthogonality_error": 2.220446049250313e-15,
+        "probe_expected_025": 0.25000000000000006,
+        "energy_relative_error": 3.7694618263749834e-14
+      },
+      {
+        "normal_tokens": 188631,
+        "rank": 970,
+        "orthogonality_error": 5.662137425588298e-15,
+        "probe_expected_025": 0.24999999999999992,
+        "energy_relative_error": 3.871908886787394e-14
+      },
+      {
+        "normal_tokens": 494973,
+        "rank": 972,
+        "orthogonality_error": 5.773159728050814e-15,
+        "probe_expected_025": 0.24999999999999992,
+        "energy_relative_error": 7.161448540846949e-14
+      }
+    ],
+    [
+      {
+        "normal_tokens": 245722,
+        "rank": 616,
+        "orthogonality_error": 3.6637359812630166e-15,
+        "probe_expected_025": 0.2500000000000003,
+        "energy_relative_error": 2.3590099845506052e-14
+      },
+      {
+        "normal_tokens": 185810,
+        "rank": 142,
+        "orthogonality_error": 2.220446049250313e-15,
+        "probe_expected_025": 0.25,
+        "energy_relative_error": 5.1141311369934284e-14
+      },
+      {
+        "normal_tokens": 188631,
+        "rank": 676,
+        "orthogonality_error": 5.440092820663267e-15,
+        "probe_expected_025": 0.25,
+        "energy_relative_error": 3.873806738693326e-14
+      },
+      {
+        "normal_tokens": 494973,
+        "rank": 651,
+        "orthogonality_error": 4.440892098500626e-15,
+        "probe_expected_025": 0.24999999999999994,
+        "energy_relative_error": 6.860259431165928e-14
+      }
+    ]
+  ],
+  "sampled_counts": [
+    3660,
+    2660,
+    2852,
+    7212
+  ],
+  "original_image_coverage": [
+    64,
+    64,
+    64,
+    64
+  ],
+  "normal_originals": 64,
+  "test_images_opened": 0
+}

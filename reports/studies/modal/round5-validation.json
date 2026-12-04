@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "local_tests": {
+    "passed": 10,
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_modal_local_subspaces.py tests/test_modal_streaming_moments.py tests/test_modal_numeric_checks.py tests/test_modal_native_cnn_geometry.py tests/test_modal_pca_native_fusion_report.py -q"
+  },
+  "ruff": "PASS for all new numerical scripts, reporter, status helper and new tests",
+  "studies": {
+    "round5-local": {
+      "source_checks": {
+        "modal_round5_local.py": true,
+        "modal_round5_common.py": true,
+        "modal_local_subspaces.py": true,
+        "modal_round4_common.py": true,
+        "modal_round4_features.py": true,
+        "modal_dinov3_7b_maps.py": true,
+        "modal_streaming_moments.py": true,
+        "modal_pca_native_fusion.py": true,
+        "modal_pca_native_fusion_report.py": true,
+        "modal_mask_statistics.py": true,
+        "ad2_e21_fusion.py": true
+      },
+      "root_call_completed": true,
+      "zero_tasks": true
+    },
+    "round5-outputsplit": {
+      "source_checks": {
+        "modal_round5_outputsplit.py": true,
+        "modal_round4_common.py": true,
+        "modal_mask_statistics.py": true
+      },
+      "root_call_completed": true,
+      "zero_tasks": true
+    }
+  },
+  "private_submission": false,
+  "figure": "PNG visually inspected; SVG XML parsed; whitespace normalized",
+  "R28_scope": "Deterministic assembly and replay of already-scored sources; not independent quality confirmation",
+  "R27_global_metrics_and_masks_match_pinned_R25": true,
+  "R27_B_metrics_match_R20": true,
+  "R28_masks_match_R20_B": true,
+  "R28_all1084_map_SHAs_match_R20": true,
+  "R28_bootstrap_controls_match_pinned_R26": true,
+  "baseline_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+  "production_diff_empty": true
+}

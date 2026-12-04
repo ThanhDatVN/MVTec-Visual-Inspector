@@ -1,0 +1,500 @@
+{
+  "scope": "Reused public development; R28 is deterministic assembly of previously scored outputs.",
+  "R27": {
+    "receipt": {
+      "root_call": {
+        "status": "completed",
+        "phase": "result",
+        "passed": false
+      },
+      "apps": [
+        {
+          "app_id": "ap-q6RjL0ayj0t73s9qHUbB4c",
+          "description": "mvi-round5-local",
+          "state": "stopped",
+          "tasks": "0",
+          "created_at": "2026-12-04 11:24:46+07:00",
+          "stopped_at": "2026-12-04 11:44:20+07:00"
+        }
+      ],
+      "source_checks": {
+        "modal_round5_local.py": true,
+        "modal_round5_common.py": true,
+        "modal_local_subspaces.py": true,
+        "modal_round4_common.py": true,
+        "modal_round4_features.py": true,
+        "modal_dinov3_7b_maps.py": true,
+        "modal_streaming_moments.py": true,
+        "modal_pca_native_fusion.py": true,
+        "modal_pca_native_fusion_report.py": true,
+        "modal_mask_statistics.py": true,
+        "ad2_e21_fusion.py": true
+      },
+      "cap_usd": 5,
+      "held_reservations_usd": 4.112031770833332,
+      "measured_active_usd": {
+        "completed": 1.9343372327765225,
+        "failed": 0
+      },
+      "reservations_without_attempt_receipt": [],
+      "billing_snapshot": {
+        "start": "2026-12-01 00:00:00+00:00",
+        "end": "2027-01-01 00:00:00+00:00",
+        "metered_cost": "20.57525528",
+        "metered_cost_breakdown": {
+          "Network Egress": "0.03265519",
+          "LLM Tokens": "0E-8",
+          "Ephemeral Apps": "20.19857839",
+          "Volumes": "0.34260009"
+        },
+        "adjustments": {
+          "Credits": "-20.20000000",
+          "Free Storage": "-0.34260009",
+          "Network Egress Allowance": "-0.03265519",
+          "Plan Cost": "0E-8",
+          "Reservation Adjustment": "-0E-8"
+        },
+        "billed_cost": "0E-8"
+      },
+      "cost_scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice.",
+      "result_sha256": "6ead6fa2687d6c78ffea63c86a176d956289943a5b49eae6b3bd8f41a3108fea"
+    },
+    "primary_gate": {
+      "means": {
+        "all": {
+          "control": 0.7034410957929527,
+          "candidate": 0.6915650991984105
+        },
+        "regular": {
+          "control": 0.7391780704106536,
+          "candidate": 0.7356799523187554
+        },
+        "shift": {
+          "control": 0.702663193176811,
+          "candidate": 0.6910393739164544
+        }
+      },
+      "macro_deltas": {
+        "all": -0.011875996594542193,
+        "regular": -0.0034981180918982613,
+        "shift": -0.011623819260356605
+      },
+      "per_category_deltas": {
+        "sheet_metal": 0.0038332528141252764,
+        "wallplugs": -0.027585246003209662
+      },
+      "checks": {
+        "control_replay": true,
+        "all_categories": true,
+        "macro_aupro": false,
+        "worst_category": false,
+        "regular_shift": false
+      },
+      "passes_fusion_pilot": false
+    },
+    "mask_macro_deltas": {
+      "segf1": -0.04176319526222162,
+      "classf1": 0.0,
+      "normal_image_fpr": 0.0
+    },
+    "passes_next_stage": false,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261204,
+      "unit": "original object, all captures together",
+      "stratification": "normal/anomalous objects within category",
+      "macro_segf1_delta_ci95": [
+        -0.06648423430365333,
+        -0.006424091892804323
+      ],
+      "macro_classf1_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "categories": {
+        "sheet_metal": {
+          "segf1_delta": 0.00175865712045975,
+          "segf1_delta_ci95": [
+            -0.008381819980856435,
+            0.008930813614486825
+          ],
+          "objects_by_label": {
+            "0": 4,
+            "1": 15
+          }
+        },
+        "wallplugs": {
+          "segf1_delta": -0.085285047644903,
+          "segf1_delta_ci95": [
+            -0.1313741355121155,
+            -0.014838321047034794
+          ],
+          "objects_by_label": {
+            "0": 10,
+            "1": 15
+          }
+        }
+      },
+      "interpretation": "development percentile intervals; category intervals descriptive"
+    },
+    "diagnostics": {
+      "sheet_metal": {
+        "coverage": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "checks": [
+          [
+            {
+              "normal_tokens": 245722,
+              "rank": 898,
+              "orthogonality_error": 5.995204332975845e-15,
+              "probe_expected_025": 0.25000000000000006,
+              "energy_relative_error": 8.036265186241294e-15
+            },
+            {
+              "normal_tokens": 185810,
+              "rank": 208,
+              "orthogonality_error": 2.220446049250313e-15,
+              "probe_expected_025": 0.25000000000000006,
+              "energy_relative_error": 3.7694618263749834e-14
+            },
+            {
+              "normal_tokens": 188631,
+              "rank": 970,
+              "orthogonality_error": 5.662137425588298e-15,
+              "probe_expected_025": 0.24999999999999992,
+              "energy_relative_error": 3.871908886787394e-14
+            },
+            {
+              "normal_tokens": 494973,
+              "rank": 972,
+              "orthogonality_error": 5.773159728050814e-15,
+              "probe_expected_025": 0.24999999999999992,
+              "energy_relative_error": 7.161448540846949e-14
+            }
+          ],
+          [
+            {
+              "normal_tokens": 245722,
+              "rank": 616,
+              "orthogonality_error": 3.6637359812630166e-15,
+              "probe_expected_025": 0.2500000000000003,
+              "energy_relative_error": 2.3590099845506052e-14
+            },
+            {
+              "normal_tokens": 185810,
+              "rank": 142,
+              "orthogonality_error": 2.220446049250313e-15,
+              "probe_expected_025": 0.25,
+              "energy_relative_error": 5.1141311369934284e-14
+            },
+            {
+              "normal_tokens": 188631,
+              "rank": 676,
+              "orthogonality_error": 5.440092820663267e-15,
+              "probe_expected_025": 0.25,
+              "energy_relative_error": 3.873806738693326e-14
+            },
+            {
+              "normal_tokens": 494973,
+              "rank": 651,
+              "orthogonality_error": 4.440892098500626e-15,
+              "probe_expected_025": 0.24999999999999994,
+              "energy_relative_error": 6.860259431165928e-14
+            }
+          ]
+        ],
+        "max_global_replay_rms_normal": 0.0,
+        "max_global_replay_rms_public": 0.0,
+        "peak_vram_gib": 15.61857271194458
+      },
+      "wallplugs": {
+        "coverage": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "checks": [
+          [
+            {
+              "normal_tokens": 292189,
+              "rank": 1305,
+              "orthogonality_error": 5.662137425588298e-15,
+              "probe_expected_025": 0.24999999999999997,
+              "energy_relative_error": 2.0446570729478012e-14
+            },
+            {
+              "normal_tokens": 765544,
+              "rank": 610,
+              "orthogonality_error": 5.10702591327572e-15,
+              "probe_expected_025": 0.24999999999999994,
+              "energy_relative_error": 6.672170115718412e-14
+            },
+            {
+              "normal_tokens": 150297,
+              "rank": 1537,
+              "orthogonality_error": 5.10702591327572e-15,
+              "probe_expected_025": 0.2500000000000001,
+              "energy_relative_error": 5.740401098549329e-14
+            },
+            {
+              "normal_tokens": 45346,
+              "rank": 1426,
+              "orthogonality_error": 5.551115123125783e-15,
+              "probe_expected_025": 0.2500000000000001,
+              "energy_relative_error": 3.711128123633637e-14
+            }
+          ],
+          [
+            {
+              "normal_tokens": 292189,
+              "rank": 1141,
+              "orthogonality_error": 5.10702591327572e-15,
+              "probe_expected_025": 0.2499999999999998,
+              "energy_relative_error": 3.31899735009631e-14
+            },
+            {
+              "normal_tokens": 765544,
+              "rank": 483,
+              "orthogonality_error": 6.661338147750939e-15,
+              "probe_expected_025": 0.2500000000000001,
+              "energy_relative_error": 8.618523954373822e-16
+            },
+            {
+              "normal_tokens": 150297,
+              "rank": 1420,
+              "orthogonality_error": 5.329070518200751e-15,
+              "probe_expected_025": 0.24999999999999953,
+              "energy_relative_error": 4.49004733958339e-16
+            },
+            {
+              "normal_tokens": 45346,
+              "rank": 1307,
+              "orthogonality_error": 6.217248937900877e-15,
+              "probe_expected_025": 0.2499999999999999,
+              "energy_relative_error": 8.721128412943335e-15
+            }
+          ]
+        ],
+        "max_global_replay_rms_normal": 0.0,
+        "max_global_replay_rms_public": 0.0,
+        "peak_vram_gib": 15.891486167907715
+      }
+    },
+    "category_aupro_005": {
+      "sheet_metal": {
+        "B": {
+          "all": 0.621099516553395,
+          "regular": 0.6446580879858046,
+          "shift": 0.616091311228943
+        },
+        "global": {
+          "all": 0.6885943386948797,
+          "regular": 0.6952018483923101,
+          "shift": 0.686791613075125
+        },
+        "local": {
+          "all": 0.692427591509005,
+          "regular": 0.6976465837258347,
+          "shift": 0.6910326213074786
+        }
+      },
+      "wallplugs": {
+        "B": {
+          "all": 0.6202927130790487,
+          "regular": 0.7224371529033737,
+          "shift": 0.616286049986319
+        },
+        "global": {
+          "all": 0.7182878528910256,
+          "regular": 0.7831542924289971,
+          "shift": 0.7185347732784971
+        },
+        "local": {
+          "all": 0.6907026068878159,
+          "regular": 0.7737133209116761,
+          "shift": 0.6910461265254303
+        }
+      }
+    }
+  },
+  "R28": {
+    "receipt": {
+      "root_call": {
+        "status": "completed",
+        "phase": "result",
+        "passed": true
+      },
+      "apps": [
+        {
+          "app_id": "ap-5AGflAbfMjK9QQcL8co9bk",
+          "description": "mvi-round5-outputsplit",
+          "state": "stopped",
+          "tasks": "0",
+          "created_at": "2026-12-04 11:29:36+07:00",
+          "stopped_at": "2026-12-04 11:33:22+07:00"
+        }
+      ],
+      "source_checks": {
+        "modal_round5_outputsplit.py": true,
+        "modal_round4_common.py": true,
+        "modal_mask_statistics.py": true
+      },
+      "cap_usd": 0.4,
+      "held_reservations_usd": 0.2386434375,
+      "measured_active_usd": {
+        "completed": 0.013618343157966445,
+        "failed": 0
+      },
+      "reservations_without_attempt_receipt": [],
+      "billing_snapshot": {
+        "start": "2026-12-01 00:00:00+00:00",
+        "end": "2027-01-01 00:00:00+00:00",
+        "metered_cost": "19.92523885",
+        "metered_cost_breakdown": {
+          "Network Egress": "0.03263876",
+          "LLM Tokens": "0E-8",
+          "Ephemeral Apps": "19.54712006",
+          "Volumes": "0.34260009"
+        },
+        "adjustments": {
+          "Credits": "-19.55000000",
+          "Free Storage": "-0.34260009",
+          "Network Egress Allowance": "-0.03263876",
+          "Plan Cost": "0E-8",
+          "Reservation Adjustment": "-0E-8"
+        },
+        "billed_cost": "0E-8"
+      },
+      "cost_scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice.",
+      "result_sha256": "ecf2739cb1cf610d9ae151e4ac3b65567080bb2f787d2ed3945b5d8749429ebf"
+    },
+    "macro_masks": {
+      "segf1": 0.5203591388201515,
+      "classf1": 0.797775444947348,
+      "normal_image_fpr": 0.975
+    },
+    "previous_bounded_masks": {
+      "segf1": 0.4707729303957912,
+      "classf1": 0.7941803122039851,
+      "normal_image_fpr": 1.0
+    },
+    "mask_macro_deltas": {
+      "segf1": 0.04958620842436029,
+      "classf1": 0.003595132743362872,
+      "normal_image_fpr": -0.025000000000000022
+    },
+    "macro_aupro_005_inherited": 0.6398199271856772,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261204,
+      "unit": "original object, all captures together",
+      "stratification": "normal/anomalous objects within category",
+      "macro_segf1_delta_ci95": [
+        0.007010562349235826,
+        0.1273143524751278
+      ],
+      "macro_classf1_delta_ci95": [
+        -0.0014753218884120123,
+        0.009461009174311932
+      ],
+      "categories": {
+        "can": {
+          "segf1_delta": -0.00172137478408326,
+          "segf1_delta_ci95": [
+            -0.006455259394606161,
+            0.0013107241369822154
+          ],
+          "objects_by_label": {
+            "0": 12,
+            "1": 15
+          }
+        },
+        "fabric": {
+          "segf1_delta": -0.24297355871098214,
+          "segf1_delta_ci95": [
+            -0.29851757411120317,
+            0.31556519743655304
+          ],
+          "objects_by_label": {
+            "0": 11,
+            "1": 15
+          }
+        },
+        "fruit_jelly": {
+          "segf1_delta": 0.06357863262442393,
+          "segf1_delta_ci95": [
+            -0.07736060009145078,
+            0.13911382425795352
+          ],
+          "objects_by_label": {
+            "0": 5,
+            "1": 15
+          }
+        },
+        "rice": {
+          "segf1_delta": 0.09276940050943872,
+          "segf1_delta_ci95": [
+            -0.011484486137810633,
+            0.13997639007152166
+          ],
+          "objects_by_label": {
+            "0": 7,
+            "1": 15
+          }
+        },
+        "sheet_metal": {
+          "segf1_delta": 0.1730959813345772,
+          "segf1_delta_ci95": [
+            0.10217821231640958,
+            0.28264667275935906
+          ],
+          "objects_by_label": {
+            "0": 4,
+            "1": 15
+          }
+        },
+        "vial": {
+          "segf1_delta": -0.021049248400227594,
+          "segf1_delta_ci95": [
+            -0.12394774464380026,
+            0.1328415445962456
+          ],
+          "objects_by_label": {
+            "0": 5,
+            "1": 15
+          }
+        },
+        "wallplugs": {
+          "segf1_delta": 0.253537051197311,
+          "segf1_delta_ci95": [
+            -0.01168380898222539,
+            0.30999355437550147
+          ],
+          "objects_by_label": {
+            "0": 10,
+            "1": 15
+          }
+        },
+        "walnuts": {
+          "segf1_delta": 0.07945278362442432,
+          "segf1_delta_ci95": [
+            0.021414741750904322,
+            0.15462998439107578
+          ],
+          "objects_by_label": {
+            "0": 10,
+            "1": 15
+          }
+        }
+      },
+      "interpretation": "development percentile intervals; category intervals descriptive"
+    },
+    "images_packaged": 1084,
+    "verification_passed": true
+  }
+}
