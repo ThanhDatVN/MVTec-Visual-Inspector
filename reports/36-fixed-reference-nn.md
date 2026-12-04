@@ -35,3 +35,16 @@ Giữ nguyên app/result/ledger/receipt gốc. Revision **R30b** chạy một pa
 Lượt gốc đã stopped,0 task; các slot chưa bắt đầu vẫn giữ trong ledger và không tái dùng. Revision có directory/call/cap riêng; ngân sách dựa trên gross mới, cap5 USD và reserve2 USD, gồm đối chiếu chi phí cũ. Không sửa kết quả gốc thành PASS.
 
 Trước khi đọc kết quả normal R30b, đăng ký thêm [phép thử raw-only có điều kiện](../configs/experiments/modal/round7-nn-baseline-v1.json): nếu projection fail proxy nhưng bank/calibration hợp lệ, dừng R30b rồi kiểm riêng raw NN so PCA, cap2,40 USD. Phép này không tính directional/scalar trên public và không bỏ gate của candidate đã bị loại. Chưa kích hoạt hoặc cấp reservation tại thời điểm đăng ký; nó tách giá trị của kiến trúc NN khỏi giá trị của phép chiếu.
+
+## Kết quả normal và phép thử kiến trúc raw NN
+
+R30b qua smoke sau warm-up: bốn probe1,4003/1,3913/1,6611/1,6760s, giữ gate maximum3,2s; tám layer-map RMS bằng0. Hai ngân hàng16.384 point và calibration hoàn thành, PCA normal P95 replay lỗi tương đối0 ở cả sáu giá trị. Tuy nhiên phép chiếu **FAIL** ở cả hai nhóm:
+
+| Nhóm | Năng lượng ánh sáng còn lại, yêu cầu ≤0,8 | Tín hiệu local còn lại, yêu cầu ≥0,8 | Raw NN P95 |
+|---|---:|---:|---:|
+| sheet_metal | 0,403946 | 0,362356 | 0,361884 |
+| wallplugs | 0,340109 | 0,341853 | 0,493069 |
+
+Projection loại được ánh sáng nhưng cũng loại phần lớn tín hiệu local proxy, nên không đạt điều kiện bảo toàn tín hiệu. Proxy này không phải lỗi thật và chưa xác định AU-PRO, nhưng đủ để dừng candidate theo đăng ký. Không giảm rank hoặc đổi ngưỡng sau khi thấy kết quả. R30b đóng tại `stopped_normal_gate`, public chưa được mở,13 source checks PASS, app stopped/0 task. Worker active estimate1,049861 USD; bốn public/score slot chưa bắt đầu vẫn nằm trong ledger, không phải attempt thất bại.
+
+Điều kiện R31 đã thỏa. [Worker raw-only](../scripts/modal_round7_baseline.py) dùng nguyên ngân hàng, ID, P95 và PCA anchor của R30b. Scorer riêng chỉ tính residual norm hai layer, không đọc member `response` trong NPZ. Hai normal maps/group phải khớp RMS≤1e−5 và index hoàn toàn giống trước public. Hai nhánh public duy nhất là raw NN/PCA, không tính directional hoặc scalar bị loại. Gate raw NN so PCA: macro+0,015, worst≥−0,02, regular/shift không giảm. Timeout120s/replay,600s/public,600s/score; mỗi stage tối đa hai worker, không retry, cap2,40 USD riêng. Đây là phép thử kiến trúc đã đăng ký trước, chưa phải quyết định ghép vào B.
