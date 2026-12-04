@@ -37,6 +37,7 @@ a table in `studies/`.
 | R5 | Does fixed EV=0.99 PCA improve matched KNN maps? | Three-category H+ bank-based adaptation; maps only | Matched pilot passed: macro AU-PRO 0.0949 → 0.2906; below stronger M02 fused context 0.4109. No v6 improvement established | [Subspace map pilot](25-subspace-map-pilot.md) |
 | R6 | Does fixed PCA/native-CNN fusion improve the replayed native CNN+DINO control? | CPU-only cached composition on sheet_metal/wallplugs | Failed: macro AU-PRO 0.6207 → 0.4693; shift 0.6162 → 0.4564. Both controls replay exactly. No training or new masks | [PCA and native CNN](26-pca-native-cnn-fusion.md) |
 | R30/R31 | Does original-space shared-reference 7B NN improve the exact H100 PCA anchor? | Two reused AD2 development categories; normal proxy then264 public images | Projection stops before public; raw NN macro0.527664 versus PCA0.658340, both categories regress. All apps closed; no fusion/promotion | [Fixed-reference NN](36-fixed-reference-nn.md) |
+| R32/R33 | Does native multi-layer contextual reconstruction beat a paired pointwise decoder? | Two reused AD2 development categories;48/8/8 original roles,500 steps/head,264 public images | Attention0.687970 versus pointwise0.718850; both regress on wallplugs versus PCA. Metal improves substantially. Safeguards fail; no fusion/promotion | [Context reconstruction](37-context-reconstruction.md) |
 
 Bold rows are pre-registered tests on held-out data. Everything else is development evidence,
 labelled as such where it is reported.

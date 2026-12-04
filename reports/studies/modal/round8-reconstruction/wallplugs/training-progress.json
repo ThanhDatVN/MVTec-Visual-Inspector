@@ -1,0 +1,80 @@
+{
+  "status": "running",
+  "step": 500,
+  "history": [
+    {
+      "step": 100,
+      "lr": 0.000189152637608584,
+      "train_loss": {
+        "pointwise": 0.16934025287628174,
+        "contextual": 0.20331138372421265
+      },
+      "selection_loss": {
+        "pointwise": 0.1579965092241764,
+        "contextual": 0.1898232325911522
+      },
+      "elapsed_train_seconds": 152.542988885
+    },
+    {
+      "step": 200,
+      "lr": 0.00014615258821876727,
+      "train_loss": {
+        "pointwise": 0.12039098143577576,
+        "contextual": 0.1383829116821289
+      },
+      "selection_loss": {
+        "pointwise": 0.11936679854989052,
+        "contextual": 0.13700364157557487
+      },
+      "elapsed_train_seconds": 305.076432034
+    },
+    {
+      "step": 300,
+      "lr": 8.79063061573281e-05,
+      "train_loss": {
+        "pointwise": 0.11345019936561584,
+        "contextual": 0.12913435697555542
+      },
+      "selection_loss": {
+        "pointwise": 0.10410542413592339,
+        "contextual": 0.11680513247847557
+      },
+      "elapsed_train_seconds": 457.617127898
+    },
+    {
+      "step": 400,
+      "lr": 3.897735415432459e-05,
+      "train_loss": {
+        "pointwise": 0.09698155522346497,
+        "contextual": 0.10966488718986511
+      },
+      "selection_loss": {
+        "pointwise": 0.09802061691880226,
+        "contextual": 0.10922284051775932
+      },
+      "elapsed_train_seconds": 610.737055608
+    },
+    {
+      "step": 500,
+      "lr": 2e-05,
+      "train_loss": {
+        "pointwise": 0.10969004034996033,
+        "contextual": 0.12360545992851257
+      },
+      "selection_loss": {
+        "pointwise": 0.09583614021539688,
+        "contextual": 0.10672850161790848
+      },
+      "elapsed_train_seconds": 763.426336219
+    }
+  ],
+  "selected_loss": {
+    "pointwise": 0.09583614021539688,
+    "contextual": 0.10672850161790848
+  },
+  "selected_step": {
+    "pointwise": 500,
+    "contextual": 500
+  },
+  "test_images_opened": 0
+}

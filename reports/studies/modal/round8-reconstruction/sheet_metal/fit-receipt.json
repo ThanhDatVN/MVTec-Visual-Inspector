@@ -1,0 +1,408 @@
+{
+  "status": "completed",
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "key": "f22a351dd1c2743b8f8cf076c0b2d72b9608343fb64f7050d71263a2b4196a8f",
+  "sha256": "551dd60d20c4d3f43caad9621931674fadfe8b3bb9176084cee955a895ccc2e3",
+  "roles": {
+    "fit": [
+      "sheet_metal/train/good/009_regular.png",
+      "sheet_metal/train/good/091_regular.png",
+      "sheet_metal/train/good/098_regular.png",
+      "sheet_metal/train/good/115_regular.png",
+      "sheet_metal/train/good/020_regular.png",
+      "sheet_metal/train/good/088_regular.png",
+      "sheet_metal/train/good/116_regular.png",
+      "sheet_metal/train/good/059_regular.png",
+      "sheet_metal/train/good/074_regular.png",
+      "sheet_metal/train/good/030_regular.png",
+      "sheet_metal/train/good/027_regular.png",
+      "sheet_metal/train/good/008_regular.png",
+      "sheet_metal/train/good/034_regular.png",
+      "sheet_metal/train/good/046_regular.png",
+      "sheet_metal/train/good/053_regular.png",
+      "sheet_metal/train/good/065_regular.png",
+      "sheet_metal/train/good/070_regular.png",
+      "sheet_metal/train/good/035_regular.png",
+      "sheet_metal/train/good/108_regular.png",
+      "sheet_metal/train/good/049_regular.png",
+      "sheet_metal/train/good/128_regular.png",
+      "sheet_metal/train/good/025_regular.png",
+      "sheet_metal/train/good/006_regular.png",
+      "sheet_metal/train/good/012_regular.png",
+      "sheet_metal/train/good/106_regular.png",
+      "sheet_metal/train/good/080_regular.png",
+      "sheet_metal/train/good/066_regular.png",
+      "sheet_metal/train/good/016_regular.png",
+      "sheet_metal/train/good/076_regular.png",
+      "sheet_metal/train/good/133_regular.png",
+      "sheet_metal/train/good/068_regular.png",
+      "sheet_metal/train/good/078_regular.png",
+      "sheet_metal/train/good/071_regular.png",
+      "sheet_metal/train/good/029_regular.png",
+      "sheet_metal/train/good/111_regular.png",
+      "sheet_metal/train/good/033_regular.png",
+      "sheet_metal/train/good/056_regular.png",
+      "sheet_metal/train/good/107_regular.png",
+      "sheet_metal/train/good/017_regular.png",
+      "sheet_metal/train/good/003_regular.png",
+      "sheet_metal/train/good/067_regular.png",
+      "sheet_metal/train/good/041_regular.png",
+      "sheet_metal/train/good/037_regular.png",
+      "sheet_metal/train/good/087_regular.png",
+      "sheet_metal/train/good/043_regular.png",
+      "sheet_metal/train/good/001_regular.png",
+      "sheet_metal/train/good/084_regular.png",
+      "sheet_metal/train/good/122_regular.png"
+    ],
+    "selection": [
+      "sheet_metal/train/good/132_regular.png",
+      "sheet_metal/train/good/013_regular.png",
+      "sheet_metal/train/good/105_regular.png",
+      "sheet_metal/train/good/036_regular.png",
+      "sheet_metal/train/good/135_regular.png",
+      "sheet_metal/train/good/127_regular.png",
+      "sheet_metal/train/good/126_regular.png",
+      "sheet_metal/train/good/073_regular.png"
+    ],
+    "audit": [
+      "sheet_metal/train/good/050_regular.png",
+      "sheet_metal/train/good/024_regular.png",
+      "sheet_metal/train/good/072_regular.png",
+      "sheet_metal/train/good/002_regular.png",
+      "sheet_metal/train/good/005_regular.png",
+      "sheet_metal/train/good/124_regular.png",
+      "sheet_metal/train/good/060_regular.png",
+      "sheet_metal/train/good/085_regular.png"
+    ]
+  },
+  "parameter_counts": {
+    "pointwise": 6838784,
+    "contextual": 6838784
+  },
+  "initial_selection_loss": {
+    "pointwise": 1.0001209825277328,
+    "contextual": 1.0126207321882248
+  },
+  "selected_loss": {
+    "pointwise": 0.09197227656841278,
+    "contextual": 0.09846394136548042
+  },
+  "selected_step": {
+    "pointwise": 500,
+    "contextual": 500
+  },
+  "history": [
+    {
+      "step": 100,
+      "lr": 0.000189152637608584,
+      "train_loss": {
+        "pointwise": 0.16001689434051514,
+        "contextual": 0.2095179259777069
+      },
+      "selection_loss": {
+        "pointwise": 0.15801427885890007,
+        "contextual": 0.20368478819727898
+      },
+      "elapsed_train_seconds": 131.163833278
+    },
+    {
+      "step": 200,
+      "lr": 0.00014615258821876727,
+      "train_loss": {
+        "pointwise": 0.11296004056930542,
+        "contextual": 0.12557607889175415
+      },
+      "selection_loss": {
+        "pointwise": 0.10968588665127754,
+        "contextual": 0.11988130956888199
+      },
+      "elapsed_train_seconds": 266.057106419
+    },
+    {
+      "step": 300,
+      "lr": 8.79063061573281e-05,
+      "train_loss": {
+        "pointwise": 0.09638780355453491,
+        "contextual": 0.10455119609832764
+      },
+      "selection_loss": {
+        "pointwise": 0.09870489686727524,
+        "contextual": 0.10531790181994438
+      },
+      "elapsed_train_seconds": 398.346865359
+    },
+    {
+      "step": 400,
+      "lr": 3.897735415432459e-05,
+      "train_loss": {
+        "pointwise": 0.10019686818122864,
+        "contextual": 0.10825943946838379
+      },
+      "selection_loss": {
+        "pointwise": 0.09379049763083458,
+        "contextual": 0.10068830102682114
+      },
+      "elapsed_train_seconds": 530.403864073
+    },
+    {
+      "step": 500,
+      "lr": 2e-05,
+      "train_loss": {
+        "pointwise": 0.09427064657211304,
+        "contextual": 0.10189610719680786
+      },
+      "selection_loss": {
+        "pointwise": 0.09197227656841278,
+        "contextual": 0.09846394136548042
+      },
+      "elapsed_train_seconds": 662.5010727150001
+    }
+  ],
+  "audit": {
+    "pointwise": {
+      "losses": [
+        0.09489229321479797,
+        0.09418201446533203,
+        0.09369641542434692,
+        0.09365066885948181,
+        0.09214666485786438,
+        0.09465160965919495,
+        0.08796590566635132,
+        0.09150734543800354
+      ],
+      "prediction_teacher_spatial_std_ratios": [
+        [
+          0.6486138701438904,
+          0.7607331871986389
+        ],
+        [
+          0.6408359408378601,
+          0.7584227323532104
+        ],
+        [
+          0.6542972326278687,
+          0.7646806240081787
+        ],
+        [
+          0.6461161375045776,
+          0.7589541077613831
+        ],
+        [
+          0.6453018188476562,
+          0.7646932601928711
+        ],
+        [
+          0.6508156657218933,
+          0.7646670937538147
+        ],
+        [
+          0.6523386836051941,
+          0.7678906321525574
+        ],
+        [
+          0.6360135078430176,
+          0.7629492282867432
+        ]
+      ]
+    },
+    "contextual": {
+      "losses": [
+        0.10164767503738403,
+        0.10154896974563599,
+        0.10004383325576782,
+        0.09995481371879578,
+        0.09844735264778137,
+        0.10094577074050903,
+        0.09449732303619385,
+        0.09801054000854492
+      ],
+      "prediction_teacher_spatial_std_ratios": [
+        [
+          0.6114895939826965,
+          0.7022174000740051
+        ],
+        [
+          0.5790970921516418,
+          0.6749027371406555
+        ],
+        [
+          0.6207066178321838,
+          0.7085630893707275
+        ],
+        [
+          0.5992963910102844,
+          0.6925140619277954
+        ],
+        [
+          0.6035245060920715,
+          0.7009376287460327
+        ],
+        [
+          0.617272675037384,
+          0.7081893086433411
+        ],
+        [
+          0.6085098385810852,
+          0.70250004529953
+        ],
+        [
+          0.5895651578903198,
+          0.6942160725593567
+        ]
+      ]
+    }
+  },
+  "audit_records": [
+    {
+      "id": "sheet_metal/train/good/050_regular.png",
+      "grid": [
+        264,
+        66
+      ]
+    },
+    {
+      "id": "sheet_metal/train/good/024_regular.png",
+      "grid": [
+        264,
+        66
+      ]
+    },
+    {
+      "id": "sheet_metal/train/good/072_regular.png",
+      "grid": [
+        264,
+        66
+      ]
+    },
+    {
+      "id": "sheet_metal/train/good/002_regular.png",
+      "grid": [
+        264,
+        66
+      ]
+    },
+    {
+      "id": "sheet_metal/train/good/005_regular.png",
+      "grid": [
+        264,
+        66
+      ]
+    },
+    {
+      "id": "sheet_metal/train/good/124_regular.png",
+      "grid": [
+        264,
+        66
+      ]
+    },
+    {
+      "id": "sheet_metal/train/good/060_regular.png",
+      "grid": [
+        264,
+        66
+      ]
+    },
+    {
+      "id": "sheet_metal/train/good/085_regular.png",
+      "grid": [
+        264,
+        66
+      ]
+    }
+  ],
+  "checks": {
+    "pointwise": {
+      "selected_initial_loss_ratio": 0.09196115087592659,
+      "mean_audit_loss": 0.09283661469817162,
+      "minimum_group_mean_audit_spatial_std_ratio": 0.6467916071414948,
+      "passed": true
+    },
+    "contextual": {
+      "selected_initial_loss_ratio": 0.09723674247978764,
+      "mean_audit_loss": 0.0993870347738266,
+      "minimum_group_mean_audit_spatial_std_ratio": 0.6036827340722084,
+      "passed": true
+    }
+  },
+  "fit_full_frame_exposure_counts": {
+    "sheet_metal/train/good/009_regular.png": 10,
+    "sheet_metal/train/good/091_regular.png": 11,
+    "sheet_metal/train/good/098_regular.png": 10,
+    "sheet_metal/train/good/115_regular.png": 11,
+    "sheet_metal/train/good/020_regular.png": 10,
+    "sheet_metal/train/good/088_regular.png": 10,
+    "sheet_metal/train/good/116_regular.png": 11,
+    "sheet_metal/train/good/059_regular.png": 10,
+    "sheet_metal/train/good/074_regular.png": 11,
+    "sheet_metal/train/good/030_regular.png": 11,
+    "sheet_metal/train/good/027_regular.png": 10,
+    "sheet_metal/train/good/008_regular.png": 11,
+    "sheet_metal/train/good/034_regular.png": 11,
+    "sheet_metal/train/good/046_regular.png": 10,
+    "sheet_metal/train/good/053_regular.png": 10,
+    "sheet_metal/train/good/065_regular.png": 10,
+    "sheet_metal/train/good/070_regular.png": 11,
+    "sheet_metal/train/good/035_regular.png": 10,
+    "sheet_metal/train/good/108_regular.png": 10,
+    "sheet_metal/train/good/049_regular.png": 10,
+    "sheet_metal/train/good/128_regular.png": 10,
+    "sheet_metal/train/good/025_regular.png": 11,
+    "sheet_metal/train/good/006_regular.png": 11,
+    "sheet_metal/train/good/012_regular.png": 10,
+    "sheet_metal/train/good/106_regular.png": 10,
+    "sheet_metal/train/good/080_regular.png": 11,
+    "sheet_metal/train/good/066_regular.png": 10,
+    "sheet_metal/train/good/016_regular.png": 10,
+    "sheet_metal/train/good/076_regular.png": 10,
+    "sheet_metal/train/good/133_regular.png": 11,
+    "sheet_metal/train/good/068_regular.png": 11,
+    "sheet_metal/train/good/078_regular.png": 10,
+    "sheet_metal/train/good/071_regular.png": 11,
+    "sheet_metal/train/good/029_regular.png": 10,
+    "sheet_metal/train/good/111_regular.png": 10,
+    "sheet_metal/train/good/033_regular.png": 10,
+    "sheet_metal/train/good/056_regular.png": 11,
+    "sheet_metal/train/good/107_regular.png": 10,
+    "sheet_metal/train/good/017_regular.png": 11,
+    "sheet_metal/train/good/003_regular.png": 10,
+    "sheet_metal/train/good/067_regular.png": 11,
+    "sheet_metal/train/good/041_regular.png": 10,
+    "sheet_metal/train/good/037_regular.png": 10,
+    "sheet_metal/train/good/087_regular.png": 11,
+    "sheet_metal/train/good/043_regular.png": 10,
+    "sheet_metal/train/good/001_regular.png": 10,
+    "sheet_metal/train/good/084_regular.png": 11,
+    "sheet_metal/train/good/122_regular.png": 11
+  },
+  "selection_host_cache_bytes": 4567597056,
+  "maximum_observed_host_rss_gib": 10.937419891357422,
+  "peak_vram_gib": 16.581143379211426,
+  "optimizer_steps_per_head": 500,
+  "audit_opened_after_weight_lock": true,
+  "teacher_frozen": true,
+  "test_images_opened": 0,
+  "validation_images_opened": 0,
+  "scope": "Normal learning/noncollapse gates; not anomaly accuracy or independent whole-pipeline holdout"
+}
