@@ -1,0 +1,21 @@
+{
+  "stage": "R32 native multi-layer contextual reconstruction engineering smoke",
+  "account": 3,
+  "budget_usd": 0.6,
+  "categories": ["sheet_metal", "wallplugs"],
+  "seed": 0,
+  "teacher_layers": [9, 17, 25, 33],
+  "anchor_layers": [38, 39],
+  "teacher": "Pinned7B/BF16/native edge-pad16/H100 exact backend from R25; frozen, no teacher gradients",
+  "target": "Mean raw normalized-intermediate features in groups[9,17] and[25,33]; no CLS subtraction or unit-feature bank",
+  "decoder": {"width": 256, "heads": 8, "blocks": 4, "mlp_ratio": 4, "dropout": 0.2, "attention_eps": 1e-8},
+  "arms": ["pointwise", "contextual"],
+  "comparison": "Same initialization/state keys/parameter count; contextual uses positive-kernel global linear attention, pointwise uses gated per-token Q/K/V mixer. Both have identical noisy bottleneck and grouped output heads",
+  "loss": "Mean2 cosine distance between flattened full-frame teacher groups and predictions; no public or hard-mining checkpoint selection",
+  "smoke": "One first transferred validation-normal probe/category. Three warm optimizer steps then three timed steps/head, same dropout seed for paired arms. Temporary weights discarded; no anomaly accuracy claim",
+  "gate": {"maximum_vram_gib": 60, "maximum_paired_head_step_seconds": 2.5, "maximum_warm_teacher_seconds": 2.5, "pca_probe_relative_rms_max": 1e-5, "linear_attention_dense_relative_error_max": 1e-10},
+  "later_training": "Only register training budget after smoke timings; disjoint original roles48 fit/8 checkpoint selection/8 locked audit, true validation calibration after weights frozen",
+  "scope": "Dinomaly2-inspired compact7B adaptation: four spaced layers, reduced decoder, no CLS recenter/hard-mining; not a paper reproduction",
+  "production_promotion": false,
+  "private_submission": false
+}
