@@ -105,3 +105,11 @@ Nguồn mới: [TRAC-AD](https://www.mdpi.com/2079-9292/15/23/5488) gợi ý gi�
 R29 tiếp nối riêng nguyên lý fixed-reference trên PCA7B, không phải NN của TRAC-AD: AU-PRO **0,703441→0,704367**, scalar control0,703192; gain raw+0,000926, gain scalar+0,001175, regular−0,000140. Normal proxy qua nhưng cả primary và directionality gate FAIL. Giữ PCA/global và mask B; không quét rank/strength theo public. Thiết kế NN ở trên là giả thuyết chưa chạy, chưa cấp cap; cần token/reference mới vì cache score không chứa vector để khôi phục residual.
 
 Các thay đổi tiếp theo cần đăng ký trước khi chạy, cùng trần chi phí và điều kiện dừng. Không tự nộp private hoặc thay production từ các phép thử này.
+
+## 8. Cập nhật đối chứng R34/R35
+
+[R34/R35](../reports/38-matched-layer-controls.md) đã cô lập smoothing, calibration, số ảnh và feature. Group-PCA48 đạt metal0,803214/wall0,649801, nên gain metal không cần decoder nhưng không qua worst-category. Wall group regular0,810589, shift0,646156 gợi ý điểm yếu robustness của representation. Pointwise/contextual tại score≥1 có recall wall regular/bad giảm trong khi background pixel FPR gần như bằng PCA; cần bảo toàn tín hiệu lỗi nhỏ thay vì chỉ giảm FP.
+
+Phép mean50/50 được đăng ký trước khi đọc quality R34, normal calibrated, cải thiện cả hai nhóm so anchor: metal0,633851→0,701246, wall0,682830→0,707135; macro+0,045850, cả primary/anchor gates PASS. Đây là component screen trên hai nhóm development cũ, chưa là F7/v6 hay top100 gain. [R36](../reports/39-balanced-fusion.md) kiểm một supplier replacement trong F7 hiện tại, không quét weight.
+
+Normal probe xác nhận early-stop33 và cache F32 giữ loss/gradient/one-update parity0; teacher giảm13–14%, cache-hit step nhanh12–14,5 lần trên một original/category (chưa gồm fill/full training). Spectrum cho thấy output rank256 có thể hạn chế biểu diễn, nhưng MSE tail không suy ra cosine/AU-PRO; ablation capacity/scoring cần matched feature và role trước khi mở rộng.
