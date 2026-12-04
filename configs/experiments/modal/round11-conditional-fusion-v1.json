@@ -1,0 +1,13 @@
+{
+  "stage": "Conditional R38 actual F7 with R37 primary residual_z",
+  "account": 3,
+  "budget_usd": 0.25,
+  "categories": ["sheet_metal", "wallplugs"],
+  "activation": "R37 completed, all four registered primary gates PASS, app stopped, receipts/source SHA verified. No secondary-aligned-L2 substitution",
+  "candidate": "B+0.1*clip(R37residual_z-1,0,3)*(B>=1)",
+  "control": "Exact historical H100 raw F7 as R36, preserve R20 order and B array dtype/bytes",
+  "decision": {"macro_aupro_delta_min": 0.01, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0},
+  "scope": "CPU cached composition only after global exact F7 replay<=1e-10. No weight sweep or per-category selection. No reservation/launch if R37 primary fails",
+  "production_promotion": false,
+  "private_submission": false
+}
