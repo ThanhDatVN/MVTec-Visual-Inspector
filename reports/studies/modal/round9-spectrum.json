@@ -1,0 +1,106 @@
+{
+  "categories": {
+    "sheet_metal": {
+      "late48": [
+        {
+          "rank_for_99pct_variance": 769,
+          "retained_variance_by_rank": {
+            "128": 0.9630799893968262,
+            "256": 0.9766297452251256,
+            "512": 0.985900102773871,
+            "1024": 0.9924714155781263,
+            "2048": 0.9971810501728858
+          },
+          "best_centered_affine_rank256_mse_energy_fraction": 0.023370254774874435
+        },
+        {
+          "rank_for_99pct_variance": 508,
+          "retained_variance_by_rank": {
+            "128": 0.9724700409415659,
+            "256": 0.9831309864174657,
+            "512": 0.990072363816769,
+            "1024": 0.994790306520953,
+            "2048": 0.9980665019718499
+          },
+          "best_centered_affine_rank256_mse_energy_fraction": 0.016869013582534394
+        }
+      ],
+      "group48": [
+        {
+          "rank_for_99pct_variance": 696,
+          "retained_variance_by_rank": {
+            "128": 0.9609356945824687,
+            "256": 0.9756973524587447,
+            "512": 0.9863444660252244,
+            "1024": 0.9937931321740214,
+            "2048": 0.998352251852864
+          },
+          "best_centered_affine_rank256_mse_energy_fraction": 0.024302647541255443
+        },
+        {
+          "rank_for_99pct_variance": 2235,
+          "retained_variance_by_rank": {
+            "128": 0.8601265878799028,
+            "256": 0.9021750585716666,
+            "512": 0.9372913509005788,
+            "1024": 0.966018035280663,
+            "2048": 0.9878173734523492
+          },
+          "best_centered_affine_rank256_mse_energy_fraction": 0.09782494142833344
+        }
+      ]
+    },
+    "wallplugs": {
+      "late48": [
+        {
+          "rank_for_99pct_variance": 1048,
+          "retained_variance_by_rank": {
+            "128": 0.9432026490400527,
+            "256": 0.965767014500734,
+            "512": 0.9801260132839528,
+            "1024": 0.9897446674982474,
+            "2048": 0.9962905325288568
+          },
+          "best_centered_affine_rank256_mse_energy_fraction": 0.034232985499266094
+        },
+        {
+          "rank_for_99pct_variance": 783,
+          "retained_variance_by_rank": {
+            "128": 0.9558434663046785,
+            "256": 0.9740970471468644,
+            "512": 0.9852280386683273,
+            "1024": 0.9924815879609937,
+            "2048": 0.9973047193170796
+          },
+          "best_centered_affine_rank256_mse_energy_fraction": 0.025902952853135635
+        }
+      ],
+      "group48": [
+        {
+          "rank_for_99pct_variance": 359,
+          "retained_variance_by_rank": {
+            "128": 0.9778964785264231,
+            "256": 0.9868465334762813,
+            "512": 0.9927367015054172,
+            "1024": 0.9967412697056273,
+            "2048": 0.9991467188769333
+          },
+          "best_centered_affine_rank256_mse_energy_fraction": 0.013153466523718602
+        },
+        {
+          "rank_for_99pct_variance": 1973,
+          "retained_variance_by_rank": {
+            "128": 0.8766190169038348,
+            "256": 0.9170559333504767,
+            "512": 0.948871961833623,
+            "1024": 0.9733141361846579,
+            "2048": 0.9907572820467951
+          },
+          "best_centered_affine_rank256_mse_energy_fraction": 0.0829440666495233
+        }
+      ]
+    }
+  },
+  "interpretation": "A final affine256->4096 readout has output covariance rank<=256 in real arithmetic, before BF16 rounding. Normal PCA tail energy is the optimal centered affine rank256 MSE limit, not a cosine-loss/AU-PRO bound or proof of the observed regression.",
+  "scope": "Post-hoc normal-only representational-capacity diagnosis; exact SHA-verified private fit archives. No new GPU, parameter choice or public query. Archives remain ignored, not committed."
+}

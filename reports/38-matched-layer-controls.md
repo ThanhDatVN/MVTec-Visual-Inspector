@@ -29,3 +29,44 @@ Sau fit numerical/normal gates ở cả hai nhóm mới mở public. PCA anchor 
 Từ giả thuyết representation bổ sung nhau, đăng ký riêng [R35 fixed mean](../configs/experiments/modal/round9-fixed-mean-v1.json), cap mới0,25 USD. Chỉ kích hoạt sau R34b completed quality screen nhưng fail một gate, app stopped và receipts kiểm xong. Candidate duy nhất là `0,5×late48_s4+0,5×group48_s4`, rồi chuẩn hóa bằng validation normal P95, cùng trọng số trên mọi category. Không quét weight, chọn category hoặc dùng GT để hiệu chuẩn.
 
 R35 dùng cache SHA, không GPU/prediction RGB mới; kiểm replay matched controls và anchor trước khi chấp nhận score. Gate so late48 và so anchor giống các mức đã khóa trong protocol; không biến failure R34 thành pass. Đây là thử nghiệm kết hợp thăm dò sau R33 và normal spectrum, không phải xác nhận độc lập. Nếu R34 đã qua mọi gate thì không mở R35 này.
+
+## Kết quả hoàn tất và quyết định
+
+R34a replay đủ18 metric của R33, sai lệch bằng0. R34b hoàn tất cả264 ảnh sau normal gates. Anchor P95 và20 normal map replay đều sai lệch0; không có lỗi worker. R34b **FAIL** vì group PCA làm wallplugs giảm quá guard, dù macro tăng. R35 được kích hoạt đúng điều kiện, **PASS cả primary và anchor gate**. Đây mới là cải thiện thành phần PCA; [R36](39-balanced-fusion.md) kiểm tra tác dụng trong F7.
+
+| Nhánh | sheet_metal AU-PRO@0,05 | wallplugs | Macro |
+|---|---:|---:|---:|
+| Anchor64, sigma0 | 0,633851 | 0,682830 | 0,658340 |
+| Cùng anchor, sigma4, thang cũ | 0,629704 | 0,685561 | 0,657632 |
+| Cùng anchor, sigma4, hiệu chuẩn lại | 0,629733 | 0,685566 | 0,657649 |
+| Late48, sigma4 | 0,625396 | 0,684355 | 0,654875 |
+| Group48, sigma4 | 0,803214 | 0,649801 | 0,726508 |
+| R33 pointwise, cache | 0,783667 | 0,654032 | 0,718850 |
+| R33 contextual, cache | 0,770881 | 0,605059 | 0,687970 |
+| R35 mean50/50, normal calibrated | **0,701246** | **0,707135** | **0,704190** |
+
+R35 so late48: macro+0,049315, từng nhóm+0,075850/+0,022780. So anchor: macro+0,045850, từng nhóm+0,067395/+0,024305; macro regular+0,057542 và shift+0,047029. Không chọn riêng arm thắng từng category. Group PCA và pointwise có macro cao hơn mean nhưng đã fail worst-category; mean đáp ứng tiêu chí cân bằng đã khóa.
+
+![Đối chứng feature, chẩn đoán và thời gian](figures/round9-layer-controls.png)
+
+## Nguyên nhân có bằng chứng và giới hạn diễn giải
+
+1. **Feature supplier giải thích phần lớn gain metal trong các đối chứng này.** Smoothing, hiệu chuẩn lại và48 thay64 chỉ dịch metric nhỏ. Group48 so late48 tăng metal+0,177818, giảm wall−0,034554. Group PCA không dùng decoder vẫn hơn pointwise trên metal; vì vậy chưa thể quy gain R33 cho attention hoặc học reconstruction. Group PCA với pointwise còn khác scoring rule, không phải phép cô lập riêng kiến trúc decoder.
+2. **Wallplugs yếu ở shift của feature mới.** Group PCA regular0,810589 hơn anchor0,749594, nhưng shift0,646156 kém anchor0,677044. Ở fixed score≥1 trên normal shift, pixel FPR group29,46% so anchor17,34%, pointwise8,00%. Chênh lệch này gợi ý độ nhạy điều kiện chụp; chưa chứng minh nguyên nhân vật lý cụ thể. Không dùng diagnostic threshold này thay server mask policy.
+3. **Decoder bỏ sót tín hiệu lỗi, không chỉ giảm FP.** Wall regular/bad có background pixel FPR gần bằng4,9% ở PCA/pointwise/contextual, nhưng recall GT lần lượt86,16%/74,34%/67,72%. Đây là so sánh tại score≥1 đã chuẩn hóa, không phải recall tại cùng ngưỡng tối ưu hay cùng FPR toàn bộ đường cong. Cần giữ tín hiệu lỗi nhỏ/hiếm trong thiết kế tiếp theo.
+4. **Không kết luận FP ưu tiên vùng xa từ khối lượng FP thô.** Wall có99,22% background cách GT>64px, nên98% FP ở xa tự nó không chứng minh lỗi không gian. Sau chia exposure, FPR các band gần GT vẫn cao hơn band xa. Geometry denominator được bổ sung hậu nghiệm và chỉ dùng giải thích, không thay model/gate.
+5. **Bottleneck256 là giả thuyết cần ablation riêng.** [Spectrum SHA-verified](studies/modal/round9-spectrum.json) của group features cho rank99 metal696/2235, wall359/1973. Tail energy của centered best affine rank256 lần lượt metal2,43%/9,78%, wall1,32%/8,29%. Output projection256→4096 giới hạn rank trong số thực trước rounding; tail energy là chuẩn MSE trên normal covariance, **không phải** bound cosine loss hay AU-PRO. Cả hai nhóm đều phức tạp hơn256; kết quả không chứng minh tăng width sẽ chữa wallplugs.
+
+## Tối ưu tính toán đã kiểm chứng bằng normal probe
+
+Early-stop ở layer33 cho feature/loss/gradient/một bước AdamW trùng bit hoặc max-abs0 so full teacher. Cache F32 host→CUDA cũng đạt parity0. Median của3 lần đo warmed: teacher metal1,224→1,054s, wall1,454→1,258s, giảm khoảng13–14%. Full teacher+pointwise step metal1,242s/wall1,479s; cache-hit step0,104s/0,102s, khoảng12–14,5 lần nhanh hơn trên probe. Peak18,50GiB.
+
+Đây là một normal original mỗi nhóm, không bao gồm cache fill và chưa đo full48-image training hoặc bộ nhớ của toàn bộ cache. Tối ưu chưa bật trong main PCA path đang cần layer38/39. Có thể dùng kết quả này để chuẩn bị ablation capacity/scoring tiết kiệm GPU, không coi là speedup toàn pipeline đã xác nhận.
+
+## Kiểm toán và bước tiếp
+
+Ước tính worker active: R34a0,016151 USD; R34b1,802780 USD; R35 0,037347 USD; tổng khoảng**1,8563 USD**, không gồm controller/build/startup/storage/egress và không phải hóa đơn. Mỗi app đã stopped/0 task, không có started reservation thiếu receipt. SDK account3 sau đóng hiển thị gross15,19120250 USD; meter có thể cập nhật lại (khác snapshot R35 15,20120250), nên không dùng hiệu hai snapshot để tính phí riêng lượt.
+
+[Validation](studies/modal/round9-validation.json) kiểm24/27/28 source SHA, đúng48 originals, không overlap normal calibration, replay metric/diagnostic/scale/map, geometry denominator, quyết định tái tính và production diff rỗng. [Summary](studies/modal/round9-summary.json) và [account closeout](studies/modal/round9-account-closeout.json) giữ bằng chứng; rice M02 gate lịch sử vẫn FAIL, chưa có cache v6/LR2 để replay đầy đủ.
+
+Ưu tiên tiếp theo: kiểm mean trong F7 trước; nếu không đủ gain, không nới weight sau khi xem score. Sau đó đăng ký một ablation capacity hoặc scoring cùng feature, dùng normal cache/early-stop sau parity trên đủ role, và xác nhận policy toàn cục trên nhóm chưa dùng trước khi mở rộng/private. Không có bằng chứng top100 từ hai nhóm development này.

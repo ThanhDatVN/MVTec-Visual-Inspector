@@ -1,0 +1,139 @@
+{
+  "status": "completed",
+  "passed": true,
+  "categories": {
+    "sheet_metal": {
+      "id": "sheet_metal/validation/good/000_regular.png",
+      "anchor_relative_rms": [
+        0.0,
+        0.0
+      ],
+      "group_bit_equal": {
+        "early": true,
+        "host_cache": true
+      },
+      "parity": {
+        "early": {
+          "loss_absolute_error": 0.0,
+          "gradient_max_abs_error": 0.0,
+          "update_max_abs_error": 0.0
+        },
+        "host_cache": {
+          "loss_absolute_error": 0.0,
+          "gradient_max_abs_error": 0.0,
+          "update_max_abs_error": 0.0
+        }
+      },
+      "teacher_seconds": {
+        "full": [
+          1.2258817830000055,
+          1.2184802939999955,
+          1.223507736000002
+        ],
+        "early": [
+          1.0595773950000051,
+          1.0526994749999972,
+          1.0541328110000023
+        ]
+      },
+      "pointwise_full_vs_cache_step_seconds": {
+        "full": [
+          1.2416671579999985,
+          1.242208502000004,
+          1.2449512769999984
+        ],
+        "host_cache": [
+          0.10779158400000455,
+          0.10355966099999847,
+          0.09309120500000034
+        ]
+      },
+      "host_cache_bytes_one_original": 570949632,
+      "optimization_probe_passed": true,
+      "scope": "One normal original; cache-hit microbenchmark excludes fill cost/full56-original host memory. Temporary weights discarded"
+    },
+    "wallplugs": {
+      "id": "wallplugs/validation/good/000_regular.png",
+      "anchor_relative_rms": [
+        0.0,
+        0.0
+      ],
+      "group_bit_equal": {
+        "early": true,
+        "host_cache": true
+      },
+      "parity": {
+        "early": {
+          "loss_absolute_error": 0.0,
+          "gradient_max_abs_error": 0.0,
+          "update_max_abs_error": 0.0
+        },
+        "host_cache": {
+          "loss_absolute_error": 0.0,
+          "gradient_max_abs_error": 0.0,
+          "update_max_abs_error": 0.0
+        }
+      },
+      "teacher_seconds": {
+        "full": [
+          1.4539983109999923,
+          1.4533958080000104,
+          1.458249318
+        ],
+        "early": [
+          1.2569750990000017,
+          1.2584923869999898,
+          1.2618474450000008
+        ]
+      },
+      "pointwise_full_vs_cache_step_seconds": {
+        "full": [
+          1.4799727120000057,
+          1.4788142550000032,
+          1.4736367710000025
+        ],
+        "host_cache": [
+          0.1025932010000048,
+          0.10184543799999801,
+          0.1017805209999949
+        ]
+      },
+      "host_cache_bytes_one_original": 641728512,
+      "optimization_probe_passed": true,
+      "scope": "One normal original; cache-hit microbenchmark excludes fill cost/full56-original host memory. Temporary weights discarded"
+    }
+  },
+  "fixture": {
+    "normal_tokens": 6,
+    "rank": 2,
+    "orthogonality_error": 0.0,
+    "probe_expected_025": 0.25,
+    "energy_relative_error": 6.551122220654209e-12
+  },
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "peak_vram_gib": 18.503228187561035,
+  "test_images_opened": 0,
+  "temporary_weights_discarded": true,
+  "optimization_activated_in_main_pca": false
+}

@@ -1,0 +1,113 @@
+{
+  "status": "completed",
+  "passed": true,
+  "key": "fee9d8b21fa77296f0971b4480053073ef08283f82eb4645ae5779892853c891",
+  "sha256": "9b4251ad48118bd85ae7074ebc5b17d7fdc784ae80d2f800360dae5d2e040a30",
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "fit_ids": [
+    "wallplugs/train/good/129_regular.png",
+    "wallplugs/train/good/219_regular.png",
+    "wallplugs/train/good/064_regular.png",
+    "wallplugs/train/good/217_regular.png",
+    "wallplugs/train/good/032_regular.png",
+    "wallplugs/train/good/285_regular.png",
+    "wallplugs/train/good/099_regular.png",
+    "wallplugs/train/good/065_regular.png",
+    "wallplugs/train/good/078_regular.png",
+    "wallplugs/train/good/223_regular.png",
+    "wallplugs/train/good/035_regular.png",
+    "wallplugs/train/good/279_regular.png",
+    "wallplugs/train/good/174_regular.png",
+    "wallplugs/train/good/075_regular.png",
+    "wallplugs/train/good/057_regular.png",
+    "wallplugs/train/good/017_regular.png",
+    "wallplugs/train/good/183_regular.png",
+    "wallplugs/train/good/108_regular.png",
+    "wallplugs/train/good/286_regular.png",
+    "wallplugs/train/good/071_regular.png",
+    "wallplugs/train/good/180_regular.png",
+    "wallplugs/train/good/248_regular.png",
+    "wallplugs/train/good/277_regular.png",
+    "wallplugs/train/good/189_regular.png",
+    "wallplugs/train/good/191_regular.png",
+    "wallplugs/train/good/028_regular.png",
+    "wallplugs/train/good/153_regular.png",
+    "wallplugs/train/good/226_regular.png",
+    "wallplugs/train/good/229_regular.png",
+    "wallplugs/train/good/117_regular.png",
+    "wallplugs/train/good/080_regular.png",
+    "wallplugs/train/good/022_regular.png",
+    "wallplugs/train/good/260_regular.png",
+    "wallplugs/train/good/284_regular.png",
+    "wallplugs/train/good/069_regular.png",
+    "wallplugs/train/good/130_regular.png",
+    "wallplugs/train/good/231_regular.png",
+    "wallplugs/train/good/163_regular.png",
+    "wallplugs/train/good/264_regular.png",
+    "wallplugs/train/good/211_regular.png",
+    "wallplugs/train/good/155_regular.png",
+    "wallplugs/train/good/002_regular.png",
+    "wallplugs/train/good/245_regular.png",
+    "wallplugs/train/good/282_regular.png",
+    "wallplugs/train/good/290_regular.png",
+    "wallplugs/train/good/125_regular.png",
+    "wallplugs/train/good/224_regular.png",
+    "wallplugs/train/good/107_regular.png"
+  ],
+  "checks": {
+    "late48": [
+      {
+        "normal_tokens": 940032,
+        "rank": 1048,
+        "orthogonality_error": 4.218847493575595e-15,
+        "probe_expected_025": 0.25000000000000006,
+        "energy_relative_error": 3.5653275739448844e-14
+      },
+      {
+        "normal_tokens": 940032,
+        "rank": 783,
+        "orthogonality_error": 4.00677754863743e-15,
+        "probe_expected_025": 0.24999999999999994,
+        "energy_relative_error": 5.297930833409542e-15
+      }
+    ],
+    "group48": [
+      {
+        "normal_tokens": 940032,
+        "rank": 359,
+        "orthogonality_error": 3.9968028886505635e-15,
+        "probe_expected_025": 0.24999999999999983,
+        "energy_relative_error": 3.978486363167152e-14
+      },
+      {
+        "normal_tokens": 940032,
+        "rank": 1973,
+        "orthogonality_error": 6.5503158452884236e-15,
+        "probe_expected_025": 0.24999999999999983,
+        "energy_relative_error": 5.610692573170076e-14
+      }
+    ]
+  },
+  "test_images_opened": 0
+}

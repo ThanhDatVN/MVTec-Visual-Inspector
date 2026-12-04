@@ -1,0 +1,454 @@
+{
+  "status": "completed",
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "records": [
+    {
+      "id": "wallplugs/validation/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/b738612bfbbd736a5e1e935d.npz",
+      "key": "bc1f1198245c1603ef212aae58dac439c73ad1ea208d2ce4f904fe34b56539b1",
+      "sha256": "8ca0e051be07acfa3a6f4c66b9620b8ef815488a859df9fef91f8516d400bd3b"
+    },
+    {
+      "id": "wallplugs/validation/good/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/2d978bf3a1d8be799fcf206e.npz",
+      "key": "4f4814d37f874dc8fd2b026f5d690e5e934d4d3c2f6b375729f336e51140708f",
+      "sha256": "2739fdd170882e1690ab4b25206d9d43eade7797ff2498656ee7172369a436c0"
+    },
+    {
+      "id": "wallplugs/validation/good/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/909f7b5bcbdc64c0080f5198.npz",
+      "key": "ebc2d4caeceff22fc6e917a728412b5acad368717e3125d523c8acdeee373dee",
+      "sha256": "6acaf4a9cc2f348f89b7d085f0490527314690394f0fb955adbe4c41ace70abe"
+    },
+    {
+      "id": "wallplugs/validation/good/003_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/f55d32f968a2d0c74a2e6fdd.npz",
+      "key": "e392a87217445162de4487b5af11feb3a4de386ed84b9c9d3b66bf6391561f57",
+      "sha256": "731cd507f411df561c382ac85b67e91facce90d125251dba414647943ddc743f"
+    },
+    {
+      "id": "wallplugs/validation/good/004_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/7b8bb84e082677ae2481f748.npz",
+      "key": "49db0b8ccf63f6856453c5f50a8a1cf3c2c212d6199797d548e0488442000250",
+      "sha256": "33f8682be2770a4944eaccbcbdc64cdc80ab4bff2c4e79c84865608f0d344ea2"
+    },
+    {
+      "id": "wallplugs/validation/good/005_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/b03a5aebbca1444603dcb1b9.npz",
+      "key": "a84a8386ef27c8cfea75f1d6c6b2b3f386bac5377f049860d825663a2d0538b2",
+      "sha256": "23a6a96d0e60d032f107429845758a2bcaf1d24af341f689ab80f8eeec9c5b35"
+    },
+    {
+      "id": "wallplugs/validation/good/006_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/531ffe0ad8f2919a1b394b15.npz",
+      "key": "3566600353944e21a842268bfe7f785d044ae0c6aa8d7c1862e0c4fd2a3c5dd0",
+      "sha256": "6b20185041086d793a93166ef3940fab718661a69d291ff6dc158d67a7b4abc0"
+    },
+    {
+      "id": "wallplugs/validation/good/007_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/b8ba7bd37018dd1d50d9075b.npz",
+      "key": "cb5792b1b41f3d14ab74556b03fdd08d407baff92235dd7c5d74bb8f53839cbf",
+      "sha256": "addce2e10db26a2797310e8e30ff2b6da98b992767d498082140e4f2b64c83c9"
+    },
+    {
+      "id": "wallplugs/validation/good/008_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/2e894c4fc5804a74e46de0a9.npz",
+      "key": "2ab026800fb0986007ce7c0fbe38c1b673da8f8ffffc07a16d8f9f342c8a28b6",
+      "sha256": "04f33b32d24831ca2b4f4b0ac4c9e17c0f7fd5ab7e95085bee0477d17245470d"
+    },
+    {
+      "id": "wallplugs/validation/good/009_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/9a47214d5d201c00584bd978.npz",
+      "key": "391a830c5c5c75dd4d72e5f2373311c14133044c26b2434ca3fa91388c17b702",
+      "sha256": "ede25a632cbbd982d88900b2dc1fd9bacfaa5dacabbb53cfda91b281c3772b67"
+    },
+    {
+      "id": "wallplugs/validation/good/010_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/82a4efc8076cc4258347ecb6.npz",
+      "key": "96f292940f66a1b4ada445b01f4f3fa68d4fc45ce0513b1f14db00980e0ba689",
+      "sha256": "25226777ae9308b7e17a2587f8e186e731a035871a6bc1281df15809f8b61f06"
+    },
+    {
+      "id": "wallplugs/validation/good/011_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/9ebdcb3e4d25c5520799cecb.npz",
+      "key": "fac213bd53822e046ba7ee99a7a9c28e4d758344150ab5c326e83ef99bccd3a8",
+      "sha256": "be0c38ddfa01ae0231f60365e693904fb741beeb24c34d46a3b9976078e9b2ce"
+    },
+    {
+      "id": "wallplugs/validation/good/012_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/5843be39a1a3bec9105cde2c.npz",
+      "key": "e3560ca6b4d68bfe5b9d3b48a79eb72b3bcdf6d37a34ea4a493c4a561acf2e3e",
+      "sha256": "78ecf6a244b503758b5376dd13c5a0efc04616e2a8b51ff6a0711c2491d4c565"
+    },
+    {
+      "id": "wallplugs/validation/good/013_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/86927afda7f58976c5a97feb.npz",
+      "key": "b3d7843732dcd218e123137efa4137cd46bfbf30823cef295fdb13f69c0c0f85",
+      "sha256": "d1fa80fdb89d81e11d62f14b63ef5a9185a73cba74eec2150062686e4d210819"
+    },
+    {
+      "id": "wallplugs/validation/good/014_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/94b478b982ef73701772d3df.npz",
+      "key": "90571bf796731c4751e787e582c5b0e77850eab768c409c1346ed02e273f2293",
+      "sha256": "d8bec96623eeadb22e928c46870d3e485a0c9c8a41671641833d8b714064858c"
+    },
+    {
+      "id": "wallplugs/validation/good/015_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/50da6bb009a266f10e87a320.npz",
+      "key": "799bda35798c5fc2a7c6dae7ce5c93caa3283b64580df5da860d0654bb3470c3",
+      "sha256": "18b71eb7359231a6d3f3cc7ba43540f917e65256c29921b1e26c6155ffab32e8"
+    },
+    {
+      "id": "wallplugs/validation/good/016_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/4a1ab857cc4a53b22ed4ddfc.npz",
+      "key": "084e4ff0b21c09cbec6e3a03a9ec8c737ffec0cfd359744f9e232f6c67be69da",
+      "sha256": "b06ea050366c57d5aef55c16ba79e56177a75bd4fc54c67462691ba1190625d4"
+    },
+    {
+      "id": "wallplugs/validation/good/017_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/f2bde42e51cc5965a8b049f4.npz",
+      "key": "2f2ceaf0dabd9d7de1169042c402e17cda9f8380a2aee131e9eab12ea2aa56d5",
+      "sha256": "435559071fa299790f1f8027fb67ee3433ef2b65ca42266427f9615287261ad7"
+    },
+    {
+      "id": "wallplugs/validation/good/018_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/74bb95189b682cd493b1e689.npz",
+      "key": "c29ed2492e1c0865ff64df63bc0724cbe4f13d7808435d4df1d9275c801f22bb",
+      "sha256": "68ce5c76be440c64a6871762c8a790f376ec82a97bf9aa5ba97492d09cf58868"
+    },
+    {
+      "id": "wallplugs/validation/good/019_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/4fdbceff0f2fa4a89d9a3a89.npz",
+      "key": "2411858b136a96a1d2976ccde35e02cfc88bd2ea896a779d70a9490e206d6c0d",
+      "sha256": "b643b4481518802f58af5010fcae4ebe3d91bdf1662eee223b5e14de461a2dac"
+    },
+    {
+      "id": "wallplugs/validation/good/020_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/591ef13f9399850bdca74fb4.npz",
+      "key": "135d096e89684a9ba8806a0c98a4e9e9aec9319e862a979f6dc012fd852298ea",
+      "sha256": "fb1166a295afab92ff78fe82a0afb07e1968cbedb9d0ae0464f78808830b5d86"
+    },
+    {
+      "id": "wallplugs/validation/good/021_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/4d58b208c9f4bd2b1d87c098.npz",
+      "key": "1aece28adf3dd3395e0c5203352316c53f2091cdd4545495ee73d8b1744fd9b3",
+      "sha256": "c99ff410f3ebf2608f8ebb477820c62a034e6acfffaced516d7d200e7eeb74f1"
+    },
+    {
+      "id": "wallplugs/validation/good/022_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/dd0f4e153852cf0a71d8f286.npz",
+      "key": "1f8350ccff6f435207d9a31df404722d507c707c837f686eb09326e87418a60d",
+      "sha256": "9a9c4f506b9b6796b4e81bb58b27b3f216b5cdab7efd24eeddd3cc1e6df8f258"
+    },
+    {
+      "id": "wallplugs/validation/good/023_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/ab6ea0092bdac7dade71b411.npz",
+      "key": "9dd9ef16ddcec2a5fdeb410f2cfe1c72812928a2a48b7efbfbd4be409efb70f7",
+      "sha256": "a0fa5a8d803a4ec6c943cf027756ddcb536cf1a8dae891d5d832c9e7f185eda0"
+    },
+    {
+      "id": "wallplugs/validation/good/024_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/02c90a8f18dce17f0f3e63b2.npz",
+      "key": "713638e2eb2a1df4cccdfd01bb67bb2547f2a029185ea11ca7fa8bf13e18c1b3",
+      "sha256": "32d5878819a5daaaa7bcfee55d592e53e52908678f3d1a69ea4728dcc18c85e6"
+    },
+    {
+      "id": "wallplugs/validation/good/025_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/c6e44ef55d3d68e0b6e73c95.npz",
+      "key": "8d309ea77897fcb61f7ce9968194a473227f1c0ddbaf234d4af98881947bbe40",
+      "sha256": "95ba6d0c779186f80e88ff99d0213a7239fe09e49efb94dfcd129cae926fd419"
+    },
+    {
+      "id": "wallplugs/validation/good/026_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/321d63f4593e9fd7018ff43a.npz",
+      "key": "5b79748b53fc488c03c7551441c5560fe124bd1602f56bde742545ddeae99cc4",
+      "sha256": "3efcbbf30fbea681dc0f8d3bfffdfc23a20e1e421a1b397498e468f322c0be60"
+    },
+    {
+      "id": "wallplugs/validation/good/027_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/48e1cd03283f9e327f1c3bc1.npz",
+      "key": "baac6b3374cb1f5232c00cbafb18bfc1cd440db1e8c53f91f248e8bfbb7720c0",
+      "sha256": "6322adca6233c7dab4a11f3a9dc57e90c4b390caf0973f99fa6e6c1223e506b5"
+    },
+    {
+      "id": "wallplugs/validation/good/028_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/633cfdc11a84cc62a5b2b59d.npz",
+      "key": "6e3f739571806a273f7df60bddf3b6dcd5ccdedfcc532fd264294d5804fa769b",
+      "sha256": "b358c7754961d00da4e545515ac7db171d7c727a8ceb58021003e57aac359cd8"
+    },
+    {
+      "id": "wallplugs/validation/good/029_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/35bd5851f59d2555d13c6371.npz",
+      "key": "4b56fdd22a0100b8ec2caa5e0c1f8faeb29d534f6fd9b8ed234960028e9c072f",
+      "sha256": "3988235711388e8b06be073083286c396c1f15db2f17655789cf58ff066a9170"
+    },
+    {
+      "id": "wallplugs/validation/good/030_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/25270a1f8a9ec58749d07cc6.npz",
+      "key": "5864282421baf05da0966983926ac1a65ac59d23fe3bb338f98e6dd5498edc30",
+      "sha256": "2d8ce9f4dfb35d69cdbc9ab04fbf39c9a83bfd59a6e0119a53e974f21ef15508"
+    },
+    {
+      "id": "wallplugs/validation/good/031_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/0edca6f6881af4646833c987.npz",
+      "key": "57daa2a427888c6c6522ca6a8d4beb87a040c0d6ef23b0f5ff9c1b153bfb66fb",
+      "sha256": "e6a4434a0a6304a7fc11b9ddf997790d6cf420c64b7c5191f27a1789eecc7673"
+    },
+    {
+      "id": "wallplugs/validation/good/032_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/validation/3f1dad23ac2af269f31bef46.npz",
+      "key": "e5791faa32e673e361e852b73d75680b396c1f5616af3d80ebb7c817ee7d8f4f",
+      "sha256": "51c9e4c182da74737106a9cc925107b9b8127036063478ca7ae2347e88624aef"
+    }
+  ],
+  "peak_vram_gib": 16.58680772781372,
+  "scales": {
+    "old4": {
+      "layers": [
+        3.1505583440794,
+        1.3660657117370647
+      ],
+      "aggregate": 0.9964718712419653
+    },
+    "late48": {
+      "layers": [
+        3.201504272466309,
+        1.3823805705246741
+      ],
+      "aggregate": 0.9964511284388209
+    },
+    "group48": {
+      "layers": [
+        5.727763746599521,
+        3.2564242216567436
+      ],
+      "aggregate": 0.9810062648157327
+    }
+  },
+  "anchor_scale_relative_errors": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "passed": true,
+  "test_images_opened": 0
+}
