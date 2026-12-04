@@ -1,0 +1,13 @@
+{
+  "account": 3,
+  "budget_usd": 0.25,
+  "categories": ["sheet_metal", "wallplugs"],
+  "candidate": "B + 0.1*clip(R35mean-1,0,3)*(B>=1)",
+  "control": "B + 0.1*clip(R25H100raw-1,0,3)*(B>=1)",
+  "activation": "R35 completed/pass, stopped and source audited; B-only transfer verified",
+  "replay": "R29 H100 raw F7 all/regular/shift <=1e-10 in original R20 record order, before loading R35 mean arrays",
+  "decision": {"macro_aupro_delta_min": 0.01, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0},
+  "scope": "One exploratory fixed policy on two reused development categories. No weight sweep, new RGB/teacher, mask scoring, private submission or rank claim",
+  "production_promotion": false,
+  "private_submission": false
+}
