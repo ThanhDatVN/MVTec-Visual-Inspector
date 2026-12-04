@@ -1,0 +1,19 @@
+{
+  "stage": "R26 normal-calibrated component evidence on fixed R20 maps",
+  "account": 1,
+  "budget_usd": 0.8,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "candidate": "Keep a control-mask connected component iff sum(max(work_score/tau-1,0)) exceeds the maximum component mass of calibration normal images",
+  "normal_partition": "Even validation-record indices calibrate, odd indices hold out; same original cannot enter both",
+  "pixel_threshold": "Frozen R20 bounded P95x1.3; fixed v5 morphology; component filter can only remove pixels",
+  "calibration": "Maximum calibration-normal component mass; no public-selected multiplier/quantile; no claimed1% FPR guarantee",
+  "normal_gate": "Finite mass, >=9 held-out originals, subset property and held-out image FPR no worse than control; structural, not anomaly quality guarantee",
+  "public_gate": "All8 normal gates before public; exact control pixel/image counts; score-map SHA unchanged",
+  "decision": "macro SegF1 delta>=.01, worst>=-.03, ClassF1>=0, regular/shift SegF1>=0, normal-image FPR delta<=-.10, paired object CI lower>0",
+  "bootstrap": {"resamples": 10000, "seed": 20261204},
+  "public_role": "Reused development data; no independent confirmation claim",
+  "new_feature_queries": 0,
+  "optimizer_steps": 0,
+  "production_promotion": false,
+  "private_submission": false
+}
