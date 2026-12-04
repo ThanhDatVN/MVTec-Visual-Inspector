@@ -1,0 +1,149 @@
+{
+  "source": "R25 exact H100 raw PCA arrays and two normal layer-map probes/category",
+  "categories": {
+    "sheet_metal": {
+      "files": {
+        "raw-fit.npz": {
+          "sha256": "12d35d48e0ee3254f294ec6be5254c7dfd728542165ac59a0c7e7d2242a3c589",
+          "bytes": 40846845
+        },
+        "smoke0.npz": {
+          "sha256": "2d4d035250ba707dc453eff9a39c6c98b10a01f8638d17a135061748d15115d5",
+          "bytes": 1965852
+        },
+        "smoke1.npz": {
+          "sha256": "38cc9a0bcf42de30880def418d2f4984d72248c4b33ea6e472686ba11773c558",
+          "bytes": 1962658
+        }
+      },
+      "probes": [
+        {
+          "id": "sheet_metal/validation/good/000_regular.png",
+          "native": [
+            4224,
+            1056
+          ],
+          "file": "smoke0.npz",
+          "original_npz_sha256": "b5f55b38569399b859d306ec92719d936d56da4da935a2e99f1d9ee1ee143ca7"
+        },
+        {
+          "id": "sheet_metal/validation/good/001_regular.png",
+          "native": [
+            4224,
+            1056
+          ],
+          "file": "smoke1.npz",
+          "original_npz_sha256": "8dc1d869180a89540ce8beb1357bb3cf6f2f9e3438fc86feaefd61322e46cdae"
+        }
+      ],
+      "original_fit_sha256": "f20b475198122617b5d8ce311fd0f953dac773936ab8fb74c7699abebc4e0762",
+      "backend": {
+        "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+        "configuration": {
+          "gpu": "NVIDIA H100 80GB HBM3",
+          "capability": [
+            9,
+            0
+          ],
+          "torch": "2.14.0+cu126",
+          "timm": "1.0.30",
+          "cuda": "12.6",
+          "encoder_dtype": "bfloat16",
+          "pca_dtype": "float64",
+          "rope": "bf16-rounded-periods-retained-fp32",
+          "deterministic": true,
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "flash_sdp": true,
+          "mem_efficient_sdp": true,
+          "math_sdp": true
+        }
+      },
+      "p95": {
+        "layers": [
+          2.093478354495801,
+          1.2440355711414668
+        ],
+        "aggregate": 0.9993798771373577
+      },
+      "expected_pca_aupro_005": {
+        "all": 0.6338509288082169,
+        "regular": 0.6222055530468693,
+        "shift": 0.6360570207328803
+      },
+      "raw_arrays_copied_bit_exact": true
+    },
+    "wallplugs": {
+      "files": {
+        "raw-fit.npz": {
+          "sha256": "85a63bea0334ca84d3ce07c5e0594cb702631e96cce4ba9138e16946d5065071",
+          "bytes": 58021120
+        },
+        "smoke0.npz": {
+          "sha256": "890aefac5579ba1f5844e7509fd84b89a65eed58f02e78b8cf5bb573dce79f88",
+          "bytes": 2205271
+        },
+        "smoke1.npz": {
+          "sha256": "75c932554b3a9e10bdcbe35ba6273ce0ed040e9ade404f5ba508dba0a49c803b",
+          "bytes": 2209795
+        }
+      },
+      "probes": [
+        {
+          "id": "wallplugs/validation/good/000_regular.png",
+          "native": [
+            2448,
+            2048
+          ],
+          "file": "smoke0.npz",
+          "original_npz_sha256": "5f42cc725931260033148d1d0555f2b1515fe4e203444b9fbba04e665ebd052e"
+        },
+        {
+          "id": "wallplugs/validation/good/001_regular.png",
+          "native": [
+            2448,
+            2048
+          ],
+          "file": "smoke1.npz",
+          "original_npz_sha256": "a18fb230dc5a6a819e03c1963d5035efb6103ab5c27191e82b6386bd34c2e864"
+        }
+      ],
+      "original_fit_sha256": "f917b5d20ff0d6d89a3839b8fb85b194fe769b3e4c6c0cf17ee1629142dad1ae",
+      "backend": {
+        "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+        "configuration": {
+          "gpu": "NVIDIA H100 80GB HBM3",
+          "capability": [
+            9,
+            0
+          ],
+          "torch": "2.14.0+cu126",
+          "timm": "1.0.30",
+          "cuda": "12.6",
+          "encoder_dtype": "bfloat16",
+          "pca_dtype": "float64",
+          "rope": "bf16-rounded-periods-retained-fp32",
+          "deterministic": true,
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "flash_sdp": true,
+          "mem_efficient_sdp": true,
+          "math_sdp": true
+        }
+      },
+      "p95": {
+        "layers": [
+          3.241982082970935,
+          1.3924508966010762
+        ],
+        "aggregate": 0.9968497048266727
+      },
+      "expected_pca_aupro_005": {
+        "all": 0.6828300065669851,
+        "regular": 0.74959428737298,
+        "shift": 0.6770442624708136
+      },
+      "raw_arrays_copied_bit_exact": true
+    }
+  }
+}
