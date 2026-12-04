@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "images": 114,
+  "groups": {
+    "anomalous_shift": {
+      "background": {
+        "pixels": 332606116,
+        "increased_pixels": 6828803,
+        "decreased_pixels": 19349572,
+        "unchanged_pixels": 306427741,
+        "before_score_sum": 303363815.9838163,
+        "after_score_sum": 302988052.3374578,
+        "signed_change_sum": -375763.6463585496,
+        "positive_change_sum": 31154.31726062298,
+        "negative_change_magnitude_sum": 406917.9636191726,
+        "mean_signed_change": -0.0011297556727987215,
+        "mean_absolute_change": 0.0013170902752726156
+      },
+      "gt": {
+        "pixels": 1934684,
+        "increased_pixels": 98128,
+        "decreased_pixels": 1136014,
+        "unchanged_pixels": 700542,
+        "before_score_sum": 3148816.3952161074,
+        "after_score_sum": 3112881.462780535,
+        "signed_change_sum": -35934.93243557215,
+        "positive_change_sum": 1434.924186527729,
+        "negative_change_magnitude_sum": 37369.85662209988,
+        "mean_signed_change": -0.01857405779733132,
+        "mean_absolute_change": 0.020057425816633417
+      }
+    },
+    "anomalous_all": {
+      "background": {
+        "pixels": 399127134,
+        "increased_pixels": 7605840,
+        "decreased_pixels": 22282503,
+        "unchanged_pixels": 369238791,
+        "before_score_sum": 363194252.84553826,
+        "after_score_sum": 362750178.6087659,
+        "signed_change_sum": -444074.2367722988,
+        "positive_change_sum": 35057.86618852615,
+        "negative_change_magnitude_sum": 479132.10296082497,
+        "mean_signed_change": -0.0011126134981649701,
+        "mean_absolute_change": 0.001288286175876359
+      },
+      "gt": {
+        "pixels": 2321826,
+        "increased_pixels": 117688,
+        "decreased_pixels": 1374220,
+        "unchanged_pixels": 829918,
+        "before_score_sum": 3759184.69275403,
+        "after_score_sum": 3716928.5930776596,
+        "signed_change_sum": -42256.09967637062,
+        "positive_change_sum": 1708.6974911093712,
+        "negative_change_magnitude_sum": 43964.79716747999,
+        "mean_signed_change": -0.018199511796478555,
+        "mean_absolute_change": 0.019671368422349206
+      }
+    },
+    "anomalous_regular": {
+      "background": {
+        "pixels": 66521018,
+        "increased_pixels": 777037,
+        "decreased_pixels": 2932931,
+        "unchanged_pixels": 62811050,
+        "before_score_sum": 59830436.86172202,
+        "after_score_sum": 59762126.27130827,
+        "signed_change_sum": -68310.59041374922,
+        "positive_change_sum": 3903.5489279031754,
+        "negative_change_magnitude_sum": 72214.1393416524,
+        "mean_signed_change": -0.001026902360600513,
+        "mean_absolute_change": 0.0011442652346293854
+      },
+      "gt": {
+        "pixels": 387142,
+        "increased_pixels": 19560,
+        "decreased_pixels": 238206,
+        "unchanged_pixels": 129376,
+        "before_score_sum": 610368.2975379229,
+        "after_score_sum": 604047.1302971244,
+        "signed_change_sum": -6321.167240798473,
+        "positive_change_sum": 273.77330458164215,
+        "negative_change_magnitude_sum": 6594.9405453801155,
+        "mean_signed_change": -0.016327774410419105,
+        "mean_absolute_change": 0.017742104576516517
+      }
+    },
+    "normal_shift": {
+      "background": {
+        "pixels": 89210880,
+        "increased_pixels": 2051449,
+        "decreased_pixels": 2206406,
+        "unchanged_pixels": 84953025,
+        "before_score_sum": 80608592.6498248,
+        "after_score_sum": 80587249.20298487,
+        "signed_change_sum": -21343.446839928627,
+        "positive_change_sum": 7942.887586236,
+        "negative_change_magnitude_sum": 29286.334426164627,
+        "mean_signed_change": -0.00023924712815217862,
+        "mean_absolute_change": 0.0004173170583274218
+      }
+    },
+    "normal_all": {
+      "background": {
+        "pixels": 107053056,
+        "increased_pixels": 2253552,
+        "decreased_pixels": 2522464,
+        "unchanged_pixels": 102277040,
+        "before_score_sum": 96571943.60340825,
+        "after_score_sum": 96547064.990791,
+        "signed_change_sum": -24878.612617254257,
+        "positive_change_sum": 8562.191851377487,
+        "negative_change_magnitude_sum": 33440.804468631744,
+        "mean_signed_change": -0.00023239516504091446,
+        "mean_absolute_change": 0.0003923568171655859
+      }
+    },
+    "normal_regular": {
+      "background": {
+        "pixels": 17842176,
+        "increased_pixels": 202103,
+        "decreased_pixels": 316058,
+        "unchanged_pixels": 17324015,
+        "before_score_sum": 15963350.95358345,
+        "after_score_sum": 15959815.787806123,
+        "signed_change_sum": -3535.16577732563,
+        "positive_change_sum": 619.3042651414871,
+        "negative_change_magnitude_sum": 4154.470042467117,
+        "mean_signed_change": -0.00019813534948459372,
+        "mean_absolute_change": 0.0002675556113564066
+      }
+    }
+  },
+  "delta_mean_gt_minus_bg": {
+    "anomalous_shift": -0.017444302124532598,
+    "anomalous_all": -0.017086898298313585,
+    "anomalous_regular": -0.015300872049818592
+  },
+  "new_predictions": 0,
+  "new_metric_or_mask_gate": false,
+  "scope": "Label-privileged posthoc diagnosis; no new model, RGB, threshold, metric gate, masks, weights or policy selection; not a proof of the cause of AU-PRO change"
+}

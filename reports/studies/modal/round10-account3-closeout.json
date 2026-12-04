@@ -1,0 +1,67 @@
+{
+  "captured_at_utc": "2026-12-04T14:34:03.258708+00:00",
+  "account": 3,
+  "study": "round10-balanced-fusion",
+  "owned_app_info": {
+    "description": "mvi-round10-balanced-fusion",
+    "app_id": "ap-lKmpvK2aTjcYYApfLln0EY",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-04 21:26:34+07:00",
+      "created_by": "thanhdataivn",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-04 21:31:11+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "candidate_worker": {
+        "id": "fu-kazYKka0okWtTYa8Zyc02H",
+        "summary": {}
+      },
+      "pipeline": {
+        "id": "fu-nVdsLfp5j91AcJmz59n6HQ",
+        "summary": {}
+      },
+      "replay_worker": {
+        "id": "fu-7KQWRplLjHBjD2ZHEezVwX",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-lKmpvK2aTjcYYApfLln0EY",
+      "description": "mvi-round10-balanced-fusion",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 21:26:34+07:00",
+      "stopped_at": "2026-12-04 21:31:11+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "15.23124767",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00601882",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "14.34121315",
+      "Volumes": "0.88522885"
+    },
+    "adjustments": {
+      "Credits": "-14.34000000",
+      "Free Storage": "-0.88522885",
+      "Network Egress Allowance": "-0.00601882",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Direct owned-ID lifecycle, separate from recent-app listing; cumulative meter may lag/revise, not round-only cost."
+}

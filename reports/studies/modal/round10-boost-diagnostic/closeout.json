@@ -1,0 +1,71 @@
+{
+  "captured_at_utc": "2026-12-04T14:39:32.888995+00:00",
+  "account": 3,
+  "study": "round10-boost-diagnostic",
+  "owned_app_info": {
+    "description": "mvi-round10-boost-diagnostic",
+    "app_id": "ap-PLnrjNrB70z5aIDAeSsBgq",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-04 21:35:42+07:00",
+      "created_by": "thanhdataivn",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-04 21:37:52+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "pipeline": {
+        "id": "fu-vJULKFjOO864NWxprDNqx5",
+        "summary": {}
+      },
+      "worker": {
+        "id": "fu-M63Or2d6GFQNSiWOitQk2U",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-PLnrjNrB70z5aIDAeSsBgq",
+      "description": "mvi-round10-boost-diagnostic",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 21:35:42+07:00",
+      "stopped_at": "2026-12-04 21:37:52+07:00"
+    },
+    {
+      "app_id": "ap-lKmpvK2aTjcYYApfLln0EY",
+      "description": "mvi-round10-balanced-fusion",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 21:26:34+07:00",
+      "stopped_at": "2026-12-04 21:31:11+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "15.27129405",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00606520",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "14.38239423",
+      "Volumes": "0.88522885"
+    },
+    "adjustments": {
+      "Credits": "-14.38000000",
+      "Free Storage": "-0.88522885",
+      "Network Egress Allowance": "-0.00606520",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Direct owned-ID lifecycle, separate from recent-app listing; cumulative meter may lag/revise, not round-only cost."
+}

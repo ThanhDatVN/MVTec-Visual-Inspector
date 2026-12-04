@@ -227,8 +227,9 @@ These results do not establish a v6 or top-100 improvement.
 Latest bounded research (04 Dec 2026): [matched feature controls](reports/38-matched-layer-controls.md)
 trace the metal gain mainly to feature selection and expose wallplugs shift regression.
 A fixed, normal-calibrated PCA mean passes the two-category component safeguards
-(AU-PRO0.658340→0.704190); its utility inside F7 is tested separately in
-[report39](reports/39-balanced-fusion.md). These reused development results do not establish
+(AU-PRO0.658340→0.704190). Inside F7 the gain falls to0.004757 and wallplugs regresses,
+failing the registered quality gate; see [report39](reports/39-balanced-fusion.md).
+These reused development results do not establish
 a private-score or top-100 improvement.
 
 ## License and attribution
