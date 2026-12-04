@@ -1,5 +1,10 @@
 # Component mask screen and vector decoder feasibility
 
+Latest continuation (04 December 2026): [R30/R31 fixed-reference NN](36-fixed-reference-nn.md).
+The normal-only directional projection failed its signal-preservation gate; the separately
+preregistered raw-NN/PCA comparison also failed (macro0.527664 versus0.658340). These
+map experiments do not establish new mask F1 or replace the historical results below.
+
 Registered and run: 2026-12-03, Asia/Saigon. Public development evidence.
 
 CPU mask status: **completed**, phase `eight_category_mask_result`.

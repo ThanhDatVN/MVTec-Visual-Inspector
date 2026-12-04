@@ -1,0 +1,24 @@
+{
+  "same_frozen_normal_ids_bank_parent_and_calibration": true,
+  "raw_replay_maps_rms_zero_and_indices_equal": true,
+  "pca_public_all_regular_shift_replay_exact": true,
+  "public_ids_order_and_reference_hashes_present": true,
+  "source_and_shutdown_receipts": {
+    "round7-nn": {
+      "source_checks": 12,
+      "unstarted_slots": 6
+    },
+    "round7-nn-warm": {
+      "source_checks": 13,
+      "unstarted_slots": 4
+    },
+    "round7-nn-baseline": {
+      "source_checks": 15,
+      "unstarted_slots": 0
+    }
+  },
+  "no_unresolved_started_reservations": true,
+  "production_diff_from_adbfed7_empty": true,
+  "total_completed_worker_active_estimate_usd": 2.100785603423117,
+  "scope": "Metadata/receipt validation plus cloud replay evidence; no local Torch, dataset pixels or private submission"
+}

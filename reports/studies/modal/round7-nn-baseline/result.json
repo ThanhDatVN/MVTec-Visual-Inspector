@@ -1,0 +1,79 @@
+{
+  "status": "completed",
+  "public_evaluated": true,
+  "categories": {
+    "sheet_metal": {
+      "aupro_005": {
+        "raw": {
+          "all": 0.4529857893460586,
+          "regular": 0.4491253674957353,
+          "shift": 0.4536553486866435
+        },
+        "pca": {
+          "all": 0.6338509288082169,
+          "regular": 0.6222055530468693,
+          "shift": 0.6360570207328803
+        }
+      },
+      "pca_anchor_replay_passed": true,
+      "reference_indices_verified": true,
+      "public_images": 114,
+      "projection_evaluated": false
+    },
+    "wallplugs": {
+      "aupro_005": {
+        "raw": {
+          "all": 0.602341933127648,
+          "regular": 0.6318872207281507,
+          "shift": 0.5980564324150842
+        },
+        "pca": {
+          "all": 0.6828300065669851,
+          "regular": 0.74959428737298,
+          "shift": 0.6770442624708136
+        }
+      },
+      "pca_anchor_replay_passed": true,
+      "reference_indices_verified": true,
+      "public_images": 150,
+      "projection_evaluated": false
+    }
+  },
+  "primary_gate": {
+    "means": {
+      "all": {
+        "control": 0.658340467687601,
+        "candidate": 0.5276638612368534
+      },
+      "regular": {
+        "control": 0.6858999202099246,
+        "candidate": 0.540506294111943
+      },
+      "shift": {
+        "control": 0.656550641601847,
+        "candidate": 0.5258558905508639
+      }
+    },
+    "macro_deltas": {
+      "all": -0.13067660645074763,
+      "regular": -0.14539362609798168,
+      "shift": -0.13069475105098305
+    },
+    "per_category_deltas": {
+      "sheet_metal": -0.18086513946215832,
+      "wallplugs": -0.08048807343933706
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": false,
+      "worst_category": false,
+      "regular_shift": false
+    },
+    "passes_fusion_pilot": false
+  },
+  "passed": false,
+  "projection_evaluated": false,
+  "fusion_evaluated": false,
+  "production_promotion": false
+}

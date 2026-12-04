@@ -1,0 +1,45 @@
+{
+  "date_local": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "observed_pytest_batches": [
+    {
+      "files": [
+        "tests/test_modal_fixed_reference_nn.py",
+        "tests/test_modal_directional_residual.py",
+        "tests/test_modal_streaming_moments.py",
+        "tests/test_modal_native_cnn_geometry.py",
+        "tests/test_modal_pca_native_fusion_report.py"
+      ],
+      "passed": 10,
+      "exit_code": 0
+    },
+    {
+      "files": [
+        "tests/test_modal_local_subspaces.py"
+      ],
+      "passed": 3,
+      "exit_code": 0
+    },
+    {
+      "files": [
+        "tests/test_round7_shrink_feasibility.py"
+      ],
+      "passed": 1,
+      "exit_code": 0
+    }
+  ],
+  "total_unique_local_tests_passed": 14,
+  "test_source_sha256": {
+    "tests/test_modal_fixed_reference_nn.py": "bb62087ed28fc6eb0c55c3ac3e90be249c799f091ae3eeeed6ab1c146f1ba2c7",
+    "tests/test_modal_directional_residual.py": "1e3e26f5af79841e5291724f34708fc51650707ad927e715cb7ef7d21024e96e",
+    "tests/test_modal_streaming_moments.py": "88a28a32e631bacd75e109c8f41d83717629d46ddea16e8428bb81f1324cff40",
+    "tests/test_modal_native_cnn_geometry.py": "bb648af91aab3493eef88b84281e937de9ec2a687d10ac8189a35f93b8633d0d",
+    "tests/test_modal_pca_native_fusion_report.py": "e1fab6d44cea10d34b0f36d823f1c84d6beb571fece81ebc6a2bb05466670390",
+    "tests/test_modal_local_subspaces.py": "1cee279984bf2a1afce8256c3d0add179267fa9634f392d1da5aa1b252a8e67f",
+    "tests/test_round7_shrink_feasibility.py": "9acfc02393b31c47a107ce82788af68ec088608f0176ce26d083ea0a841a4b03"
+  },
+  "production_diff_from_adbfed7_empty": true,
+  "baseline_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+  "scope": "Local pure-array/math/geometry/report tests. Torch/CUDA kernel parity is verified separately by cloud normal map and index replay; no claim of local Torch execution."
+}
