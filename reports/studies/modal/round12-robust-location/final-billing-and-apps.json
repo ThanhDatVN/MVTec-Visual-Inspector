@@ -1,0 +1,77 @@
+{
+  "captured_at_utc": "2026-12-04T16:07:24.229891+00:00",
+  "account": 3,
+  "root_call_id": "fc-01M90WTA7VVNCCNZFHM6D4GYZM",
+  "root_call": {
+    "status": "failed",
+    "phase": "normal",
+    "error": "sheet_metal: RuntimeError: median CUDA with indices output does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding determinis; wallplugs: RuntimeError: median CUDA with indices output does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding determinis"
+  },
+  "apps": [
+    {
+      "app_id": "ap-F6bCurG9I0TnHhhbhoXZFC",
+      "description": "mvi-round12-robust-location",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 23:04:39+07:00",
+      "stopped_at": "2026-12-04 23:05:58+07:00"
+    }
+  ],
+  "source_checks": {
+    "ad2_e21_fusion.py": true,
+    "modal_baseline.py": true,
+    "modal_context_reconstruction.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_directional_residual.py": true,
+    "modal_fixed_reference_nn.py": true,
+    "modal_head_common.py": true,
+    "modal_layer_diagnostics.py": true,
+    "modal_local_subspaces.py": true,
+    "modal_pca_native_fusion.py": true,
+    "modal_pca_native_fusion_report.py": true,
+    "modal_raw_reference_nn.py": true,
+    "modal_residual_statistics.py": true,
+    "modal_round11_common.py": true,
+    "modal_round11_query.py": true,
+    "modal_round11_scoring.py": true,
+    "modal_round2_common.py": true,
+    "modal_round4_features.py": true,
+    "modal_round7_baseline.py": true,
+    "modal_round7_common.py": true,
+    "modal_round7_nn.py": true,
+    "modal_round7_reference.py": true,
+    "modal_round7_warm.py": true,
+    "modal_round8_query.py": true,
+    "modal_round8_reconstruction.py": true,
+    "modal_round8_smoke.py": true,
+    "modal_round8_train.py": true,
+    "modal_round9_score.py": true,
+    "modal_streaming_moments.py": true,
+    "modal_round12_location.py": true,
+    "modal_robust_location.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-F6bCurG9I0TnHhhbhoXZFC",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-04 23:05:58+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "16.88142788",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00619903",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "15.99289687",
+      "Volumes": "0.88522885"
+    },
+    "adjustments": {
+      "Credits": "-15.99000000",
+      "Free Storage": "-0.88522885",
+      "Network Egress Allowance": "-0.00619903",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

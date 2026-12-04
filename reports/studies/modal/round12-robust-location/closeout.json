@@ -1,0 +1,117 @@
+{
+  "captured_at_utc": "2026-12-04T16:08:56.484108+00:00",
+  "account": 3,
+  "study": "round12-robust-location",
+  "owned_app_info": {
+    "description": "mvi-round12-robust-location",
+    "app_id": "ap-F6bCurG9I0TnHhhbhoXZFC",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-04 23:04:39+07:00",
+      "created_by": "thanhdataivn",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-04 23:05:58+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "normal": {
+        "id": "fu-YNKNkg9fXCrZNTNoOJsv61",
+        "summary": {
+          "gpu_config": [
+            {
+              "count": 1,
+              "gpu_type": "H100!"
+            }
+          ]
+        }
+      },
+      "pipeline": {
+        "id": "fu-JPoEvYer6esEkqMDzTHXhJ",
+        "summary": {}
+      },
+      "preflight": {
+        "id": "fu-pGFsqrk4vQ5jLRDWOIYxZl",
+        "summary": {}
+      },
+      "public": {
+        "id": "fu-T7lqehFsPwmnJ85z8HhaCJ",
+        "summary": {
+          "gpu_config": [
+            {
+              "count": 1,
+              "gpu_type": "H100!"
+            }
+          ]
+        }
+      },
+      "replay": {
+        "id": "fu-uKKYHXtSt4nIAiOEKJrGsH",
+        "summary": {}
+      },
+      "score": {
+        "id": "fu-LReKEpYjiHMWlEqlklqQZN",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-F6bCurG9I0TnHhhbhoXZFC",
+      "description": "mvi-round12-robust-location",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 23:04:39+07:00",
+      "stopped_at": "2026-12-04 23:05:58+07:00"
+    },
+    {
+      "app_id": "ap-Gu1FOZ74Ht9v5x5DUsdk5o",
+      "description": "mvi-round11-residual-scoring",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 22:45:50+07:00",
+      "stopped_at": "2026-12-04 23:02:07+07:00"
+    },
+    {
+      "app_id": "ap-PLnrjNrB70z5aIDAeSsBgq",
+      "description": "mvi-round10-boost-diagnostic",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 21:35:42+07:00",
+      "stopped_at": "2026-12-04 21:37:52+07:00"
+    },
+    {
+      "app_id": "ap-lKmpvK2aTjcYYApfLln0EY",
+      "description": "mvi-round10-balanced-fusion",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 21:26:34+07:00",
+      "stopped_at": "2026-12-04 21:31:11+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "16.79139436",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00616550",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "15.89663938",
+      "Volumes": "0.88522885"
+    },
+    "adjustments": {
+      "Credits": "-15.90000000",
+      "Free Storage": "-0.88522885",
+      "Network Egress Allowance": "-0.00616550",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Cumulative meter can lag/revise; not study-only cost. Direct owned-ID lifecycle is separate from recent-app listing."
+}

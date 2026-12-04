@@ -1,0 +1,76 @@
+{
+  "cap_usd": 3.3,
+  "held_reservations_usd": 3.130870659722222,
+  "attempts": [
+    {
+      "stage": "preflight",
+      "status": "completed",
+      "seconds": 9.235151174999999,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "sheet_metal-normal",
+      "status": "failed",
+      "seconds": 21.346263112,
+      "hourly_usd": 4.991199999999999,
+      "error": "RuntimeError: median CUDA with indices output does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation."
+    },
+    {
+      "stage": "wallplugs-normal",
+      "status": "failed",
+      "seconds": 24.323493404,
+      "hourly_usd": 4.991199999999999,
+      "error": "RuntimeError: median CUDA with indices output does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation."
+    }
+  ],
+  "reservations_without_attempt_receipt": [
+    {
+      "account": 3,
+      "action": "sheet_metal-public",
+      "hourly_usd": 4.991199999999999,
+      "reserved_usd": 0.7070866666666666,
+      "started_utc": 1796400298.0675554
+    },
+    {
+      "account": 3,
+      "action": "wallplugs-public",
+      "hourly_usd": 4.991199999999999,
+      "reserved_usd": 0.7070866666666666,
+      "started_utc": 1796400298.0678227
+    },
+    {
+      "account": 3,
+      "action": "sheet_metal-replay",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.037887777777777784,
+      "started_utc": 1796400298.0681398
+    },
+    {
+      "account": 3,
+      "action": "wallplugs-replay",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.037887777777777784,
+      "started_utc": 1796400298.0684214
+    },
+    {
+      "account": 3,
+      "action": "sheet_metal-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796400298.068696
+    },
+    {
+      "account": 3,
+      "action": "wallplugs-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796400298.0689602
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 0.0008137194313083333,
+    "failed": 0.06331858020073866
+  },
+  "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+}
