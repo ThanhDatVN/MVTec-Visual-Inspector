@@ -5,7 +5,10 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +30,19 @@ def download():
     folder = ROOT / "reports/studies/modal/round10-b-export"
     final = read(folder / "final-billing-and-apps.json")
     assert final["root_call"]["status"] == "completed" and all(final["source_checks"].values())
-    assert final["apps"] and all(int(a["tasks"]) == 0 for a in final["apps"])
+    # app list includes only recently stopped apps; query the owned ID as well.
+    app_id = final["shutdown"]["app_id"]
+    info = json.loads(subprocess.check_output([sys.executable, "-m", "modal", "app", "info", app_id, "--json"], text=True))
+    visible = json.loads(subprocess.check_output([sys.executable, "-m", "modal", "app", "list", "--json"], text=True))
+    assert info["app_id"] == app_id and info["lifecycle"]["state"] == "stopped"
+    assert all(int(a["tasks"]) == 0 for a in visible if a["description"].startswith("mvi-"))
+    assert all(int(a["tasks"]) == 0 for a in final["apps"])
+    REPORT.mkdir(parents=True, exist_ok=True)
+    (REPORT / "source-lifecycle.json").write_text(json.dumps({
+        "captured_at_utc": datetime.now(timezone.utc).isoformat(), "account": 1, "owned_app_info": info,
+        "visible_apps": visible, "visible_active_mvi_tasks": 0,
+        "scope": "Direct owned-ID lifecycle confirms stopped even when the historical app is absent from recent-app listing. No task count is invented for an absent row."
+    }, indent=2) + "\n", encoding="utf-8")
     remote = read(folder / "launch.json")["remote_directory"]
     manifest = read(folder / "reference.json")
     volume = modal.Volume.from_name("mvi-research-results")
