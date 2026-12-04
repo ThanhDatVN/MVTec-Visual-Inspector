@@ -1,0 +1,62 @@
+{
+  "captured_at_utc": "2026-12-04T05:29:43.047138+00:00",
+  "account": 1,
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-V0xUutJ0Z435yshZOA3Cya",
+      "description": "mvi-round6-response",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 12:11:53+07:00",
+      "stopped_at": "2026-12-04 12:26:42+07:00"
+    },
+    {
+      "app_id": "ap-5AGflAbfMjK9QQcL8co9bk",
+      "description": "mvi-round5-outputsplit",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 11:29:36+07:00",
+      "stopped_at": "2026-12-04 11:33:22+07:00"
+    },
+    {
+      "app_id": "ap-q6RjL0ayj0t73s9qHUbB4c",
+      "description": "mvi-round5-local",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 11:24:46+07:00",
+      "stopped_at": "2026-12-04 11:44:20+07:00"
+    }
+  ],
+  "visible_active_tasks": 0,
+  "owned_apps_from_final_receipt": [
+    {
+      "app_id": "ap-V0xUutJ0Z435yshZOA3Cya",
+      "description": "mvi-round6-response",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 12:11:53+07:00",
+      "stopped_at": "2026-12-04 12:26:42+07:00"
+    }
+  ],
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "22.26531666",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.03271657",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "21.89407082",
+      "Volumes": "0.34260009"
+    },
+    "adjustments": {
+      "Credits": "-21.89000000",
+      "Free Storage": "-0.34260009",
+      "Network Egress Allowance": "-0.03271657",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "scope": "Cumulative workspace meter may lag or be revised; not R29 cost alone. Owned-app shutdown is verified by final receipt."
+}
