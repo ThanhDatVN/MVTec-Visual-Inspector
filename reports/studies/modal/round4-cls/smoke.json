@@ -1,0 +1,220 @@
+{
+  "status": "completed",
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "categories": {
+    "can": {
+      "id": "can/train/good/396_regular.png",
+      "native": [
+        2232,
+        1024
+      ],
+      "padded": [
+        2240,
+        1024
+      ],
+      "grid": [
+        140,
+        64
+      ],
+      "prefix_tokens": 5,
+      "raw_prefix_max_error": [
+        0.0,
+        0.0
+      ],
+      "finite": true,
+      "gain_diagnostics": [
+        {
+          "gain": 0.8,
+          "layers": [
+            {
+              "raw_relative_rms": 0.048617272960715205,
+              "cls_relative_rms": 0.047296667243733506
+            },
+            {
+              "raw_relative_rms": 0.0492178915730543,
+              "cls_relative_rms": 0.04621598424480469
+            }
+          ]
+        },
+        {
+          "gain": 1.2,
+          "layers": [
+            {
+              "raw_relative_rms": 0.18965744179396712,
+              "cls_relative_rms": 0.15834087381186926
+            },
+            {
+              "raw_relative_rms": 0.20360838202469578,
+              "cls_relative_rms": 0.15017177759789718
+            }
+          ]
+        }
+      ],
+      "local_contrast_diagnostics": [
+        {
+          "raw_inside_rms": 0.04322247417428095,
+          "cls_inside_rms": 0.04465655409516298,
+          "raw_outside_rms": 0.011159920685694033,
+          "cls_outside_rms": 0.01594276669550877
+        },
+        {
+          "raw_inside_rms": 0.03049448423191014,
+          "cls_inside_rms": 0.03316127979009071,
+          "raw_outside_rms": 0.00769925022460574,
+          "cls_outside_rms": 0.014368498671264326
+        }
+      ]
+    },
+    "sheet_metal": {
+      "id": "sheet_metal/train/good/009_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "padded": [
+        4224,
+        1056
+      ],
+      "grid": [
+        264,
+        66
+      ],
+      "prefix_tokens": 5,
+      "raw_prefix_max_error": [
+        0.0,
+        0.0
+      ],
+      "finite": true,
+      "gain_diagnostics": [
+        {
+          "gain": 0.8,
+          "layers": [
+            {
+              "raw_relative_rms": 0.037185500137777806,
+              "cls_relative_rms": 0.04031524593942489
+            },
+            {
+              "raw_relative_rms": 0.030569483570298518,
+              "cls_relative_rms": 0.03882761607546676
+            }
+          ]
+        },
+        {
+          "gain": 1.2,
+          "layers": [
+            {
+              "raw_relative_rms": 0.0658267777692305,
+              "cls_relative_rms": 0.06515571776346649
+            },
+            {
+              "raw_relative_rms": 0.05919943576569828,
+              "cls_relative_rms": 0.06337363845619459
+            }
+          ]
+        }
+      ],
+      "local_contrast_diagnostics": [
+        {
+          "raw_inside_rms": 0.0685400699362515,
+          "cls_inside_rms": 0.07341379775255684,
+          "raw_outside_rms": 0.02529782457165505,
+          "cls_outside_rms": 0.046012467395124
+        },
+        {
+          "raw_inside_rms": 0.055179377731062317,
+          "cls_inside_rms": 0.06513721059084293,
+          "raw_outside_rms": 0.02150447182485457,
+          "cls_outside_rms": 0.049256883327835045
+        }
+      ]
+    },
+    "wallplugs": {
+      "id": "wallplugs/train/good/129_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "padded": [
+        2448,
+        2048
+      ],
+      "grid": [
+        153,
+        128
+      ],
+      "prefix_tokens": 5,
+      "raw_prefix_max_error": [
+        0.0,
+        0.0
+      ],
+      "finite": true,
+      "gain_diagnostics": [
+        {
+          "gain": 0.8,
+          "layers": [
+            {
+              "raw_relative_rms": 0.026221326947437697,
+              "cls_relative_rms": 0.02113655846832888
+            },
+            {
+              "raw_relative_rms": 0.02162163253597581,
+              "cls_relative_rms": 0.017990821067981597
+            }
+          ]
+        },
+        {
+          "gain": 1.2,
+          "layers": [
+            {
+              "raw_relative_rms": 0.024447885707848265,
+              "cls_relative_rms": 0.025046930514928404
+            },
+            {
+              "raw_relative_rms": 0.019966352212532245,
+              "cls_relative_rms": 0.022976826696257138
+            }
+          ]
+        }
+      ],
+      "local_contrast_diagnostics": [
+        {
+          "raw_inside_rms": 0.04743116922794859,
+          "cls_inside_rms": 0.04826626320224502,
+          "raw_outside_rms": 0.009166318790086204,
+          "cls_outside_rms": 0.013282192636428365
+        },
+        {
+          "raw_inside_rms": 0.031009622558468702,
+          "cls_inside_rms": 0.032335521246240895,
+          "raw_outside_rms": 0.006397971367596881,
+          "cls_outside_rms": 0.011624674450670712
+        }
+      ]
+    }
+  },
+  "peak_vram_gib": 18.089855194091797,
+  "test_images_opened": 0,
+  "scope": "Numerical/geometry gate; gain/local diagnostics do not select a model or predict anomaly quality"
+}

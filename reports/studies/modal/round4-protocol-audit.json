@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-04",
+  "scope": "Launch identities and local source audit; final receipts checked separately",
+  "studies": {
+    "round4-cls": {
+      "source_checks": {
+        "modal_round4_cls.py": true,
+        "modal_round4_features.py": true,
+        "modal_round4_common.py": true,
+        "modal_dinov3_7b_maps.py": true,
+        "modal_streaming_moments.py": true,
+        "modal_pca_native_fusion.py": true,
+        "modal_pca_native_fusion_report.py": true,
+        "modal_mask_statistics.py": true,
+        "ad2_e21_fusion.py": true
+      },
+      "categories": {
+        "can": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 46,
+          "validation_originals_unique": true,
+          "test_public_count": 162,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        },
+        "sheet_metal": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 19,
+          "validation_originals_unique": true,
+          "test_public_count": 114,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        },
+        "wallplugs": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 33,
+          "validation_originals_unique": true,
+          "test_public_count": 150,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        }
+      },
+      "production_promotion": false
+    },
+    "round4-component-mass": {
+      "source_checks": {
+        "modal_round4_component_mass.py": true,
+        "modal_component_mass.py": true,
+        "modal_round4_common.py": true,
+        "modal_mask_statistics.py": true,
+        "ad2_e21_fusion.py": true
+      },
+      "categories": {
+        "can": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 46,
+          "validation_originals_unique": true,
+          "test_public_count": 162,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        },
+        "fabric": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 43,
+          "validation_originals_unique": true,
+          "test_public_count": 156,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        },
+        "fruit_jelly": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 37,
+          "validation_originals_unique": true,
+          "test_public_count": 80,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        },
+        "rice": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 35,
+          "validation_originals_unique": true,
+          "test_public_count": 132,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        },
+        "sheet_metal": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 19,
+          "validation_originals_unique": true,
+          "test_public_count": 114,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        },
+        "vial": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 41,
+          "validation_originals_unique": true,
+          "test_public_count": 140,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        },
+        "wallplugs": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 33,
+          "validation_originals_unique": true,
+          "test_public_count": 150,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        },
+        "walnuts": {
+          "fit_normal_count": 64,
+          "fit_unique": true,
+          "validation_count": 48,
+          "validation_originals_unique": true,
+          "test_public_count": 150,
+          "fit_validation_disjoint": true,
+          "fit_test_disjoint": true
+        }
+      },
+      "production_promotion": false
+    }
+  },
+  "production_diff_empty": true,
+  "baseline_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+  "R26_holdout_limit": "Only new component cutoff uses even-index calibration and odd-index holdout. Frozen R20 normalization and pixel thresholds used all validation normals; this is not an independent whole-pipeline holdout."
+}

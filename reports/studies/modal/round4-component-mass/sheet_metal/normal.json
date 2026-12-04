@@ -1,0 +1,160 @@
+{
+  "status": "completed",
+  "passed": true,
+  "cutoff": 18.20118615282226,
+  "pixel_threshold": 1.346616781772127,
+  "rule": {
+    "lower": 0.8,
+    "closing_radius": 26,
+    "closing_angles": 16,
+    "erosion": 1,
+    "work_downscale": 4,
+    "fill": true,
+    "mark": 0.9,
+    "min_area": 0
+  },
+  "records": [
+    {
+      "id": "sheet_metal/validation/good/000_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 1.4553695053657822,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/001_regular.png",
+      "role": "holdout",
+      "maximum_component_mass": 2.0422251768496085,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/002_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 2.0047481670706055,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/003_regular.png",
+      "role": "holdout",
+      "maximum_component_mass": 0.31857838458753474,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/004_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 0.9982137061855112,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/005_regular.png",
+      "role": "holdout",
+      "maximum_component_mass": 0.9174616513333491,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/006_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 11.293645078543388,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/007_regular.png",
+      "role": "holdout",
+      "maximum_component_mass": 0.1508730090209489,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/008_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 0.0368240011373544,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/009_regular.png",
+      "role": "holdout",
+      "maximum_component_mass": 1.8335399107309924,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/010_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 0.6447630788629328,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/011_regular.png",
+      "role": "holdout",
+      "maximum_component_mass": 3.343509747819429,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/012_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 1.2517996439186696,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/013_regular.png",
+      "role": "holdout",
+      "maximum_component_mass": 0.8384198736678792,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/014_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 1.090436902092519,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/015_regular.png",
+      "role": "holdout",
+      "maximum_component_mass": 2.958679214647501,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/016_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 18.20118615282226,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/017_regular.png",
+      "role": "holdout",
+      "maximum_component_mass": 3.005041631318608,
+      "control_reject": true,
+      "candidate_reject": false
+    },
+    {
+      "id": "sheet_metal/validation/good/018_regular.png",
+      "role": "calibration",
+      "maximum_component_mass": 1.8555271170213243,
+      "control_reject": true,
+      "candidate_reject": false
+    }
+  ],
+  "calibration_originals": 10,
+  "holdout_originals": 9,
+  "holdout_normal_image_fpr": {
+    "control": 1.0,
+    "candidate": 0.0
+  },
+  "finite_sample_resolution": 0.09090909090909091,
+  "scope": "Normal structural/finite/subset gate, no IID or illumination-shift FPR guarantee; no public GT",
+  "test_images_opened": 0
+}

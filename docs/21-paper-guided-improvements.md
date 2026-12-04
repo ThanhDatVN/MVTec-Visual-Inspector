@@ -8,11 +8,13 @@ Cập nhật **04/12/2026**, Asia/Saigon.
 
 Max cả ba nguồn từ cache đạt AU-PRO **0,60803**, SegF1 **0,20575**, thấp hơn công thức có giới hạn. Ba nhánh CNN mới cũng không qua gate: truy hồi ngữ cảnh **0,51749 → 0,36027**; adapter gain-pair **0,41189 → 0,39885**; decoder dropout tăng **0,33470 → 0,36555** nhưng vẫn dưới CNN **0,51318**. Không ghép các nhánh đó theo protocol hiện tại.
 
-Phép đo normal trên cùng frame cho thấy H100 có chi phí forward sau khởi động thấp hơn A10080 khoảng25%. Khi dùng lại PCA A100,6/8 layer-map H100 vượt RMS1%; cần fit/hiệu chuẩn và kiểm chứng nhất quán theo backend. Thí nghiệm accuracy chính vẫn dùng A10080.
+Phép đo normal trên cùng frame cho thấy H100 có chi phí forward sau khởi động thấp hơn A10080 khoảng25%. Khi dùng lại PCA A100,6/8 layer-map H100 vượt RMS1%; cần fit/hiệu chuẩn và kiểm chứng nhất quán theo backend. R20 giữ A10080; R25 đã fit lại cả raw và CLS trên đúng H100.
 
-[Báo cáo vòng3 và biểu đồ](../reports/32-round3-multibranch.md) lưu đủ kết quả, gate, checksum và chi phí. [Thiết kế kiến trúc tiếp theo](22-round3-next-architecture.md) ưu tiên global context/CLS, domain shift và mặt nạ, đồng thời tách kiểm chứng foundation local subspace khỏi các adaptation CNN đã thất bại. Bài báo và mã tham chiếu đã được [audit nguồn](../reports/studies/modal/round3-literature-audit.json).
+**Vòng4 đã hoàn tất:** PCA `patch−CLS` trên can/sheet_metal/wallplugs làm AU-PRO tổ hợp giảm **0,551495→0,498720**, giảm cả3 nhóm và regular/shift; dừng cấu hình này. Bộ lọc component-mass trên8 nhóm giữ scoremap R20, tăng SegF1 **0,470773→0,502846**, giảm FPR normal **1,0→0,194949**, nhưng giảm ClassF1 **0,794180→0,750168**; tổng gate FAIL. [Báo cáo R25/R26](../reports/33-cls-and-component-evidence.md) lưu paired bootstrap, giới hạn normal holdout và hai hướng từ TRAC-AD/HiFRA-AD. Chưa ghép các nhánh mới vào production.
 
-Các thử nghiệm PCA/OAS trên CNN và full whitening KNN đã thất bại. Không tiếp tục quét covariance theo những điểm public đó. [Báo cáo R11 hai category](../reports/31-native-7b-pca-compositions.md) lưu đăng ký ban đầu; các phần dưới giữ diễn tiến giả thuyết và đăng ký cũ. Trạng thái hiện tại nằm ở đầu tài liệu và báo cáo vòng3.
+[Báo cáo vòng3 và biểu đồ](../reports/32-round3-multibranch.md) lưu đủ kết quả, gate, checksum và chi phí. [Thiết kế kiến trúc tiếp theo](22-round3-next-architecture.md) cập nhật sau khi CLS thất bại: ưu tiên sửa residual ánh sáng, normal nhiều mode và quyết định ảnh riêng, đồng thời tách foundation local subspace khỏi các adaptation CNN đã thất bại. Bài báo và mã tham chiếu đã được [audit nguồn](../reports/studies/modal/round3-literature-audit.json).
+
+Các thử nghiệm PCA/OAS trên CNN và full whitening KNN đã thất bại. Không tiếp tục quét covariance theo những điểm public đó. [Báo cáo R11 hai category](../reports/31-native-7b-pca-compositions.md) lưu đăng ký ban đầu; các phần dưới giữ diễn tiến giả thuyết và đăng ký cũ. Trạng thái hiện tại nằm ở đầu tài liệu và báo cáo vòng3/vòng4.
 
 ## Bài báo và điểm yếu cần xử lý
 
