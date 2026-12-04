@@ -1,6 +1,6 @@
 # Hướng kiến trúc sau kiểm chứng vòng 3
 
-Cập nhật ngày 04/12/2026, Asia/Saigon; đợt thử nghiệm bắt đầu ngày03/12. Kết quả và trạng thái cuối của các lượt đã chạy nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md). Các thiết kế mới bên dưới là đề xuất cho một lượt đăng ký riêng; chưa có số đo chất lượng cho chúng.
+Cập nhật ngày 04/12/2026, Asia/Saigon; đợt thử nghiệm bắt đầu ngày03/12. Kết quả vòng3 nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md). R25/R26 tiếp tục kiểm tra CLS và mặt nạ trong [báo cáo vòng4](../reports/33-cls-and-component-evidence.md). Các thiết kế local subspace/decoder/residual correction còn là giả thuyết chưa chạy.
 
 ## Bằng chứng quyết định hướng đi
 
@@ -31,11 +31,11 @@ Với mask head, cần kiểm tra full-frame false positive trước public, đ�
 
 ## 2. Thử ngữ cảnh bằng CLS trên cùng backbone mạnh
 
-[Dinomaly2](https://arxiv.org/html/2510.17611v3) dùng CLS làm mốc ngữ cảnh cho target tái tạo, cùng bottleneck có nhiễu, linear attention và ràng buộc tái tạo theo nhóm. Đây là cơ sở kỹ thuật cho một giả thuyết riêng: trừ CLS khỏi patch trước khi fit PCA, nhằm điều kiện hóa biến thiên normal theo từng ảnh. Chưa có bằng chứng rằng phép trừ này cải thiện AU-PRO AD2.
+[Dinomaly2](https://arxiv.org/html/2510.17611v3) dùng CLS làm mốc ngữ cảnh cho target tái tạo, cùng bottleneck có nhiễu, linear attention và ràng buộc tái tạo theo nhóm. Đây là cơ sở kỹ thuật cho giả thuyết riêng: trừ CLS khỏi patch trước khi fit PCA. **R25 đã kiểm tra và thất bại:** trên3 nhóm, cùng H100 cho fit/calibration/query, AU-PRO tổ hợp **0,551495→0,498720**, SegF1 **0,200971→0,116015**. Cả3 nhóm và regular/shift cùng giảm. Dừng phép trừ hệ số1; không chọn lại hệ số theo public. Phép thử không đánh giá decoder/objective đầy đủ của Dinomaly2.
 
 Giả thuyết nối các kết quả hiện tại: một adapter chỉ nhìn patch có thể khó phân biệt thay đổi sáng toàn cảnh với thay đổi tương phản cục bộ do lỗi. R18 giảm loss gain-pair nhưng giảm AU-PRO; điều này gợi ý cần kiểm tra điều kiện hóa bằng ngữ cảnh toàn ảnh, thay vì tiếp tục ép bất biến mọi patch. Đây là suy luận để thiết kế phép thử, chưa phải nguyên nhân đã được cô lập của thất bại R18.
 
-Thiết kế đề xuất:
+Thiết kế đã đăng ký và thực thi trong R25:
 
 1. So sánh PCA patch nguyên bản với PCA trên `patch - CLS`, cùng7B, hai block38/39,64 normal, native grid và explained variance99%.
 2. Lấy prefix và spatial tokens từ cùng một lượt encoder. Mã EVA trong timm1.0.30 có `forward_intermediates(..., return_prefix_tokens=True)`; prefix đầu tiên là CLS khi model có class token. Kiểm tra số prefix/register token và shape thực trên GPU trước khi fit.
@@ -51,6 +51,8 @@ Thiết kế đề xuất:
 R8 đã bác bỏ cấu hình local PCA trên CNN đang thử. Một lượt mới trên7B chỉ hợp lý như giả thuyết thay biểu diễn: đối chứng global và local phải cùng7B/backend, cùng64 ảnh và cùng token sampling. Có thể đăng ký một K nhỏ cố định, ví dụ4, theo khả năng tính toán; không chọn K từ category public yếu.
 
 Fit centroid bằng subset normal cố định, sau đó phân toàn bộ token normal và cập nhật centered moments F64 theo cụm. Kiểm tra coverage theo ảnh gốc, sample tối thiểu, trực chuẩn, residual probe và energy trước public. Công thức ghép thay nguồn7B như mục2; thời gian fit, chấm và VRAM là metric phụ bắt buộc. Đây chưa phải lượt đã chạy.
+
+Thiết kế thực thi kế tiếp có thể giữ K=4/seed0 và cùng danh sách64 normal của R25. Một lượt lấy mẫu token cân bằng theo ảnh để fit centroid; lượt tiếp theo tích lũy moments theo nhóm mà không giữ toàn bộ token. Khi query, đo residual tới từng subspace và lấy nhỏ nhất; đối chứng vẫn là global PCA trên cùng raw features và backend, không chọn thêm nhánh CLS theo category. Giữ bonus R20, khóa các gate trước query. Phải profile bước fit/query4 subspace trước khi chốt timeout/cap; không dùng thời gian global PCA làm dự toán chắc chắn cho K=4.
 
 ## 4. Decoder tiếp theo phải kiểm tra giả thuyết mới
 
@@ -82,5 +84,18 @@ Cache mới cần ghi GPU thực/compute capability, phiên bản torch/timm/CUD
 Cache head cũ không đủ điều kiện ghép thẳng với CNN bank64: audit trước cho thấy16 ảnh head-train thuộc bank CNN. Score dùng học combiner cần được tạo theo fold, với query normal nằm ngoài bank hoặc tập fit của mọi supplier được đưa vào head. Chia ảnh gốc trước; mọi gain/window cùng ảnh giữ nguyên fold.
 
 Ưu tiên full-frame normal calibration và coverage của mọi cửa sổ. Với19 normal validation, số patch lớn không biến thành số quan sát ảnh độc lập lớn; không tuyên bố FPR ảnh1% chỉ từ histogram pixel hoặc lượng patch. Một cấu hình mặt nạ có ít false positive vẫn cần kiểm tra giữ recall lỗi mảnh/ít tương phản.
+
+R26 đã chạy bộ lọc component-mass normal-only trên đúng8 nhóm R20: SegF1 **0,470773→0,502846**, FPR normal **1,0→0,194949**, nhưng ClassF1 **0,794180→0,750168**. Tổng gate FAIL. Phần normal giữ riêng chỉ độc lập với cutoff mới; P95/ngưỡng pixel cũ từng dùng toàn bộ validation, nên không phải holdout toàn pipeline. Không quét cutoff theo các kết quả public này.
+
+## 7. Ưu tiên phép thử tiếp theo theo cơ chế
+
+| Cơ chế | Phép so sánh cần khóa | Điều kiện dừng trước mở rộng |
+|---|---|---|
+| Quyết định ảnh riêng | Giữ scorer; huấn luyện nhánh ảnh trên normal ngoài fit của mọi supplier và synthetic full-frame; giữ fold theo ảnh gốc | Không qua full-frame normal/recall chẩn đoán thì dừng; không dùng `mask.any()` làm bằng chứng classifier |
+| Sửa hướng residual ánh sáng | Cùng feature/bank và nearest index; chỉ sửa residual layer sâu nhất bằng basis normal | Không giảm lỗi normal hoặc mất phản ứng local contrast thì dừng; chấm AU-PRO, SegF1, ClassF1 riêng |
+| Re-encoding vùng lỗi nhỏ |4 ROI cố định, đối chứng cùng crop budget, giữ native geometry và chính sách chọn vùng đã khóa | Không qua coverage/finite/chi phí hoặc làm tăng false positive full-frame thì dừng |
+| Normal nhiều mode trên7B | Cùng backend/pool; K nhỏ đã đăng ký, PCA từng nhóm so với global | Nhóm thiếu ảnh gốc/coverage, covariance không qua gate thì dừng trước public |
+
+Nguồn mới: [TRAC-AD](https://www.mdpi.com/2079-9292/15/23/5488) gợi ý giữ retrieval gốc và hiệu chỉnh hướng residual; đây khác adapter feature R18. [HiFRA-AD](https://www.mdpi.com/2073-8994/18/11/1922) gợi ý re-encoding chọn vùng; điểm AD2 trong bài dùng @0,30 nên không dùng làm đích số cho @0,05. Chi tiết và các regression trong nguồn nằm ở [audit vòng4](../reports/studies/modal/round4-literature-audit.json). Cả hai chưa được triển khai/cấp reservation trong vòng4; các bảng trên là thiết kế của dự án, không tuyên bố tái lập bài.
 
 Các thay đổi tiếp theo cần đăng ký trước khi chạy, cùng trần chi phí và điều kiện dừng. Không tự nộp private hoặc thay production từ các phép thử này.

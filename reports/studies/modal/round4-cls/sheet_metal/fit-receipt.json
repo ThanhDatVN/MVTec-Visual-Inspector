@@ -1,0 +1,62 @@
+{
+  "key": "e13349eb4af27fa15b8b9b3dc8b151bc073ea84ec8fcbf6333411b91e4f376e1",
+  "sha256": "f20b475198122617b5d8ce311fd0f953dac773936ab8fb74c7699abebc4e0762",
+  "checks": {
+    "raw": [
+      {
+        "normal_tokens": 1115136,
+        "rank": 781,
+        "orthogonality_error": 5.10702591327572e-15,
+        "probe_expected_025": 0.25000000000000006,
+        "energy_relative_error": 2.27217099692229e-14
+      },
+      {
+        "normal_tokens": 1115136,
+        "rank": 518,
+        "orthogonality_error": 6.217248937900877e-15,
+        "probe_expected_025": 0.2499999999999999,
+        "energy_relative_error": 1.0307447504913394e-14
+      }
+    ],
+    "cls": [
+      {
+        "normal_tokens": 1115136,
+        "rank": 724,
+        "orthogonality_error": 4.551914400963142e-15,
+        "probe_expected_025": 0.2500000000000001,
+        "energy_relative_error": 1.448925972251051e-14
+      },
+      {
+        "normal_tokens": 1115136,
+        "rank": 449,
+        "orthogonality_error": 3.1086244689504383e-15,
+        "probe_expected_025": 0.2499999999999999,
+        "energy_relative_error": 1.6633537499584294e-14
+      }
+    ]
+  },
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "normal_originals": 64,
+  "test_images_opened": 0
+}
