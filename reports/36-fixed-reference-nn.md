@@ -25,3 +25,11 @@ Account3 gross trước chuẩn bị7,025818 USD. Cap mới5 USD; thêm2 USD d�
 [TRAC-AD](https://www.mdpi.com/2079-9292/15/23/5488) giữ reference gốc rồi sửa residual layer sâu. R30 giữ cơ chế NN đó, nhưng dùng7B/hai layer/native frame/four transforms/rank64; không tái lập hệ DINOv2 bốn layer, multiscale hoặc parallel-analysis của bài.
 
 Các kiểm thử cục bộ bao gồm trường hợp layer sâu thích point khác nhưng vẫn buộc giữ index fused chung, projector rỗng/đầy đủ và scalar identity. Preflight/smoke kiểm bank head kích thước thật và exact PCA reference trước fit. Production, recipe, baseline và private submission giữ nguyên; rice M02 gate vẫn FAIL.
+
+## Phân biệt cold start và throughput
+
+Lượt R30 gốc dừng trước fit/public ở gate thời gian: chỉ frame đầu sheet_metal mất3,4845s, vượt3,2s; ba probe sau lần lượt1,3754/1,6219/1,6388s. Toàn bộ8 layer-map replay error bằng0, peak14,996GiB; preflight kiểm SHA của6 file reference và đủ444 đường dẫn RGB. Đây là dừng engineering profile, chưa đánh giá chất lượng NN.
+
+Giữ nguyên app/result/ledger/receipt gốc. Revision **R30b** chạy một pass normal đầy đủ để warm-up, sau đó đúng một pass đo lại cả4 probe; ngưỡng maximum3,2s giữ nguyên, không chọn tốt nhất qua nhiều lần. Cold timings vẫn lưu riêng và nằm trong timeout/startup reserve. Numerical compute/evaluate, bank, rank, proxy và quality gates không đổi. [Audit AST và lịch sử](studies/modal/round7-profile-recovery.json) kiểm các wrapper/controller cùng AST; [cấu hình revision](../configs/experiments/modal/round7-nn-warm-v1.json) chỉ đổi stage và policy đo cold/warm.
+
+Lượt gốc đã stopped,0 task; các slot chưa bắt đầu vẫn giữ trong ledger và không tái dùng. Revision có directory/call/cap riêng; ngân sách dựa trên gross mới, cap5 USD và reserve2 USD, gồm đối chiếu chi phí cũ. Không sửa kết quả gốc thành PASS.
