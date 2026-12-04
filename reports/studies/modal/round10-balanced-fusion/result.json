@@ -1,0 +1,90 @@
+{
+  "status": "completed",
+  "categories": {
+    "sheet_metal": {
+      "control": {
+        "all": 0.6885943386948797,
+        "regular": 0.6952018483923101,
+        "shift": 0.686791613075125
+      },
+      "candidate": {
+        "all": 0.7035740206705939,
+        "regular": 0.711138494843383,
+        "shift": 0.7016262625559642
+      },
+      "support_diagnostic": {
+        "quarter_pixels": 31781376,
+        "b_active": 3768897,
+        "anchor_boost_active": 1662821,
+        "mean_boost_active": 1717708,
+        "boost_changed": 1756638,
+        "boost_increased": 437019,
+        "boost_decreased": 1319619,
+        "boost_abs_change_sum": 38143.24371906605
+      },
+      "images": 114,
+      "new_teacher_inference": false
+    },
+    "wallplugs": {
+      "control": {
+        "all": 0.7182878528910256,
+        "regular": 0.7831542924289971,
+        "shift": 0.7185347732784971
+      },
+      "candidate": {
+        "all": 0.7128219125752155,
+        "regular": 0.7850881356645854,
+        "shift": 0.7126010440702903
+      },
+      "support_diagnostic": {
+        "quarter_pixels": 47001600,
+        "b_active": 10045401,
+        "anchor_boost_active": 3530331,
+        "mean_boost_active": 4820367,
+        "boost_changed": 4781465,
+        "boost_increased": 3392040,
+        "boost_decreased": 1389425,
+        "boost_abs_change_sum": 62742.85056471784
+      },
+      "images": 150,
+      "new_teacher_inference": false
+    }
+  },
+  "primary_gate": {
+    "means": {
+      "all": {
+        "control": 0.7034410957929527,
+        "candidate": 0.7081979666229048
+      },
+      "regular": {
+        "control": 0.7391780704106536,
+        "candidate": 0.7481133152539842
+      },
+      "shift": {
+        "control": 0.702663193176811,
+        "candidate": 0.7071136533131273
+      }
+    },
+    "macro_deltas": {
+      "all": 0.004756870829952131,
+      "regular": 0.008935244843330525,
+      "shift": 0.0044504601363162255
+    },
+    "per_category_deltas": {
+      "sheet_metal": 0.014979681975714199,
+      "wallplugs": -0.005465940315810047
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": false,
+      "worst_category": true,
+      "regular_shift": true
+    },
+    "passes_fusion_pilot": false
+  },
+  "passed": false,
+  "public_evaluated": true,
+  "production_promotion": false,
+  "new_masks_scored": false
+}

@@ -23,7 +23,7 @@ def closed(study):
     assert all(final["source_checks"].values())
     assert all(int(a["tasks"]) == 0 for a in final["apps"])
     account = launch["payload"]["contract"]["account"]
-    lifecycle = load(STUDIES / f"round10-account{account}-closeout.json")
+    lifecycle = load(folder / "closeout.json" if study.endswith("diagnostic") else STUDIES / f"round10-account{account}-closeout.json")
     assert lifecycle["study"] == study and lifecycle["owned_app_info"]["app_id"] == final["shutdown"]["app_id"]
     assert lifecycle["owned_app_info"]["lifecycle"]["state"] == "stopped" and lifecycle["visible_active_mvi_tasks"] == 0
     assert budget["held_reservations_usd"] <= budget["cap_usd"]
@@ -80,7 +80,41 @@ def main():
                             ("b_active", "anchor_boost_active", "mean_boost_active", "boost_changed", "boost_increased", "boost_decreased")}
             support[cat]["mean_absolute_boost_change"] = counts["boost_abs_change_sum"] / counts["quarter_pixels"]
     assert not subprocess.check_output(["git", "diff", "6108496", "--", "src", "configs/recipes", "scripts/modal_baseline.py"], cwd=ROOT)
-    summary = {"studies": {"round10-b-export": export, "round10-balanced-fusion": fusion}, "support_diagnostic": support,
+    studies = {"round10-b-export": export, "round10-balanced-fusion": fusion}
+    native = {}
+    if (STUDIES / "round10-boost-diagnostic/final-billing-and-apps.json").exists():
+        diagnostic = closed("round10-boost-diagnostic")
+        studies["round10-boost-diagnostic"] = diagnostic
+        assert diagnostic["result"]["passed"]
+        geometry = load(STUDIES / "round9-layer-controls/result.json")["categories"]
+        for cat, row in diagnostic["result"]["categories"].items():
+            assert row["new_predictions"] == 0 and not row["new_metric_or_mask_gate"]
+            records = load(folder / cat / "inference.json")["records"]
+            assert row["images"] == len(records)
+            exposure = geometry[cat]["geometry_exposure"]["groups"]["all"]
+            assert row["groups"]["anomalous_all"]["gt"]["pixels"] == exposure["gt_pixels"]
+            assert row["groups"]["anomalous_all"]["background"]["pixels"] == exposure["background_pixels"]
+            native[cat] = {}
+            for group, regions in row["groups"].items():
+                native[cat][group] = {}
+                for name, mass in regions.items():
+                    assert mass["pixels"] == mass["increased_pixels"] + mass["decreased_pixels"] + mass["unchanged_pixels"]
+                    assert abs(mass["mean_signed_change"] - mass["signed_change_sum"] / mass["pixels"]) < 1e-12
+                    assert abs(mass["signed_change_sum"] - mass["positive_change_sum"] + mass["negative_change_magnitude_sum"]) < 1e-6
+                    assert abs(mass["after_score_sum"] - mass["before_score_sum"] - mass["signed_change_sum"]) < 1e-5
+                    if group.startswith("normal_"):
+                        subset = group.removeprefix("normal_")
+                        selected = [r for r in records if not r["label"] and (subset == "all" or
+                                    ("regular" if r["id"].endswith("_regular.png") else "shift") == subset)]
+                        assert mass["pixels"] == sum(r["native"][0] * r["native"][1] for r in selected)
+                    native[cat][group][name] = {"mean_signed_change": mass["mean_signed_change"],
+                                               "increased_fraction": mass["increased_pixels"] / mass["pixels"],
+                                               "decreased_fraction": mass["decreased_pixels"] / mass["pixels"]}
+                if "gt" in regions:
+                    delta = regions["gt"]["mean_signed_change"] - regions["background"]["mean_signed_change"]
+                    assert abs(delta - row["delta_mean_gt_minus_bg"][group]) < 1e-12
+                    native[cat][group]["delta_mean_gt_minus_bg"] = delta
+    summary = {"studies": studies, "support_diagnostic": support, "native_score_change_diagnostic": native,
                "f7_decision_recomputed": result is not None, "B_maps_transferred": export["result"]["maps"],
                "production_diff_from_6108496_empty": True,
                "scope": "Two reused development categories, single fixed policy. Worker active estimates exclude controller/startup/storage/egress. No private or rank claim."}

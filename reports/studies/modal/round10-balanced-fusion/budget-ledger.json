@@ -1,0 +1,40 @@
+{
+  "cap_usd": 0.25,
+  "held_reservations_usd": 0.18908093750000005,
+  "attempts": [
+    {
+      "stage": "sheet_metal-candidate",
+      "status": "completed",
+      "seconds": 93.11299985500001,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "sheet_metal-replay",
+      "status": "completed",
+      "seconds": 79.340904959,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-candidate",
+      "status": "completed",
+      "seconds": 134.664349206,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-replay",
+      "status": "completed",
+      "seconds": 107.19324523899999,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    }
+  ],
+  "reservations_without_attempt_receipt": [],
+  "measured_active_usd": {
+    "completed": 0.03650544654582078,
+    "failed": 0
+  },
+  "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+}

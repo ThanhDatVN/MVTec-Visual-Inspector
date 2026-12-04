@@ -1,0 +1,923 @@
+{
+  "studies": {
+    "round10-b-export": {
+      "result": {
+        "passed": true,
+        "maps": 264
+      },
+      "root_call": {
+        "status": "completed",
+        "phase": "result",
+        "passed": true
+      },
+      "budget": {
+        "cap_usd": 0.1,
+        "held_reservations_usd": 0.06054885416666667,
+        "attempts": [
+          {
+            "stage": "export",
+            "status": "completed",
+            "seconds": 123.408691039,
+            "hourly_usd": 0.31720000000000004,
+            "error": null
+          }
+        ],
+        "reservations_without_attempt_receipt": [],
+        "measured_active_usd": {
+          "completed": 0.010873676888214112,
+          "failed": 0
+        },
+        "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+      },
+      "source_checks": {
+        "modal_round10_export.py": true,
+        "modal_round4_common.py": true,
+        "modal_round2_common.py": true,
+        "modal_head_common.py": true,
+        "modal_baseline.py": true
+      },
+      "known_unstarted_slots": [],
+      "unresolved_started_reservations": [],
+      "closeout": {
+        "captured_at_utc": "2026-12-04T14:26:12.174910+00:00",
+        "account": 1,
+        "study": "round10-b-export",
+        "owned_app_info": {
+          "description": "mvi-round10-b-export",
+          "app_id": "ap-fEifa86GaGhN1PBPZQGime",
+          "lifecycle": {
+            "state": "stopped",
+            "created_at": "2026-12-04 16:46:04+07:00",
+            "created_by": "fzwjfpo",
+            "deployed_at": null,
+            "deployed_by": null,
+            "version": null,
+            "stopped_at": "2026-12-04 16:48:50+07:00",
+            "stopped_by": null
+          },
+          "functions": {
+            "pipeline": {
+              "id": "fu-UsC53hOT9umR3UNzs5nYPe",
+              "summary": {}
+            },
+            "worker": {
+              "id": "fu-i9vp93Sau7REgjeKid3hsO",
+              "summary": {}
+            }
+          },
+          "servers": {}
+        },
+        "visible_mvi_apps": [],
+        "visible_active_mvi_tasks": 0,
+        "billing": {
+          "start": "2026-12-01 00:00:00+00:00",
+          "end": "2027-01-01 00:00:00+00:00",
+          "metered_cost": "22.34427853",
+          "metered_cost_breakdown": {
+            "Network Egress": "0.03269744",
+            "LLM Tokens": "0E-8",
+            "Ephemeral Apps": "21.67346378",
+            "Volumes": "0.64158109"
+          },
+          "adjustments": {
+            "Credits": "-21.67000000",
+            "Free Storage": "-0.64158109",
+            "Network Egress Allowance": "-0.03269744",
+            "Plan Cost": "0E-8",
+            "Reservation Adjustment": "-0E-8"
+          },
+          "billed_cost": "0E-8"
+        },
+        "main_cap_usd": 25,
+        "legacy_and_overhead_reserve_usd": 2,
+        "scope": "Direct owned-ID lifecycle, separate from recent-app listing; cumulative meter may lag/revise, not round-only cost."
+      },
+      "result_sha256": "51d91013d25b45539e4211149aa2aab7b7ec1fb78d902ccca74c330fca55596b"
+    },
+    "round10-balanced-fusion": {
+      "result": {
+        "status": "completed",
+        "categories": {
+          "sheet_metal": {
+            "control": {
+              "all": 0.6885943386948797,
+              "regular": 0.6952018483923101,
+              "shift": 0.686791613075125
+            },
+            "candidate": {
+              "all": 0.7035740206705939,
+              "regular": 0.711138494843383,
+              "shift": 0.7016262625559642
+            },
+            "support_diagnostic": {
+              "quarter_pixels": 31781376,
+              "b_active": 3768897,
+              "anchor_boost_active": 1662821,
+              "mean_boost_active": 1717708,
+              "boost_changed": 1756638,
+              "boost_increased": 437019,
+              "boost_decreased": 1319619,
+              "boost_abs_change_sum": 38143.24371906605
+            },
+            "images": 114,
+            "new_teacher_inference": false
+          },
+          "wallplugs": {
+            "control": {
+              "all": 0.7182878528910256,
+              "regular": 0.7831542924289971,
+              "shift": 0.7185347732784971
+            },
+            "candidate": {
+              "all": 0.7128219125752155,
+              "regular": 0.7850881356645854,
+              "shift": 0.7126010440702903
+            },
+            "support_diagnostic": {
+              "quarter_pixels": 47001600,
+              "b_active": 10045401,
+              "anchor_boost_active": 3530331,
+              "mean_boost_active": 4820367,
+              "boost_changed": 4781465,
+              "boost_increased": 3392040,
+              "boost_decreased": 1389425,
+              "boost_abs_change_sum": 62742.85056471784
+            },
+            "images": 150,
+            "new_teacher_inference": false
+          }
+        },
+        "primary_gate": {
+          "means": {
+            "all": {
+              "control": 0.7034410957929527,
+              "candidate": 0.7081979666229048
+            },
+            "regular": {
+              "control": 0.7391780704106536,
+              "candidate": 0.7481133152539842
+            },
+            "shift": {
+              "control": 0.702663193176811,
+              "candidate": 0.7071136533131273
+            }
+          },
+          "macro_deltas": {
+            "all": 0.004756870829952131,
+            "regular": 0.008935244843330525,
+            "shift": 0.0044504601363162255
+          },
+          "per_category_deltas": {
+            "sheet_metal": 0.014979681975714199,
+            "wallplugs": -0.005465940315810047
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": false,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": false
+        },
+        "passed": false,
+        "public_evaluated": true,
+        "production_promotion": false,
+        "new_masks_scored": false
+      },
+      "root_call": {
+        "status": "completed",
+        "phase": "result",
+        "passed": false
+      },
+      "budget": {
+        "cap_usd": 0.25,
+        "held_reservations_usd": 0.18908093750000005,
+        "attempts": [
+          {
+            "stage": "sheet_metal-candidate",
+            "status": "completed",
+            "seconds": 93.11299985500001,
+            "hourly_usd": 0.31720000000000004,
+            "error": null
+          },
+          {
+            "stage": "sheet_metal-replay",
+            "status": "completed",
+            "seconds": 79.340904959,
+            "hourly_usd": 0.31720000000000004,
+            "error": null
+          },
+          {
+            "stage": "wallplugs-candidate",
+            "status": "completed",
+            "seconds": 134.664349206,
+            "hourly_usd": 0.31720000000000004,
+            "error": null
+          },
+          {
+            "stage": "wallplugs-replay",
+            "status": "completed",
+            "seconds": 107.19324523899999,
+            "hourly_usd": 0.31720000000000004,
+            "error": null
+          }
+        ],
+        "reservations_without_attempt_receipt": [],
+        "measured_active_usd": {
+          "completed": 0.03650544654582078,
+          "failed": 0
+        },
+        "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+      },
+      "source_checks": {
+        "ad2_e21_fusion.py": true,
+        "modal_context_reconstruction.py": true,
+        "modal_dinov3_7b_maps.py": true,
+        "modal_directional_residual.py": true,
+        "modal_fixed_reference_nn.py": true,
+        "modal_layer_diagnostics.py": true,
+        "modal_layer_geometry.py": true,
+        "modal_local_subspaces.py": true,
+        "modal_pca_native_fusion.py": true,
+        "modal_pca_native_fusion_report.py": true,
+        "modal_raw_reference_nn.py": true,
+        "modal_round4_features.py": true,
+        "modal_round7_baseline.py": true,
+        "modal_round7_common.py": true,
+        "modal_round7_nn.py": true,
+        "modal_round7_reference.py": true,
+        "modal_round7_warm.py": true,
+        "modal_round8_query.py": true,
+        "modal_round8_reconstruction.py": true,
+        "modal_round8_smoke.py": true,
+        "modal_round8_train.py": true,
+        "modal_round9_common.py": true,
+        "modal_round9_layers.py": true,
+        "modal_round9_pca.py": true,
+        "modal_round9_probe.py": true,
+        "modal_round9_score.py": true,
+        "modal_streaming_moments.py": true,
+        "modal_round9_mean.py": true,
+        "modal_round10_fusion.py": true,
+        "modal_head_common.py": true,
+        "modal_round2_common.py": true,
+        "modal_baseline.py": true
+      },
+      "known_unstarted_slots": [],
+      "unresolved_started_reservations": [],
+      "closeout": {
+        "captured_at_utc": "2026-12-04T14:34:03.258708+00:00",
+        "account": 3,
+        "study": "round10-balanced-fusion",
+        "owned_app_info": {
+          "description": "mvi-round10-balanced-fusion",
+          "app_id": "ap-lKmpvK2aTjcYYApfLln0EY",
+          "lifecycle": {
+            "state": "stopped",
+            "created_at": "2026-12-04 21:26:34+07:00",
+            "created_by": "thanhdataivn",
+            "deployed_at": null,
+            "deployed_by": null,
+            "version": null,
+            "stopped_at": "2026-12-04 21:31:11+07:00",
+            "stopped_by": null
+          },
+          "functions": {
+            "candidate_worker": {
+              "id": "fu-kazYKka0okWtTYa8Zyc02H",
+              "summary": {}
+            },
+            "pipeline": {
+              "id": "fu-nVdsLfp5j91AcJmz59n6HQ",
+              "summary": {}
+            },
+            "replay_worker": {
+              "id": "fu-7KQWRplLjHBjD2ZHEezVwX",
+              "summary": {}
+            }
+          },
+          "servers": {}
+        },
+        "visible_mvi_apps": [
+          {
+            "app_id": "ap-lKmpvK2aTjcYYApfLln0EY",
+            "description": "mvi-round10-balanced-fusion",
+            "state": "stopped",
+            "tasks": "0",
+            "created_at": "2026-12-04 21:26:34+07:00",
+            "stopped_at": "2026-12-04 21:31:11+07:00"
+          }
+        ],
+        "visible_active_mvi_tasks": 0,
+        "billing": {
+          "start": "2026-12-01 00:00:00+00:00",
+          "end": "2027-01-01 00:00:00+00:00",
+          "metered_cost": "15.23124767",
+          "metered_cost_breakdown": {
+            "Network Egress": "0.00601882",
+            "LLM Tokens": "0E-8",
+            "Ephemeral Apps": "14.34121315",
+            "Volumes": "0.88522885"
+          },
+          "adjustments": {
+            "Credits": "-14.34000000",
+            "Free Storage": "-0.88522885",
+            "Network Egress Allowance": "-0.00601882",
+            "Plan Cost": "0E-8",
+            "Reservation Adjustment": "-0E-8"
+          },
+          "billed_cost": "0E-8"
+        },
+        "main_cap_usd": 25,
+        "legacy_and_overhead_reserve_usd": 2,
+        "scope": "Direct owned-ID lifecycle, separate from recent-app listing; cumulative meter may lag/revise, not round-only cost."
+      },
+      "result_sha256": "da401d912fa10a283690fcca1e1b1d7ca1659d2103e54ae1ea559787cad14a3a"
+    },
+    "round10-boost-diagnostic": {
+      "result": {
+        "passed": true,
+        "categories": {
+          "sheet_metal": {
+            "passed": true,
+            "images": 114,
+            "groups": {
+              "anomalous_shift": {
+                "background": {
+                  "pixels": 332606116,
+                  "increased_pixels": 6828803,
+                  "decreased_pixels": 19349572,
+                  "unchanged_pixels": 306427741,
+                  "before_score_sum": 303363815.9838163,
+                  "after_score_sum": 302988052.3374578,
+                  "signed_change_sum": -375763.6463585496,
+                  "positive_change_sum": 31154.31726062298,
+                  "negative_change_magnitude_sum": 406917.9636191726,
+                  "mean_signed_change": -0.0011297556727987215,
+                  "mean_absolute_change": 0.0013170902752726156
+                },
+                "gt": {
+                  "pixels": 1934684,
+                  "increased_pixels": 98128,
+                  "decreased_pixels": 1136014,
+                  "unchanged_pixels": 700542,
+                  "before_score_sum": 3148816.3952161074,
+                  "after_score_sum": 3112881.462780535,
+                  "signed_change_sum": -35934.93243557215,
+                  "positive_change_sum": 1434.924186527729,
+                  "negative_change_magnitude_sum": 37369.85662209988,
+                  "mean_signed_change": -0.01857405779733132,
+                  "mean_absolute_change": 0.020057425816633417
+                }
+              },
+              "anomalous_all": {
+                "background": {
+                  "pixels": 399127134,
+                  "increased_pixels": 7605840,
+                  "decreased_pixels": 22282503,
+                  "unchanged_pixels": 369238791,
+                  "before_score_sum": 363194252.84553826,
+                  "after_score_sum": 362750178.6087659,
+                  "signed_change_sum": -444074.2367722988,
+                  "positive_change_sum": 35057.86618852615,
+                  "negative_change_magnitude_sum": 479132.10296082497,
+                  "mean_signed_change": -0.0011126134981649701,
+                  "mean_absolute_change": 0.001288286175876359
+                },
+                "gt": {
+                  "pixels": 2321826,
+                  "increased_pixels": 117688,
+                  "decreased_pixels": 1374220,
+                  "unchanged_pixels": 829918,
+                  "before_score_sum": 3759184.69275403,
+                  "after_score_sum": 3716928.5930776596,
+                  "signed_change_sum": -42256.09967637062,
+                  "positive_change_sum": 1708.6974911093712,
+                  "negative_change_magnitude_sum": 43964.79716747999,
+                  "mean_signed_change": -0.018199511796478555,
+                  "mean_absolute_change": 0.019671368422349206
+                }
+              },
+              "anomalous_regular": {
+                "background": {
+                  "pixels": 66521018,
+                  "increased_pixels": 777037,
+                  "decreased_pixels": 2932931,
+                  "unchanged_pixels": 62811050,
+                  "before_score_sum": 59830436.86172202,
+                  "after_score_sum": 59762126.27130827,
+                  "signed_change_sum": -68310.59041374922,
+                  "positive_change_sum": 3903.5489279031754,
+                  "negative_change_magnitude_sum": 72214.1393416524,
+                  "mean_signed_change": -0.001026902360600513,
+                  "mean_absolute_change": 0.0011442652346293854
+                },
+                "gt": {
+                  "pixels": 387142,
+                  "increased_pixels": 19560,
+                  "decreased_pixels": 238206,
+                  "unchanged_pixels": 129376,
+                  "before_score_sum": 610368.2975379229,
+                  "after_score_sum": 604047.1302971244,
+                  "signed_change_sum": -6321.167240798473,
+                  "positive_change_sum": 273.77330458164215,
+                  "negative_change_magnitude_sum": 6594.9405453801155,
+                  "mean_signed_change": -0.016327774410419105,
+                  "mean_absolute_change": 0.017742104576516517
+                }
+              },
+              "normal_shift": {
+                "background": {
+                  "pixels": 89210880,
+                  "increased_pixels": 2051449,
+                  "decreased_pixels": 2206406,
+                  "unchanged_pixels": 84953025,
+                  "before_score_sum": 80608592.6498248,
+                  "after_score_sum": 80587249.20298487,
+                  "signed_change_sum": -21343.446839928627,
+                  "positive_change_sum": 7942.887586236,
+                  "negative_change_magnitude_sum": 29286.334426164627,
+                  "mean_signed_change": -0.00023924712815217862,
+                  "mean_absolute_change": 0.0004173170583274218
+                }
+              },
+              "normal_all": {
+                "background": {
+                  "pixels": 107053056,
+                  "increased_pixels": 2253552,
+                  "decreased_pixels": 2522464,
+                  "unchanged_pixels": 102277040,
+                  "before_score_sum": 96571943.60340825,
+                  "after_score_sum": 96547064.990791,
+                  "signed_change_sum": -24878.612617254257,
+                  "positive_change_sum": 8562.191851377487,
+                  "negative_change_magnitude_sum": 33440.804468631744,
+                  "mean_signed_change": -0.00023239516504091446,
+                  "mean_absolute_change": 0.0003923568171655859
+                }
+              },
+              "normal_regular": {
+                "background": {
+                  "pixels": 17842176,
+                  "increased_pixels": 202103,
+                  "decreased_pixels": 316058,
+                  "unchanged_pixels": 17324015,
+                  "before_score_sum": 15963350.95358345,
+                  "after_score_sum": 15959815.787806123,
+                  "signed_change_sum": -3535.16577732563,
+                  "positive_change_sum": 619.3042651414871,
+                  "negative_change_magnitude_sum": 4154.470042467117,
+                  "mean_signed_change": -0.00019813534948459372,
+                  "mean_absolute_change": 0.0002675556113564066
+                }
+              }
+            },
+            "delta_mean_gt_minus_bg": {
+              "anomalous_shift": -0.017444302124532598,
+              "anomalous_all": -0.017086898298313585,
+              "anomalous_regular": -0.015300872049818592
+            },
+            "new_predictions": 0,
+            "new_metric_or_mask_gate": false,
+            "scope": "Label-privileged posthoc diagnosis; no new model, RGB, threshold, metric gate, masks, weights or policy selection; not a proof of the cause of AU-PRO change"
+          },
+          "wallplugs": {
+            "passed": true,
+            "images": 150,
+            "groups": {
+              "anomalous_shift": {
+                "background": {
+                  "pixels": 375000990,
+                  "increased_pixels": 38993870,
+                  "decreased_pixels": 14138974,
+                  "unchanged_pixels": 321868146,
+                  "before_score_sum": 353246489.79729456,
+                  "after_score_sum": 353482615.2144569,
+                  "signed_change_sum": 236125.41716235876,
+                  "positive_change_sum": 393703.9797540903,
+                  "negative_change_magnitude_sum": 157578.56259173155,
+                  "mean_signed_change": 0.000629666116781075,
+                  "mean_absolute_change": 0.001470082898570006
+                },
+                "gt": {
+                  "pixels": 1011810,
+                  "increased_pixels": 54238,
+                  "decreased_pixels": 188270,
+                  "unchanged_pixels": 769302,
+                  "before_score_sum": 1635491.2255881429,
+                  "after_score_sum": 1630268.6403490305,
+                  "signed_change_sum": -5222.585239112377,
+                  "positive_change_sum": 733.82885825634,
+                  "negative_change_magnitude_sum": 5956.414097368717,
+                  "mean_signed_change": -0.005161626430962707,
+                  "mean_absolute_change": 0.0066121534236912635
+                }
+              },
+              "anomalous_all": {
+                "background": {
+                  "pixels": 450001235,
+                  "increased_pixels": 39909769,
+                  "decreased_pixels": 15171633,
+                  "unchanged_pixels": 394919833,
+                  "before_score_sum": 420052444.9423618,
+                  "after_score_sum": 420281985.40098155,
+                  "signed_change_sum": 229540.4586197734,
+                  "positive_change_sum": 396965.6562049985,
+                  "negative_change_magnitude_sum": 167425.1975852251,
+                  "mean_signed_change": 0.0005100885081343686,
+                  "mean_absolute_change": 0.0012541984552336253
+                },
+                "gt": {
+                  "pixels": 1214125,
+                  "increased_pixels": 57196,
+                  "decreased_pixels": 237282,
+                  "unchanged_pixels": 919647,
+                  "before_score_sum": 1954475.5007401705,
+                  "after_score_sum": 1947512.0075588822,
+                  "signed_change_sum": -6963.493181288242,
+                  "positive_change_sum": 759.0450893044472,
+                  "negative_change_magnitude_sum": 7722.5382705926895,
+                  "mean_signed_change": -0.0057354005405442126,
+                  "mean_absolute_change": 0.006985757940819221
+                }
+              },
+              "anomalous_regular": {
+                "background": {
+                  "pixels": 75000245,
+                  "increased_pixels": 915899,
+                  "decreased_pixels": 1032659,
+                  "unchanged_pixels": 73051687,
+                  "before_score_sum": 66805955.145067215,
+                  "after_score_sum": 66799370.18652463,
+                  "signed_change_sum": -6584.958542585373,
+                  "positive_change_sum": 3261.676450908184,
+                  "negative_change_magnitude_sum": 9846.634993493557,
+                  "mean_signed_change": -8.779916042388092e-05,
+                  "mean_absolute_change": 0.00017477691498743426
+                },
+                "gt": {
+                  "pixels": 202315,
+                  "increased_pixels": 2958,
+                  "decreased_pixels": 49012,
+                  "unchanged_pixels": 150345,
+                  "before_score_sum": 318984.2751520276,
+                  "after_score_sum": 317243.36720985174,
+                  "signed_change_sum": -1740.9079421758652,
+                  "positive_change_sum": 25.216231048107147,
+                  "negative_change_magnitude_sum": 1766.1241732239723,
+                  "mean_signed_change": -0.00860493755863809,
+                  "mean_absolute_change": 0.008854214488654224
+                }
+              },
+              "normal_shift": {
+                "background": {
+                  "pixels": 250675200,
+                  "increased_pixels": 25952926,
+                  "decreased_pixels": 10868789,
+                  "unchanged_pixels": 213853485,
+                  "before_score_sum": 234880915.77591175,
+                  "after_score_sum": 235021541.69736093,
+                  "signed_change_sum": 140625.92144918442,
+                  "positive_change_sum": 273685.96370989084,
+                  "negative_change_magnitude_sum": 133060.04226070642,
+                  "mean_signed_change": 0.0005609885678726273,
+                  "mean_absolute_change": 0.0016226017012077672
+                }
+              },
+              "normal_all": {
+                "background": {
+                  "pixels": 300810240,
+                  "increased_pixels": 26666534,
+                  "decreased_pixels": 11602546,
+                  "unchanged_pixels": 262541160,
+                  "before_score_sum": 279214682.37070805,
+                  "after_score_sum": 279351315.5934799,
+                  "signed_change_sum": 136633.2227718234,
+                  "positive_change_sum": 276381.70390963554,
+                  "negative_change_magnitude_sum": 139748.48113781214,
+                  "mean_signed_change": 0.00045421732575268517,
+                  "mean_absolute_change": 0.0013833644261825916
+                }
+              },
+              "normal_regular": {
+                "background": {
+                  "pixels": 50135040,
+                  "increased_pixels": 713608,
+                  "decreased_pixels": 733757,
+                  "unchanged_pixels": 48687675,
+                  "before_score_sum": 44333766.5947963,
+                  "after_score_sum": 44329773.89611894,
+                  "signed_change_sum": -3992.6986773610115,
+                  "positive_change_sum": 2695.7401997447014,
+                  "negative_change_magnitude_sum": 6688.438877105713,
+                  "mean_signed_change": -7.963888484702539e-05,
+                  "mean_absolute_change": 0.0001871780510567143
+                }
+              }
+            },
+            "delta_mean_gt_minus_bg": {
+              "anomalous_shift": -0.005791292547743783,
+              "anomalous_all": -0.006245489048678581,
+              "anomalous_regular": -0.00851713839821421
+            },
+            "new_predictions": 0,
+            "new_metric_or_mask_gate": false,
+            "scope": "Label-privileged posthoc diagnosis; no new model, RGB, threshold, metric gate, masks, weights or policy selection; not a proof of the cause of AU-PRO change"
+          }
+        },
+        "production_promotion": false
+      },
+      "root_call": {
+        "status": "completed",
+        "phase": "result",
+        "passed": true
+      },
+      "budget": {
+        "cap_usd": 0.15,
+        "held_reservations_usd": 0.12101510416666668,
+        "attempts": [
+          {
+            "stage": "sheet_metal-diagnostic",
+            "status": "completed",
+            "seconds": 58.693450223,
+            "hourly_usd": 0.31720000000000004,
+            "error": null
+          },
+          {
+            "stage": "wallplugs-diagnostic",
+            "status": "completed",
+            "seconds": 97.87431129299999,
+            "hourly_usd": 0.31720000000000004,
+            "error": null
+          }
+        ],
+        "reservations_without_attempt_receipt": [],
+        "measured_active_usd": {
+          "completed": 0.013795359431354223,
+          "failed": 0
+        },
+        "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+      },
+      "source_checks": {
+        "ad2_e21_fusion.py": true,
+        "modal_context_reconstruction.py": true,
+        "modal_dinov3_7b_maps.py": true,
+        "modal_directional_residual.py": true,
+        "modal_fixed_reference_nn.py": true,
+        "modal_layer_diagnostics.py": true,
+        "modal_layer_geometry.py": true,
+        "modal_local_subspaces.py": true,
+        "modal_pca_native_fusion.py": true,
+        "modal_pca_native_fusion_report.py": true,
+        "modal_raw_reference_nn.py": true,
+        "modal_round4_features.py": true,
+        "modal_round7_baseline.py": true,
+        "modal_round7_common.py": true,
+        "modal_round7_nn.py": true,
+        "modal_round7_reference.py": true,
+        "modal_round7_warm.py": true,
+        "modal_round8_query.py": true,
+        "modal_round8_reconstruction.py": true,
+        "modal_round8_smoke.py": true,
+        "modal_round8_train.py": true,
+        "modal_round9_common.py": true,
+        "modal_round9_layers.py": true,
+        "modal_round9_pca.py": true,
+        "modal_round9_probe.py": true,
+        "modal_round9_score.py": true,
+        "modal_streaming_moments.py": true,
+        "modal_round9_mean.py": true,
+        "modal_round10_fusion.py": true,
+        "modal_head_common.py": true,
+        "modal_round2_common.py": true,
+        "modal_baseline.py": true,
+        "modal_round10_diagnostic.py": true
+      },
+      "known_unstarted_slots": [],
+      "unresolved_started_reservations": [],
+      "closeout": {
+        "captured_at_utc": "2026-12-04T14:39:32.888995+00:00",
+        "account": 3,
+        "study": "round10-boost-diagnostic",
+        "owned_app_info": {
+          "description": "mvi-round10-boost-diagnostic",
+          "app_id": "ap-PLnrjNrB70z5aIDAeSsBgq",
+          "lifecycle": {
+            "state": "stopped",
+            "created_at": "2026-12-04 21:35:42+07:00",
+            "created_by": "thanhdataivn",
+            "deployed_at": null,
+            "deployed_by": null,
+            "version": null,
+            "stopped_at": "2026-12-04 21:37:52+07:00",
+            "stopped_by": null
+          },
+          "functions": {
+            "pipeline": {
+              "id": "fu-vJULKFjOO864NWxprDNqx5",
+              "summary": {}
+            },
+            "worker": {
+              "id": "fu-M63Or2d6GFQNSiWOitQk2U",
+              "summary": {}
+            }
+          },
+          "servers": {}
+        },
+        "visible_mvi_apps": [
+          {
+            "app_id": "ap-PLnrjNrB70z5aIDAeSsBgq",
+            "description": "mvi-round10-boost-diagnostic",
+            "state": "stopped",
+            "tasks": "0",
+            "created_at": "2026-12-04 21:35:42+07:00",
+            "stopped_at": "2026-12-04 21:37:52+07:00"
+          },
+          {
+            "app_id": "ap-lKmpvK2aTjcYYApfLln0EY",
+            "description": "mvi-round10-balanced-fusion",
+            "state": "stopped",
+            "tasks": "0",
+            "created_at": "2026-12-04 21:26:34+07:00",
+            "stopped_at": "2026-12-04 21:31:11+07:00"
+          }
+        ],
+        "visible_active_mvi_tasks": 0,
+        "billing": {
+          "start": "2026-12-01 00:00:00+00:00",
+          "end": "2027-01-01 00:00:00+00:00",
+          "metered_cost": "15.27129405",
+          "metered_cost_breakdown": {
+            "Network Egress": "0.00606520",
+            "LLM Tokens": "0E-8",
+            "Ephemeral Apps": "14.38239423",
+            "Volumes": "0.88522885"
+          },
+          "adjustments": {
+            "Credits": "-14.38000000",
+            "Free Storage": "-0.88522885",
+            "Network Egress Allowance": "-0.00606520",
+            "Plan Cost": "0E-8",
+            "Reservation Adjustment": "-0E-8"
+          },
+          "billed_cost": "0E-8"
+        },
+        "main_cap_usd": 25,
+        "legacy_and_overhead_reserve_usd": 2,
+        "scope": "Direct owned-ID lifecycle, separate from recent-app listing; cumulative meter may lag/revise, not round-only cost."
+      },
+      "result_sha256": "7e56547cc8f24d633dd5df3c8e193e922af902edb20dc104bcd581d4624da1f1"
+    }
+  },
+  "support_diagnostic": {
+    "sheet_metal": {
+      "b_active_fraction": 0.11858822601010101,
+      "anchor_boost_active_fraction": 0.05232061066204308,
+      "mean_boost_active_fraction": 0.05404762839720974,
+      "boost_changed_fraction": 0.05527255962737422,
+      "boost_increased_fraction": 0.013750789141414142,
+      "boost_decreased_fraction": 0.04152177048596008,
+      "mean_absolute_boost_change": 0.0012001759684371767
+    },
+    "wallplugs": {
+      "b_active_fraction": 0.2137246604370915,
+      "anchor_boost_active_fraction": 0.07511086856617646,
+      "mean_boost_active_fraction": 0.10255750868055556,
+      "boost_changed_fraction": 0.10172983472903051,
+      "boost_increased_fraction": 0.07216860702614379,
+      "boost_decreased_fraction": 0.02956122770288671,
+      "mean_absolute_boost_change": 0.001334908823629788
+    }
+  },
+  "native_score_change_diagnostic": {
+    "sheet_metal": {
+      "anomalous_shift": {
+        "background": {
+          "mean_signed_change": -0.0011297556727987215,
+          "increased_fraction": 0.020531200935583516,
+          "decreased_fraction": 0.05817563499042814
+        },
+        "gt": {
+          "mean_signed_change": -0.01857405779733132,
+          "increased_fraction": 0.05072042772876604,
+          "decreased_fraction": 0.5871832299228195
+        },
+        "delta_mean_gt_minus_bg": -0.017444302124532598
+      },
+      "anomalous_all": {
+        "background": {
+          "mean_signed_change": -0.0011126134981649701,
+          "increased_fraction": 0.019056183737184856,
+          "decreased_fraction": 0.05582808359002723
+        },
+        "gt": {
+          "mean_signed_change": -0.018199511796478555,
+          "increased_fraction": 0.05068769149798478,
+          "decreased_fraction": 0.5918703641013582
+        },
+        "delta_mean_gt_minus_bg": -0.017086898298313585
+      },
+      "anomalous_regular": {
+        "background": {
+          "mean_signed_change": -0.001026902360600513,
+          "increased_fraction": 0.01168107499497377,
+          "decreased_fraction": 0.04409029038010212
+        },
+        "gt": {
+          "mean_signed_change": -0.016327774410419105,
+          "increased_fraction": 0.050524097101321996,
+          "decreased_fraction": 0.6152936131961916
+        },
+        "delta_mean_gt_minus_bg": -0.015300872049818592
+      },
+      "normal_shift": {
+        "background": {
+          "mean_signed_change": -0.00023924712815217862,
+          "increased_fraction": 0.022995502342315198,
+          "decreased_fraction": 0.024732476576848027
+        }
+      },
+      "normal_all": {
+        "background": {
+          "mean_signed_change": -0.00023239516504091446,
+          "increased_fraction": 0.021050795598025713,
+          "decreased_fraction": 0.023562746307774718
+        }
+      },
+      "normal_regular": {
+        "background": {
+          "mean_signed_change": -0.00019813534948459372,
+          "increased_fraction": 0.011327261876578282,
+          "decreased_fraction": 0.017714094962408174
+        }
+      }
+    },
+    "wallplugs": {
+      "anomalous_shift": {
+        "background": {
+          "mean_signed_change": 0.000629666116781075,
+          "increased_fraction": 0.10398337881721326,
+          "decreased_fraction": 0.03770383112855249
+        },
+        "gt": {
+          "mean_signed_change": -0.005161626430962707,
+          "increased_fraction": 0.053604925825995,
+          "decreased_fraction": 0.18607248396438067
+        },
+        "delta_mean_gt_minus_bg": -0.005791292547743783
+      },
+      "anomalous_all": {
+        "background": {
+          "mean_signed_change": 0.0005100885081343686,
+          "increased_fraction": 0.08868813215590397,
+          "decreased_fraction": 0.033714647472023046
+        },
+        "gt": {
+          "mean_signed_change": -0.0057354005405442126,
+          "increased_fraction": 0.04710882322660352,
+          "decreased_fraction": 0.1954345722227942
+        },
+        "delta_mean_gt_minus_bg": -0.006245489048678581
+      },
+      "anomalous_regular": {
+        "background": {
+          "mean_signed_change": -8.779916042388092e-05,
+          "increased_fraction": 0.012211946774307205,
+          "decreased_fraction": 0.01376874168877715
+        },
+        "gt": {
+          "mean_signed_change": -0.00860493755863809,
+          "increased_fraction": 0.014620764649185675,
+          "decreased_fraction": 0.24225588809529694
+        },
+        "delta_mean_gt_minus_bg": -0.00851713839821421
+      },
+      "normal_shift": {
+        "background": {
+          "mean_signed_change": 0.0005609885678726273,
+          "increased_fraction": 0.103532084546058,
+          "decreased_fraction": 0.04335805456622753
+        }
+      },
+      "normal_all": {
+        "background": {
+          "mean_signed_change": 0.00045421732575268517,
+          "increased_fraction": 0.08864902338431033,
+          "decreased_fraction": 0.03857098082831223
+        }
+      },
+      "normal_regular": {
+        "background": {
+          "mean_signed_change": -7.963888484702539e-05,
+          "increased_fraction": 0.014233717575571896,
+          "decreased_fraction": 0.014635612138735703
+        }
+      }
+    }
+  },
+  "f7_decision_recomputed": true,
+  "B_maps_transferred": 264,
+  "production_diff_from_6108496_empty": true,
+  "scope": "Two reused development categories, single fixed policy. Worker active estimates exclude controller/startup/storage/egress. No private or rank claim."
+}
