@@ -1,0 +1,32 @@
+{
+  "stage": "R34 matched native PCA layer/data/smoothing controls and frozen R33 diagnosis",
+  "account": 3,
+  "budget_usd": 5.4,
+  "subcaps_usd": {"replay": 0.25, "pca": 5.15},
+  "categories": ["sheet_metal", "wallplugs"],
+  "seed": 0,
+  "fit_originals": 48,
+  "teacher_layers": [9, 17, 25, 33],
+  "explained_variance": 0.99,
+  "precision": "Same pinned7B BF16 H100 backbone; raw groups F32, centered moments and explicit PCA residual F64",
+  "arms": ["anchor64_s0", "anchor64_s4_fixed", "anchor64_s4_cal", "late48_s4", "group48_s4"],
+  "controls": {
+    "anchor64_s0": "Frozen R25/R33 last38/39 PCA64, sigma0 and original scales; exact quality replay",
+    "anchor64_s4_fixed": "Same64 PCA and same frozen scales; only sigma4 native smoothing changes",
+    "anchor64_s4_cal": "Same64 PCA/sigma4, recompute layer/aggregate P95 on normal validation to isolate calibration policy",
+    "late48_s4": "Fit last38/39 PCA on exact48 R33 training originals; sigma4/new normal layer/aggregate scales",
+    "group48_s4": "Fit PCA on mean9/17 and mean25/33 using same48; same EV/F64/sigma4/calibration as late48"
+  },
+  "cached_arms": ["pointwise", "contextual"],
+  "replay": "R33 pointwise/contextual/PCA metrics all/regular/shift must replay <=1e-10 on CPU before new GPU study; SHA checked cached maps/GT/IDs/order",
+  "normal_gate": {"maximum_vram_gib": 60, "pca_numeric_tolerance": 1e-8, "anchor_scale_relative_error_max": 1e-6, "normal_map_replay_rms_max": 1e-5},
+  "diagnostics": "Fixed normalized score>=1, inherited normal-P95 operating point; native pixel TP/FP/FN, normal/anomalous and regular/shift groups, FP distance bands<=4/<=16/<=64/>64. GT-privileged explanation only; no new deployed masks/F1 or threshold search. Unrecalibrated blur intentionally keeps old scales",
+  "optimization_probes": "Normal only, separate from main full-backbone PCA path: early-stop at33 and host-F32 cache group/loss/gradient/one-update parity; measure timings, discard temporary weights. Nonblocking diagnostics, optimizations not activated in R34",
+  "decision": {"macro_aupro_delta_min": 0.01, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "primary": "group48_s4 versus late48_s4",
+  "anchor_decision": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "scope": "Two reused development categories, no new seed/independent confirmation; cached R33 scores are replay, not fresh decoder predictions. No category-specific selection",
+  "execution": {"preflight_seconds": 120, "replay_cpu_seconds": 900, "smoke_seconds": 300, "normal_gpu_seconds": 600, "public_gpu_seconds": 900, "score_cpu_seconds": 900, "retries": 0, "max_containers_per_category_stage": 2},
+  "production_promotion": false,
+  "private_submission": false
+}
