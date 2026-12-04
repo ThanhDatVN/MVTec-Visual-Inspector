@@ -1,0 +1,23 @@
+{
+  "stage": "R27 native7B K4 joint-component PCA versus frozen H100 global PCA",
+  "account": 1,
+  "budget_usd": 5,
+  "categories": ["sheet_metal", "wallplugs"],
+  "category_role": "Original R11 development pair, chosen for bounded pilot and existing matched H100 controls; reused public development, no holdout claim",
+  "seed": 0,
+  "normal_originals": 64,
+  "backend": "Exact H100!, same checkpoint, layers38/39, BF16 native rectangular features and F64 fits; same recorded backend as R25",
+  "centroids": "K=4 shared assignments from layer38. 256 deterministic uniformly random patches per image across64 normal originals. Seed0 farthest-first initialization,25 Euclidean Lloyd iterations; no EM or public tuning",
+  "fit": "Second pass assigns every native patch to a centroid; centered Chan F64 moments per component/layer,99% explained variance. Each component >=4097 patches and >=8 contributing original images",
+  "scoring": "At each patch, average layer residuals normalized by each layer's normal-validation P95, then MIN over the SAME component. Normalization scales use each layer's minimum component residual; aggregate P95 is computed from the joint score. No CLS subtraction",
+  "control": "Reuse pinned R25 raw H100 fit/calibration/public maps; recomputed global normal/public maps must replay with relative RMS<=1e-5. Frozen B and global-fusion AU-PRO must replay to1e-10",
+  "fusion": "B+.1*clip(PCA-1,0,3)*(B>=1), unchanged R20 B and bonus",
+  "mask": "Same frozen R20 v5 morphology; global threshold from R25, local P95x1.3 on validation normal only",
+  "smoke": "Normal-only global replay, native geometry, K1/duplicated K4 head equality, finite/VRAM/time profiling; stop before public on any gate failure",
+  "decision": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "next_stage_gate": "Primary AU-PRO gate plus nonnegative SegF1/ClassF1 and nonincreasing normal-image FPR; paired object bootstrap10000 seed20261204 reported",
+  "paper": "https://arxiv.org/html/2611.32424v1",
+  "scope": "Local-subspace-inspired controlled AD2 adaptation; differs from paper backbone, K128, rotations and pooled-noise layer normalization; not a paper reproduction",
+  "production_promotion": false,
+  "private_submission": false
+}
