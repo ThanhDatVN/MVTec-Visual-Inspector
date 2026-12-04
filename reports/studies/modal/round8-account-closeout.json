@@ -1,0 +1,91 @@
+{
+  "captured_at_utc": "2026-12-04T08:17:59.248724+00:00",
+  "account": 3,
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-jIkYDItqdAvGMEeSv8Gh1B",
+      "description": "mvi-round8-reconstruction",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 14:48:55+07:00",
+      "stopped_at": "2026-12-04 15:14:28+07:00"
+    },
+    {
+      "app_id": "ap-2l41afNhYsPgMmX3zDulvg",
+      "description": "mvi-round8-reconstruction-smoke",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 14:39:55+07:00",
+      "stopped_at": "2026-12-04 14:41:38+07:00"
+    },
+    {
+      "app_id": "ap-lJlIFnuhHEr3drTwhMhc4B",
+      "description": "mvi-round7-nn-baseline",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 14:03:24+07:00",
+      "stopped_at": "2026-12-04 14:12:55+07:00"
+    },
+    {
+      "app_id": "ap-Lguw2fzkzK8pr7oU4EdhDq",
+      "description": "mvi-round7-nn-warm",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 13:50:47+07:00",
+      "stopped_at": "2026-12-04 13:59:11+07:00"
+    },
+    {
+      "app_id": "ap-GeXkb233QWQ4dYXjpxbAPd",
+      "description": "mvi-round7-nn",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 13:43:22+07:00",
+      "stopped_at": "2026-12-04 13:45:02+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "owned_apps_verified_by_final_receipts": {
+    "round8-reconstruction-smoke": [
+      {
+        "app_id": "ap-2l41afNhYsPgMmX3zDulvg",
+        "description": "mvi-round8-reconstruction-smoke",
+        "state": "stopped",
+        "tasks": "0",
+        "created_at": "2026-12-04 14:39:55+07:00",
+        "stopped_at": "2026-12-04 14:41:38+07:00"
+      }
+    ],
+    "round8-reconstruction": [
+      {
+        "app_id": "ap-jIkYDItqdAvGMEeSv8Gh1B",
+        "description": "mvi-round8-reconstruction",
+        "state": "stopped",
+        "tasks": "0",
+        "created_at": "2026-12-04 14:48:55+07:00",
+        "stopped_at": "2026-12-04 15:14:28+07:00"
+      }
+    ]
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "13.43111157",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00588272",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "12.54339934",
+      "Volumes": "0.88522885"
+    },
+    "adjustments": {
+      "Credits": "-12.54000000",
+      "Free Storage": "-0.88522885",
+      "Network Egress Allowance": "-0.00588272",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Cumulative workspace metering can lag or be revised; not round-only cost. Owned-app shutdown is verified by final receipts, including apps no longer listed."
+}

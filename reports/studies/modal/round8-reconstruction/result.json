@@ -1,0 +1,155 @@
+{
+  "status": "completed",
+  "passed": false,
+  "public_evaluated": true,
+  "categories": {
+    "sheet_metal": {
+      "aupro_005": {
+        "pointwise": {
+          "all": 0.7836669674360954,
+          "regular": 0.7869340163843694,
+          "shift": 0.782091533371938
+        },
+        "contextual": {
+          "all": 0.7708810950789277,
+          "regular": 0.7745005397365153,
+          "shift": 0.7695611801794879
+        },
+        "pca": {
+          "all": 0.6338509288082169,
+          "regular": 0.6222055530468693,
+          "shift": 0.6360570207328803
+        }
+      },
+      "public_images": 114,
+      "pca_anchor_replay_passed": true,
+      "weights_sha256": "551dd60d20c4d3f43caad9621931674fadfe8b3bb9176084cee955a895ccc2e3",
+      "frozen_normal_map_replay": [
+        {
+          "id": "sheet_metal/validation/good/000_regular.png",
+          "relative_rms": {
+            "pointwise": 0.0,
+            "contextual": 0.0,
+            "pca": 0.0
+          }
+        },
+        {
+          "id": "sheet_metal/validation/good/001_regular.png",
+          "relative_rms": {
+            "pointwise": 0.0,
+            "contextual": 0.0,
+            "pca": 0.0
+          }
+        }
+      ]
+    },
+    "wallplugs": {
+      "aupro_005": {
+        "pointwise": {
+          "all": 0.654032493825917,
+          "regular": 0.6757966387888792,
+          "shift": 0.6529979420568678
+        },
+        "contextual": {
+          "all": 0.6050589577362562,
+          "regular": 0.6341369515393377,
+          "shift": 0.6048838448476394
+        },
+        "pca": {
+          "all": 0.6828300065669851,
+          "regular": 0.74959428737298,
+          "shift": 0.6770442624708136
+        }
+      },
+      "public_images": 150,
+      "pca_anchor_replay_passed": true,
+      "weights_sha256": "b40cf760baf4a5fe689985bbf93c0349a5e7ff5e998de92096954bbd2c362a9d",
+      "frozen_normal_map_replay": [
+        {
+          "id": "wallplugs/validation/good/000_regular.png",
+          "relative_rms": {
+            "pointwise": 0.0,
+            "contextual": 0.0,
+            "pca": 0.0
+          }
+        },
+        {
+          "id": "wallplugs/validation/good/001_regular.png",
+          "relative_rms": {
+            "pointwise": 0.0,
+            "contextual": 0.0,
+            "pca": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "primary_gate": {
+    "means": {
+      "all": {
+        "control": 0.7188497306310062,
+        "candidate": 0.6879700264075919
+      },
+      "regular": {
+        "control": 0.7313653275866243,
+        "candidate": 0.7043187456379265
+      },
+      "shift": {
+        "control": 0.7175447377144029,
+        "candidate": 0.6872225125135636
+      }
+    },
+    "macro_deltas": {
+      "all": -0.03087970422341435,
+      "regular": -0.0270465819486978,
+      "shift": -0.03032222520083927
+    },
+    "per_category_deltas": {
+      "sheet_metal": -0.012785872357167771,
+      "wallplugs": -0.04897353608966082
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": false,
+      "worst_category": false,
+      "regular_shift": false
+    },
+    "passes_fusion_pilot": false
+  },
+  "pca_anchor_gate": {
+    "means": {
+      "all": {
+        "control": 0.658340467687601,
+        "candidate": 0.6879700264075919
+      },
+      "regular": {
+        "control": 0.6858999202099246,
+        "candidate": 0.7043187456379265
+      },
+      "shift": {
+        "control": 0.656550641601847,
+        "candidate": 0.6872225125135636
+      }
+    },
+    "macro_deltas": {
+      "all": 0.029629558719990845,
+      "regular": 0.018418825428001884,
+      "shift": 0.030671870911716637
+    },
+    "per_category_deltas": {
+      "sheet_metal": 0.13703016627071074,
+      "wallplugs": -0.07777104883072894
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": true,
+      "worst_category": false,
+      "regular_shift": true
+    },
+    "passes_fusion_pilot": false
+  },
+  "fusion_evaluated": false,
+  "production_promotion": false
+}

@@ -1,6 +1,6 @@
 # Hướng kiến trúc sau kiểm chứng vòng 3
 
-Cập nhật ngày 04/12/2026, Asia/Saigon; đợt thử nghiệm bắt đầu ngày03/12. Kết quả vòng3 nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md); CLS/mặt nạ trong [vòng4](../reports/33-cls-and-component-evidence.md). [R27/R28](../reports/34-local-subspace-pilot.md) kiểm local PCA và gói map/mask; [R29](../reports/35-directional-residual.md) đã kiểm illumination correction trên residual PCA. Decoder foundation và phiên bản nearest-neighbor fixed-reference còn chưa chạy.
+Cập nhật ngày 04/12/2026, Asia/Saigon; đợt thử nghiệm bắt đầu ngày03/12. Kết quả vòng3 nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md); CLS/mặt nạ trong [vòng4](../reports/33-cls-and-component-evidence.md). [R27/R28](../reports/34-local-subspace-pilot.md) kiểm local PCA và gói map/mask; [R29](../reports/35-directional-residual.md) kiểm illumination correction trên residual PCA. [R30/R31](../reports/36-fixed-reference-nn.md) đã dừng unit-NN/projection; [R32/R33](../reports/37-context-reconstruction.md) đã huấn luyện decoder foundation native và chấm đủ264 ảnh development, chưa qua safeguards toàn cục.
 
 ## Bằng chứng quyết định hướng đi
 
@@ -57,6 +57,8 @@ Thiết kế đã khóa K4/seed0 và64 normal R25: lấy256 token/ảnh để fi
 ## 4. Decoder tiếp theo phải kiểm tra giả thuyết mới
 
 R19 chỉ là MLP pointwise trên CNN. Nó không kiểm tra decoder attention hay CLS của Dinomaly2, và không qua gate để mở rộng tự động. Một lượt mới cần lý do riêng: khả năng phân biệt của foundation features và tương tác giữa patch, thay vì kéo dài MLP hiện tại.
+
+R33 đã kiểm bốn tầng7B9/17/25/33 và hai decoder cùng6,84 triệu tham số: contextual macro0,687970, pointwise0,718850, PCA anchor0,658340. Pointwise tăng metal0,633851→0,783667 nhưng wall giảm0,682830→0,654032; attention còn giảm cả hai nhóm so pointwise. Không chọn arm theo category hoặc mở fusion từ macro này. Phép tiếp theo cần PCA cùng feature/số ảnh để tách lợi ích của representation khỏi decoder, đồng thời profile cache normal/early-stop trước train dài.
 
 Audit [mã tham chiếu đã pin](../reports/studies/modal/native-normal-models/source-audit.json) phát hiện các ràng buộc cần xử lý trước khi dùng: bản preview khác cấu hình bài, trainer chấm test định kỳ và resize mask256, model suy ra grid vuông từ căn bậc hai số token. Bản thích nghi AD2 phải truyền grid chữ nhật, chọn checkpoint bằng normal holdout và chấm native sau khi khóa checkpoint. Không sao chép lựa chọn epoch dựa vào test.
 

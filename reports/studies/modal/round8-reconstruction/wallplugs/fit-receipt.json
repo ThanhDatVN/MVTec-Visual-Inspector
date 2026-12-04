@@ -1,0 +1,408 @@
+{
+  "status": "completed",
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "key": "6908300af70392e27cc8cf5fcd6b0dfab0209b1365894af0b87424a18e189cf0",
+  "sha256": "b40cf760baf4a5fe689985bbf93c0349a5e7ff5e998de92096954bbd2c362a9d",
+  "roles": {
+    "fit": [
+      "wallplugs/train/good/129_regular.png",
+      "wallplugs/train/good/219_regular.png",
+      "wallplugs/train/good/064_regular.png",
+      "wallplugs/train/good/217_regular.png",
+      "wallplugs/train/good/032_regular.png",
+      "wallplugs/train/good/285_regular.png",
+      "wallplugs/train/good/099_regular.png",
+      "wallplugs/train/good/065_regular.png",
+      "wallplugs/train/good/078_regular.png",
+      "wallplugs/train/good/223_regular.png",
+      "wallplugs/train/good/035_regular.png",
+      "wallplugs/train/good/279_regular.png",
+      "wallplugs/train/good/174_regular.png",
+      "wallplugs/train/good/075_regular.png",
+      "wallplugs/train/good/057_regular.png",
+      "wallplugs/train/good/017_regular.png",
+      "wallplugs/train/good/183_regular.png",
+      "wallplugs/train/good/108_regular.png",
+      "wallplugs/train/good/286_regular.png",
+      "wallplugs/train/good/071_regular.png",
+      "wallplugs/train/good/180_regular.png",
+      "wallplugs/train/good/248_regular.png",
+      "wallplugs/train/good/277_regular.png",
+      "wallplugs/train/good/189_regular.png",
+      "wallplugs/train/good/191_regular.png",
+      "wallplugs/train/good/028_regular.png",
+      "wallplugs/train/good/153_regular.png",
+      "wallplugs/train/good/226_regular.png",
+      "wallplugs/train/good/229_regular.png",
+      "wallplugs/train/good/117_regular.png",
+      "wallplugs/train/good/080_regular.png",
+      "wallplugs/train/good/022_regular.png",
+      "wallplugs/train/good/260_regular.png",
+      "wallplugs/train/good/284_regular.png",
+      "wallplugs/train/good/069_regular.png",
+      "wallplugs/train/good/130_regular.png",
+      "wallplugs/train/good/231_regular.png",
+      "wallplugs/train/good/163_regular.png",
+      "wallplugs/train/good/264_regular.png",
+      "wallplugs/train/good/211_regular.png",
+      "wallplugs/train/good/155_regular.png",
+      "wallplugs/train/good/002_regular.png",
+      "wallplugs/train/good/245_regular.png",
+      "wallplugs/train/good/282_regular.png",
+      "wallplugs/train/good/290_regular.png",
+      "wallplugs/train/good/125_regular.png",
+      "wallplugs/train/good/224_regular.png",
+      "wallplugs/train/good/107_regular.png"
+    ],
+    "selection": [
+      "wallplugs/train/good/166_regular.png",
+      "wallplugs/train/good/079_regular.png",
+      "wallplugs/train/good/209_regular.png",
+      "wallplugs/train/good/195_regular.png",
+      "wallplugs/train/good/261_regular.png",
+      "wallplugs/train/good/025_regular.png",
+      "wallplugs/train/good/247_regular.png",
+      "wallplugs/train/good/040_regular.png"
+    ],
+    "audit": [
+      "wallplugs/train/good/235_regular.png",
+      "wallplugs/train/good/182_regular.png",
+      "wallplugs/train/good/181_regular.png",
+      "wallplugs/train/good/203_regular.png",
+      "wallplugs/train/good/197_regular.png",
+      "wallplugs/train/good/131_regular.png",
+      "wallplugs/train/good/204_regular.png",
+      "wallplugs/train/good/113_regular.png"
+    ]
+  },
+  "parameter_counts": {
+    "pointwise": 6838784,
+    "contextual": 6838784
+  },
+  "initial_selection_loss": {
+    "pointwise": 1.0018491595983505,
+    "contextual": 1.0046565234661102
+  },
+  "selected_loss": {
+    "pointwise": 0.09583614021539688,
+    "contextual": 0.10672850161790848
+  },
+  "selected_step": {
+    "pointwise": 500,
+    "contextual": 500
+  },
+  "history": [
+    {
+      "step": 100,
+      "lr": 0.000189152637608584,
+      "train_loss": {
+        "pointwise": 0.16934025287628174,
+        "contextual": 0.20331138372421265
+      },
+      "selection_loss": {
+        "pointwise": 0.1579965092241764,
+        "contextual": 0.1898232325911522
+      },
+      "elapsed_train_seconds": 152.542988885
+    },
+    {
+      "step": 200,
+      "lr": 0.00014615258821876727,
+      "train_loss": {
+        "pointwise": 0.12039098143577576,
+        "contextual": 0.1383829116821289
+      },
+      "selection_loss": {
+        "pointwise": 0.11936679854989052,
+        "contextual": 0.13700364157557487
+      },
+      "elapsed_train_seconds": 305.076432034
+    },
+    {
+      "step": 300,
+      "lr": 8.79063061573281e-05,
+      "train_loss": {
+        "pointwise": 0.11345019936561584,
+        "contextual": 0.12913435697555542
+      },
+      "selection_loss": {
+        "pointwise": 0.10410542413592339,
+        "contextual": 0.11680513247847557
+      },
+      "elapsed_train_seconds": 457.617127898
+    },
+    {
+      "step": 400,
+      "lr": 3.897735415432459e-05,
+      "train_loss": {
+        "pointwise": 0.09698155522346497,
+        "contextual": 0.10966488718986511
+      },
+      "selection_loss": {
+        "pointwise": 0.09802061691880226,
+        "contextual": 0.10922284051775932
+      },
+      "elapsed_train_seconds": 610.737055608
+    },
+    {
+      "step": 500,
+      "lr": 2e-05,
+      "train_loss": {
+        "pointwise": 0.10969004034996033,
+        "contextual": 0.12360545992851257
+      },
+      "selection_loss": {
+        "pointwise": 0.09583614021539688,
+        "contextual": 0.10672850161790848
+      },
+      "elapsed_train_seconds": 763.426336219
+    }
+  ],
+  "audit": {
+    "pointwise": {
+      "losses": [
+        0.08857324719429016,
+        0.10453981161117554,
+        0.08390194177627563,
+        0.09294474124908447,
+        0.10927626490592957,
+        0.08668142557144165,
+        0.09722024202346802,
+        0.09101861715316772
+      ],
+      "prediction_teacher_spatial_std_ratios": [
+        [
+          0.6732797622680664,
+          0.7379119396209717
+        ],
+        [
+          0.7108602523803711,
+          0.7696767449378967
+        ],
+        [
+          0.6732456684112549,
+          0.7489160299301147
+        ],
+        [
+          0.6990950107574463,
+          0.7687368392944336
+        ],
+        [
+          0.7165913581848145,
+          0.7689242362976074
+        ],
+        [
+          0.6964747309684753,
+          0.7675321102142334
+        ],
+        [
+          0.7048052549362183,
+          0.768815815448761
+        ],
+        [
+          0.7002738118171692,
+          0.7717897295951843
+        ]
+      ]
+    },
+    "contextual": {
+      "losses": [
+        0.09883922338485718,
+        0.11662885546684265,
+        0.09351050853729248,
+        0.10370433330535889,
+        0.1224791407585144,
+        0.09710344672203064,
+        0.10858044028282166,
+        0.10188856720924377
+      ],
+      "prediction_teacher_spatial_std_ratios": [
+        [
+          0.6251825094223022,
+          0.6525033116340637
+        ],
+        [
+          0.6723398566246033,
+          0.6880609393119812
+        ],
+        [
+          0.6302710175514221,
+          0.6659740209579468
+        ],
+        [
+          0.6606757044792175,
+          0.6900449395179749
+        ],
+        [
+          0.6694585680961609,
+          0.6749434471130371
+        ],
+        [
+          0.6619266867637634,
+          0.6897345185279846
+        ],
+        [
+          0.6643083095550537,
+          0.6886445879936218
+        ],
+        [
+          0.6588243246078491,
+          0.6907361149787903
+        ]
+      ]
+    }
+  },
+  "audit_records": [
+    {
+      "id": "wallplugs/train/good/235_regular.png",
+      "grid": [
+        153,
+        128
+      ]
+    },
+    {
+      "id": "wallplugs/train/good/182_regular.png",
+      "grid": [
+        153,
+        128
+      ]
+    },
+    {
+      "id": "wallplugs/train/good/181_regular.png",
+      "grid": [
+        153,
+        128
+      ]
+    },
+    {
+      "id": "wallplugs/train/good/203_regular.png",
+      "grid": [
+        153,
+        128
+      ]
+    },
+    {
+      "id": "wallplugs/train/good/197_regular.png",
+      "grid": [
+        153,
+        128
+      ]
+    },
+    {
+      "id": "wallplugs/train/good/131_regular.png",
+      "grid": [
+        153,
+        128
+      ]
+    },
+    {
+      "id": "wallplugs/train/good/204_regular.png",
+      "grid": [
+        153,
+        128
+      ]
+    },
+    {
+      "id": "wallplugs/train/good/113_regular.png",
+      "grid": [
+        153,
+        128
+      ]
+    }
+  ],
+  "checks": {
+    "pointwise": {
+      "selected_initial_loss_ratio": 0.09565925099325169,
+      "mean_audit_loss": 0.0942695364356041,
+      "minimum_group_mean_audit_spatial_std_ratio": 0.696828231215477,
+      "passed": true
+    },
+    "contextual": {
+      "selected_initial_loss_ratio": 0.106233821335963,
+      "mean_audit_loss": 0.10534181445837021,
+      "minimum_group_mean_audit_spatial_std_ratio": 0.6553733721375465,
+      "passed": true
+    }
+  },
+  "fit_full_frame_exposure_counts": {
+    "wallplugs/train/good/129_regular.png": 10,
+    "wallplugs/train/good/219_regular.png": 11,
+    "wallplugs/train/good/064_regular.png": 10,
+    "wallplugs/train/good/217_regular.png": 11,
+    "wallplugs/train/good/032_regular.png": 10,
+    "wallplugs/train/good/285_regular.png": 10,
+    "wallplugs/train/good/099_regular.png": 11,
+    "wallplugs/train/good/065_regular.png": 10,
+    "wallplugs/train/good/078_regular.png": 11,
+    "wallplugs/train/good/223_regular.png": 11,
+    "wallplugs/train/good/035_regular.png": 10,
+    "wallplugs/train/good/279_regular.png": 11,
+    "wallplugs/train/good/174_regular.png": 11,
+    "wallplugs/train/good/075_regular.png": 10,
+    "wallplugs/train/good/057_regular.png": 10,
+    "wallplugs/train/good/017_regular.png": 10,
+    "wallplugs/train/good/183_regular.png": 11,
+    "wallplugs/train/good/108_regular.png": 10,
+    "wallplugs/train/good/286_regular.png": 10,
+    "wallplugs/train/good/071_regular.png": 10,
+    "wallplugs/train/good/180_regular.png": 10,
+    "wallplugs/train/good/248_regular.png": 11,
+    "wallplugs/train/good/277_regular.png": 11,
+    "wallplugs/train/good/189_regular.png": 10,
+    "wallplugs/train/good/191_regular.png": 10,
+    "wallplugs/train/good/028_regular.png": 11,
+    "wallplugs/train/good/153_regular.png": 10,
+    "wallplugs/train/good/226_regular.png": 10,
+    "wallplugs/train/good/229_regular.png": 10,
+    "wallplugs/train/good/117_regular.png": 11,
+    "wallplugs/train/good/080_regular.png": 11,
+    "wallplugs/train/good/022_regular.png": 10,
+    "wallplugs/train/good/260_regular.png": 11,
+    "wallplugs/train/good/284_regular.png": 10,
+    "wallplugs/train/good/069_regular.png": 10,
+    "wallplugs/train/good/130_regular.png": 10,
+    "wallplugs/train/good/231_regular.png": 11,
+    "wallplugs/train/good/163_regular.png": 10,
+    "wallplugs/train/good/264_regular.png": 11,
+    "wallplugs/train/good/211_regular.png": 10,
+    "wallplugs/train/good/155_regular.png": 11,
+    "wallplugs/train/good/002_regular.png": 10,
+    "wallplugs/train/good/245_regular.png": 10,
+    "wallplugs/train/good/282_regular.png": 11,
+    "wallplugs/train/good/290_regular.png": 10,
+    "wallplugs/train/good/125_regular.png": 10,
+    "wallplugs/train/good/224_regular.png": 11,
+    "wallplugs/train/good/107_regular.png": 11
+  },
+  "selection_host_cache_bytes": 5133828096,
+  "maximum_observed_host_rss_gib": 11.543621063232422,
+  "peak_vram_gib": 17.055052757263184,
+  "optimizer_steps_per_head": 500,
+  "audit_opened_after_weight_lock": true,
+  "teacher_frozen": true,
+  "test_images_opened": 0,
+  "validation_images_opened": 0,
+  "scope": "Normal learning/noncollapse gates; not anomaly accuracy or independent whole-pipeline holdout"
+}
