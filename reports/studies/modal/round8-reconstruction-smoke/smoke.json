@@ -1,0 +1,294 @@
+{
+  "status": "completed",
+  "passed": true,
+  "categories": {
+    "sheet_metal": {
+      "id": "sheet_metal/validation/good/000_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "grid": [
+        264,
+        66
+      ],
+      "tokens": 17424,
+      "cold_full_teacher_seconds": 1.7857716189999984,
+      "warm_teacher_seconds": [
+        1.2319808009999988,
+        1.2577844039999988
+      ],
+      "paired_head_step_seconds": [
+        0.0469509520000031,
+        0.04673335500000064,
+        0.04760456099999999
+      ],
+      "parameter_counts": {
+        "pointwise": 6838784,
+        "contextual": 6838784
+      },
+      "initial_normal_loss": {
+        "pointwise": 1.000335454940796,
+        "contextual": 1.0123751163482666
+      },
+      "final_normal_loss": {
+        "pointwise": 0.7007349133491516,
+        "contextual": 0.7268186807632446
+      },
+      "optimizer_history": {
+        "pointwise": [
+          {
+            "step": 1,
+            "loss": 1.0010480880737305,
+            "grad_norm": 0.6653807163238525
+          },
+          {
+            "step": 2,
+            "loss": 0.9190123081207275,
+            "grad_norm": 0.4842970073223114
+          },
+          {
+            "step": 3,
+            "loss": 0.8630166053771973,
+            "grad_norm": 0.4069060981273651
+          },
+          {
+            "step": 4,
+            "loss": 0.8190722465515137,
+            "grad_norm": 0.38930583000183105
+          },
+          {
+            "step": 5,
+            "loss": 0.7804114818572998,
+            "grad_norm": 0.38737252354621887
+          },
+          {
+            "step": 6,
+            "loss": 0.7435102462768555,
+            "grad_norm": 0.38653355836868286
+          }
+        ],
+        "contextual": [
+          {
+            "step": 1,
+            "loss": 1.012573003768921,
+            "grad_norm": 1.4281041622161865
+          },
+          {
+            "step": 2,
+            "loss": 0.9311436414718628,
+            "grad_norm": 0.7753371000289917
+          },
+          {
+            "step": 3,
+            "loss": 0.8723769187927246,
+            "grad_norm": 0.5047367811203003
+          },
+          {
+            "step": 4,
+            "loss": 0.8316167593002319,
+            "grad_norm": 0.4653245508670807
+          },
+          {
+            "step": 5,
+            "loss": 0.7952829003334045,
+            "grad_norm": 0.4355495870113373
+          },
+          {
+            "step": 6,
+            "loss": 0.7614824771881104,
+            "grad_norm": 0.43457308411598206
+          }
+        ]
+      },
+      "first_projection_max_weight_update": {
+        "pointwise": 0.0012057498097419739,
+        "contextual": 0.0012045670300722122
+      },
+      "pca_probe_relative_rms": [
+        0.0,
+        0.0
+      ],
+      "partial_full_teacher_group_relative_rms": [
+        0.0,
+        0.0
+      ],
+      "checks": {
+        "finite": true,
+        "matched_parameter_counts": true,
+        "teacher_frozen": true,
+        "weights_updated": true,
+        "normal_loss_decreased": true,
+        "pca_anchor": true,
+        "partial_full_teacher_groups": true,
+        "head_runtime": true,
+        "teacher_runtime": true
+      },
+      "passed": true
+    },
+    "wallplugs": {
+      "id": "wallplugs/validation/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "grid": [
+        153,
+        128
+      ],
+      "tokens": 19584,
+      "cold_full_teacher_seconds": 1.4611318799999964,
+      "warm_teacher_seconds": [
+        1.470106029,
+        1.4630968419999988
+      ],
+      "paired_head_step_seconds": [
+        0.050878379000003804,
+        0.05077919699999711,
+        0.05076597600000099
+      ],
+      "parameter_counts": {
+        "pointwise": 6838784,
+        "contextual": 6838784
+      },
+      "initial_normal_loss": {
+        "pointwise": 1.0017509460449219,
+        "contextual": 1.0020520687103271
+      },
+      "final_normal_loss": {
+        "pointwise": 0.7060261964797974,
+        "contextual": 0.7297249436378479
+      },
+      "optimizer_history": {
+        "pointwise": [
+          {
+            "step": 1,
+            "loss": 1.0022705793380737,
+            "grad_norm": 0.6389123797416687
+          },
+          {
+            "step": 2,
+            "loss": 0.9217442274093628,
+            "grad_norm": 0.4722156822681427
+          },
+          {
+            "step": 3,
+            "loss": 0.8670856952667236,
+            "grad_norm": 0.39715883135795593
+          },
+          {
+            "step": 4,
+            "loss": 0.8240150213241577,
+            "grad_norm": 0.3788900077342987
+          },
+          {
+            "step": 5,
+            "loss": 0.7859890460968018,
+            "grad_norm": 0.37831491231918335
+          },
+          {
+            "step": 6,
+            "loss": 0.7494215965270996,
+            "grad_norm": 0.37923359870910645
+          }
+        ],
+        "contextual": [
+          {
+            "step": 1,
+            "loss": 1.0035371780395508,
+            "grad_norm": 1.3520389795303345
+          },
+          {
+            "step": 2,
+            "loss": 0.9311325550079346,
+            "grad_norm": 0.7669662833213806
+          },
+          {
+            "step": 3,
+            "loss": 0.8726937770843506,
+            "grad_norm": 0.48313429951667786
+          },
+          {
+            "step": 4,
+            "loss": 0.8323523998260498,
+            "grad_norm": 0.43831056356430054
+          },
+          {
+            "step": 5,
+            "loss": 0.7974385619163513,
+            "grad_norm": 0.42532455921173096
+          },
+          {
+            "step": 6,
+            "loss": 0.7638537883758545,
+            "grad_norm": 0.422050416469574
+          }
+        ]
+      },
+      "first_projection_max_weight_update": {
+        "pointwise": 0.0012049470096826553,
+        "contextual": 0.0012042596936225891
+      },
+      "pca_probe_relative_rms": [
+        0.0,
+        0.0
+      ],
+      "partial_full_teacher_group_relative_rms": [
+        0.0,
+        0.0
+      ],
+      "checks": {
+        "finite": true,
+        "matched_parameter_counts": true,
+        "teacher_frozen": true,
+        "weights_updated": true,
+        "normal_loss_decreased": true,
+        "pca_anchor": true,
+        "partial_full_teacher_groups": true,
+        "head_runtime": true,
+        "teacher_runtime": true
+      },
+      "passed": true
+    }
+  },
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "fixture": {
+    "linear_dense_relative_error": 1.8197142891433912e-16,
+    "remote_gradients": {
+      "pointwise": 0.0,
+      "contextual": 6.764215072507795e-07
+    },
+    "fixture_parameter_counts": {
+      "pointwise": 15664,
+      "contextual": 15664
+    }
+  },
+  "peak_vram_gib": 17.063842296600342,
+  "temporary_optimizer_steps_per_head_per_category": 6,
+  "weights_discarded": true,
+  "test_images_opened": 0,
+  "public_evaluated": false,
+  "production_promotion": false,
+  "scope": "Engineering/numerical/gradient smoke, not heldout normal generalization or anomaly accuracy"
+}
