@@ -21,7 +21,7 @@ def summarize(study):
     result = result or {}
     launch = load(folder / "launch.json")
     smoke = load(folder / "smoke.json") if (folder / "smoke.json").exists() else None
-    normals, fits = {}, {}
+    normals, fits, replays = {}, {}, {}
     for cat in launch["payload"]["contract"]["categories"]:
         path = folder / cat / "normal.json"
         if path.exists():
@@ -40,6 +40,11 @@ def summarize(study):
         path = folder / cat / "fit-receipt.json"
         if path.exists():
             fits[cat] = load(path)
+        path = folder / cat / "replay.json"
+        if path.exists():
+            replays[cat] = load(path)
+            assert replays[cat]["passed"] and not replays[cat]["projection_loaded"]
+            assert replays[cat]["backend"] == launch["payload"]["pca_reference"]["categories"][cat]["backend"]
     calls = load(folder / "calls.json")
     unstarted, unresolved = [], []
     for row in receipt["reservations_without_attempt_receipt"]:
@@ -53,7 +58,7 @@ def summarize(study):
             unresolved.append(row)
     return {
         "result": result, "receipt": receipt, "normal_diagnostics": normals,
-        "fits": fits, "smoke": smoke, "known_unstarted_slots": unstarted,
+        "fits": fits, "smoke": smoke, "raw_normal_replays": replays, "known_unstarted_slots": unstarted,
         "unresolved_started_reservations": unresolved,
         "public_evaluated": result.get("public_evaluated", False),
     }

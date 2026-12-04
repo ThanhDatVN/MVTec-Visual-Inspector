@@ -1,5 +1,11 @@
 # Mask failure mechanisms and next research
 
+Current follow-up (04 December 2026): [fixed-reference 7B NN experiments](36-fixed-reference-nn.md)
+separate architecture quality from illumination correction. R30b stops before public: the
+normal-response projection also removes most of the local-change proxy. Uniform soft
+shrinkage cannot satisfy both registered proxy gates on sheet_metal. This later evidence
+does not change the historical measurements below.
+
 Measured: 2026-12-03, Asia/Saigon. Existing public development data.
 
 **No new detector is evaluated in this report.** Ground-truth-score replay and oracle masks below are label-privileged diagnostics.
