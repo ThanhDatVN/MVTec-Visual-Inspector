@@ -21,3 +21,47 @@ Public được tạo một shared forward pass để giảm teacher cost, khôn
 Preflight CPU120s; fit+normal GPU600s/category; public GPU600s/category; replay CPU400s/category; candidate score CPU900s/category; controller18000s. Không retry/tái dùng slot; tối đa hai worker mỗi stage. SDK gross mới+cap+reserve2≤25. Không bật early-stop/cache mới trong numerical path, giữ supplier R33 để replay; không mask/F1/fusion/private/production.
 
 [Literature audit](studies/modal/round11-literature-audit.json) phân biệt nội dung nguồn và suy luận của dự án. Đăng ký thêm [R38 có điều kiện](../configs/experiments/modal/round11-conditional-fusion-v1.json) trước khi đọc quality R37: chỉ primary residual_z qua đủ bốn gate, app đóng và source/receipt đúng mới mở CPU actual-F7 riêng, cap0,25 USD. Nếu R37 không qua, không tạo reservation/launch R38 và không thay primary bằng aligned-L2 sau kết quả. Trước R38 vẫn phải replay F7 cũ đúng thứ tự R20≤1e−10.
+
+## Kết quả hoàn tất
+
+R37 **FAIL cả bốn quality gate**, sau khi numerical/normal/replay đều qua. Đã chấm264 ảnh; không có runtime failure. R38 không launch, không tạo reservation. [Hướng image-wise location](41-robust-image-location.md) được đăng ký trong khi R37 đang chạy public, trước khi đọc quality, rồi mới kích hoạt sau khi đóng R37.
+
+| AU-PRO@0,05 | Cosine giữ nguyên | Aligned L2 | Residual distribution | PCA mean đối chứng |
+|---|---:|---:|---:|---:|
+| sheet_metal | **0,783667** | 0,625854 | 0,623184 | 0,701246 |
+| wallplugs | 0,654032 | 0,587437 | 0,472627 | **0,707135** |
+| Macro all | **0,718850** | 0,606645 | 0,547905 | 0,704190 |
+| Macro regular | 0,731365 | 0,632781 | 0,554216 | **0,743442** |
+| Macro shift | **0,717545** | 0,604895 | 0,547056 | 0,703580 |
+
+Aligned L2 so cosine macro−0,112204; residual distribution−0,170944. Thêm mô hình normal residual so aligned L2 giảm macro0,058740, trong đó wall−0,114810. Không tăng shrinkage hoặc đổi alpha/weight sau kết quả để chọn lại trên cùng public.
+
+![Scoring và normal pixel diagnostic](figures/round11-residual-scoring.png)
+
+## Phân tích hạn chế có bằng chứng
+
+**Không phải chỉ do shift ánh sáng.** Regular cũng giảm: metal cosine0,786934→distribution0,624973; wall0,675797→0,483459. Vì vậy chưa thể giải thích toàn bộ failure bằng ánh sáng test. Cũng không phải drift teacher/weights: cả52 validation cosine maps/P95,12 normal replay maps của worker public và6 AU-PRO control đều sai lệch0. GPU so NumPy khoảng10⁻⁷; alpha positive, variance không có entry âm trước clamp.
+
+**Normal ổn định không đồng nghĩa giữ được lỗi.** Selected/audit-to-fit mean score ratio nằm khoảng0,973–1,005, tốt hơn nhiều gate3. Nhưng wall normal-shift pixel FPR giảm8,00%→6,05% trong khi recall GT regular/bad tại score≥1 giảm74,34%→63,12%. Metal recall cùng slice61,98%→54,36%. Đây là diagnostic tại score chuẩn hóa cố định, không phải recall tại cùng FPR, deployed masks hoặc server F1. Hạ báo sai normal chưa đủ nếu đồng thời làm yếu anomaly ranking.
+
+**Scoring L2 đưa thêm nuisance norm vào mô hình đã học bằng cosine.** Với alpha dương, từng token có đẳng thức:
+
+`||f-alpha*p||² = (||f||-alpha*||p||)² + 2*alpha*||f||*||p||*(1-cos(f,p))`.
+
+Alpha global theo fit-normal loại một độ lệch scale cố định, không bảo đảm căn chỉnh norm theo từng ảnh/token. Vì vậy aligned L2 còn chứa norm mismatch và thay trọng số angular error. Đây là một cơ chế có thể giải thích sự kém tương thích, **chưa có phép đo thành phần để chứng minh term nào chi phối**. Kết quả không bác bỏ L2 khi student được huấn luyện đúng mục tiêu L2, PaDiM hay EfficientAD gốc.
+
+**Covariance đường chéo chưa mô hình hóa nuisance tương quan.** Variance giữa các kênh khác nhau rất lớn; shrinkage cố định giúp tránh chia cho variance quá nhỏ, nhưng không bảo đảm các kênh bị downweight chỉ chứa nuisance. R37 thay cả mean/variance của residual như một rule hoàn chỉnh; không cô lập riêng centering so whitening. Không kết luận tăng width hoặc dùng full covariance sẽ tự khắc phục được failure này.
+
+## Chi phí và kiểm chứng
+
+Cap4 USD; reservation3,796364 USD; worker active estimate**1,361326 USD**, không gồm controller/build/startup/storage/egress, không phải hóa đơn. Đủ9 attempt receipt,0 runtime failure,0 started reservation thiếu receipt. App stopped,0 visible active MVI task ở closeout; account3 gross16,70136921 USD, giữ reserve2 dưới main cap25.
+
+Peak normal15,217/15,516GiB. Alpha theo hai group metal1,764344/2,082904; wall2,011556/2,232861. [Validation/summary](studies/modal/round11-summary.json) kiểm29 source SHA, đúng48 fit/8 selection/8 audit, cùng weights/backend, control/P95/map replay, quyết định tái tính và production diff rỗng. [Kết quả gốc](studies/modal/round11-residual-scoring/result.json), [closeout](studies/modal/round11-residual-scoring/closeout.json).
+
+## Bước phát triển ưu tiên theo kết quả
+
+Không tiếp tục quét residual L2/variance trên hai nhóm này. Phép image-wise robust location đã đăng ký kiểm tra nuisance common-mode bằng một cơ chế khác; vẫn phải vượt cosine cũ và PCA mean để tránh chỉ thắng control distribution vừa suy yếu.
+
+Nếu cơ chế đó chưa qua gate, ưu tiên **training objective và cách phân bổ gradient** thay scoring hậu nghiệm: một đối chứng pointwise cùng initialization/feature/draw/steps, candidate dùng hard-mining cosine giảm gradient ở token normal đã dễ reconstruct. Dinomaly gợi ý nguyên lý này; R33 compact chưa dùng hard-mining. Trước train, đo đầy đủ cache normal56 originals, RSS/transfer và parity loss/gradient/update; probe một ảnh trước đó chưa đủ. Không đồng thời tăng width hay thêm attention trong cùng ablation.
+
+Hai nhánh còn thiếu được tách thành kế hoạch riêng: image-level classifier từ normal/synthetic full-frame có self-exclusion theo original để giảm quyết định `mask.any()` báo sai; và native ROI re-encoding với cặp crop-budget1×/2× để kiểm lỗi nhỏ. Chưa đăng ký cap/chưa chạy hai nhánh này. Các policy tốt hơn cần xác nhận trên category không tham gia chọn phương án và so đúng v6/LR2 khi cache khả dụng, trước bất kỳ private/rank claim nào.
