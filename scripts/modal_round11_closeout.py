@@ -16,7 +16,7 @@ import modal
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", default="round11-residual-scoring",
-                        choices=("round11-residual-scoring", "round11-fusion", "round12-robust-location"))
+                        choices=("round11-residual-scoring", "round11-fusion", "round12-robust-location", "round12-robust-location-stable"))
     args = parser.parse_args()
     assert os.environ.get("MVI_MODAL_ACCOUNT") == "3"
     folder = Path("reports/studies/modal") / args.study
