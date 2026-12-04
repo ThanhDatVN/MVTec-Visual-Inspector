@@ -65,5 +65,7 @@ reports/studies/modal/round9*/**/*.json text eol=lf
 reports/studies/modal/round9*.json text eol=lf
 reports/studies/modal/round10*/**/*.json text eol=lf
 reports/studies/modal/round10*.json text eol=lf
+# The already-uploaded reference is SHA-pinned byte-for-byte, including CRLF.
+reports/studies/modal/round10-b-reference/reference.json -text whitespace=cr-at-eol
 scripts/report_round10.py text eol=lf
 reports/studies/modal/round4-*/**/*.json text eol=lf
