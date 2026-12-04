@@ -14,6 +14,8 @@ Primary group48−late48 macro≥0,01, worst≥−0,02, regular/shift không gi�
 
 Trước GPU mới, CPU phải replay chính xác R33 pointwise/contextual/PCA all/regular/shift≤1e−10 từ maps đã khóa, SHA/GT/ID/order được kiểm. Fixed normalized score≥1 được dùng riêng để đếm TP/FP/FN, tách normal/anomalous và regular/shift. FP trên ảnh lỗi chia khoảng cách GT≤4/≤16/≤64/>64 native pixels. Đây là GT-privileged diagnostic, không là morphology mới, server SegF1/ClassF1, population FPR hoặc ngưỡng được chọn lại. Nhánh blur chưa hiệu chuẩn cố ý giữ thang cũ.
 
+Bổ sung mô tả sau khi đọc R34a: tính diện tích background theo cùng distance bands từ GT, để chuẩn hóa FP bằng exposure. Phần lớn FP ở xa có thể phản ánh phần lớn background vốn ở xa; chỉ phần trăm FP thô chưa đủ để kết luận model ưu tiên sai vùng xa. Addendum này không thay model, metric, threshold hoặc primary gate; được ghi riêng là phân tích hậu nghiệm.
+
 Smoketest normal kiểm PCA probe cũ và tính số F64. Hai probe tối ưu riêng kiểm early-stop tại33 và cache F32 host bằng group/loss/gradient/one-update parity rồi đo thời gian; temporary weights bị bỏ. Các tối ưu chưa được bật trong main PCA path, nên không dùng một profile pass để thay numerical supplier giữa lượt.
 
 ## Tài nguyên và điều kiện mở public
