@@ -1,0 +1,187 @@
+{
+  "status": "completed",
+  "categories": {
+    "sheet_metal": {
+      "aupro_005": {
+        "raw": {
+          "all": 0.6885943386948797,
+          "regular": 0.6952018483923101,
+          "shift": 0.686791613075125
+        },
+        "directional": {
+          "all": 0.6895195019932859,
+          "regular": 0.6956899341903211,
+          "shift": 0.6877811171710096
+        },
+        "scalar": {
+          "all": 0.6887991965291886,
+          "regular": 0.6954119978825466,
+          "shift": 0.6869937809660915
+        }
+      },
+      "control_replay_passed": true,
+      "corrected_scores_nonincreasing": true,
+      "all_arms_inherit_B_masks": {
+        "all": {
+          "segf1": 0.5611360096171476,
+          "classf1": 0.8823529411764706,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            1759759,
+            2190545,
+            562067
+          ],
+          "image_counts": [
+            90,
+            24,
+            0,
+            0
+          ]
+        },
+        "regular": {
+          "segf1": 0.5178897363112202,
+          "classf1": 0.8823529411764706,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            274943,
+            399697,
+            112199
+          ],
+          "image_counts": [
+            15,
+            4,
+            0,
+            0
+          ]
+        },
+        "shift": {
+          "segf1": 0.5699488786545543,
+          "classf1": 0.8823529411764706,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            1484816,
+            1790848,
+            449868
+          ],
+          "image_counts": [
+            75,
+            20,
+            0,
+            0
+          ]
+        }
+      },
+      "mask_scope": "Pinned R28 masks unchanged; no new mask scoring"
+    },
+    "wallplugs": {
+      "aupro_005": {
+        "raw": {
+          "all": 0.7182878528910256,
+          "regular": 0.7831542924289971,
+          "shift": 0.7185347732784971
+        },
+        "directional": {
+          "all": 0.7192146701878445,
+          "regular": 0.7823861988055253,
+          "shift": 0.7193688147593137
+        },
+        "scalar": {
+          "all": 0.7175852587136957,
+          "regular": 0.7820433435018348,
+          "shift": 0.7179388367054906
+        }
+      },
+      "control_replay_passed": true,
+      "corrected_scores_nonincreasing": true,
+      "all_arms_inherit_B_masks": {
+        "all": {
+          "segf1": 0.46556983356589676,
+          "classf1": 0.75,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            816944,
+            1478368,
+            397181
+          ],
+          "image_counts": [
+            90,
+            60,
+            0,
+            0
+          ]
+        },
+        "regular": {
+          "segf1": 0.7564434456491602,
+          "classf1": 0.75,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            129592,
+            10728,
+            72723
+          ],
+          "image_counts": [
+            15,
+            10,
+            0,
+            0
+          ]
+        },
+        "shift": {
+          "segf1": 0.4340985006324993,
+          "classf1": 0.75,
+          "normal_image_fpr": 1.0,
+          "pixel_counts": [
+            687352,
+            1467640,
+            324458
+          ],
+          "image_counts": [
+            75,
+            50,
+            0,
+            0
+          ]
+        }
+      },
+      "mask_scope": "Pinned R28 masks unchanged; no new mask scoring"
+    }
+  },
+  "primary_gate": {
+    "means": {
+      "all": {
+        "control": 0.7034410957929527,
+        "candidate": 0.7043670860905652
+      },
+      "regular": {
+        "control": 0.7391780704106536,
+        "candidate": 0.7390380664979233
+      },
+      "shift": {
+        "control": 0.702663193176811,
+        "candidate": 0.7035749659651617
+      }
+    },
+    "macro_deltas": {
+      "all": 0.0009259902976125334,
+      "regular": -0.00014000391273039092,
+      "shift": 0.0009117727883506399
+    },
+    "per_category_deltas": {
+      "sheet_metal": 0.0009251632984061953,
+      "wallplugs": 0.0009268172968188715
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": false,
+      "worst_category": true,
+      "regular_shift": false
+    },
+    "passes_fusion_pilot": false
+  },
+  "macro_directional_minus_scalar": 0.001174858469123019,
+  "directionality_gate": false,
+  "passed": false,
+  "public_evaluated": true,
+  "production_promotion": false
+}

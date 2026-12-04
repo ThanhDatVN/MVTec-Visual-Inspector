@@ -1,0 +1,60 @@
+{
+  "status": "completed",
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "categories": {
+    "sheet_metal": {
+      "id": "sheet_metal/validation/good/000_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "grid": [
+        264,
+        66
+      ],
+      "raw_replay_rms": [
+        0.0,
+        0.0
+      ]
+    },
+    "wallplugs": {
+      "id": "wallplugs/validation/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "grid": [
+        153,
+        128
+      ],
+      "raw_replay_rms": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "peak_vram_gib": 14.588287830352783,
+  "test_images_opened": 0
+}

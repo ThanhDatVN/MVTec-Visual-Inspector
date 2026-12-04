@@ -1,0 +1,384 @@
+{
+  "scope": "Reused development data; normal perturbation proxies do not establish anomaly quality.",
+  "result": {
+    "status": "completed",
+    "categories": {
+      "sheet_metal": {
+        "aupro_005": {
+          "raw": {
+            "all": 0.6885943386948797,
+            "regular": 0.6952018483923101,
+            "shift": 0.686791613075125
+          },
+          "directional": {
+            "all": 0.6895195019932859,
+            "regular": 0.6956899341903211,
+            "shift": 0.6877811171710096
+          },
+          "scalar": {
+            "all": 0.6887991965291886,
+            "regular": 0.6954119978825466,
+            "shift": 0.6869937809660915
+          }
+        },
+        "control_replay_passed": true,
+        "corrected_scores_nonincreasing": true,
+        "all_arms_inherit_B_masks": {
+          "all": {
+            "segf1": 0.5611360096171476,
+            "classf1": 0.8823529411764706,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1759759,
+              2190545,
+              562067
+            ],
+            "image_counts": [
+              90,
+              24,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.5178897363112202,
+            "classf1": 0.8823529411764706,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              274943,
+              399697,
+              112199
+            ],
+            "image_counts": [
+              15,
+              4,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.5699488786545543,
+            "classf1": 0.8823529411764706,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              1484816,
+              1790848,
+              449868
+            ],
+            "image_counts": [
+              75,
+              20,
+              0,
+              0
+            ]
+          }
+        },
+        "mask_scope": "Pinned R28 masks unchanged; no new mask scoring"
+      },
+      "wallplugs": {
+        "aupro_005": {
+          "raw": {
+            "all": 0.7182878528910256,
+            "regular": 0.7831542924289971,
+            "shift": 0.7185347732784971
+          },
+          "directional": {
+            "all": 0.7192146701878445,
+            "regular": 0.7823861988055253,
+            "shift": 0.7193688147593137
+          },
+          "scalar": {
+            "all": 0.7175852587136957,
+            "regular": 0.7820433435018348,
+            "shift": 0.7179388367054906
+          }
+        },
+        "control_replay_passed": true,
+        "corrected_scores_nonincreasing": true,
+        "all_arms_inherit_B_masks": {
+          "all": {
+            "segf1": 0.46556983356589676,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              816944,
+              1478368,
+              397181
+            ],
+            "image_counts": [
+              90,
+              60,
+              0,
+              0
+            ]
+          },
+          "regular": {
+            "segf1": 0.7564434456491602,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              129592,
+              10728,
+              72723
+            ],
+            "image_counts": [
+              15,
+              10,
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "segf1": 0.4340985006324993,
+            "classf1": 0.75,
+            "normal_image_fpr": 1.0,
+            "pixel_counts": [
+              687352,
+              1467640,
+              324458
+            ],
+            "image_counts": [
+              75,
+              50,
+              0,
+              0
+            ]
+          }
+        },
+        "mask_scope": "Pinned R28 masks unchanged; no new mask scoring"
+      }
+    },
+    "primary_gate": {
+      "means": {
+        "all": {
+          "control": 0.7034410957929527,
+          "candidate": 0.7043670860905652
+        },
+        "regular": {
+          "control": 0.7391780704106536,
+          "candidate": 0.7390380664979233
+        },
+        "shift": {
+          "control": 0.702663193176811,
+          "candidate": 0.7035749659651617
+        }
+      },
+      "macro_deltas": {
+        "all": 0.0009259902976125334,
+        "regular": -0.00014000391273039092,
+        "shift": 0.0009117727883506399
+      },
+      "per_category_deltas": {
+        "sheet_metal": 0.0009251632984061953,
+        "wallplugs": 0.0009268172968188715
+      },
+      "checks": {
+        "control_replay": true,
+        "all_categories": true,
+        "macro_aupro": false,
+        "worst_category": true,
+        "regular_shift": false
+      },
+      "passes_fusion_pilot": false
+    },
+    "macro_directional_minus_scalar": 0.001174858469123019,
+    "directionality_gate": false,
+    "passed": false,
+    "public_evaluated": true,
+    "production_promotion": false
+  },
+  "receipt": {
+    "root_call": {
+      "status": "completed",
+      "phase": "result",
+      "passed": false
+    },
+    "apps": [
+      {
+        "app_id": "ap-V0xUutJ0Z435yshZOA3Cya",
+        "description": "mvi-round6-response",
+        "state": "stopped",
+        "tasks": "0",
+        "created_at": "2026-12-04 12:11:53+07:00",
+        "stopped_at": "2026-12-04 12:26:42+07:00"
+      }
+    ],
+    "source_checks": {
+      "modal_round6_response.py": true,
+      "modal_round6_common.py": true,
+      "modal_directional_residual.py": true,
+      "modal_round5_local.py": true,
+      "modal_round5_common.py": true,
+      "modal_local_subspaces.py": true,
+      "modal_round4_common.py": true,
+      "modal_round4_features.py": true,
+      "modal_dinov3_7b_maps.py": true,
+      "modal_streaming_moments.py": true,
+      "modal_pca_native_fusion.py": true,
+      "modal_pca_native_fusion_report.py": true,
+      "ad2_e21_fusion.py": true
+    },
+    "cap_usd": 3.4,
+    "held_reservations_usd": 3.280165104166666,
+    "measured_active_usd": {
+      "completed": 1.5634084412946994,
+      "failed": 0
+    },
+    "reservations_without_attempt_receipt": [],
+    "billing_snapshot": {
+      "start": "2026-12-01 00:00:00+00:00",
+      "end": "2027-01-01 00:00:00+00:00",
+      "metered_cost": "22.27531666",
+      "metered_cost_breakdown": {
+        "Network Egress": "0.03271657",
+        "LLM Tokens": "0E-8",
+        "Ephemeral Apps": "21.89747710",
+        "Volumes": "0.34260009"
+      },
+      "adjustments": {
+        "Credits": "-21.90000000",
+        "Free Storage": "-0.34260009",
+        "Network Egress Allowance": "-0.03271657",
+        "Plan Cost": "0E-8",
+        "Reservation Adjustment": "-0E-8"
+      },
+      "billed_cost": "0E-8"
+    },
+    "cost_scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice.",
+    "result_sha256": "37e74f28ce0c7d7af57e4cdb9a3236c05e217f6e2eb1b852e0451153703fa9a8"
+  },
+  "normal_diagnostics": {
+    "sheet_metal": {
+      "passed": true,
+      "diagnostics": {
+        "records": [
+          {
+            "id": "sheet_metal/validation/good/000_regular.png",
+            "illumination_retained_energy": {
+              "gain080": 0.919525420332328,
+              "gain120": 0.8791081735164307,
+              "gradient": 0.6034709434299493,
+              "shadow": 0.6589156747130885
+            },
+            "local_inside_retained_energy": 0.9559206174451146
+          },
+          {
+            "id": "sheet_metal/validation/good/006_regular.png",
+            "illumination_retained_energy": {
+              "gain080": 0.8628506948034758,
+              "gain120": 0.8244744125032505,
+              "gradient": 0.582593583420265,
+              "shadow": 0.7214420148056849
+            },
+            "local_inside_retained_energy": 0.9631084878779997
+          },
+          {
+            "id": "sheet_metal/validation/good/012_regular.png",
+            "illumination_retained_energy": {
+              "gain080": 0.9011055175842505,
+              "gain120": 0.8368061670317409,
+              "gradient": 0.6472433992176515,
+              "shadow": 0.6546832772315772
+            },
+            "local_inside_retained_energy": 0.9593015941985391
+          },
+          {
+            "id": "sheet_metal/validation/good/018_regular.png",
+            "illumination_retained_energy": {
+              "gain080": 0.9130833331786955,
+              "gain120": 0.8111097698318658,
+              "gradient": 0.6142353684231354,
+              "shadow": 0.7034448875698983
+            },
+            "local_inside_retained_energy": 0.9614339603372208
+          }
+        ],
+        "mean_illumination_retained_energy": 0.7583807898495805,
+        "mean_local_inside_retained_energy": 0.9599411649647186,
+        "passed": true,
+        "scope": "Held normal perturbation proxy, not defect recall or domain-shift guarantee"
+      },
+      "alpha_squared": 0.9540830756976835,
+      "max_raw_replay_rms": 0.0,
+      "peak_vram_gib": 14.758677005767822,
+      "normal_records": 19
+    },
+    "wallplugs": {
+      "passed": true,
+      "diagnostics": {
+        "records": [
+          {
+            "id": "wallplugs/validation/good/000_regular.png",
+            "illumination_retained_energy": {
+              "gain080": 0.8484622518628522,
+              "gain120": 0.7179604657851252,
+              "gradient": 0.5622913332818368,
+              "shadow": 0.674270075098904
+            },
+            "local_inside_retained_energy": 0.928160032627886
+          },
+          {
+            "id": "wallplugs/validation/good/010_regular.png",
+            "illumination_retained_energy": {
+              "gain080": 0.8377778398364479,
+              "gain120": 0.748623903266781,
+              "gradient": 0.5702790873773607,
+              "shadow": 0.6765655518095094
+            },
+            "local_inside_retained_energy": 0.8910713858005863
+          },
+          {
+            "id": "wallplugs/validation/good/021_regular.png",
+            "illumination_retained_energy": {
+              "gain080": 0.848476518789249,
+              "gain120": 0.7739865483955451,
+              "gradient": 0.5524050058346125,
+              "shadow": 0.6556399119025557
+            },
+            "local_inside_retained_energy": 0.8969542775997433
+          },
+          {
+            "id": "wallplugs/validation/good/032_regular.png",
+            "illumination_retained_energy": {
+              "gain080": 0.822135400801855,
+              "gain120": 0.7424847769029502,
+              "gradient": 0.565086100236769,
+              "shadow": 0.6776470221800936
+            },
+            "local_inside_retained_energy": 0.9039896667530128
+          }
+        ],
+        "mean_illumination_retained_energy": 0.7046307370851528,
+        "mean_local_inside_retained_energy": 0.9050438406953072,
+        "passed": true,
+        "scope": "Held normal perturbation proxy, not defect recall or domain-shift guarantee"
+      },
+      "alpha_squared": 0.9610215499376106,
+      "max_raw_replay_rms": 0.0,
+      "peak_vram_gib": 15.03075647354126,
+      "normal_records": 33
+    }
+  },
+  "response_fits": {
+    "sheet_metal": {
+      "rank": 64,
+      "normal_originals": 16,
+      "response_vectors": 16384,
+      "retained_covariance_energy": 0.37025155008466076,
+      "orthogonality_error": 3.3306690738754696e-15,
+      "raw_pca_overlap_max": 2.957703526540456e-15
+    },
+    "wallplugs": {
+      "rank": 64,
+      "normal_originals": 16,
+      "response_vectors": 16384,
+      "retained_covariance_energy": 0.38570311789429607,
+      "orthogonality_error": 3.774758283725532e-15,
+      "raw_pca_overlap_max": 7.496770131759645e-15
+    }
+  },
+  "known_unstarted_slots": [],
+  "public_evaluated": true,
+  "production_promotion": false,
+  "private_submission": false
+}

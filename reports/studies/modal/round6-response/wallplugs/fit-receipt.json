@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "key": "fd96eef6a460db11a7a00d39b51f78fb107035acc99c60436b6fa7aa6fbc520f",
+  "sha256": "9ab2cee37e0211253317aac122348c7838eae7489e64f85ee0ffca714de7a7e4",
+  "checks": {
+    "rank": 64,
+    "normal_originals": 16,
+    "response_vectors": 16384,
+    "retained_covariance_energy": 0.38570311789429607,
+    "orthogonality_error": 3.774758283725532e-15,
+    "raw_pca_overlap_max": 7.496770131759645e-15
+  },
+  "normal_ids": [
+    "wallplugs/train/good/129_regular.png",
+    "wallplugs/train/good/032_regular.png",
+    "wallplugs/train/good/078_regular.png",
+    "wallplugs/train/good/174_regular.png",
+    "wallplugs/train/good/183_regular.png",
+    "wallplugs/train/good/180_regular.png",
+    "wallplugs/train/good/191_regular.png",
+    "wallplugs/train/good/229_regular.png",
+    "wallplugs/train/good/260_regular.png",
+    "wallplugs/train/good/231_regular.png",
+    "wallplugs/train/good/155_regular.png",
+    "wallplugs/train/good/290_regular.png",
+    "wallplugs/train/good/166_regular.png",
+    "wallplugs/train/good/261_regular.png",
+    "wallplugs/train/good/235_regular.png",
+    "wallplugs/train/good/197_regular.png"
+  ],
+  "test_images_opened": 0
+}

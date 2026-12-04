@@ -1,6 +1,6 @@
 # Hướng kiến trúc sau kiểm chứng vòng 3
 
-Cập nhật ngày 04/12/2026, Asia/Saigon; đợt thử nghiệm bắt đầu ngày03/12. Kết quả vòng3 nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md); CLS/mặt nạ trong [vòng4](../reports/33-cls-and-component-evidence.md). [R27/R28](../reports/34-local-subspace-pilot.md) đã kiểm local PCA và gói map/mask tách nguồn. Decoder foundation và residual correction còn là giả thuyết chưa chạy.
+Cập nhật ngày 04/12/2026, Asia/Saigon; đợt thử nghiệm bắt đầu ngày03/12. Kết quả vòng3 nằm trong [báo cáo vòng 3](../reports/32-round3-multibranch.md); CLS/mặt nạ trong [vòng4](../reports/33-cls-and-component-evidence.md). [R27/R28](../reports/34-local-subspace-pilot.md) kiểm local PCA và gói map/mask; [R29](../reports/35-directional-residual.md) đã kiểm illumination correction trên residual PCA. Decoder foundation và phiên bản nearest-neighbor fixed-reference còn chưa chạy.
 
 ## Bằng chứng quyết định hướng đi
 
@@ -94,10 +94,12 @@ R28 đã dựng và đọc lại1.084 mask PNG: giữ map7B, dùng mask B cũ tr
 | Cơ chế | Phép so sánh cần khóa | Điều kiện dừng trước mở rộng |
 |---|---|---|
 | Quyết định ảnh riêng | Giữ scorer; huấn luyện nhánh ảnh trên normal ngoài fit của mọi supplier và synthetic full-frame; giữ fold theo ảnh gốc | Không qua full-frame normal/recall chẩn đoán thì dừng; không dùng `mask.any()` làm bằng chứng classifier |
-| Sửa hướng residual ánh sáng | Cùng feature/bank và nearest index; chỉ sửa residual layer sâu nhất bằng basis normal | Không giảm lỗi normal hoặc mất phản ứng local contrast thì dừng; chấm AU-PRO, SegF1, ClassF1 riêng |
+| Sửa hướng residual ánh sáng | R29 PCA có gain nhỏ nhưng FAIL gate; bước mới cần giữ reference NN gốc và so standalone trước ghép B | Cần qua proxy normal, vượt raw NN và không dưới PCA standalone; không chỉ chọn gain so với một đối chứng yếu |
 | Re-encoding vùng lỗi nhỏ |4 ROI cố định, đối chứng cùng crop budget, giữ native geometry và chính sách chọn vùng đã khóa | Không qua coverage/finite/chi phí hoặc làm tăng false positive full-frame thì dừng |
 | Normal nhiều mode trên7B | R27 K4 đã FAIL; chỉ quay lại nếu có giả thuyết cơ chế và đối chứng mới | Không đổi K/layer để chọn lại bằng các điểm public vừa thấy |
 
 Nguồn mới: [TRAC-AD](https://www.mdpi.com/2079-9292/15/23/5488) gợi ý giữ retrieval gốc và hiệu chỉnh hướng residual; đây khác adapter feature R18. [HiFRA-AD](https://www.mdpi.com/2073-8994/18/11/1922) gợi ý re-encoding chọn vùng; điểm AD2 trong bài dùng @0,30 nên không dùng làm đích số cho @0,05. Chi tiết và các regression trong nguồn nằm ở [audit vòng4](../reports/studies/modal/round4-literature-audit.json). Cả hai chưa được triển khai/cấp reservation trong vòng4; các bảng trên là thiết kế của dự án, không tuyên bố tái lập bài.
+
+R29 tiếp nối riêng nguyên lý fixed-reference trên PCA7B, không phải NN của TRAC-AD: AU-PRO **0,703441→0,704367**, scalar control0,703192; gain raw+0,000926, gain scalar+0,001175, regular−0,000140. Normal proxy qua nhưng cả primary và directionality gate FAIL. Giữ PCA/global và mask B; không quét rank/strength theo public. Thiết kế NN ở trên là giả thuyết chưa chạy, chưa cấp cap; cần token/reference mới vì cache score không chứa vector để khôi phục residual.
 
 Các thay đổi tiếp theo cần đăng ký trước khi chạy, cùng trần chi phí và điều kiện dừng. Không tự nộp private hoặc thay production từ các phép thử này.
