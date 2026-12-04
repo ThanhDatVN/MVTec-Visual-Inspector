@@ -232,6 +232,12 @@ failing the registered quality gate; see [report39](reports/39-balanced-fusion.m
 These reused development results do not establish
 a private-score or top-100 improvement.
 
+The [scoring-only controls](reports/40-residual-distribution-scoring.md) and
+[robust image-wise residual estimator](reports/41-robust-image-location.md) also fail
+the registered quality gates. Exact frozen controls replay successfully; the reports
+record the negative results, deterministic-kernel recovery, costs and the next paired
+architecture/gradient experiment design. Production remains unchanged.
+
 ## License and attribution
 
 Code: MIT ([LICENSE](LICENSE)). The datasets are **not** redistributed:
