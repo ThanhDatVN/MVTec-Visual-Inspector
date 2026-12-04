@@ -17,3 +17,9 @@ Giữ nguyên alpha/variance từ48 normal của R37, teacher/weights R33. Chia 
 Unit fixture kiểm chứng phép trừ triệt tiêu channel-offset cộng đều ở **residual feature**, giữ một lỗi khu trú dưới nửa số cells, và cũng cho thấy fault cộng đều toàn ảnh sẽ bị triệt tiêu. Đây là hạn chế phân biệt nuisance/global fault, không được che bằng macro gain trên hai category. Ánh sáng RGB không nhất thiết là channel-offset; hiệu quả phải đo thực tế. Cell median không bảo đảm giữ lỗi trải rộng qua nhiều cells và chưa giải quyết ClassF1 hay mask calibration.
 
 Đây là suy luận mới của dự án từ điểm yếu R36 và mô hình residual, không gọi là tái lập một bài báo. Chưa mở GPU/reservation ở thời điểm đăng ký; primary, số cell và mọi guard đã khóa trước khi chạy.
+
+## Lỗi thư viện ở lượt đầu và recovery có giữ nguyên thuật toán
+
+Lượt đầu dừng ở GPU fixture trước khi mở RGB fit/public: PyTorch không hỗ trợ `median(dim)` kèm indices khi deterministic mode bật. Hai normal worker có failed receipt; không coi đây là quality failure của phương án. Mã worker và helper đã launch được giữ nguyên, app đóng và mọi slot chưa chạy vẫn nằm trong ledger.
+
+[Execution recovery](../configs/experiments/modal/round12-robust-location-stable-v1.json) dùng một study/envelope mới, cap3,30 USD: stable sort64 cell means rồi lấy phần tử `(N−1)//2`, đúng cùng lower-median statistic. Không đổi grid8×8, alpha, variance, normal/public gate hoặc tắt deterministic. Source mới phải qua GPU so NumPy trước ảnh normal. Giữ failed cost và reservation cũ, không retry slot cũ hoặc nâng chất lượng bằng một ngoại lệ tolerance.

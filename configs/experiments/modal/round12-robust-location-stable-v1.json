@@ -1,0 +1,48 @@
+{
+  "stage": "R39 execution recovery with identical robust lower median",
+  "account": 3,
+  "budget_usd": 3.3,
+  "categories": [
+    "sheet_metal",
+    "wallplugs"
+  ],
+  "activation": "R37 numerical/normal/control replay passed and full public screen completed, all apps stopped/source audited; either R37 primary quality failed or conditional R38 actual-F7 quality failed. Registered while R37 public was running, before reading its quality outcomes",
+  "source_statistics": "Use exact R37 fit-normal alpha and fixed shrunk diagonal variance; do not refit weights or variance",
+  "control": "R37 residual_z with constant normal residual mean",
+  "candidate": "Replace constant mean by image-wise per-channel lower median of64 spatial-block residual means. Partition rectangular token grid into8x8 nonoverlapping cells via integer boundaries; smaller grids use min(8,H/W). Same normal denominator and mean2group policy",
+  "parts": 8,
+  "normal_gate": {
+    "maximum_heldout_fit_mean_score_ratio": 3.0,
+    "normal_control_relative_rms_max": 1e-05,
+    "control_p95_relative_error_max": 1e-06,
+    "maximum_vram_gib": 60
+  },
+  "execution": {
+    "normal_seconds": 480,
+    "public_seconds": 480,
+    "replay_seconds": 400,
+    "score_seconds": 900,
+    "preflight_seconds": 120,
+    "controller_seconds": 18000,
+    "retries": 0
+  },
+  "decision": {
+    "macro_aupro_delta_min": 0.01,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "cosine_decision": {
+    "macro_aupro_delta_min": 0.01,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "mean_decision": {
+    "macro_aupro_delta_min": 0,
+    "worst_category_aupro_delta_min": -0.02,
+    "regular_shift_macro_delta_min": 0
+  },
+  "scope": "A single new nuisance-estimation mechanism, no part-count/weight/category sweep. Feature-level translation invariance does not prove RGB illumination invariance. Spatially broad faults may be suppressed, so no promotion or image-classification claim",
+  "production_promotion": false,
+  "private_submission": false,
+  "execution_recovery": "Fresh envelope; failed original study preserved. Stable sort selects the identical lower median. No threshold, parts, shrinkage, numerical backend or quality gate changed"
+}
