@@ -12,5 +12,3 @@ def gates_for(rows, cfg):
                    for kind, method in (("control", "std"), ("candidate", "hm"))} for c, r in rows.items()}
     gates["new_seed_mean"] = decision({"replay_passed": True, "categories": pairs}, {**cfg, "decision": cfg["pooled_decision"]})
     return gates
-
-
