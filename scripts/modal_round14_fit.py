@@ -18,6 +18,10 @@ app = modal.App("mvi-" + STUDY, image=baseline.image)
 
 def payload_with_profile():
     p, rates, audit = payload_for(STUDY, ["modal_round14_fit.py", "modal_round14_train.py"])
+    prepared = p["prepared"]
+    assert Path(prepared["checkpoint"]).parts[-5:] == ("hf", "hub", "blobs", "15", prepared["resolved_blob_name"])
+    prepared["cpu_verified_internal_path"] = prepared["checkpoint"]
+    prepared["checkpoint"] = "/cache/hf/hub/blobs/15/" + prepared["resolved_blob_name"]
     closed("round13-cache-smoke")
     p["profile_records"] = {c: read(STUDIES / "round13-cache-smoke" / c / "profile.json")["cache"]["records"] for c in p["contract"]["categories"]}
     assert p["contract"]["derived_timeout_seconds"] == 480 <= p["contract"]["execution"]["fit_timeout_seconds"]

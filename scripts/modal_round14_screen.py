@@ -21,6 +21,8 @@ def payload_with_fit():
     p, rates, audit = payload_for(STUDY, ["modal_round14_train.py", "modal_round14_fit.py", "modal_round14_query.py", "modal_round14_screen.py", "modal_seed_replication.py"])
     old, result = closed("round14-seed-fit")
     assert result["passed"] and old["payload"]["design"] == p["design"]
+    assert old["payload"]["prepared"]["sha256"] == p["prepared"]["sha256"]
+    p["prepared"] = old["payload"]["prepared"]
     p["trained_parent"] = {"directory": old["remote_directory"], "identity": old["payload"]["identity"],
                            "fit_receipt_sha256": {c: sha(STUDIES / "round14-seed-fit" / c / "fit-receipt.json") for c in p["contract"]["categories"]}}
     p["public_records"] = {c: read(STUDIES / "round13-four-head-screen" / c / "inference.json")["records"] for c in p["contract"]["categories"]}
