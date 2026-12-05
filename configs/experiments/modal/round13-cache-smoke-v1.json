@@ -1,0 +1,13 @@
+{
+  "stage": "R40 full normal-cache and routing-gradient numerical smoke",
+  "account": 3,
+  "budget_usd": 1.0,
+  "categories": ["sheet_metal", "wallplugs"],
+  "design": {"steps": 500, "hard_fraction": 0.8, "easy_gradient": 0.1, "hard_schedule": "Fixed from step1; exact floor(0.8*N) easy tokens/group/image, stable ties", "arms": ["mean_std", "split_std", "mean_hm", "split_hm"], "primary": "split_hm"},
+  "cache": "Same48 fit+8 selection originals, no audit/validation/public RGB. CPU F32 preserving strides, no pinning conversion, shape/stride and bit-equal CUDA roundtrip for every group; SHA physical dense bytes. RAM only, no persisted feature blobs",
+  "gates": {"maximum_host_rss_gib": 56, "maximum_vram_gib": 60, "maximum_four_head_cache_step_seconds": 1.5, "cache_update_max_abs_error": 0},
+  "execution": {"preflight_seconds": 120, "profile_seconds_per_category": 300, "controller_seconds": 3600, "retries": 0, "max_workers": 2},
+  "scope": "Temporary normal-only optimizer steps discarded. No accuracy, trained checkpoint, new map or private claim. Main training cap/timeout preregistered only after this measured profile",
+  "production_promotion": false,
+  "private_submission": false
+}
