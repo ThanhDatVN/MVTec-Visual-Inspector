@@ -28,6 +28,10 @@ git history of these files is therefore part of the evidence.
 | 17 | [Eight-category unchanged-mask screen](17-eight-category-mask-screen.md) | Prospective ClassF1/FPR/regression safeguards, object-paired uncertainty, two-GPU execution and per-lane caps |
 | 18 | [Matched native CNN pilot](18-native-cnn-pilot.md) | Same normals, lattice and bank size at resize1280/native; native-pixel smoothing, fixed DINO supplier and a 4 USD workspace-3 cap |
 | 19 | [Mask improvement research](19-mask-improvement-research.md) | Label-aware FP/geometry diagnosis, component-preserving erosion prototype, full-dimensional retrieval residual decoder and bounded next steps |
+| 20 | [Local model fusion plan](20-local-model-fusion-plan.md) | Train-only model fitting, supplier isolation and frozen fusion comparisons |
+| 21 | [Paper-guided improvements](21-paper-guided-improvements.md) | Source audits, native 7B feasibility and bounded map experiments |
+| 22 | [Next architecture and accumulated results](22-round3-next-architecture.md) | Rounds 3–14: matched controls, negative results, hard-mining replication and failed F7 replacement |
+| 23 | [Calibration and category expansion](23-calibration-and-category-expansion.md) | R48 CPU supplier × mapping factorial, fixed contrasts and budget; normal-only profiling before six-category mining extension |
 
 [templates/model-card.md](templates/model-card.md) is the template behind
 [MODEL_CARD.md](../MODEL_CARD.md).
