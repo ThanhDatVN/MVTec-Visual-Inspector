@@ -23,4 +23,6 @@ Primary là lợi ích mining trên **cả hai seed mới**: từng seed macro�
 
 Mỗi lượt có SDK gross mới+cap+reserve2≤main cap25, controller/worker slots giữ trước launch. Source account3 chỉ xuất tối đa600MB weights+normal maps đã đóng, egress cap0,05 USD theo live rate; giữ toàn bộ ledgers/gate cũ. Account4 warm tải checkpoint public pinned revision/SHA và hash public dataset, không chuyển token hoặc private split. Dữ liệu/weights/maps chỉ ở private artifacts/volumes; repo chỉ metadata/metric figure.
 
+Trước main fit, timeout bound được ghi rõ cho workload hai seed: lấy R40 four-head-step nhân2 để dự phòng hai lượt CPU→GPU theo sampler khác nhau; công thức normal-only cho480s, cấp600s. Đây là bound bảo thủ từ profile cũ, không gọi là phép đo two-seed mới. Không đổi learning/quality gate hoặc cap. Bốn unit test kiểm seed0 không tham gia pool, pooled gain không che failed seed, macro không che worst-category và safeguard PCA bắt buộc.
+
 Nếu primary R46 qua, R47 dùng đúng `B+0.1*clip(mean_hm_seed0/P95-1,0,3)*(B>=1)`, replay F7 cũ trong R20 order≤1e−10 trước chấm candidate. Gate macro+0,01, worst≥−0,01, regular/shift≥0. Đây là protocol mới, không tái kích hoạt R43 cũ. Nếu fail bất kỳ điều kiện thì không reservation/launch R47. Không promotion/private tự động. Hai category public đã dùng nhiều lần, chưa xác nhận top100.

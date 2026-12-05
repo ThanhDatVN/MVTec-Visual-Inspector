@@ -35,14 +35,14 @@
     "maximum_vram_gib": 60,
     "pca_normal_p95_relative_error_max": 1e-06
   },
-  "measured_required_timeout_seconds": 360,
   "timeout_derivation": {
     "cache_fill_max_seconds": 115.63445367199999,
     "four_head_step_max_seconds": 0.17366939299998307,
     "selection8_four_head_max_seconds": 0.810684737999992,
     "teacher_RGB_max_seconds": 2.347069292999997,
-    "formula": "ceil60(60+1.25*(fill+500*step+7*selection8+8*teacher))",
-    "allocated_seconds": 600
+    "formula": "ceil60(60+1.25*(fill+500*2*R40_step+7*selection8+8*teacher)); conservative bound, not a new measured two-seed profile",
+    "allocated_seconds": 600,
+    "four_head_step_inflation": 2
   },
   "execution": {
     "fit_timeout_seconds": 600,
@@ -55,5 +55,6 @@
   "scope": "No normal calibration or public inference; audit only after all checkpoints saved",
   "production_promotion": false,
   "private_submission": false,
-  "seed_policy": "Fixed roles, seed initialization and original sampler=s, dropout seed=10000+1000*s+step; paired within seed"
+  "seed_policy": "Fixed roles, seed initialization and original sampler=s, dropout seed=10000+1000*s+step; paired within seed",
+  "derived_timeout_seconds": 480
 }
