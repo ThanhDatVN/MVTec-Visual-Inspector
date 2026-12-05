@@ -1,0 +1,316 @@
+{
+  "stages": {
+    "round16-public-warm": {
+      "root": {
+        "status": "completed",
+        "phase": "result",
+        "passed": true
+      },
+      "account": 4,
+      "held_usd": 0.11341552083333335,
+      "cap_usd": 0.5,
+      "worker_active_usd": {
+        "completed": 0.02099494327489578,
+        "failed": 0
+      },
+      "source_count": 42,
+      "gross_closeout_usd": "3.62094351",
+      "app_stopped": true,
+      "known_unstarted_slots": []
+    },
+    "round16-normal-profile": {
+      "root": {
+        "status": "completed",
+        "phase": "result",
+        "passed": true
+      },
+      "account": 4,
+      "held_usd": 3.2641876041666658,
+      "cap_usd": 4.0,
+      "worker_active_usd": {
+        "completed": 1.1858326345115209,
+        "failed": 0
+      },
+      "source_count": 42,
+      "gross_closeout_usd": "5.18108677",
+      "app_stopped": true,
+      "known_unstarted_slots": []
+    },
+    "round16-reference-export": {
+      "root": {
+        "status": "failed",
+        "phase": "export",
+        "error": "FileNotFoundError: [Errno 2] No such file or directory: '/results/round2-mask-composition/9765d12f609aa33a8f49/fruit_jelly/category-complete.json'"
+      },
+      "account": 1,
+      "held_usd": 0.08863427083333333,
+      "cap_usd": 0.15,
+      "worker_active_usd": {
+        "completed": 0,
+        "failed": 0.021089339147673334
+      },
+      "source_count": 8,
+      "gross_closeout_usd": "22.63397217",
+      "app_stopped": true,
+      "known_unstarted_slots": []
+    },
+    "round16-reference-recovery": {
+      "root": {
+        "status": "completed",
+        "phase": "result",
+        "passed": true
+      },
+      "account": 1,
+      "held_usd": 0.08863427083333333,
+      "cap_usd": 0.1,
+      "worker_active_usd": {
+        "completed": 0.07730792262911323,
+        "failed": 0
+      },
+      "source_count": 9,
+      "gross_closeout_usd": "22.72397283",
+      "app_stopped": true,
+      "known_unstarted_slots": []
+    },
+    "round16-reference-pack": {
+      "root": {
+        "status": "completed",
+        "phase": "result",
+        "passed": true
+      },
+      "account": 1,
+      "held_usd": 0.0288459375,
+      "cap_usd": 0.04,
+      "worker_active_usd": {
+        "completed": 0.019462651496967995,
+        "failed": 0
+      },
+      "source_count": 6,
+      "gross_closeout_usd": "22.74397283",
+      "app_stopped": true,
+      "known_unstarted_slots": []
+    },
+    "round16-paired-fit": {
+      "root": {
+        "status": "completed",
+        "phase": "result",
+        "passed": true
+      },
+      "account": 4,
+      "held_usd": 3.773220104166666,
+      "cap_usd": 4.5,
+      "worker_active_usd": {
+        "completed": 1.7629516498740276,
+        "failed": 0
+      },
+      "source_count": 44,
+      "gross_closeout_usd": "7.01126423",
+      "app_stopped": true,
+      "known_unstarted_slots": []
+    },
+    "round16-reference-bridge": {
+      "root": {
+        "status": "failed",
+        "phase": "bridge",
+        "error": "RuntimeError: Scoped block download failed: HTTPError"
+      },
+      "account": 4,
+      "held_usd": 0.12828427083333335,
+      "cap_usd": 0.15,
+      "worker_active_usd": {
+        "completed": 0,
+        "failed": 3.527347749611109e-05
+      },
+      "source_count": 5,
+      "gross_closeout_usd": "7.01127209",
+      "app_stopped": true,
+      "known_unstarted_slots": []
+    },
+    "round16-reference-bridge-recovery": {
+      "root": {
+        "status": "completed",
+        "phase": "result",
+        "passed": true
+      },
+      "account": 4,
+      "held_usd": 0.12828427083333335,
+      "cap_usd": 0.15,
+      "worker_active_usd": {
+        "completed": 0.004123679273831,
+        "failed": 0
+      },
+      "source_count": 5,
+      "gross_closeout_usd": "7.02308701",
+      "app_stopped": true,
+      "known_unstarted_slots": []
+    }
+  },
+  "paired_fit": {
+    "can": {
+      "sha256": "4c01c11286ab5f1780ac92425a8549a5ea6a177e3e03d03a2d8789ce9c19fe92",
+      "selected_loss": {
+        "mean_std": 0.10934387892484665,
+        "mean_hm": 0.11844171956181526
+      },
+      "selected_step": {
+        "mean_std": 500,
+        "mean_hm": 500
+      },
+      "checks": {
+        "mean_std": {
+          "selected_initial_loss_ratio": 0.1091088803342784,
+          "mean_audit_loss": 0.10369402170181274,
+          "minimum_group_audit_spatial_std_ratio": 0.7670358270406723,
+          "passed": true
+        },
+        "mean_hm": {
+          "selected_initial_loss_ratio": 0.11818716816456112,
+          "mean_audit_loss": 0.11368926241993904,
+          "minimum_group_audit_spatial_std_ratio": 0.7932431101799011,
+          "passed": true
+        }
+      },
+      "maximum_observed_host_rss_gib": 21.29883575439453,
+      "peak_vram_gib": 14.966066360473633
+    },
+    "fabric": {
+      "sha256": "efbdfa1da725d1e16d1236c0b93babddf1fa93a0e9880461fae87efe1dbf1c71",
+      "selected_loss": {
+        "mean_std": 0.0972798578441143,
+        "mean_hm": 0.09845563396811485
+      },
+      "selected_step": {
+        "mean_std": 500,
+        "mean_hm": 500
+      },
+      "checks": {
+        "mean_std": {
+          "selected_initial_loss_ratio": 0.09770353234011184,
+          "mean_audit_loss": 0.0943315327167511,
+          "minimum_group_audit_spatial_std_ratio": 0.6585493385791779,
+          "passed": true
+        },
+        "mean_hm": {
+          "selected_initial_loss_ratio": 0.09888442921950596,
+          "mean_audit_loss": 0.09558546915650368,
+          "minimum_group_audit_spatial_std_ratio": 0.7230753302574158,
+          "passed": true
+        }
+      },
+      "maximum_observed_host_rss_gib": 39.451412200927734,
+      "peak_vram_gib": 17.576669216156006
+    },
+    "fruit_jelly": {
+      "sha256": "33bf55f9f0f64edb78f8ad88938b9e4f8cfb4f33d8ca4805707d18ca424e63fc",
+      "selected_loss": {
+        "mean_std": 0.08076903596520424,
+        "mean_hm": 0.08979849144816399
+      },
+      "selected_step": {
+        "mean_std": 500,
+        "mean_hm": 500
+      },
+      "checks": {
+        "mean_std": {
+          "selected_initial_loss_ratio": 0.08070410419925925,
+          "mean_audit_loss": 0.08025114238262177,
+          "minimum_group_audit_spatial_std_ratio": 0.8495270237326622,
+          "passed": true
+        },
+        "mean_hm": {
+          "selected_initial_loss_ratio": 0.08972630073102533,
+          "mean_audit_loss": 0.08977791294455528,
+          "minimum_group_audit_spatial_std_ratio": 0.8231211453676224,
+          "passed": true
+        }
+      },
+      "maximum_observed_host_rss_gib": 27.410892486572266,
+      "peak_vram_gib": 15.8463134765625
+    },
+    "rice": {
+      "sha256": "1280eccdf33a3360262e55bff603eb013ff871a0d7cf4395a37bc8838dda0786",
+      "selected_loss": {
+        "mean_std": 0.08281615749001503,
+        "mean_hm": 0.07989240437746048
+      },
+      "selected_step": {
+        "mean_std": 500,
+        "mean_hm": 500
+      },
+      "checks": {
+        "mean_std": {
+          "selected_initial_loss_ratio": 0.08275683940218502,
+          "mean_audit_loss": 0.08303898945450783,
+          "minimum_group_audit_spatial_std_ratio": 0.6496867462992668,
+          "passed": true
+        },
+        "mean_hm": {
+          "selected_initial_loss_ratio": 0.07983518046363203,
+          "mean_audit_loss": 0.08002806082367897,
+          "minimum_group_audit_spatial_std_ratio": 0.7245488539338112,
+          "passed": true
+        }
+      },
+      "maximum_observed_host_rss_gib": 39.454742431640625,
+      "peak_vram_gib": 17.576669216156006
+    },
+    "vial": {
+      "sha256": "7d81e2feac32572790d6b0aaf30a7a4c4a74537fdb1b6e48bca869942c62e2b5",
+      "selected_loss": {
+        "mean_std": 0.06772949174046516,
+        "mean_hm": 0.07090068608522415
+      },
+      "selected_step": {
+        "mean_std": 500,
+        "mean_hm": 500
+      },
+      "checks": {
+        "mean_std": {
+          "selected_initial_loss_ratio": 0.06781355529524404,
+          "mean_audit_loss": 0.06711237505078316,
+          "minimum_group_audit_spatial_std_ratio": 0.8744556456804276,
+          "passed": true
+        },
+        "mean_hm": {
+          "selected_initial_loss_ratio": 0.07098868561918527,
+          "mean_audit_loss": 0.07023816555738449,
+          "minimum_group_audit_spatial_std_ratio": 0.8611062988638878,
+          "passed": true
+        }
+      },
+      "maximum_observed_host_rss_gib": 23.877593994140625,
+      "peak_vram_gib": 15.342134475708008
+    },
+    "walnuts": {
+      "sha256": "ac2f4a932f7410d341bd27ff9956e7edd6e03f194ba78a72ce92487c2373e39c",
+      "selected_loss": {
+        "mean_std": 0.09510384127497673,
+        "mean_hm": 0.092497568577528
+      },
+      "selected_step": {
+        "mean_std": 500,
+        "mean_hm": 500
+      },
+      "checks": {
+        "mean_std": {
+          "selected_initial_loss_ratio": 0.09477935173010674,
+          "mean_audit_loss": 0.10189353674650192,
+          "minimum_group_audit_spatial_std_ratio": 0.6791184097528458,
+          "passed": true
+        },
+        "mean_hm": {
+          "selected_initial_loss_ratio": 0.09218197150461355,
+          "mean_audit_loss": 0.09707235917448997,
+          "minimum_group_audit_spatial_std_ratio": 0.7592035606503487,
+          "passed": true
+        }
+      },
+      "maximum_observed_host_rss_gib": 39.45531463623047,
+      "peak_vram_gib": 17.576669216156006
+    }
+  },
+  "screen": null,
+  "quality_verdict": null,
+  "full_private_started": false,
+  "scope": "Reused development; training/resource pass alone does not establish anomaly quality"
+}

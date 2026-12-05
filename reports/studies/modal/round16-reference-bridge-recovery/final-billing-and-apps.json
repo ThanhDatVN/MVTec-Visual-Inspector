@@ -1,0 +1,51 @@
+{
+  "captured_at_utc": "2026-12-05T19:25:17.824914+00:00",
+  "account": 4,
+  "root_call_id": "fc-01M93TK231RBAWQ9FKEEY78S2R",
+  "root_call": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-GnjCgSlYSLJ4UM2wHa8QNK",
+      "description": "mvi-round16-reference-bridge-recovery",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-06 02:23:33+07:00",
+      "stopped_at": "2026-12-06 02:24:55+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round16_bridge_recovery.py": true,
+    "modal_round14_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-GnjCgSlYSLJ4UM2wHa8QNK",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-06 02:24:55+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "7.02308701",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.01290909",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "5.76060644",
+      "Volumes": "1.25017792"
+    },
+    "adjustments": {
+      "Credits": "-5.76000000",
+      "Free Storage": "-1.25017792",
+      "Network Egress Allowance": "-0.01290909",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}
