@@ -153,3 +153,7 @@ R47 dùng checkpoint mining seed0 đã chọn trước kết quả seed mới, g
 Ưu tiên mới là phép2×2 CPU giữ nguyên weights/B-support: supplier PCA/mining × mapping hiện tại `s/q95−1` hoặc tail-normal `(s−q95)/(q99−q95)`. Cùng validation normals/native quantiles, q99>q95/finite guard, replay hai F7 controls và có PCA-tail control; phải khóa primary/gates/cap riêng trước execution. Đây là giả thuyết chưa chạy, không tự coi scale là nguyên nhân đã được sửa. Sau đó mở rộng mining qua sáu category còn lại theo thứ tự khóa, profile geometry/full-cache trước cấp cap. Các nhóm đó đã dùng ở nghiên cứu AD2 trước, không gọi held-out toàn dự án.
 
 Normal-shift pixel FPR wall trung bình hai seed mới8,05%→11,10% dù recall tăng. Giữ mask/image calibration là nhánh riêng có self-exclusion/recall safeguards; chưa có SegF1/ClassF1/private/top100 gain mới và production vẫn đóng băng.
+
+## 12. Protocol tiếp theo đã cụ thể hóa
+
+[Kế hoạch R48 và mở rộng category](23-calibration-and-category-expansion.md) khóa phép supplier×mapping2×2 trên CPU, primary mining-tail và ba đối chiếu bắt buộc, q95/q99 native từ cùng normal originals, hai global replay barriers và cap account3 mới0,50 USD. Worker và unit tests đã được triển khai; trạng thái execution/kết quả sẽ ghi riêng, không diễn giải protocol như bằng chứng chất lượng. Mở rộng can→fabric→fruit_jelly→rice→vial→walnuts cần normal-only profile rồi mới cấp cap training. Không thay gate R47 hoặc chọn best seed/quantile từ public.

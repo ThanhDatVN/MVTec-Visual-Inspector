@@ -1,5 +1,20 @@
 # Scripts
 
+## Normal-tail calibration after R47
+
+`modal_round15_calibration.py` runs the R48 CPU-only supplier × mapping factorial on verified
+PCA/mining caches. It defaults to dry-run and requires a committed protocol for execution.
+Normal-only native histograms lock P95/P99 for both categories before public access; both
+historical F7 controls must replay before scoring the two tail arms. The 0.50 USD account3
+envelope includes all worker timeout slots and controller reserve, with no retries.
+See [the fixed protocol](../docs/23-calibration-and-category-expansion.md) for contrasts and gates.
+`modal_tail_calibration.py` provides torch-free numerical helpers; `report_round15.py --closeout`
+verifies owned-app shutdown, and `report_round15.py` recomputes the gates from collected receipts.
+Use `modal_round3_collect.py --study round15-tail-calibration --final --app-id <observed-owned-id>`
+only after the root finishes. Arrays and dataset bytes stay on private volumes.
+
+## Script register
+
 Study, analysis and export scripts. The reusable code lives in `src/inspector/`: models, metrics,
 data, post-processing and the shared runner. These scripts call it and write their outputs under
 `reports/studies/`.
