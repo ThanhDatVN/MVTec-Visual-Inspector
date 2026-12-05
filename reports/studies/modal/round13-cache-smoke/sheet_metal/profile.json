@@ -1,0 +1,2290 @@
+{
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "fixture": {
+    "hard_loss_forward_absolute_error": 0.0,
+    "prediction_gradient_max_abs_error": 0.0,
+    "stable_tie_selection_passed": true,
+    "equal_groups_projection_max_error": 0.0,
+    "antisymmetric_mean_change": 4.440892098500626e-16,
+    "antisymmetric_split_change": 0.2975487353070366,
+    "parameter_counts": {
+      "mean_std": 6838784,
+      "split_std": 6838784,
+      "mean_hm": 6838784,
+      "split_hm": 6838784
+    },
+    "initial_state_keys_and_values_equal": true
+  },
+  "cache": {
+    "records": [
+      {
+        "id": "sheet_metal/train/good/009_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "bf7a733d64dfd3178b23c2a38f2d0ca7c65c4799c8f090087ab801c1b88f6ebb",
+          "33dd994fa4e390527725604af50e85ef3444a9af279d069e608959d6b234ec97"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/091_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "774b065b768bc9d6916c0f8eb45b721601cfc47d5f3365aa4ff1d16a114a8977",
+          "deaaa188c880dba640de8848971bb7be9f15ec30bb1eacf75787e441acad12db"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/098_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "aed1aaa8727fb7346c3e21755b1a755d4c94399ea734a9329b49e263ceacd1af",
+          "df7a185477059699336e342dcf5d4c4c4cdef4c8acd939870d4227a58336701a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/115_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "354448358bf754cc288dbfec3fb6e83a2fe4e204ae626672a3a64c60358a3455",
+          "45bcc62eead71a94f81db0a40e8cfa1bbc3b804fe7fb664c9a163554dd607444"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/020_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "21615eecbc58d745ac5fac7cbd384f1a3aedf37fce75fa0a6a69ca5ed28c83f7",
+          "e2ffe015d607932379d58e71fbefc8ef42de4ea60f138274b107ca9f1209e90b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/088_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "07ba582e48eba1caadbc7f8548335c60a74b5a5b02e296eebf1587c77e7b1643",
+          "55d3bd4c033d30f5cc90dbb4a97d4872b4ea64ede6436046adb68530adae301c"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/116_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "2303e488f9d3dea49d8ff44138d19799136e386e4fd838560b883324f917e926",
+          "9e59b07611adfb38d76b0e24d66e321c01803fefcd332f99cedc60d2b2bda593"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/059_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "2d58c374eb0a8b4b3c3611ec30110c5e23c83b1c118b5fd91f3c08acf3a6e344",
+          "ee290dc95582640224ee066e2eca1c59eea63d24d38cffe0f0b1f9e9c58758e2"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/074_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "aa9f7fe3ab94290247b608bd261fdc9fa9d224969e505975cd54949b2c2f04b7",
+          "9f3556f9c1eb2d77a3859e1e7a56b50660fe19d0f04fb7034dd67d40459c2e56"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/030_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "908ed75d795dd95fabb9cc1342c73b3a26d954474f94e06ce5dec6aea3f30997",
+          "c3fe7a6f441dac78be98a56da2d7ef470923d6c906b78ff82b19d7b6936a5918"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/027_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "145ca03a12374c2a304d10e3628d9ed39f5a15b64ea10307306b1857e68fdb8e",
+          "0738fdfdf0d2a411e84d32d122a31b591cd8a4d02420dc18e7d6d91368c7cd48"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/008_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "4a84e33252a74d3adae9a1ffd79053d22915bc5ca36d3767b31a70b9ba081266",
+          "c1cb81b35fb2303c2f207b7ea021d3b73e20830d106cb43d780e18e3bd10344f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/034_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ef1a2dcabe5a8177b024b250d8293eaa297d196c69194ba2df095ca815f87a1f",
+          "146c987df5729f1c0430f3cfa569a831b3af497ea16628d7ec77ceb2e61d0633"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/046_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5d619d3f13460682e2c67343ff5d86bebefd9cd39904eca7f18d089a7b5203d5",
+          "ad466e5930e4ff349db2cb034584a27f6e4ffe1a7b9f305f6c1c8e6ea293abf3"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/053_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "fbb8e3d8445cb0c66e82b6571214a632363d6046de3e41b0fef8c39ddcfc43bc",
+          "91c1186106f8e53e35e561dd4c65e6b4dfca30bb05b051e8093e01c4e78b770a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/065_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "61571276578aef9d27e4b9ec7c6cc317366ccbc8e02809bd43aa41174f004c41",
+          "3870e9cf35801f1b1e4f3436e5167eeb4649723adefd67d892b28917e48d00e8"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/070_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "19eff72bdef2658d5cb9469eba798e94146e54b9c51d384196df481ea5ad3699",
+          "996fb9522b9178d266104305482865fd54ee7e9b6b320e0fd7d77e611bbec7f0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/035_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "a44296918cf9250bc3cfd55f54a13623cbf4e77be3c14bcedb52a5e2bc9b5cdd",
+          "f2fe4eb37b37a27300ac2d5b0f55d8ca26183e889d90a6c793ff0ef73066e5f1"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/108_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "e90dd66744a425d66e665819c138fec24ca55061aafcdedf148b6f569e86a607",
+          "ee94893f236371d59b2bb9e4dc446d90ddf1245915fee4bc0fc098338ec82eca"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/049_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "61b42d225d5be7cc6d2d3152169e403b34dc0b17fcdc7aa36bd0037c642d5ed9",
+          "de6a71707f89514e430d5aa483eaa9c00e346fee7470b8362ea8aea6411dded1"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/128_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1ef92a72ad9da61fbcf3d0c19b9849c3ba5d45f0e98dbd2acf4743fdb49a397f",
+          "e1adab35701982be21a3fd1478d82ae3ca52a58e6bdc6fa798b545a44821a3c6"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/025_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "556c315d0579973e835661e01e77f0b613a1641b43929cce0c828d864597c8e1",
+          "8599e403a783892fc5e73e4a88c20fa6ec61d4291e93c71f6f73af8298e915b2"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/006_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1260fe49f7a7f801f4c4cc0778576321bff8becce28a458955b6d7f33f63192c",
+          "be9076c8262db2f424b31fa26a85bc6345b85c7d91c04fb899546cb5187a912e"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/012_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1e4eb1ed283b659635debd4f1fb8fa890527232879f7fda74b7a411aa9df0ddf",
+          "86893919ef9153336f017ec290aa4c3ac46dcc3a3fff46d98261fde1874bb1bd"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/106_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1f1dcd80fd2ac50be6545004debfb550fef6e2ab0129901dafaf1a8d4ef68db6",
+          "bafe8446928b6451a5756cb001d3275a88205d61d1c0574a0c840417d9cf220a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/080_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "8b55200e5d858d63cfdac474c6d116f0f4d0f23228ca5e1130291170a5bee33a",
+          "70ca27a4fad72e0a788e53d6271566b52efa1e576d45139c6ecd2c9b28713923"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/066_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "3abe9cb4e3dabad92c9343ac066dce112f530f418f20bd927ecd5b7bcb6fb886",
+          "9d84ffe4c4e6b330cb0871b0b5d4dd0b230d49ad725bb114fc349a4c21bb9d4e"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/016_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "42ad80513f81c2e319d77312af3dbdffc64bff372ce379c5f276d39cb370f33c",
+          "d10e38a4e8d254432c92147ebeaf6775a5b92fbf537a44271b21b1d6b65aa565"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/076_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "49fd2da4f1fab54b34d5cbb0ec268fd4e5ce45e5aef8815d3238870b296eef35",
+          "fc17fdf8fc601d42d957de1ec6a13a70e6b4c1fe4d1dde6a0076df33196c5adf"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/133_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "001a758c6869982b6b2ed8a65df18d9449faf231b5a4a6adebcc446ee0676bba",
+          "ff6093c16facf554c15f72ec61728fb5b167ec16d4f72cd1263a8b71dc7f6e6a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/068_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f853647b60fda0fe12c7c09afc4971a6c432d4508c1312711d7900cb32e4b8a6",
+          "475aa90dc0a20e125e0679740e1ccb2d1a660cb64325b0357b7eaa7c0829662b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/078_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "123027c556f0d795bd8b0588860401bd50fed7af871b95dd896f9d5ecfaeaa17",
+          "95679875226f7f6f44efb243c7717a74a5d06e70ba1a4599e77748ee2eacf4b0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/071_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "13bd4ed83a9157b9cd7f6a4d9c36bc45a20ca291cae8a548be2092b3c2a6521e",
+          "d27771dc2f6021f867afe318c8ff5b51f62419729a284f2ff5d92ad1b8cec532"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/029_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "2ff67951ab5f7531108ca07b75f74ef355fd16c905de0e0c45a1b595b1bfb2a7",
+          "d91ad13cb19e9c9937cc40313b60d22f9946ff237c4bdd3cbab7a1db0b4f2b16"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/111_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "8c291a917d932d746442067921b37b5b18c8e51cb9cab44ea924c534d7e77d71",
+          "bc5c2e355576ccf5e0f0d62ea938994547bee65726986933eebe1133d95889ab"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/033_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "e8691558628d18626ba9936443f3d481629d66cf08a215080920bae1cc4a62eb",
+          "626cfb6ad0671601412962395845d87a122e7afdc124e5237a7b7c57633599f7"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/056_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "43f1a38c592b6075a4c62222b46a4b293333e63cef61c99f9498a0e9ba00c912",
+          "2cad55092bcafb8eb83c84172aa1fc8ca0e341032b833bc97707b6cd039fab2f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/107_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "0f36ec8024a5bc0f4d2114a5a557c1b2a1e447b06f48c7263a734d1fa375f81b",
+          "1c5fc22ad96870f1232e7c3b21427234b7aa2c4ed213897158ea4dff32d1111a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/017_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "27ad132bbbba9d9625ff19153837fe514be4a7b5c56272fda2cb7dcba98a3240",
+          "a8930cbcd367478edf165e763d800bb4e7d9210ba5962b6c0303dcfb44ee08d6"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/003_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "91bc438adde15b91563971e7c3d8f7b9cc04864158ac62b9d3197d7925566cff",
+          "e7f0c48b7a86038a8751df44e948d6ae4d199347a78e830dc258bb8bf61560e0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/067_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5d88b2202d3c64379c30f2d2d7dc7235f79f6727dd3d41329fc858e11d94ec4d",
+          "83856d484f32341a076df113d2d9ac44a6f89bee1c4ac85ecc13be61082b5de0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/041_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "71428817e2850e079a10f8b27287bace9ae6596c1c8fa8ee0611da54031820b1",
+          "5c4d864ced54e8c02a4fec7b4d1420c366fd8438bef1aa68ffb14ce488afe9ac"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/037_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "24415f5b6d61acbe95379a716d660d0a7001dbfd5e13e3009f03dc6a8f384868",
+          "8d6e4e28831a93d7224ad2556b3a0360acd9768c0febc9d35ab08ba570c02cc0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/087_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "08d5794a5e95cf17090f46bb4816e43de233f5676724da943346912dc91cf8c9",
+          "2289b429055ca7caa65de7cab6bcef3656bdd0175ca1d6125430910a8283071c"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/043_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "a1536abf7dcd6b151d3c8458733aef29471882b147300b8f25da2828da4c4b43",
+          "3d5d2a7662ea9529b3ed7f98d6f87080a74a583874fdb27973d535befe78df5d"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/001_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "c968f58e2a1325cc11fd0da480ec129fe54a3e703c72511a96f3b806157797a2",
+          "ecc5ccc19f4f63d528ca1eb883449d51b43d9af73e8074602d3d619182521153"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/084_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "7413c35a96ba44cb857cbeaac6a5004031b356e78520ae2f96572e4f437ad075",
+          "6a232781ecdc7a1a58eea63ae5d29a654318ddac1666bb8e8f8a2afd523efc09"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/122_regular.png",
+        "role": "fit",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5660c2e4b56854a6b51501e4baa8eddbdc945484023b914cd64f799903e9f94b",
+          "1fd4578de6c3bde62247f3e59066e11215be7204350e26465a65521b6fe17338"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/132_regular.png",
+        "role": "selection",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "8df953739505efd933404a8e379cffdc290c3825134aaf988438120d2d87917b",
+          "d20ac400c4d36d0e84391430404606437b4df4717d59ec037a13a0b59cc82596"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/013_regular.png",
+        "role": "selection",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "d6d4bec65a5b81c18b6e11140687fc531b960fd4eb07cdb64033c0419f10ac6d",
+          "1a2cfd1ee26879e4df02982ee0bd32bdddd101a6f0e2713e6731951991a01dee"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/105_regular.png",
+        "role": "selection",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6d3f334988578fd2c0004d1be9a1daf6657199920202712e5f3c747c7de7e6c2",
+          "e5c53fbebb33723c909b52eebfb25568cfbaf47bb05e15d3ad62ddc5d1031e7b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/036_regular.png",
+        "role": "selection",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b5652a82990c0060c620cbd0d1ec29fbd90f0b5b9b0cc791394d6d840b42713d",
+          "fc23d706ebd8d00c850d7ba3a887e362584fbd17fbe7ae1f19ab1b728bc7e5ce"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/135_regular.png",
+        "role": "selection",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "67231fbd8b5b4d652acb7f0f91766d565cfccdab44ee503e787761d676c9aac5",
+          "e64a08ee05283450fdc145bcbf2defc65d151427d150f5cd634d43428330d91b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/127_regular.png",
+        "role": "selection",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "948323aeb3fe6800acafd41c96eb5ebde96f1a3723c4363f988d5031cb2a931e",
+          "4a6c5ffc9fb1ff51f1483b86de78975739032f8f46117a22a2e34639437d49fe"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/126_regular.png",
+        "role": "selection",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "7f34c902f4a141eb94bba9a90bd311539751396ad21ce887cd4fcb7839c61531",
+          "bd842780f9e71f9b1b56da059c9b1fb63c0260cad16a0e5be2a82bea348307ad"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      },
+      {
+        "id": "sheet_metal/train/good/073_regular.png",
+        "role": "selection",
+        "grid": [
+          264,
+          66
+        ],
+        "shape": [
+          [
+            1,
+            17424,
+            4096
+          ],
+          [
+            1,
+            17424,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            17424,
+            1,
+            17424
+          ],
+          [
+            17424,
+            1,
+            17424
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "e3f82b44f504f94c434303bbe5cde02854604cf5a47d2a3f5c7277d650bf8980",
+          "8d63de9c7791b42ed81b821bb1d9509856815041fcb6b2050150f70e1ebd55d0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 570949632
+      }
+    ],
+    "bytes": 31973179392,
+    "fill_seconds": 112.20187117200001,
+    "teacher_seconds_including_RGB_verification": [
+      1.8770826770000042,
+      1.4045431340000007,
+      2.347069292999997,
+      1.3900794149999953,
+      1.6258151250000026,
+      1.3991994049999974,
+      1.4052411059999983,
+      1.412751925000002,
+      1.9966880200000006,
+      1.545174320000001,
+      1.3971701440000075,
+      1.38806141500001,
+      1.354903713000013,
+      1.348491616000004,
+      1.3518127759999885,
+      1.3489164180000017,
+      1.3933422409999991,
+      1.3640485720000015,
+      1.3575229929999892,
+      1.341506013,
+      1.3562472139999926,
+      1.3744919210000006,
+      1.361115041000005,
+      1.4036368900000014,
+      1.3525946449999964,
+      1.3572450049999958,
+      1.3367919169999993,
+      1.3864108360000102,
+      1.374647570999997,
+      1.5716217860000086,
+      1.5364073390000073,
+      1.3512030889999949,
+      1.353146473999999,
+      1.4044806030000103,
+      1.3616903019999995,
+      1.3601199919999942,
+      1.3572888209999974,
+      1.3434456530000034,
+      1.3622749179999971,
+      1.3827632189999974,
+      1.358446033000007,
+      1.352283190999998,
+      1.3819838980000014,
+      1.3763488489999958,
+      1.3734371550000049,
+      1.3898717229999988,
+      1.3469117899999787,
+      1.5587948200000028,
+      1.5714552649999973,
+      1.361358746999997,
+      1.5827214269999956,
+      1.5875452760000144,
+      1.3868442320000156,
+      1.3705599479999933,
+      1.6812316520000081,
+      1.3806195459999913
+    ],
+    "maximum_observed_rss_gib": 35.77119445800781,
+    "audit_rgb_opened": 0,
+    "validation_rgb_opened": 0,
+    "public_rgb_opened": 0,
+    "pinned_memory": false
+  },
+  "cache_control_update_parity": {
+    "loss": 0.0,
+    "gradient": 0.0,
+    "one_adamw_update": 0.0
+  },
+  "four_head_step_seconds": [
+    0.16183677699999066,
+    0.1632739009999966,
+    0.16287651000001802
+  ],
+  "selection8_four_head_seconds": 0.7559854559999906,
+  "temporary_loss_history": [
+    {
+      "mean_std": 1.0006966590881348,
+      "split_std": 1.000657081604004,
+      "mean_hm": 1.0006966590881348,
+      "split_hm": 1.000657081604004
+    },
+    {
+      "mean_std": 0.9179860353469849,
+      "split_std": 0.9178636074066162,
+      "mean_hm": 0.922390341758728,
+      "split_hm": 0.9216070771217346
+    },
+    {
+      "mean_std": 0.8616853952407837,
+      "split_std": 0.8626720309257507,
+      "mean_hm": 0.8683441877365112,
+      "split_hm": 0.8679801225662231
+    },
+    {
+      "mean_std": 0.8179445266723633,
+      "split_std": 0.8190916180610657,
+      "mean_hm": 0.8257887363433838,
+      "split_hm": 0.8254250288009644
+    },
+    {
+      "mean_std": 0.7792359590530396,
+      "split_std": 0.7806750535964966,
+      "mean_hm": 0.7881454229354858,
+      "split_hm": 0.7876384258270264
+    },
+    {
+      "mean_std": 0.7422431707382202,
+      "split_std": 0.7439589500427246,
+      "mean_hm": 0.7521503567695618,
+      "split_hm": 0.7515616416931152
+    }
+  ],
+  "peak_vram_gib": 17.38137912750244,
+  "temporary_optimizer_steps_per_head": 6,
+  "temporary_weights_discarded": true,
+  "scope": "Full56 cache bytes/RSS measured; no audit/public/validation or anomaly quality claim"
+}
