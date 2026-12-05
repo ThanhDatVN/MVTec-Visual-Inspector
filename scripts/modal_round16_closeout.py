@@ -15,7 +15,7 @@ import modal
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--study", required=True, choices=("round16-public-warm", "round16-normal-profile", "round16-paired-fit", "round16-eight-screen", "round16-reference-export", "round16-reference-recovery", "round16-reference-pack", "round16-reference-bridge"))
+    parser.add_argument("--study", required=True, choices=("round16-public-warm", "round16-normal-profile", "round16-paired-fit", "round16-eight-screen", "round16-reference-export", "round16-reference-recovery", "round16-reference-pack", "round16-reference-bridge", "round16-reference-bridge-recovery"))
     args = parser.parse_args()
     folder = Path("reports/studies/modal") / args.study
     final = json.loads((folder / "final-billing-and-apps.json").read_text())

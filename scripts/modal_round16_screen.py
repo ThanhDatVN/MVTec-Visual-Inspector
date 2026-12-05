@@ -23,7 +23,7 @@ app = modal.App("mvi-" + STUDY, image=baseline.image)
 def make_payload():
     assert os.environ.get("MVI_MODAL_ACCOUNT") == "4"
     _, p = closed("round16-paired-fit")
-    bridge, _ = closed("round16-reference-bridge")
+    bridge, _ = closed("round16-reference-bridge-recovery")
     closed("round14-seed-screen")
     cfg = read(baseline.REPO / "configs/experiments/modal/round16-eight-screen-v1.json")
     assert cfg["budget_usd"] == 9.25
