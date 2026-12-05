@@ -1,12 +1,12 @@
 """Produce ephemeral, file-scoped download grants; never publish URLs or tokens."""
 from __future__ import annotations
 
-import asyncio
 import json
 import os
 from pathlib import Path
 
 import modal
+from modal._utils.async_utils import synchronize_api
 from modal.volume import _expected_block_lengths, _Volume
 from modal_proto import api_pb2
 from modal_round14_common import read, sha
@@ -19,7 +19,9 @@ async def main():
     assert result["passed"]
     pack = read(root / "round16-reference-pack/launch.json")["remote_directory"]
     w = modal.Workspace.from_context()
-    rate, gross = float(w.billing.rates()["egress_gib_cost"]), float(w.billing.summary().metered_cost)
+    rates = await w.billing.rates.aio()
+    billing = await w.billing.summary.aio()
+    rate, gross = float(rates["egress_gib_cost"]), float(billing.metered_cost)
     source = Path("artifacts/modal/round16-reference/reference.json")
     files = [{**r, "filename": r["path"], "remote": pack + "/" + r["path"]} for r in result["archives"]]
     files.append({"filename": "reference.json", "sha256": sha(source), "bytes": source.stat().st_size,
@@ -39,4 +41,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    synchronize_api(main)()

@@ -85,7 +85,7 @@ def main():
     cfg = read(baseline.REPO / "configs/experiments/modal/round16-reference-bridge-v1.json")
     w = modal.Workspace.from_context()
     gross, live = float(w.billing.summary().metered_cost), w.billing.rates()
-    assert gross + 4.5 + 8.5 + .15 + 2 <= 25
+    assert gross + 4.5 + 9.25 + .15 + 2 <= 25
     rates = {"cpu": 4 * float(live["cpu_hour_cost"]) + 16 * float(live["mem_gib_hour_cost"]),
              "controller": .125 * float(live["cpu_hour_cost"]) + .5 * float(live["mem_gib_hour_cost"])}
     files = [{k: r[k] for k in ("filename", "sha256", "bytes", *(["category"] if "category" in r else []))} for r in grants["files"]]
