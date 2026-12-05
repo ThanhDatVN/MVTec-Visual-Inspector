@@ -1,0 +1,2290 @@
+{
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "fixture": {
+    "hard_loss_forward_absolute_error": 0.0,
+    "prediction_gradient_max_abs_error": 0.0,
+    "stable_tie_selection_passed": true,
+    "equal_groups_projection_max_error": 0.0,
+    "antisymmetric_mean_change": 4.440892098500626e-16,
+    "antisymmetric_split_change": 0.2975487353070366,
+    "parameter_counts": {
+      "mean_std": 6838784,
+      "split_std": 6838784,
+      "mean_hm": 6838784,
+      "split_hm": 6838784
+    },
+    "initial_state_keys_and_values_equal": true
+  },
+  "cache": {
+    "records": [
+      {
+        "id": "walnuts/train/good/361_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "49dc81db2ea43b98621dd3e91b63524c1c6a76dc18e32d7d38d7e8b8425d73dd",
+          "6f7ece5991857970cf5ae84466345261399aa78ff5e04ebd89662000a2f996b8"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/350_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f68347053a3adb3c6ab6c4eecc61ac189ffc03cebec9fa54b72967548675881c",
+          "4ccc6eb345a265bedfab5913efe9f01e667626674c5a013380bfb5a613947263"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/086_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "4ab84c870a8fb60fd475afdfd65ff1cf6ba44bf4f31d73dff8df9770842715f0",
+          "0391f4c450667471f1195844b1436496a91210834dbf1b958100a22340e0684a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/357_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6d4d81e8fcaf352d131ccb1f143aadf1459d6ad5cd5bb36185c53468afe002ff",
+          "2c9d8c634b7265daf35a41b0c485416abde06e0678c5172761cea52b12e51205"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/158_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "517967f5e1a94a5828cf9156ec17aa1758a0df22b8ebc55e1f0600e4beb32297",
+          "5f7fb68c9e0656be25b499abde860085bcf8bb189e1a0481a33ec8f3e5219693"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/061_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1461d088516a42bb6d36e72433e10b78672ea431838b04eefc827c42b6db43d4",
+          "98cb54f081bd9451d9750a908ecfa1eaeb635b86fcdf860aba822b8f241f6eb1"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/313_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "49a78538890671b4dc7e4f1a83e9719675f9c4cabc2b61efa6df65591c819821",
+          "58cb8d8eb0977af056ce1ad21b26f9bbc11a138ef9b2254a748c57ef7bde17b9"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/362_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6601c5a5273e9942cf8132b958f78f463fbe44b8faf9e54c12ebbba8deb2a3ea",
+          "07f9b2db36945b46cce4fa4b415c7fcc7ebb3a3e434e3c01328d8df8243a8f9a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/428_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "fd3c3fd143865f6c1e4edbab0edd98e1b3f11467ec9d8e3caed41ec82003a6b7",
+          "dada7a25fed254a6197b60ccdb062f74430d68e126df398db71e7045260b73f5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/340_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5c456b64c79f8fd712c7aedc45fb97d86d6acdb270b3e104548fdb2630f21a8c",
+          "e094ef8e431f9858b193098f19bdeb161c7ce97971b5d2f29c598d3bf0c1fa36"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/238_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "473da592cf3d586e1251694000b0caeed7b3695ac10eaea56850bf0975f56b15",
+          "93a09982e62a8ea3b8e31daacd553676e3e20c0414999b74cd75fa4c0a6c5323"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/421_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "e133f1e06224dba4bb1d912ece54d6a5087b700de8e30d3cf46f9d919f044da2",
+          "7189d48eeef01924e7aa593a3ff222a7925da6eb6306eb5640e6bb3337c860b6"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/229_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ce04b92d3823cab054c412246f98a8bcacb10430736a4463025bd2ef45deff92",
+          "84f5ad9e6a9b5beb7404ed378c2bdec5c59de9ff0c39cf040888d7cd22c25a81"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/052_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "2d8ac157eea96c6f2af1f38688ac2daadfcb047d1b9d7193091e82714560aedf",
+          "6790db618f122b1233f14866dd22764b20f7a8c481d03e07ac8690fa8e1c50d6"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/251_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "e46fe2dafe0a1b3abe03e65a4cd989e97ff898c5f399e884888b3b427373a365",
+          "aaa2858a019eccc17abc82917560951e1394f4563f668daf33faed417c68b8c1"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/207_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "25f366dc190225b79a0b904dbded2c8228a9a2d4c47fe0a8c71fb1c6b684355b",
+          "6e767276485c9e53211570f214caf7f0a8d741aaadd05fcaef821f8a7e4a3fdc"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/214_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "7773a3a682757c856a8b069ebc68de343cd9f945375af8ef10795466a42fd8d9",
+          "121507c036a6fcf395917f7e2987d9908969fd347e4f766180a2c8a079d0ca6a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/043_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b10cf47c08b68cc05c1e95879467c65036fafecf0c0cc4b2b45c596b9df06563",
+          "25cef11b2029d79193e25462966dccec14ed30f0ba341dd891f7b2a4fcf0f7d7"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/231_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "7e6991c91561011ce2b2c6a119924ee723122c8d30e39427d2f83754a7e45535",
+          "7acc2006efe6517b8e93259f5f8d6639eca3c57ea254b14ddc24b6ce2ee1f4fd"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/060_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "43a9eb1de0c942e13e8c67a8b752310ca251cfc38cb5bc187c10a845f3b6814d",
+          "98b1bbd68d1df521e6facba4331285a8da0c380e173910467c0e0420c3d17aa4"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/078_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9a8dee1c3cf9b21938d97a5f01752a2537e1f7a270764442c8f0ca1219b364ff",
+          "8ca738e34a329708b200a34fada0f57af2925810bdd6d5f688d9a978bb470162"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/162_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "2eef3f23dfca7250905b3df8cf467fd3b4a72f8a0f37bb93a70147ac4d8089e4",
+          "d2a80eb92cfa4de1c39b8f31c9afcd7a065124191e270b97b999cdf870ab61ea"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/271_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "87b192e3c232807439b2d56b4a1ba888cb2d6db14a03e350d8651d9ca81a6c44",
+          "d36a58864ac1782d3ef63719a515fabed42e308a06b719d86fc877c907ff3530"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/047_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "45ff7d0a7334dccace2fb2bddee38020b8a87c4ebe5a9599af817ad96c12c49d",
+          "20981f8dcb7bb0eec5b8a79a03006e43330b8e127099bb3d214e80e30b4b6247"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/292_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "0a4795f7e21b97153ac1f9ae041182ab37baced2df6eb39e9709543c9faddbd1",
+          "fc211842b1a10a81d7033cdb81ccc6e3a7a62b00d31c39233b67497e6aef1dc8"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/220_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "74958d6e43454f91bcadf9db8c2f351164c1c559256e3681a1394841967cfac1",
+          "3fd0bf9732bf550ac4c4ad186a9424070d7347c1dbe466294ad675ee15811799"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/320_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "19a3c9c60ab96e270444f62bc4df2eae6fad441aa5bc19e13cd5e506276ab43f",
+          "160c5054d78b99f4463549cfaffb08bcc663f1088746cb0bad3b53740e2478ba"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/169_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "62197076535fe8f63aea654446fec7b719e7ba42d3646e236a7b0f991ff2bddc",
+          "b8400c611f531732f9618dbe66cd616a3b14f4242675c02cec9da3105cf50898"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/175_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9ffdc247ee8326c661662813ac2b782954ecb73b3a1404abc7b4d7ba55039732",
+          "cb8bbc6984ee4b516e0398d74f19601a0ae20a1ec9f4cad65ae4c3db104bf16f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/312_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "14680c076a4c8b589d732c478979f74858ae2221145a1acc990e06dd7ff09793",
+          "792b1cfb6ee158fee97c71cdae56ad289120e62e39899a8f30c3638121aa92d2"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/263_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "046077f4f8a0c76dd21a3690c85644f66fa6ad5cc46e6164a7776c89c6cca6d5",
+          "5356ad690f731f4b947d387eda47548513959110057d653e958c131e990e20f2"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/143_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "43672083edd673975549624988221984bcd54ef9467ee8dc85462f492e581857",
+          "436420bb87ad9e959c6f718d0603c3a45745bf1ecc68c74287522834bb56788c"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/082_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "68b01bf1d204ad3778956c2c29ec2eb6a51804787256a341e9e0c3c04aa312cb",
+          "c18af576c6f8587824589c67452a05b1297a5e5648be82927e633df33c31207a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/165_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5d16b5873228553b630272e10b29098929c4f9ed1e04a05894aed39904987463",
+          "82784b0b589ab028ecc08c6c47956c78a39857a212be5bc448301372732db22a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/230_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "8dbe40e7df3c49729fe80e0deeef81eb4b52f33eaa51f0ebcd7b019ea2c257e0",
+          "a58768a77d0fe7fdef15c9c17c791a93969e9b63f452063abdaa617cd7be7def"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/083_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "54d6b929a0589954a4654ef7366be6ab432ef41a84093d86a40c5a1ac050f9cc",
+          "bd4a7606e91130fef695c99dabf53556368dd30623b501ad3ee67831c2e05227"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/289_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "96b297b45b73b2bd020958c684facbfcf8117295bc58d58e6d57b60364397528",
+          "322818f7788651e1af88e4c115072813b97873ce4ec16314371a05c5df4367af"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/195_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9cfb60edcc4f190958154a0a972cfffd6a2530d4a5319f1b5de7996d1d249d70",
+          "c95f43fc02f8bd79e97533ec6e903835338124a490c204ba3f7b5640828f0c1f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/431_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9d3f3a5ad0ee88e3203bd9f4c8bd38964c08c12acb847e135401fdf85184c65b",
+          "fb3568832b041c5e9808e85f0549e8c7e678a58f1642ec4950be001bd8d72d95"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/022_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "64c9b2c86e4314fe539aa2a8df4577b09d7ecfcf630feeb11fc890536feb98a7",
+          "7ecebaa12dee41f4cf05d9f0f5dd97d08910b68c68b857c038e235cdfd9d938e"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/247_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "42159943f6a7180cefe56820d600f78f6985ce5346237c8b996fda2dbb660d69",
+          "dc4d988339c277fecdac807da3ede0ec5b5d833079248536c3752ea1ff2bacb0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/407_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ce0f1b990ea13992becf5aad76e420960301b3fd598ce308dfd5bdedb56a45dd",
+          "d4041ff55fbcd5572871e28a84afa335a141c31d3a69f180953022287ea80a22"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/250_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b929c71a2dcfafe32b3b5bf67cb6303076feae91f35bb53b68e859d8e29dede0",
+          "ae8a86790fe3f9f360acdad1052719b07d30776beee33773ef708e63b776d86c"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/130_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f1473c1264c2deb21785cf8b142cbd70f6001936e15ed0b81359758a30fde13e",
+          "30fc2110b7c722776fe7fd6cdab818ae667ff412d160ad318d64be15e2d9f30c"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/243_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "a40bc736ef890196176a49bd824ba0c50b6c843afe9dff736fb5587f6a0fdaf2",
+          "f1d045e1ee5d73562ce40534edd1d0a41de6edeac7bf0667687f07470b68ffa3"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/348_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "3c01106e41d14bb06aa6ffa3010748f562aef4f00b0d5785d2ac44b21c52c7e3",
+          "ddc77b4dd26d4487b055a66e00d8c8e04e9c2cd5d444f88d6de864b3451e87e3"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/420_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "cf46e56cf857d04a9b407c4c9ee19b8c6de73f8296b262e1852c61816bf82290",
+          "cbe3afd8dbc35f9ffd9a320f2ec72f5583920187deb72d72ad9e69516b1e652e"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/058_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f95b05bb5104cc24f7703d6925af338fa72b556ac292718569f4911ef57af08b",
+          "d86a5cec284188e5b475a4ffbece309cad711ae34bf924e7be60dc3e58b7f12b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/331_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "e0a41bb0fa7361b9568a600832ed69c667499eaa79eb35c444948e771491c52c",
+          "55187a8839fd56a95abd5267cf77ed4bd00ed60cd274b84f2a04b04dafda58d5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/419_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1571dc468a87f26d667851ee566ac12df4b977f2e7e5d681a88bc42c06a123dc",
+          "5211ea7f37546f2f9f11ce0758ad27a333a5c456c5f3ac730f67477d2e0e4130"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/369_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f867d38f28128f5d688576964fe5f848248357ad443237ae74ebc1cd9614901d",
+          "ecce37142a2290534b10260cddfccca7a5977f870c4d96ee333448f9c0d1bfd9"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/018_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "bda8c51118919bc1345914b6dd668033d88da7f4ccf53884255953dee539cecd",
+          "21c8126d4caf5edb745bfc8aa6d192fb9804ce14bb8929397638f13fd7dfa2b9"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/201_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6db95c0fb63d684d445de0f2075417bcb6413394eaef9c530da22e50e0c742ed",
+          "53823f42bb73e98f33798c63b5443aa424d943989395060a272af8992bf4fec0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/046_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "a73a75adbdafc231fa29d1bbc2e3f56c88e19ce9207146c977a576dd5263debe",
+          "a11b53f739033e0c2a8ebe40177a400c2b075f555f6ec7f3b11946168746d521"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/302_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "eb82de2fef36dc966e2e7a7024de5f48265a854e99611fd68e8eae1739987385",
+          "64d44be5138f8c0bebaaa778bf9ef25a83f1c2a5661824b32f60a8e6f966bba4"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "walnuts/train/good/181_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1485d2c7aefbafee3e2744a27957dc29931735f456bfedff8567c97dca7fda3f",
+          "2eec6bade87c80ffb7b59e59a99c0a0a1b003d0bc27267fefa2ea7841e90d02e"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      }
+    ],
+    "bytes": 35936796672,
+    "fill_seconds": 153.92153636900002,
+    "teacher_seconds_including_RGB_verification": [
+      2.6805582649999984,
+      1.9383176599999992,
+      2.290378295,
+      2.3845217440000006,
+      2.314445435000003,
+      2.205114311999999,
+      2.231529380000005,
+      2.4613112299999997,
+      1.873742405999998,
+      2.099484339,
+      1.9696532999999974,
+      1.8426141119999997,
+      1.8939179000000053,
+      1.8251129309999996,
+      2.4152878789999974,
+      2.3705514050000005,
+      1.8145515499999902,
+      2.5978936350000055,
+      2.160611363000001,
+      2.2547665329999944,
+      2.1487782650000042,
+      1.83594008499999,
+      2.352413687000009,
+      1.8263294629999933,
+      1.8027420509999956,
+      1.8227600759999945,
+      1.8598830669999984,
+      2.250742004999992,
+      1.8537107699999922,
+      1.8609988280000067,
+      1.8700907380000018,
+      1.821157361999994,
+      2.0883461279999977,
+      1.8025029119999942,
+      2.173999023999997,
+      1.8347919850000096,
+      2.2683614950000077,
+      2.3481504049999984,
+      1.8263065810000114,
+      2.0056424989999755,
+      2.2973890410000024,
+      1.8126448989999915,
+      1.8446910320000143,
+      1.8053796260000183,
+      1.8411281460000168,
+      1.825652806000022,
+      1.8210931609999932,
+      2.149727650999978,
+      2.2110473729999853,
+      2.1109246299999995,
+      1.9313553080000077,
+      1.8368041489999882,
+      1.8135446179999803,
+      1.8109189879999974,
+      2.3372719239999924,
+      1.8279777889999878
+    ],
+    "maximum_observed_rss_gib": 39.464874267578125,
+    "audit_rgb_opened": 0,
+    "validation_rgb_opened": 0,
+    "public_rgb_opened": 0,
+    "pinned_memory": false
+  },
+  "cache_control_update_parity": {
+    "loss": 0.0,
+    "gradient": 0.0,
+    "one_adamw_update": 0.0
+  },
+  "four_head_step_seconds": [
+    0.1808610869999825,
+    0.17153377800002545,
+    0.173556504000004
+  ],
+  "selection8_four_head_seconds": 0.9309348890000138,
+  "temporary_loss_history": [
+    {
+      "mean_std": 1.0030640363693237,
+      "split_std": 1.0025368928909302,
+      "mean_hm": 1.0030640363693237,
+      "split_hm": 1.0025368928909302
+    },
+    {
+      "mean_std": 0.9245168566703796,
+      "split_std": 0.9219760894775391,
+      "mean_hm": 0.9283620119094849,
+      "split_hm": 0.925594687461853
+    },
+    {
+      "mean_std": 0.8689016699790955,
+      "split_std": 0.8673302531242371,
+      "mean_hm": 0.875449538230896,
+      "split_hm": 0.873138427734375
+    },
+    {
+      "mean_std": 0.8256188035011292,
+      "split_std": 0.8242498636245728,
+      "mean_hm": 0.8337050676345825,
+      "split_hm": 0.8313827514648438
+    },
+    {
+      "mean_std": 0.7869516015052795,
+      "split_std": 0.7857755422592163,
+      "mean_hm": 0.7971662878990173,
+      "split_hm": 0.7948102355003357
+    },
+    {
+      "mean_std": 0.7499419450759888,
+      "split_std": 0.7486876249313354,
+      "mean_hm": 0.7621704339981079,
+      "split_hm": 0.7595105171203613
+    }
+  ],
+  "peak_vram_gib": 17.930108070373535,
+  "temporary_optimizer_steps_per_head": 6,
+  "temporary_weights_discarded": true,
+  "scope": "Full56 cache bytes/RSS measured; no audit/public/validation or anomaly quality claim"
+}

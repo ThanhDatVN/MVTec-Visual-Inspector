@@ -33,5 +33,7 @@ git history of these files is therefore part of the evidence.
 | 22 | [Next architecture and accumulated results](22-round3-next-architecture.md) | Rounds 3–14: matched controls, negative results, hard-mining replication and failed F7 replacement |
 | 23 | [Calibration and category expansion](23-calibration-and-category-expansion.md) | R48 CPU supplier × mapping factorial, fixed contrasts and budget; normal-only profiling before six-category mining extension |
 
+| 24 | [Research to submission](24-research-to-submission.md) | Full-eight mining/tail checks, alternatives, mask replay and conditions for a new server archive |
+
 [templates/model-card.md](templates/model-card.md) is the template behind
 [MODEL_CARD.md](../MODEL_CARD.md).

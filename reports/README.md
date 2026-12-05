@@ -46,6 +46,8 @@ a table in `studies/`.
 | R44–R47 | Does mining-only gain persist across new seeds and transfer into actual F7? | Fixed normal roles, paired seeds1/2 plus exact seed0 replay on account4; fixed seed0 supplier in account3 F7 | New-seed mean0.717473→0.753323, all5 safeguards PASS. Actual-F70.703441→0.679772 FAIL; normal-shift pixel FPR rises. All apps closed; no promotion | [Mining seed replication and F7](43-hard-mining-seed-replication.md) |
 | R48 | Can normal-tail mapping recover mining utility inside F7? | CPU-only PCA/mining × current/tail, identical validation normals and264 reused public originals | All3 gates PASS: F7 macro0.703441→0.754847; mining-tail also exceeds PCA-tail. Twelve control metrics replay exactly, worker estimate0.047745 USD, app stopped; no mask/private promotion | [Normal-tail calibration](44-normal-tail-calibration.md) |
 
+| R49-R53 | Does mining-tail generalize to all8 development categories? | Six paired normal-only fits, fixed full-eight map/mask/float16 contrasts | Paired fits pass; full-eight quality decision pending. Failed transport/export attempts preserved; no private inference yet | [Extension and readiness](45-eight-category-extension.md) |
+
 Bold rows are pre-registered tests on held-out data. Everything else is development evidence,
 labelled as such where it is reported.
 

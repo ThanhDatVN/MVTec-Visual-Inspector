@@ -1,0 +1,51 @@
+{
+  "captured_at_utc": "2026-12-05T19:21:31.646961+00:00",
+  "account": 4,
+  "root_call_id": "fc-01M93TDE9BDBPMX8FSQQ6DGETR",
+  "root_call": {
+    "status": "failed",
+    "phase": "bridge",
+    "error": "RuntimeError: Scoped block download failed: HTTPError"
+  },
+  "apps": [
+    {
+      "app_id": "ap-n4KAiZDgauxIo5OVTLmvDT",
+      "description": "mvi-round16-reference-bridge",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-06 02:20:29+07:00",
+      "stopped_at": "2026-12-06 02:21:01+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round16_bridge.py": true,
+    "modal_round14_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-n4KAiZDgauxIo5OVTLmvDT",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-06 02:21:01+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "7.01126423",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.01108631",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "5.75306680",
+      "Volumes": "1.25017792"
+    },
+    "adjustments": {
+      "Credits": "-5.75000000",
+      "Free Storage": "-1.25017792",
+      "Network Egress Allowance": "-0.01108631",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

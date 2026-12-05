@@ -1,0 +1,54 @@
+{
+  "captured_at_utc": "2026-12-05T18:31:01.531587+00:00",
+  "account": 1,
+  "root_call_id": "fc-01M93PW2QYB3GZD1B2YGTFZTQ2",
+  "root_call": {
+    "status": "failed",
+    "phase": "export",
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/results/round2-mask-composition/9765d12f609aa33a8f49/fruit_jelly/category-complete.json'"
+  },
+  "apps": [
+    {
+      "app_id": "ap-BKDAsfTSYlpxDCPanwRtN1",
+      "description": "mvi-round16-reference-export",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-06 01:18:04+07:00",
+      "stopped_at": "2026-12-06 01:23:12+07:00"
+    }
+  ],
+  "source_checks": {
+    "ad2_e21_fusion.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_round4_common.py": true,
+    "modal_round16_reference.py": true,
+    "modal_baseline.py": true,
+    "server_export_submission.py": true,
+    "modal_head_common.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-BKDAsfTSYlpxDCPanwRtN1",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-06 01:23:12+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "22.63397217",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.03269806",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "21.66466811",
+      "Volumes": "0.94127411"
+    },
+    "adjustments": {
+      "Credits": "-21.66000000",
+      "Free Storage": "-0.94127411",
+      "Network Egress Allowance": "-0.03269806",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

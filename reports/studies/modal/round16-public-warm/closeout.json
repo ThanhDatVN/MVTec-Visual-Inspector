@@ -1,0 +1,62 @@
+{
+  "account": 4,
+  "captured_at_utc": "2026-12-05T18:44:38.922780+00:00",
+  "owned_app_info": {
+    "description": "mvi-round16-public-warm",
+    "app_id": "ap-yPH6Ns9vqa31Vc6BjvbAdY",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-06 01:37:47+07:00",
+      "created_by": "thnhdataivn",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-06 01:42:26+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "pipeline": {
+        "id": "fu-9bcTy8jfmQBzAA99tpeRMq",
+        "summary": {}
+      },
+      "worker": {
+        "id": "fu-WHmjpTopyXdzSOOhwFi3Oy",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-yPH6Ns9vqa31Vc6BjvbAdY",
+      "description": "mvi-round16-public-warm",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-06 01:37:47+07:00",
+      "stopped_at": "2026-12-06 01:42:26+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "3.62094351",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.01076559",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "2.35976969",
+      "Volumes": "1.25017792"
+    },
+    "adjustments": {
+      "Credits": "-2.36000000",
+      "Free Storage": "-1.25017792",
+      "Network Egress Allowance": "-0.01076559",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Cumulative meter, not study invoice"
+}
