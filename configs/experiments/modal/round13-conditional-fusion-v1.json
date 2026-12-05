@@ -1,0 +1,20 @@
+{
+  "stage": "Conditional R43 fixed F7 with factorial primary",
+  "account": 3,
+  "budget_usd": 0.25,
+  "categories": [
+    "sheet_metal",
+    "wallplugs"
+  ],
+  "activation": "Only after R42 primary passes all five gates and app/source/receipts close; no mechanism-arm substitution",
+  "candidate": "B+0.1*clip(split_hm/P95-1,0,3)*(B>=1)",
+  "control": "Exact historical raw-H100 F7 replay in original R20 order<=1e-10",
+  "decision": {
+    "macro_aupro_delta_min": 0.01,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "scope": "CPU cached composition, fixed policy, no reservation if primary fails",
+  "production_promotion": false,
+  "private_submission": false
+}

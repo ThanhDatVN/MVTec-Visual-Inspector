@@ -1,0 +1,63 @@
+{
+  "stage": "R42 frozen four-head factorial public screen",
+  "account": 3,
+  "budget_usd": 2.8,
+  "categories": [
+    "sheet_metal",
+    "wallplugs"
+  ],
+  "design": {
+    "steps": 500,
+    "hard_fraction": 0.8,
+    "easy_gradient": 0.1,
+    "hard_schedule": "Fixed from step1; exact floor(0.8*N) easy tokens/group/image, stable ties",
+    "arms": [
+      "mean_std",
+      "split_std",
+      "mean_hm",
+      "split_hm"
+    ],
+    "primary": "split_hm"
+  },
+  "primary": "split_hm",
+  "decision": {
+    "macro_aupro_delta_min": 0.01,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "legacy_decision": {
+    "macro_aupro_delta_min": 0.01,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "mean_decision": {
+    "macro_aupro_delta_min": 0,
+    "worst_category_aupro_delta_min": -0.02,
+    "regular_shift_macro_delta_min": 0
+  },
+  "single_arm_decision": {
+    "macro_aupro_delta_min": 0.003,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "normal_gate": {
+    "maximum_vram_gib": 60,
+    "frozen_normal_replay_rms_max": 1e-05
+  },
+  "execution": {
+    "preflight_seconds": 120,
+    "replay_seconds": 400,
+    "normal_seconds": 300,
+    "public_seconds": 480,
+    "score_seconds": 900,
+    "controller_seconds": 18000,
+    "retries": 0
+  },
+  "activation": "R41 all four arms/category pass learning/audit; completed/stopped/source-audited, fresh gross+cap+2<=25",
+  "control_replay": "Historical cached R33 pointwise all/regular/shift<=1e-10 globally before any new public RGB. New mean_std is a fresh paired control, compared directly rather than assumed equal to old selected weights",
+  "map_policy": "Unchanged teacher/groups, cosine token residual, native bilinear/crop/sigma4/quarter, own validation normal P95 for every arm; no new masks",
+  "gates": "Primary split_hm must pass versus retrained mean_std, frozen legacy cosine, balanced PCA mean, split_std and mean_hm; no post-result arm substitution",
+  "scope": "One seed, reused development categories, preregistered2x2 factorial. Report per-category and regular/shift interaction contrast descriptively, not as a new promotion gate",
+  "production_promotion": false,
+  "private_submission": false
+}
