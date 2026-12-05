@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from modal_extension_protocol import cache_bytes, normal_roles
+from modal_extension_protocol import cache_bytes, fit_timeout, normal_roles
 
 
 def ids():
@@ -39,3 +39,12 @@ def test_cache_bound_pads_both_axes_and_stores_two_f32_groups():
 def test_invalid_geometry_does_not_produce_a_budget(sizes):
     with pytest.raises(ValueError):
         cache_bytes(sizes)
+
+
+def test_training_bound_uses_actual_four_head_profile_and_refuses_over_cap():
+    profile = {"passed": True, "cache": {"fill_seconds": 116., "teacher_seconds_including_RGB_verification": [2.35]},
+               "four_head_step_seconds": [.17, .174], "selection8_four_head_seconds": .82}
+    assert fit_timeout(profile) == 360
+    profile["four_head_step_seconds"] = [2.]
+    with pytest.raises(ValueError, match="exceeds"):
+        fit_timeout(profile)
