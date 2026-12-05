@@ -1,0 +1,484 @@
+{
+  "status": "completed",
+  "categories": {
+    "sheet_metal": {
+      "passed": true,
+      "aupro_005": {
+        "pca_current": {
+          "all": 0.6885943386948797,
+          "regular": 0.6952018483923101,
+          "shift": 0.686791613075125
+        },
+        "mining_current": {
+          "all": 0.6866969028513342,
+          "regular": 0.7026707156961959,
+          "shift": 0.6828185835844924
+        },
+        "pca_tail": {
+          "all": 0.6861030071002544,
+          "regular": 0.6911869030563104,
+          "shift": 0.6845800428332267
+        },
+        "mining_tail": {
+          "all": 0.7653972753575677,
+          "regular": 0.7692254065189275,
+          "shift": 0.763795272651524
+        }
+      },
+      "absolute_errors": {
+        "pca_current": {
+          "all": 0.0,
+          "regular": 0.0,
+          "shift": 0.0
+        },
+        "mining_current": {
+          "all": 0.0,
+          "regular": 0.0,
+          "shift": 0.0
+        }
+      },
+      "images": 114,
+      "public_ids": [
+        "sheet_metal/test_public/bad/000_overexposed.png",
+        "sheet_metal/test_public/bad/000_regular.png",
+        "sheet_metal/test_public/bad/000_shift_1.png",
+        "sheet_metal/test_public/bad/000_shift_2.png",
+        "sheet_metal/test_public/bad/000_shift_3.png",
+        "sheet_metal/test_public/bad/000_underexposed.png",
+        "sheet_metal/test_public/bad/001_overexposed.png",
+        "sheet_metal/test_public/bad/001_regular.png",
+        "sheet_metal/test_public/bad/001_shift_1.png",
+        "sheet_metal/test_public/bad/001_shift_2.png",
+        "sheet_metal/test_public/bad/001_shift_3.png",
+        "sheet_metal/test_public/bad/001_underexposed.png",
+        "sheet_metal/test_public/bad/002_overexposed.png",
+        "sheet_metal/test_public/bad/002_regular.png",
+        "sheet_metal/test_public/bad/002_shift_1.png",
+        "sheet_metal/test_public/bad/002_shift_2.png",
+        "sheet_metal/test_public/bad/002_shift_3.png",
+        "sheet_metal/test_public/bad/002_underexposed.png",
+        "sheet_metal/test_public/bad/003_overexposed.png",
+        "sheet_metal/test_public/bad/003_regular.png",
+        "sheet_metal/test_public/bad/003_shift_1.png",
+        "sheet_metal/test_public/bad/003_shift_2.png",
+        "sheet_metal/test_public/bad/003_shift_3.png",
+        "sheet_metal/test_public/bad/003_underexposed.png",
+        "sheet_metal/test_public/bad/004_overexposed.png",
+        "sheet_metal/test_public/bad/004_regular.png",
+        "sheet_metal/test_public/bad/004_shift_1.png",
+        "sheet_metal/test_public/bad/004_shift_2.png",
+        "sheet_metal/test_public/bad/004_shift_3.png",
+        "sheet_metal/test_public/bad/004_underexposed.png",
+        "sheet_metal/test_public/bad/005_overexposed.png",
+        "sheet_metal/test_public/bad/005_regular.png",
+        "sheet_metal/test_public/bad/005_shift_1.png",
+        "sheet_metal/test_public/bad/005_shift_2.png",
+        "sheet_metal/test_public/bad/005_shift_3.png",
+        "sheet_metal/test_public/bad/005_underexposed.png",
+        "sheet_metal/test_public/bad/006_overexposed.png",
+        "sheet_metal/test_public/bad/006_regular.png",
+        "sheet_metal/test_public/bad/006_shift_1.png",
+        "sheet_metal/test_public/bad/006_shift_2.png",
+        "sheet_metal/test_public/bad/006_shift_3.png",
+        "sheet_metal/test_public/bad/006_underexposed.png",
+        "sheet_metal/test_public/bad/007_overexposed.png",
+        "sheet_metal/test_public/bad/007_regular.png",
+        "sheet_metal/test_public/bad/007_shift_1.png",
+        "sheet_metal/test_public/bad/007_shift_2.png",
+        "sheet_metal/test_public/bad/007_shift_3.png",
+        "sheet_metal/test_public/bad/007_underexposed.png",
+        "sheet_metal/test_public/bad/008_overexposed.png",
+        "sheet_metal/test_public/bad/008_regular.png",
+        "sheet_metal/test_public/bad/008_shift_1.png",
+        "sheet_metal/test_public/bad/008_shift_2.png",
+        "sheet_metal/test_public/bad/008_shift_3.png",
+        "sheet_metal/test_public/bad/008_underexposed.png",
+        "sheet_metal/test_public/bad/009_overexposed.png",
+        "sheet_metal/test_public/bad/009_regular.png",
+        "sheet_metal/test_public/bad/009_shift_1.png",
+        "sheet_metal/test_public/bad/009_shift_2.png",
+        "sheet_metal/test_public/bad/009_shift_3.png",
+        "sheet_metal/test_public/bad/009_underexposed.png",
+        "sheet_metal/test_public/bad/010_overexposed.png",
+        "sheet_metal/test_public/bad/010_regular.png",
+        "sheet_metal/test_public/bad/010_shift_1.png",
+        "sheet_metal/test_public/bad/010_shift_2.png",
+        "sheet_metal/test_public/bad/010_shift_3.png",
+        "sheet_metal/test_public/bad/010_underexposed.png",
+        "sheet_metal/test_public/bad/011_overexposed.png",
+        "sheet_metal/test_public/bad/011_regular.png",
+        "sheet_metal/test_public/bad/011_shift_1.png",
+        "sheet_metal/test_public/bad/011_shift_2.png",
+        "sheet_metal/test_public/bad/011_shift_3.png",
+        "sheet_metal/test_public/bad/011_underexposed.png",
+        "sheet_metal/test_public/bad/012_overexposed.png",
+        "sheet_metal/test_public/bad/012_regular.png",
+        "sheet_metal/test_public/bad/012_shift_1.png",
+        "sheet_metal/test_public/bad/012_shift_2.png",
+        "sheet_metal/test_public/bad/012_shift_3.png",
+        "sheet_metal/test_public/bad/012_underexposed.png",
+        "sheet_metal/test_public/bad/013_overexposed.png",
+        "sheet_metal/test_public/bad/013_regular.png",
+        "sheet_metal/test_public/bad/013_shift_1.png",
+        "sheet_metal/test_public/bad/013_shift_2.png",
+        "sheet_metal/test_public/bad/013_shift_3.png",
+        "sheet_metal/test_public/bad/013_underexposed.png",
+        "sheet_metal/test_public/bad/014_overexposed.png",
+        "sheet_metal/test_public/bad/014_regular.png",
+        "sheet_metal/test_public/bad/014_shift_1.png",
+        "sheet_metal/test_public/bad/014_shift_2.png",
+        "sheet_metal/test_public/bad/014_shift_3.png",
+        "sheet_metal/test_public/bad/014_underexposed.png",
+        "sheet_metal/test_public/good/000_overexposed.png",
+        "sheet_metal/test_public/good/000_regular.png",
+        "sheet_metal/test_public/good/000_shift_1.png",
+        "sheet_metal/test_public/good/000_shift_2.png",
+        "sheet_metal/test_public/good/000_shift_3.png",
+        "sheet_metal/test_public/good/000_underexposed.png",
+        "sheet_metal/test_public/good/001_overexposed.png",
+        "sheet_metal/test_public/good/001_regular.png",
+        "sheet_metal/test_public/good/001_shift_1.png",
+        "sheet_metal/test_public/good/001_shift_2.png",
+        "sheet_metal/test_public/good/001_shift_3.png",
+        "sheet_metal/test_public/good/001_underexposed.png",
+        "sheet_metal/test_public/good/002_overexposed.png",
+        "sheet_metal/test_public/good/002_regular.png",
+        "sheet_metal/test_public/good/002_shift_1.png",
+        "sheet_metal/test_public/good/002_shift_2.png",
+        "sheet_metal/test_public/good/002_shift_3.png",
+        "sheet_metal/test_public/good/002_underexposed.png",
+        "sheet_metal/test_public/good/003_overexposed.png",
+        "sheet_metal/test_public/good/003_regular.png",
+        "sheet_metal/test_public/good/003_shift_1.png",
+        "sheet_metal/test_public/good/003_shift_2.png",
+        "sheet_metal/test_public/good/003_shift_3.png",
+        "sheet_metal/test_public/good/003_underexposed.png"
+      ],
+      "support_diagnostic": {
+        "quarter_pixels": 31781376,
+        "b_active": 3768897,
+        "pca_current_active": 1662820,
+        "mining_current_active": 1085471,
+        "pca_tail_active": 1662821,
+        "mining_tail_active": 1085474
+      },
+      "new_teacher_inference": false,
+      "public_rgb_opened": 0,
+      "new_masks_scored": false,
+      "tail_arms_scored": true
+    },
+    "wallplugs": {
+      "passed": true,
+      "aupro_005": {
+        "pca_current": {
+          "all": 0.7182878528910256,
+          "regular": 0.7831542924289971,
+          "shift": 0.7185347732784971
+        },
+        "mining_current": {
+          "all": 0.6728477828401536,
+          "regular": 0.7548902645577739,
+          "shift": 0.6692804374809419
+        },
+        "pca_tail": {
+          "all": 0.720753653980683,
+          "regular": 0.7937811280893639,
+          "shift": 0.7182648894965329
+        },
+        "mining_tail": {
+          "all": 0.7442972854037123,
+          "regular": 0.7911156304558354,
+          "shift": 0.7415981785781395
+        }
+      },
+      "absolute_errors": {
+        "pca_current": {
+          "all": 0.0,
+          "regular": 0.0,
+          "shift": 0.0
+        },
+        "mining_current": {
+          "all": 0.0,
+          "regular": 0.0,
+          "shift": 0.0
+        }
+      },
+      "images": 150,
+      "public_ids": [
+        "wallplugs/test_public/bad/000_overexposed.png",
+        "wallplugs/test_public/bad/000_regular.png",
+        "wallplugs/test_public/bad/000_shift_1.png",
+        "wallplugs/test_public/bad/000_shift_2.png",
+        "wallplugs/test_public/bad/000_shift_3.png",
+        "wallplugs/test_public/bad/000_underexposed.png",
+        "wallplugs/test_public/bad/001_overexposed.png",
+        "wallplugs/test_public/bad/001_regular.png",
+        "wallplugs/test_public/bad/001_shift_1.png",
+        "wallplugs/test_public/bad/001_shift_2.png",
+        "wallplugs/test_public/bad/001_shift_3.png",
+        "wallplugs/test_public/bad/001_underexposed.png",
+        "wallplugs/test_public/bad/002_overexposed.png",
+        "wallplugs/test_public/bad/002_regular.png",
+        "wallplugs/test_public/bad/002_shift_1.png",
+        "wallplugs/test_public/bad/002_shift_2.png",
+        "wallplugs/test_public/bad/002_shift_3.png",
+        "wallplugs/test_public/bad/002_underexposed.png",
+        "wallplugs/test_public/bad/003_overexposed.png",
+        "wallplugs/test_public/bad/003_regular.png",
+        "wallplugs/test_public/bad/003_shift_1.png",
+        "wallplugs/test_public/bad/003_shift_2.png",
+        "wallplugs/test_public/bad/003_shift_3.png",
+        "wallplugs/test_public/bad/003_underexposed.png",
+        "wallplugs/test_public/bad/004_overexposed.png",
+        "wallplugs/test_public/bad/004_regular.png",
+        "wallplugs/test_public/bad/004_shift_1.png",
+        "wallplugs/test_public/bad/004_shift_2.png",
+        "wallplugs/test_public/bad/004_shift_3.png",
+        "wallplugs/test_public/bad/004_underexposed.png",
+        "wallplugs/test_public/bad/005_overexposed.png",
+        "wallplugs/test_public/bad/005_regular.png",
+        "wallplugs/test_public/bad/005_shift_1.png",
+        "wallplugs/test_public/bad/005_shift_2.png",
+        "wallplugs/test_public/bad/005_shift_3.png",
+        "wallplugs/test_public/bad/005_underexposed.png",
+        "wallplugs/test_public/bad/006_overexposed.png",
+        "wallplugs/test_public/bad/006_regular.png",
+        "wallplugs/test_public/bad/006_shift_1.png",
+        "wallplugs/test_public/bad/006_shift_2.png",
+        "wallplugs/test_public/bad/006_shift_3.png",
+        "wallplugs/test_public/bad/006_underexposed.png",
+        "wallplugs/test_public/bad/007_overexposed.png",
+        "wallplugs/test_public/bad/007_regular.png",
+        "wallplugs/test_public/bad/007_shift_1.png",
+        "wallplugs/test_public/bad/007_shift_2.png",
+        "wallplugs/test_public/bad/007_shift_3.png",
+        "wallplugs/test_public/bad/007_underexposed.png",
+        "wallplugs/test_public/bad/008_overexposed.png",
+        "wallplugs/test_public/bad/008_regular.png",
+        "wallplugs/test_public/bad/008_shift_1.png",
+        "wallplugs/test_public/bad/008_shift_2.png",
+        "wallplugs/test_public/bad/008_shift_3.png",
+        "wallplugs/test_public/bad/008_underexposed.png",
+        "wallplugs/test_public/bad/009_overexposed.png",
+        "wallplugs/test_public/bad/009_regular.png",
+        "wallplugs/test_public/bad/009_shift_1.png",
+        "wallplugs/test_public/bad/009_shift_2.png",
+        "wallplugs/test_public/bad/009_shift_3.png",
+        "wallplugs/test_public/bad/009_underexposed.png",
+        "wallplugs/test_public/bad/010_overexposed.png",
+        "wallplugs/test_public/bad/010_regular.png",
+        "wallplugs/test_public/bad/010_shift_1.png",
+        "wallplugs/test_public/bad/010_shift_2.png",
+        "wallplugs/test_public/bad/010_shift_3.png",
+        "wallplugs/test_public/bad/010_underexposed.png",
+        "wallplugs/test_public/bad/011_overexposed.png",
+        "wallplugs/test_public/bad/011_regular.png",
+        "wallplugs/test_public/bad/011_shift_1.png",
+        "wallplugs/test_public/bad/011_shift_2.png",
+        "wallplugs/test_public/bad/011_shift_3.png",
+        "wallplugs/test_public/bad/011_underexposed.png",
+        "wallplugs/test_public/bad/012_overexposed.png",
+        "wallplugs/test_public/bad/012_regular.png",
+        "wallplugs/test_public/bad/012_shift_1.png",
+        "wallplugs/test_public/bad/012_shift_2.png",
+        "wallplugs/test_public/bad/012_shift_3.png",
+        "wallplugs/test_public/bad/012_underexposed.png",
+        "wallplugs/test_public/bad/013_overexposed.png",
+        "wallplugs/test_public/bad/013_regular.png",
+        "wallplugs/test_public/bad/013_shift_1.png",
+        "wallplugs/test_public/bad/013_shift_2.png",
+        "wallplugs/test_public/bad/013_shift_3.png",
+        "wallplugs/test_public/bad/013_underexposed.png",
+        "wallplugs/test_public/bad/014_overexposed.png",
+        "wallplugs/test_public/bad/014_regular.png",
+        "wallplugs/test_public/bad/014_shift_1.png",
+        "wallplugs/test_public/bad/014_shift_2.png",
+        "wallplugs/test_public/bad/014_shift_3.png",
+        "wallplugs/test_public/bad/014_underexposed.png",
+        "wallplugs/test_public/good/000_overexposed.png",
+        "wallplugs/test_public/good/000_regular.png",
+        "wallplugs/test_public/good/000_shift_1.png",
+        "wallplugs/test_public/good/000_shift_2.png",
+        "wallplugs/test_public/good/000_shift_3.png",
+        "wallplugs/test_public/good/000_underexposed.png",
+        "wallplugs/test_public/good/001_overexposed.png",
+        "wallplugs/test_public/good/001_regular.png",
+        "wallplugs/test_public/good/001_shift_1.png",
+        "wallplugs/test_public/good/001_shift_2.png",
+        "wallplugs/test_public/good/001_shift_3.png",
+        "wallplugs/test_public/good/001_underexposed.png",
+        "wallplugs/test_public/good/002_overexposed.png",
+        "wallplugs/test_public/good/002_regular.png",
+        "wallplugs/test_public/good/002_shift_1.png",
+        "wallplugs/test_public/good/002_shift_2.png",
+        "wallplugs/test_public/good/002_shift_3.png",
+        "wallplugs/test_public/good/002_underexposed.png",
+        "wallplugs/test_public/good/003_overexposed.png",
+        "wallplugs/test_public/good/003_regular.png",
+        "wallplugs/test_public/good/003_shift_1.png",
+        "wallplugs/test_public/good/003_shift_2.png",
+        "wallplugs/test_public/good/003_shift_3.png",
+        "wallplugs/test_public/good/003_underexposed.png",
+        "wallplugs/test_public/good/004_overexposed.png",
+        "wallplugs/test_public/good/004_regular.png",
+        "wallplugs/test_public/good/004_shift_1.png",
+        "wallplugs/test_public/good/004_shift_2.png",
+        "wallplugs/test_public/good/004_shift_3.png",
+        "wallplugs/test_public/good/004_underexposed.png",
+        "wallplugs/test_public/good/005_overexposed.png",
+        "wallplugs/test_public/good/005_regular.png",
+        "wallplugs/test_public/good/005_shift_1.png",
+        "wallplugs/test_public/good/005_shift_2.png",
+        "wallplugs/test_public/good/005_shift_3.png",
+        "wallplugs/test_public/good/005_underexposed.png",
+        "wallplugs/test_public/good/006_overexposed.png",
+        "wallplugs/test_public/good/006_regular.png",
+        "wallplugs/test_public/good/006_shift_1.png",
+        "wallplugs/test_public/good/006_shift_2.png",
+        "wallplugs/test_public/good/006_shift_3.png",
+        "wallplugs/test_public/good/006_underexposed.png",
+        "wallplugs/test_public/good/007_overexposed.png",
+        "wallplugs/test_public/good/007_regular.png",
+        "wallplugs/test_public/good/007_shift_1.png",
+        "wallplugs/test_public/good/007_shift_2.png",
+        "wallplugs/test_public/good/007_shift_3.png",
+        "wallplugs/test_public/good/007_underexposed.png",
+        "wallplugs/test_public/good/008_overexposed.png",
+        "wallplugs/test_public/good/008_regular.png",
+        "wallplugs/test_public/good/008_shift_1.png",
+        "wallplugs/test_public/good/008_shift_2.png",
+        "wallplugs/test_public/good/008_shift_3.png",
+        "wallplugs/test_public/good/008_underexposed.png",
+        "wallplugs/test_public/good/009_overexposed.png",
+        "wallplugs/test_public/good/009_regular.png",
+        "wallplugs/test_public/good/009_shift_1.png",
+        "wallplugs/test_public/good/009_shift_2.png",
+        "wallplugs/test_public/good/009_shift_3.png",
+        "wallplugs/test_public/good/009_underexposed.png"
+      ],
+      "support_diagnostic": {
+        "quarter_pixels": 47001600,
+        "b_active": 10045401,
+        "pca_current_active": 3530327,
+        "mining_current_active": 2521201,
+        "pca_tail_active": 3530331,
+        "mining_tail_active": 2521212
+      },
+      "new_teacher_inference": false,
+      "public_rgb_opened": 0,
+      "new_masks_scored": false,
+      "tail_arms_scored": true
+    }
+  },
+  "gates": {
+    "primary": {
+      "means": {
+        "all": {
+          "control": 0.7034410957929527,
+          "candidate": 0.7548472803806401
+        },
+        "regular": {
+          "control": 0.7391780704106536,
+          "candidate": 0.7801705184873815
+        },
+        "shift": {
+          "control": 0.702663193176811,
+          "candidate": 0.7526967256148318
+        }
+      },
+      "macro_deltas": {
+        "all": 0.05140618458768742,
+        "regular": 0.04099244807672786,
+        "shift": 0.05003353243802078
+      },
+      "per_category_deltas": {
+        "sheet_metal": 0.076802936662688,
+        "wallplugs": 0.026009432512686725
+      },
+      "checks": {
+        "control_replay": true,
+        "all_categories": true,
+        "macro_aupro": true,
+        "worst_category": true,
+        "regular_shift": true
+      },
+      "passes_fusion_pilot": true
+    },
+    "within_mining": {
+      "means": {
+        "all": {
+          "control": 0.6797723428457438,
+          "candidate": 0.7548472803806401
+        },
+        "regular": {
+          "control": 0.7287804901269849,
+          "candidate": 0.7801705184873815
+        },
+        "shift": {
+          "control": 0.6760495105327171,
+          "candidate": 0.7526967256148318
+        }
+      },
+      "macro_deltas": {
+        "all": 0.07507493753489625,
+        "regular": 0.05139002836039663,
+        "shift": 0.0766472150821147
+      },
+      "per_category_deltas": {
+        "sheet_metal": 0.07870037250623352,
+        "wallplugs": 0.07144950256355875
+      },
+      "checks": {
+        "control_replay": true,
+        "all_categories": true,
+        "macro_aupro": true,
+        "worst_category": true,
+        "regular_shift": true
+      },
+      "passes_fusion_pilot": true
+    },
+    "supplier_at_tail": {
+      "means": {
+        "all": {
+          "control": 0.7034283305404687,
+          "candidate": 0.7548472803806401
+        },
+        "regular": {
+          "control": 0.7424840155728372,
+          "candidate": 0.7801705184873815
+        },
+        "shift": {
+          "control": 0.7014224661648798,
+          "candidate": 0.7526967256148318
+        }
+      },
+      "macro_deltas": {
+        "all": 0.05141894984017137,
+        "regular": 0.03768650291454434,
+        "shift": 0.05127425944995201
+      },
+      "per_category_deltas": {
+        "sheet_metal": 0.07929426825731334,
+        "wallplugs": 0.023543631423029288
+      },
+      "checks": {
+        "control_replay": true,
+        "all_categories": true,
+        "macro_aupro": true,
+        "worst_category": true,
+        "regular_shift": true
+      },
+      "passes_fusion_pilot": true
+    }
+  },
+  "factorial_interaction_macro": {
+    "all": 0.07508770278738008,
+    "regular": 0.04808408319821311,
+    "shift": 0.07788794209404587
+  },
+  "passed": true,
+  "public_evaluated": true,
+  "production_promotion": false,
+  "new_masks_scored": false,
+  "private_submission": false
+}
