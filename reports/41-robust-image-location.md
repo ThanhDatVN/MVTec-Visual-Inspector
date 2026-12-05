@@ -70,3 +70,5 @@ Thiết kế factorial2×2 dự kiến:
 | Primary combination | Split projection128+128 | Hard-mining normal |
 
 Cả bốn head cùng state initialization, original draw, dropout seed,500 steps và cosine inference; không đổi scoring sang L2. Hai mechanism arm giúp phân biệt routing, gradient allocation và tương tác của chúng. Trước main training cần GPU toy: hai routing trùng khi g0=g1, perturbation đối xứng bị sum route triệt tiêu, loss forward/gradient contract đúng, source/cache parity và full-cache memory gate. Fraction/schedule hard-mining, checkpoint selection/gates và cap phải đăng ký sau normal-only profile, trước train/public. Đây là đề xuất triển khai cụ thể, **chưa huấn luyện/chưa có accuracy/reservation**, không là winner rút ra từ bảng này.
+
+Cập nhật05/12: thiết kế này đã được thực thi riêng trong [R40–R42](42-routing-gradient-factorial.md). Mining riêng tăng macro0,718850→0,756727; tổ hợp routing/mining0,757110 không qua gate lợi ích bổ sung so mining. Các đoạn thiết kế phía trên giữ nguyên trạng thái trước execution; report42 có đầy đủ receipt, chi phí và giới hạn.

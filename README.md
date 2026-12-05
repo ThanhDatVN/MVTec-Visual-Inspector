@@ -224,7 +224,7 @@ These results do not establish a v6 or top-100 improvement.
 | remote GPU | Tesla T4 16 GB | VisA ablation sweep, autoencoder, anomalib comparison, MPDD (`scripts/visa_k1_experiments.py`) |
 | Modal | A10 and CPU workers | bounded AD 2 component, native-CNN, trained-head and PCA pilots; cached CPU map composition |
 
-Latest bounded research (04 Dec 2026): [matched feature controls](reports/38-matched-layer-controls.md)
+Earlier bounded research (04 Dec 2026): [matched feature controls](reports/38-matched-layer-controls.md)
 trace the metal gain mainly to feature selection and expose wallplugs shift regression.
 A fixed, normal-calibrated PCA mean passes the two-category component safeguards
 (AU-PRO0.658340→0.704190). Inside F7 the gain falls to0.004757 and wallplugs regresses,
@@ -237,6 +237,13 @@ The [scoring-only controls](reports/40-residual-distribution-scoring.md) and
 the registered quality gates. Exact frozen controls replay successfully; the reports
 record the negative results, deterministic-kernel recovery, costs and the next paired
 architecture/gradient experiment design. Production remains unchanged.
+
+Latest bounded research (05 Dec 2026): the [four-head factorial](reports/42-routing-gradient-factorial.md)
+finds that normal hard-mining improves two-category macro AU-PRO0.718850→0.756727.
+Adding group routing reaches0.757110 but fails the registered added-benefit gate,
+so conditional F7 remains unlaunched. Full normal caching passes numerical and memory
+checks and exactly reproduces the historical control after500 steps. Normal-shift pixel
+false positives still rise; no new mask, private score or top-100 result is established.
 
 ## License and attribution
 
