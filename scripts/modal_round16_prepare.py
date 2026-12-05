@@ -19,13 +19,31 @@ def prepare(p):
     baseline.data.reload()
     cache.reload()
     archive = p["assets"]["archive"]
-    assert sha(archive["path"]) == archive["sha256"]
     names = {r["path"] for r in archive["files"]}
     root = Path(p["data_root"])
-    with tarfile.open(archive["path"]) as tar:
-        members = tar.getmembers()
-        assert len(members) == len(names) and all(m.isfile() and m.name in names for m in members)
-        tar.extractall(root, filter="data")
+    if p["assets"].get("mode") == "official-range":
+        from concurrent.futures import ThreadPoolExecutor
+
+        from modal_public_data import RangeReader, extract_public, public_files
+
+        def fetch(cat):
+            manifest = {"category": cat, "entries": p["manifests"][cat]["entries"]}
+            wanted = public_files(manifest)
+            target = root / cat / "data"
+            url = p["assets"]["source_archives"][cat]["url"]
+            with RangeReader(url, parallel=8) as stream:
+                count = extract_public(stream, target, wanted)
+            print(f"{cat}: {count} official public files SHA-verified", flush=True)
+            return count
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            list(pool.map(fetch, p["contract"]["categories"]))
+    else:
+        assert sha(archive["path"]) == archive["sha256"]
+        with tarfile.open(archive["path"]) as tar:
+            members = tar.getmembers()
+            assert len(members) == len(names) and all(m.isfile() and m.name in names for m in members)
+            tar.extractall(root, filter="data")
     assert all(sha(root / r["path"]) == r["sha256"] for r in archive["files"])
     assert sha(p["prepared"]["checkpoint"]) == p["prepared"]["sha256"]
     baseline.data.commit()

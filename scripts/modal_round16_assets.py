@@ -62,7 +62,18 @@ def upload():
     print(json.dumps({"uploaded_bytes": info["bytes"], "public_files": len(info["files"])}))
 
 
+def remote():
+    """Select checksum-pinned official range fetch when local bulk transport stalls."""
+    info = read(REPORT / "data.json")
+    fetch = read(ROOT / "data/manifests/mvtec_ad2.fetch.json")["archives"]
+    row = {"destination_account": 4, "mode": "official-range", "archive": info,
+           "source_archives": {c: fetch[c] for c in CATEGORIES},
+           "scope": "Same manifest-listed public file bytes; cloud CPU fetches official archives, no private inputs"}
+    (REPORT / "transfer.json").write_text(json.dumps(row, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(json.dumps({"mode": row["mode"], "public_files": len(info["files"])}))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("pack", "upload"))
-    {"pack": pack, "upload": upload}[parser.parse_args().action]()
+    parser.add_argument("action", choices=("pack", "upload", "remote"))
+    {"pack": pack, "upload": upload, "remote": remote}[parser.parse_args().action]()
