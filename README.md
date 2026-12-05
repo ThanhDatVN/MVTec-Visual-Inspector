@@ -245,12 +245,20 @@ so conditional F7 remains unlaunched. Full normal caching passes numerical and m
 checks and exactly reproduces the historical control after500 steps. Normal-shift pixel
 false positives still rise; no new mask, private score or top-100 result is established.
 
-Latest bounded research (05 Dec 2026): [paired new-seed replication](reports/43-hard-mining-seed-replication.md)
+Earlier bounded research (05 Dec 2026): [paired new-seed replication](reports/43-hard-mining-seed-replication.md)
 passes all five safeguards: mean over seeds1/2 improves AU-PRO0.717473→0.753323,
 with gains on both categories and regular/shift. Both seed0 heads replay exactly after
 moving to account4. The separately tested F7 supplier replacement fails
 (0.703441→0.679772), so production remains unchanged. The next proposed test isolates
 bonus calibration from supplier quality using cached normal scores.
+
+Latest bounded research (06 Dec 2026): the [R48 protocol and category-expansion plan](docs/23-calibration-and-category-expansion.md)
+now has a CPU worker, normal-only native-tail calibration, dual historical-control replay and
+three fixed quality contrasts. [R48 results](reports/44-normal-tail-calibration.md) pass all three:
+macro AU-PRO **0.703441 → 0.754847**, with both categories and regular/shift improving over F7.
+All 12 historical metrics replay exactly; 494 CPU tests pass. Worker-active cost is about
+0.047745 USD, and the app is stopped. This is reused two-category development evidence;
+no mask, private or production improvement is claimed.
 
 ## License and attribution
 
