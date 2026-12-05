@@ -1,0 +1,54 @@
+{
+  "account": 4,
+  "categories": [
+    "sheet_metal",
+    "wallplugs"
+  ],
+  "design": {
+    "steps": 500,
+    "hard_fraction": 0.8,
+    "easy_gradient": 0.1,
+    "seeds": [
+      1,
+      2
+    ],
+    "arms": [
+      "mean_std_s1",
+      "mean_hm_s1",
+      "mean_std_s2",
+      "mean_hm_s2"
+    ],
+    "primary": "mean_hm paired difference on both new seeds"
+  },
+  "production_promotion": false,
+  "private_submission": false,
+  "stage": "R46 mining new-seed stability screen",
+  "budget_usd": 3.2,
+  "decision": {
+    "macro_aupro_delta_min": 0.01,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "mean_decision": {
+    "macro_aupro_delta_min": 0,
+    "worst_category_aupro_delta_min": -0.02,
+    "regular_shift_macro_delta_min": 0
+  },
+  "pooled_decision": {
+    "macro_aupro_delta_min": 0.02,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "pool": "Mean seed1/2 only, not best-of seeds and not seed0",
+  "activation": "R45 all four heads normal/audit/cache pass, stopped/source-audited",
+  "replay": "Both R42 seed0 mean_std and mean_hm normal RMS<=1e-5/P95<=1e-6; all/regular/shift metrics<=1e-10 globally before candidate GT",
+  "execution": {
+    "normal_seconds": 300,
+    "public_seconds": 600,
+    "replay_seconds": 600,
+    "score_seconds": 900,
+    "preflight_seconds": 120,
+    "controller_seconds": 18000,
+    "retries": 0
+  }
+}

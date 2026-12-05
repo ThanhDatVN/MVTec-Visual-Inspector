@@ -1,0 +1,32 @@
+{
+  "account": 4,
+  "categories": [
+    "sheet_metal",
+    "wallplugs"
+  ],
+  "design": {
+    "steps": 500,
+    "hard_fraction": 0.8,
+    "easy_gradient": 0.1,
+    "seeds": [
+      1,
+      2
+    ],
+    "arms": [
+      "mean_std_s1",
+      "mean_hm_s1",
+      "mean_std_s2",
+      "mean_hm_s2"
+    ],
+    "primary": "mean_hm paired difference on both new seeds"
+  },
+  "production_promotion": false,
+  "private_submission": false,
+  "stage": "R44 account4 pinned CPU warm",
+  "budget_usd": 0.4,
+  "checkpoint_repository": "timm/vit_7b_patch16_dinov3.lvd1689m",
+  "checkpoint_revision": "b40f6c827cb02b13c7a23a76cf598489bb0f94e5",
+  "checkpoint_bytes": 26864183416,
+  "checkpoint_sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+  "scope": "Public-only SHA extraction and pinned checkpoint download, no image decode/GPU"
+}
