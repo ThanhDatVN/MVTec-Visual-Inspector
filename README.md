@@ -238,12 +238,19 @@ the registered quality gates. Exact frozen controls replay successfully; the rep
 record the negative results, deterministic-kernel recovery, costs and the next paired
 architecture/gradient experiment design. Production remains unchanged.
 
-Latest bounded research (05 Dec 2026): the [four-head factorial](reports/42-routing-gradient-factorial.md)
+Earlier bounded research (05 Dec 2026): the [four-head factorial](reports/42-routing-gradient-factorial.md)
 finds that normal hard-mining improves two-category macro AU-PRO0.718850→0.756727.
 Adding group routing reaches0.757110 but fails the registered added-benefit gate,
 so conditional F7 remains unlaunched. Full normal caching passes numerical and memory
 checks and exactly reproduces the historical control after500 steps. Normal-shift pixel
 false positives still rise; no new mask, private score or top-100 result is established.
+
+Latest bounded research (05 Dec 2026): [paired new-seed replication](reports/43-hard-mining-seed-replication.md)
+passes all five safeguards: mean over seeds1/2 improves AU-PRO0.717473→0.753323,
+with gains on both categories and regular/shift. Both seed0 heads replay exactly after
+moving to account4. The separately tested F7 supplier replacement fails
+(0.703441→0.679772), so production remains unchanged. The next proposed test isolates
+bonus calibration from supplier quality using cached normal scores.
 
 ## License and attribution
 
