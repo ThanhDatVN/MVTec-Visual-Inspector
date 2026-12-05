@@ -1,0 +1,63 @@
+{
+  "captured_at_utc": "2026-12-05T03:05:06.781958+00:00",
+  "account": 4,
+  "study": "round14-warm",
+  "owned_app_info": {
+    "description": "mvi-round14-warm",
+    "app_id": "ap-VQKujQyR4NNi3jHfDAEelW",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-05 09:58:41+07:00",
+      "created_by": "thnhdataivn",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-05 10:03:34+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "pipeline": {
+        "id": "fu-Q3weDni5TUYBzVCFhUOpEN",
+        "summary": {}
+      },
+      "worker": {
+        "id": "fu-GEhRSo4aevkgruSwXTth5a",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-VQKujQyR4NNi3jHfDAEelW",
+      "description": "mvi-round14-warm",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-05 09:58:41+07:00",
+      "stopped_at": "2026-12-05 10:03:34+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "0.99686598",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02545383",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "0.03589313",
+      "Volumes": "0.93141215"
+    },
+    "adjustments": {
+      "Credits": "-0.04000000",
+      "Free Storage": "-0.93141215",
+      "Network Egress Allowance": "-0.02545383",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Cumulative workspace meter, not study-only invoice; source/ledger receipts remain separate."
+}

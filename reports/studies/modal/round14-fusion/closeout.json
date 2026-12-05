@@ -1,0 +1,91 @@
+{
+  "captured_at_utc": "2026-12-05T03:40:56.282980+00:00",
+  "account": 3,
+  "study": "round14-fusion",
+  "owned_app_info": {
+    "description": "mvi-round14-fusion",
+    "app_id": "ap-KPWXCKKM5auXViwIkGSjwf",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-05 10:33:27+07:00",
+      "created_by": "thanhdataivn",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-05 10:36:38+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "candidate_worker": {
+        "id": "fu-v9e9GgJPPUsOHVSFrBzCap",
+        "summary": {}
+      },
+      "pipeline": {
+        "id": "fu-PEOyftNAnx4XyVr19JowVe",
+        "summary": {}
+      },
+      "replay_worker": {
+        "id": "fu-PXwEByRKBHwIUKU8YR4Xwt",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-KPWXCKKM5auXViwIkGSjwf",
+      "description": "mvi-round14-fusion",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-05 10:33:27+07:00",
+      "stopped_at": "2026-12-05 10:36:38+07:00"
+    },
+    {
+      "app_id": "ap-u33r0oeCfUD9vcO7oSWFBt",
+      "description": "mvi-round13-four-head-screen",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-05 08:58:37+07:00",
+      "stopped_at": "2026-12-05 09:13:46+07:00"
+    },
+    {
+      "app_id": "ap-MoDjK0OxSIgWb5xq5ZT7vf",
+      "description": "mvi-round13-four-head-fit",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-05 08:48:41+07:00",
+      "stopped_at": "2026-12-05 08:54:13+07:00"
+    },
+    {
+      "app_id": "ap-kLcrN3bphgE5Lc9YMs3pWu",
+      "description": "mvi-round13-cache-smoke",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-05 08:39:46+07:00",
+      "stopped_at": "2026-12-05 08:43:17+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "21.09161466",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00638581",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "20.20311097",
+      "Volumes": "0.88522885"
+    },
+    "adjustments": {
+      "Credits": "-20.20000000",
+      "Free Storage": "-0.88522885",
+      "Network Egress Allowance": "-0.00638581",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Cumulative workspace meter, not study-only invoice; source/ledger receipts remain separate."
+}

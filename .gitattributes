@@ -90,3 +90,5 @@ scripts/report_round14.py text eol=lf
 reports/studies/modal/round14*/**/*.json text eol=lf
 reports/studies/modal/round14*.json text eol=lf
 reports/studies/modal/round4-*/**/*.json text eol=lf
+# This uploaded manifest is bound by its original byte SHA, including CRLF.
+reports/studies/modal/round14-assets/reference.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
