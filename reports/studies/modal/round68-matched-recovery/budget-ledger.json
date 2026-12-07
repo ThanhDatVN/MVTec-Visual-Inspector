@@ -1,0 +1,48 @@
+{
+  "cap_usd": 1.75,
+  "held_reservations_usd": 1.7101134374999998,
+  "attempts": [
+    {
+      "stage": "copy-completed",
+      "status": "completed",
+      "seconds": 16.251841805999998,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "sheet_metal-public",
+      "status": "completed",
+      "seconds": 253.31261280599998,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-normal",
+      "status": "completed",
+      "seconds": 295.22040289,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-public",
+      "status": "failed",
+      "seconds": 275.04747601500003,
+      "hourly_usd": 4.991199999999999,
+      "error": "RuntimeError:registered worker soft deadline"
+    }
+  ],
+  "reservations_without_attempt_receipt": [
+    {
+      "account": 3,
+      "action": "pack",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.02907666666666667,
+      "started_utc": 1796674000.0009816
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 0.761942520045205,
+    "failed": 0.38133804507946334
+  },
+  "scope": "Missing started exposure retained in full; terminal failures/timeouts are not silently replayed"
+}
