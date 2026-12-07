@@ -275,6 +275,20 @@ original-backend portability check before any full classic private inference;
 the full public joint quality gate is still required. Preparation computes no
 private features. Final classic allocation uses completed public timings.
 
+R37 v2 FAIL: separated-process sheet_metal B differs by RMS 2.29e-4 to
+4.29e-4, 22-28 native float16 ULP and 8-43 changed normal fusion gates.
+All three walnuts meet the proposed delivery criterion, but the all-eight
+gate fails. Do not launch R38 or claim the separate process implementation
+is equivalent. This materially larger regression is not waived.
+
+R47 returns to the unchanged combined loader with its native-only arithmetic
+proxy (R33/R35), global CUBLAS_WORKSPACE_CONFIG=:4096:8, where sheet_metal's
+first normal was exact. Recheck all 24 normals plus warm repeats under the
+same prospective RMS<=1e-5 / native F16<=1 ULP / zero normal gate changes
+criteria. No weights, scalers or tolerance changes; compare every normal
+explicitly. Only a passing R47 permits R48 all-public classic replay, with
+unchanged strong-mask pixels and the final fixed-fusion quality gate.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
