@@ -96,7 +96,7 @@ def evaluate_category(task):
 
 
 def main():
-    from report_round11 import closed
+    from modal_stage_audit import closed
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=2)
@@ -117,7 +117,7 @@ def main():
     assert seed["result"]["passed"]
     family = json.loads((STUDIES / "round21-composition-family/result.json").read_text())
     cfg = json.loads((ROOT / "configs/experiments/modal/round21-composition-family-v1.json").read_text())
-    source_sha = {n: hash_file(ROOT / "scripts" / n) for n in ("server_public_quality.py", "server_selected_recipe.py")}
+    source_sha = {n: hash_file(ROOT / "scripts" / n) for n in ("server_public_quality.py", "server_selected_recipe.py", "modal_stage_audit.py")}
     tails = {c: hash_file(STUDIES / "round23-head-pack/staging" / c / "index.json") for c in cfg["categories"]}
     identity = hash_object({"sources": sources, "archives": archives, "code": source_sha, "tails": tails})
     tasks = [(c, paths, identity) for c in cfg["categories"]]
