@@ -10,6 +10,9 @@ See [support-gate results](reports/51-support-gate-comparison.md),
 [seed confirmation](reports/53-ungated-seed-confirmation.md) and the
 [matched native ablation](docs/27-matched-native-ablation.md).
 Its new native archive is being finalized. Server scores below belong to the earlier v6 release.
+The [matched native family](reports/56-matched-native-family.md) passes replay/numerical
+checks but finds no eligible pilot. A conditional [nonlinear direction profile](docs/29-directed-mining-normal.md)
+continues using normals only.
 
 Industrial surface-defect **detection and localization learned from defect-free images only**
 (one-class anomaly detection). The project evaluated each method under a protocol fixed before the
