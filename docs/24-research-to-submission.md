@@ -497,3 +497,17 @@ must fit this hold; the actual archive byte count/live egress rate is checked
 again before download. Account5 live gross17.466944 + CPU0.70 + egress6 + reserve2
 is26.166944 USD, below30. R58 is closed with zero active tasks. No private output
 has yet been fused, encoded or submitted by this profile.
+
+
+Final closure,08 December2026 Asia/Saigon: all three full private components
+complete4090 inputs. R52 completes8180 native TIFF/PNG outputs, the unchanged
+official checker and exact archive-member readback. The16,894,090,389-byte archive
+is downloaded locally; its whole SHA and all8180 member SHAs match, and all4090
+render-lineage records bind to the frozen inputs/code. All569 CPU tests pass.
+All five Modal workspaces have zero active owned tasks and remain below30 USD,
+including the retained final transfer/overhead envelopes. Temporary local block
+caches are removed after successful readback; the archive and receipts remain.
+The user will submit manually. See reports/50-full-native-submission.md and
+reports/studies/modal/full-native-submission-summary.json. Private quality and
+leaderboard ranking remain unmeasured; no new model selection follows private
+inference. Production src/recipes remain unchanged.

@@ -59,6 +59,12 @@
   },
   "private_gt_opened": 0,
   "private_quality_evaluated": false,
-  "native_archive_ready": false,
-  "scope": "Completed frozen private component inference, not a private quality or final archive qualification. Worker-active costs exclude controller/startup/storage/egress."
+  "native_archive_ready": true,
+  "scope": "Frozen private component inference and final native archive/readback complete; private quality is unmeasured.",
+  "native_archive": {
+    "path": "artifacts/submissions/mvi-ad2-global-sum10-seed0-20261207/mvi-ad2-global-sum10-seed0-20261207.tar.gz",
+    "bytes": 16894090389,
+    "sha256": "2525e75b62ff752ff012092acf209e787b8aed1fd6e94b971b199f9f0c6bc53e"
+  },
+  "final_submission_summary": "reports/studies/modal/full-native-submission-summary.json"
 }

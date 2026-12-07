@@ -1,27 +1,52 @@
-# Full inference and native submission archive
+# Full native submission ready for manual upload
 
-07 December2026, Asia/Saigon. The user will upload the finished archive manually.
+08 December 2026, Asia/Saigon. Recipe frozen 07 December; the filename retains that freeze date.
 
-All three frozen private inference components complete4090 originals with exact input hashes, native geometry, finite float32 quarter maps and durable per-image checks. Every GPU child has a successful attempt receipt; source audits pass and all owned GPU apps are stopped.
+**READY.** The complete archive is stored locally and passes the unchanged official checker, cloud and local per-member readback, whole-archive SHA and render-lineage verification. The user will upload it manually; no web submission has occurred.
 
-| Component | Original qualified backend | Images | Result |
+[Local archive](../artifacts/submissions/mvi-ad2-global-sum10-seed0-20261207/mvi-ad2-global-sum10-seed0-20261207.tar.gz) (ignored by Git), **16,894,090,389 bytes** (16.894 GB).
+
+```text
+2525e75b62ff752ff012092acf209e787b8aed1fd6e94b971b199f9f0c6bc53e
+```
+
+[Upload notes](../artifacts/submissions/mvi-ad2-global-sum10-seed0-20261207/HUONG-DAN-NOP.txt), [checksums](../artifacts/submissions/mvi-ad2-global-sum10-seed0-20261207/SHA256SUMS.txt), [local readback](../artifacts/submissions/mvi-ad2-global-sum10-seed0-20261207/local-readback.json), [machine-readable final proof](studies/modal/full-native-submission-summary.json).
+
+## What is inside
+
+4,090 original-resolution float16 TIFF maps and 4,090 original strong binary uint8 PNG masks, across all 8 categories and both private splits. All 8,180 archive members are regular files with the required names. There are no input RGB images, labels, weights or provenance files inside the submission archive.
+
+| Component | Qualified backend | Private originals | Result |
 |---|---|---:|---|
 | DINO/native CNN base and original strong masks | A10, frozen combined loader with native-only arithmetic proxy | 4090 | PASS |
-| PCA | A100-80GB, original coefficients and P95 | 4090 | PASS |
-| Hard-mining reconstruction | H100, original seed0 weights and normal tails | 4090 | PASS |
+| PCA | Original A100-80GB coefficients, arithmetic and P95 | 4090 | PASS |
+| Normal hard-mining reconstruction | Original H100 seed0 weights and normal tails | 4090 | PASS |
 
-[Component completion receipt](studies/modal/full-private-components-summary.json). The classic controller briefly appeared as FAILURE in a call-graph observation while `get(timeout=0)` had no result, and an app log contained SIGTERM. It subsequently returns PASS with all9 calls SUCCESS and the same eight GPU call IDs. The process identity and restart mechanism are unconfirmed. [Transient observation](studies/modal/round51-proxy-private/transient-controller-observation.json) is retained; no manual GPU rerun or extra recovery job was launched.
+One global seed0 sum10 formula is used for every category. All fitted weights, normal statistics, tails and mask rules were frozen before private features. The strong mask branch remains separate from the continuous score. This is a new global composition, with no claim of exact legacy v6/LR2 reproduction or production promotion.
 
-The [actual public replay](49-actual-native-public-replay.md) remains fixed: native-float16 development macro AU-PRO@0.05 is0.688688427137, compared with current0.639820. All8 categories improve; both extra seeds pass every registered safeguard. The data are reused public development originals, not held-out generalization evidence. Original mask pixels/counts remain unchanged; no private quality score is established.
+## Validation and quality scope
 
-The CPU owner passes eight native F16 public fixtures bit for bit across Windows/Modal, including compressed TIFF write/readback. Its [timing receipt](studies/modal/round58-native-profile/result.json) supports the registered7200s /0.70 USD export allocation. The sampled TIFF size projects17.3GB before mask/archive overhead, so the final-owner transfer envelope is6 USD; live cumulative usage plus compute/transfer holds and2 USD reserve must remain below30 USD.
+- Every input identity/hash and native geometry matches the registered 4,090-image inventory. All TIFF values are finite float16; masks are single-channel uint8 in {0,255}.
+- The unchanged MVTec checker succeeds. Every archive member matches its validated file SHA on the CPU owner and again after local download; the complete local archive matches the SHA above.
+- Render provenance binds all 4,090 inputs and 8,180 outputs to the frozen public proof, three component archives, renderer SHA and exact runtime. Eight public native F16 fixtures are bit equal across Windows/Modal.
+- All 569 local CPU tests pass. Model qualification uses actual normal/public Modal replays. No model or threshold was selected from private data.
 
-Native export is pending. Delivery requires all8180 original-resolution TIFF/PNG outputs, strict finite float16/binary validation, the unchanged official checker, every archive member's SHA readback, a complete local archive download and an independent local member/SHA readback. No archive is declared ready in this interim report.
+Actual public development macro AU-PRO@0.05 is **0.688688427137**, versus current 0.639820. All 8 categories improve; both extra seeds pass every registered safeguard, reaching 0.687945 and 0.688030. Original public mask pixels/counts are unchanged. These 1,084 public originals were reused for development; no held-out generalization, private quality, leaderboard rank or F1 gain is claimed.
 
-All569 local CPU tests pass. The metadata collector now lists only shallow receipt directories, avoiding a recursive scan through thousands of prediction/checkpoint files after a streamed listing lost its connection. This changes collection only; model workers and their recorded sources remain unchanged.
+[Actual native public proof](49-actual-native-public-replay.md), [global family](46-global-composition-family.md), [seed confirmation](47-all-eight-seed-confirmation.md), [deployment parity history](48-deployment-parity.md).
 
-Local handoff additionally verifies the render provenance against the frozen input manifest, renderer SHA, public proof, three input archives and every validated TIFF/PNG member hash. The archive, validation and provenance each receive a checksum. Mutation tests reject wrong inputs, masks, paths, renderer identity and duplicate images.
+## Budget and closure
 
-An actual metadata preflight detects a blocking Modal iterator inside the downloader's SDK event loop. The corrected reader uses the async iterator, enforces a byte bound and successfully reads the2,337,955-byte real render receipt. Its input/code/identity checks pass for all4090 images; archive readback remains a separate required gate. A regression test forbids the blocking iterator.
+| Modal account | Latest cumulative gross meter, USD | Active owned tasks |
+|---|---:|---:|
+| 1 | 24.393933 | 0 |
+| 2 | 21.969602 | 0 |
+| 3 | 22.441760 | 0 |
+| 4 | 23.082625 | 0 |
+| 5 | 17.658392 | 0 |
 
-[Execution protocol](../docs/24-research-to-submission.md). [Further mechanism tests](../docs/25-next-mechanism-tests.md).
+All five accounts remain below the user's 30 USD limit and all owned apps are stopped. Receipts use Asia/Saigon dates and retain 2 USD/account for delayed billing/storage/overhead. Even retaining the full 6 USD final-transfer hold, account5's latest meter plus hold and reserve is 25.658392 USD. These cumulative meters include earlier research and may lag; they are not per-study invoices. [Budget receipts](studies/modal/account-budget/).
+
+The transient classic-controller FAILURE observation and app SIGTERM log remain [recorded](studies/modal/round51-proxy-private/transient-controller-observation.json). The final root and all eight original GPU calls succeed; process identity/restart cause are unconfirmed, and no manual GPU rerun was launched. Original failed numerical/transport attempts remain in the research history.
+
+The completed archive and source/provenance receipts are preserved. The verified temporary download blocks were removed to reclaim 16.89 GB. [Further mechanism tests](../docs/25-next-mechanism-tests.md) remain a separate future protocol; no additional candidate was added after private inference.
