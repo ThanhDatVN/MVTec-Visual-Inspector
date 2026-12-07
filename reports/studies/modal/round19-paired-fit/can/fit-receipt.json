@@ -1,0 +1,2728 @@
+{
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "roles": {
+    "fit": [
+      "can/train/good/396_regular.png",
+      "can/train/good/022_regular.png",
+      "can/train/good/323_regular.png",
+      "can/train/good/091_regular.png",
+      "can/train/good/180_regular.png",
+      "can/train/good/357_regular.png",
+      "can/train/good/217_regular.png",
+      "can/train/good/083_regular.png",
+      "can/train/good/010_regular.png",
+      "can/train/good/330_regular.png",
+      "can/train/good/336_regular.png",
+      "can/train/good/056_regular.png",
+      "can/train/good/030_regular.png",
+      "can/train/good/375_regular.png",
+      "can/train/good/072_regular.png",
+      "can/train/good/271_regular.png",
+      "can/train/good/021_regular.png",
+      "can/train/good/087_regular.png",
+      "can/train/good/296_regular.png",
+      "can/train/good/249_regular.png",
+      "can/train/good/164_regular.png",
+      "can/train/good/129_regular.png",
+      "can/train/good/170_regular.png",
+      "can/train/good/049_regular.png",
+      "can/train/good/186_regular.png",
+      "can/train/good/328_regular.png",
+      "can/train/good/274_regular.png",
+      "can/train/good/209_regular.png",
+      "can/train/good/051_regular.png",
+      "can/train/good/112_regular.png",
+      "can/train/good/275_regular.png",
+      "can/train/good/175_regular.png",
+      "can/train/good/124_regular.png",
+      "can/train/good/215_regular.png",
+      "can/train/good/122_regular.png",
+      "can/train/good/210_regular.png",
+      "can/train/good/019_regular.png",
+      "can/train/good/387_regular.png",
+      "can/train/good/138_regular.png",
+      "can/train/good/085_regular.png",
+      "can/train/good/364_regular.png",
+      "can/train/good/167_regular.png",
+      "can/train/good/159_regular.png",
+      "can/train/good/273_regular.png",
+      "can/train/good/020_regular.png",
+      "can/train/good/029_regular.png",
+      "can/train/good/376_regular.png",
+      "can/train/good/365_regular.png"
+    ],
+    "selection": [
+      "can/train/good/216_regular.png",
+      "can/train/good/009_regular.png",
+      "can/train/good/133_regular.png",
+      "can/train/good/312_regular.png",
+      "can/train/good/187_regular.png",
+      "can/train/good/052_regular.png",
+      "can/train/good/238_regular.png",
+      "can/train/good/310_regular.png"
+    ],
+    "audit": [
+      "can/train/good/230_regular.png",
+      "can/train/good/311_regular.png",
+      "can/train/good/220_regular.png",
+      "can/train/good/201_regular.png",
+      "can/train/good/206_regular.png",
+      "can/train/good/295_regular.png",
+      "can/train/good/324_regular.png",
+      "can/train/good/025_regular.png"
+    ]
+  },
+  "key": "f3f1c9daa41f27104b457c17a89e8a3b5fed2a1ff337a288be3e4d8672c0d564",
+  "sha256": "e537f3a13965272fb3eef203b00aa3c785b53295ddd812747c1aff28145dc74d",
+  "initial_selection_loss": {
+    "mean_std_s1": 1.0039522051811218,
+    "mean_hm_s1": 1.0039522051811218,
+    "mean_std_s2": 0.9995110630989075,
+    "mean_hm_s2": 0.9995110630989075
+  },
+  "selected_loss": {
+    "mean_std_s1": 0.10997883602976799,
+    "mean_hm_s1": 0.11829840019345284,
+    "mean_std_s2": 0.10886655002832413,
+    "mean_hm_s2": 0.11784172803163528
+  },
+  "selected_step": {
+    "mean_std_s1": 500,
+    "mean_hm_s1": 500,
+    "mean_std_s2": 500,
+    "mean_hm_s2": 500
+  },
+  "history": [
+    {
+      "step": 100,
+      "lr": 0.000189152637608584,
+      "train_loss": {
+        "mean_std_s1": 0.17575067281723022,
+        "mean_hm_s1": 0.19738814234733582,
+        "mean_std_s2": 0.18394321203231812,
+        "mean_hm_s2": 0.20353803038597107
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.19286536425352097,
+        "mean_hm_s1": 0.2070385441184044,
+        "mean_std_s2": 0.19215859472751617,
+        "mean_hm_s2": 0.20732975006103516
+      }
+    },
+    {
+      "step": 200,
+      "lr": 0.00014615258821876727,
+      "train_loss": {
+        "mean_std_s1": 0.12962988018989563,
+        "mean_hm_s1": 0.14065778255462646,
+        "mean_std_s2": 0.13032442331314087,
+        "mean_hm_s2": 0.1392993927001953
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.14133575558662415,
+        "mean_hm_s1": 0.14765938371419907,
+        "mean_std_s2": 0.13962963968515396,
+        "mean_hm_s2": 0.14433233439922333
+      }
+    },
+    {
+      "step": 300,
+      "lr": 8.79063061573281e-05,
+      "train_loss": {
+        "mean_std_s1": 0.12865540385246277,
+        "mean_hm_s1": 0.13631248474121094,
+        "mean_std_s2": 0.1133069396018982,
+        "mean_hm_s2": 0.12244099378585815
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.12105376273393631,
+        "mean_hm_s1": 0.129876010119915,
+        "mean_std_s2": 0.11913599073886871,
+        "mean_hm_s2": 0.12728894501924515
+      }
+    },
+    {
+      "step": 400,
+      "lr": 3.897735415432459e-05,
+      "train_loss": {
+        "mean_std_s1": 0.11181199550628662,
+        "mean_hm_s1": 0.12160071730613708,
+        "mean_std_s2": 0.11503860354423523,
+        "mean_hm_s2": 0.12328675389289856
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.11284716427326202,
+        "mean_hm_s1": 0.1211826391518116,
+        "mean_std_s2": 0.11134377121925354,
+        "mean_hm_s2": 0.12030219659209251
+      }
+    },
+    {
+      "step": 500,
+      "lr": 2e-05,
+      "train_loss": {
+        "mean_std_s1": 0.10317906737327576,
+        "mean_hm_s1": 0.11220112442970276,
+        "mean_std_s2": 0.10806852579116821,
+        "mean_hm_s2": 0.11826175451278687
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.10997883602976799,
+        "mean_hm_s1": 0.11829840019345284,
+        "mean_std_s2": 0.10886655002832413,
+        "mean_hm_s2": 0.11784172803163528
+      }
+    }
+  ],
+  "audit": {
+    "mean_std_s1": {
+      "losses": [
+        0.10368072986602783,
+        0.10620719194412231,
+        0.10480338335037231,
+        0.10893186926841736,
+        0.10367026925086975,
+        0.10212880373001099,
+        0.10260787606239319,
+        0.10347223281860352
+      ],
+      "std_ratios": [
+        [
+          0.7598440647125244,
+          0.8019521236419678
+        ],
+        [
+          0.7695450782775879,
+          0.8104199171066284
+        ],
+        [
+          0.7657885551452637,
+          0.8111488223075867
+        ],
+        [
+          0.7880838513374329,
+          0.8142704367637634
+        ],
+        [
+          0.7533557415008545,
+          0.806615948677063
+        ],
+        [
+          0.7599943280220032,
+          0.8040133714675903
+        ],
+        [
+          0.7579704523086548,
+          0.8028804063796997
+        ],
+        [
+          0.7753883004188538,
+          0.8146986961364746
+        ]
+      ]
+    },
+    "mean_hm_s1": {
+      "losses": [
+        0.11232447624206543,
+        0.1162988543510437,
+        0.11547145247459412,
+        0.11734899878501892,
+        0.11343172192573547,
+        0.1110217273235321,
+        0.11166435480117798,
+        0.11284902691841125
+      ],
+      "std_ratios": [
+        [
+          0.8574440479278564,
+          0.7964983582496643
+        ],
+        [
+          0.8514243364334106,
+          0.7962712645530701
+        ],
+        [
+          0.8481945395469666,
+          0.7957398295402527
+        ],
+        [
+          0.8700659871101379,
+          0.8042179346084595
+        ],
+        [
+          0.8488527536392212,
+          0.7966164350509644
+        ],
+        [
+          0.8586481809616089,
+          0.799181342124939
+        ],
+        [
+          0.8549222350120544,
+          0.7968425750732422
+        ],
+        [
+          0.8651941418647766,
+          0.8071069121360779
+        ]
+      ]
+    },
+    "mean_std_s2": {
+      "losses": [
+        0.10239163041114807,
+        0.10535359382629395,
+        0.10370653867721558,
+        0.10782584547996521,
+        0.10255509614944458,
+        0.1009049117565155,
+        0.10149368643760681,
+        0.10245487093925476
+      ],
+      "std_ratios": [
+        [
+          0.7647891044616699,
+          0.8054483532905579
+        ],
+        [
+          0.7736535668373108,
+          0.8120361566543579
+        ],
+        [
+          0.7706609964370728,
+          0.8131468892097473
+        ],
+        [
+          0.7867750525474548,
+          0.8197322487831116
+        ],
+        [
+          0.7611899971961975,
+          0.8127968311309814
+        ],
+        [
+          0.7641173601150513,
+          0.8074299097061157
+        ],
+        [
+          0.7624993920326233,
+          0.8071712851524353
+        ],
+        [
+          0.7787997126579285,
+          0.8198598623275757
+        ]
+      ]
+    },
+    "mean_hm_s2": {
+      "losses": [
+        0.11162072420120239,
+        0.11581474542617798,
+        0.11476355791091919,
+        0.11710789799690247,
+        0.11261257529258728,
+        0.11042243242263794,
+        0.11107417941093445,
+        0.11239203810691833
+      ],
+      "std_ratios": [
+        [
+          0.8557093143463135,
+          0.7968923449516296
+        ],
+        [
+          0.851143479347229,
+          0.7964291572570801
+        ],
+        [
+          0.8494018912315369,
+          0.7959545850753784
+        ],
+        [
+          0.8651212453842163,
+          0.809855043888092
+        ],
+        [
+          0.8525827527046204,
+          0.800148606300354
+        ],
+        [
+          0.8563945293426514,
+          0.7993431091308594
+        ],
+        [
+          0.8533385992050171,
+          0.7979485988616943
+        ],
+        [
+          0.8650600910186768,
+          0.8107748031616211
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "mean_std_s1": {
+      "selected_initial_loss_ratio": 0.10954588820284213,
+      "mean_audit_loss": 0.10443779453635216,
+      "minimum_group_audit_spatial_std_ratio": 0.7662462964653969,
+      "passed": true
+    },
+    "mean_hm_s1": {
+      "selected_initial_loss_ratio": 0.11783270118133837,
+      "mean_audit_loss": 0.11380132660269737,
+      "minimum_group_audit_spatial_std_ratio": 0.7990593314170837,
+      "passed": true
+    },
+    "mean_std_s2": {
+      "selected_initial_loss_ratio": 0.1089198049402192,
+      "mean_audit_loss": 0.10333577170968056,
+      "minimum_group_audit_spatial_std_ratio": 0.7703106477856636,
+      "passed": true
+    },
+    "mean_hm_s2": {
+      "selected_initial_loss_ratio": 0.11789937338589934,
+      "mean_audit_loss": 0.113226018846035,
+      "minimum_group_audit_spatial_std_ratio": 0.8009182810783386,
+      "passed": true
+    }
+  },
+  "cache": {
+    "records": [
+      {
+        "id": "can/train/good/396_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "52538c4be802112b77ddcd5d3f50111717ae67aa549eadf13a0c63ddbc5e5b73",
+          "f37e506535fb7c3ff35c9347e7395475cb874bac001b7e3e509a04224a12c14a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/022_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "af3c582fbbf2720305a98b0be98dbee6f75fa4815b90b393f73b03a5abcf28bd",
+          "313718d169100665bb1fbfae82234f0ab0f5fe65e65b06d9bff64cd54a714c23"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/323_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "cf0726b0bfa12677dd1ceeb459fe0cfbf32408c30158eadd141b69642d29938c",
+          "69d70932d571fa5c53749da3d7252ca2a2c45a76b385607a89e0fe2ee2a0fb1e"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/091_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5b1eae6ad1f7e6fb546c945643f2a1350ba3633ba1bc1cb738e2a42550117a4c",
+          "7b4c8ab936e0a87b03ad38768e151c521f58e21234e6c6529f27700a2d96e92f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/180_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ccb20888b682bff0797ac6741953ff9363c5cf8c74db2d8c40f05589692b986c",
+          "d3c36fbff4c0246b33324e2e9253b6bc6e9094f78ae23e9218a112c5b277fe98"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/357_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "0b137268e6141b38947fbd668ceb9ba4c9d468dc49f7595764c5cde8448cbe2f",
+          "ac07d3b1edd28009d4c9bbfb11ad084473835170d5619c89a6add308ccb9d206"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/217_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "8895385ae3e12f8a87131a3d820fab28450715c9846727674440487921e2156a",
+          "be0f77efb46db8380b2dede7f76434a67d303e07972883fc3bc581b624353c5f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/083_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "24f2e8ef779746cc1ff3701641bce0ce6b666488b805665a39afae551711392f",
+          "37fc58683e57407b34980e5d653bb1fd64a3df83f73e5eea07ec291a0c32e1f1"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/010_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b391984d04e9ef4a9356436b4bb06cfed94f460dc60b9c669a7afded581fb4ae",
+          "bf8e1150ec0f592ed81dca559f8a56c82b658b037c2b45e061d1396cdc81e40c"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/330_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "c50f205150cc95b75d0e59781746f64dfd1a9d1e5bde2d6b098ca36183a0e455",
+          "c2faf8fc8a2aaa6f28a2912e4963d61eaf00b15f76fc6aed74d4bc4dd0e4124c"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/336_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9e66807678060539d8c2f424fb48ab0e10bd2b3f5740347c6484af16d5ad05a6",
+          "39110329e9ec9102b0312230107d7b1813de397f01417c59d1c9eaaae0d5f53f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/056_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "87f3d4cb2169aef0939d4b224e26105c4f076dc9942cef51be80d2b86e3dd54a",
+          "a5763d9468a6aae127fe9c3161d08e8c41531fd4b3e450bfb114f459e47157ec"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/030_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "c86aba5c99e8474d4bb40c514d4d53abc21e500853617e2b8ff07a5cf5d13e21",
+          "8ad73d37f1967c91d4e6bbf6de60069221e35a9643068b84a7e063842bc6638b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/375_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "a1fc3c85869107062f9d5efd0810be5f99c451077babdc5bec3ee75770368691",
+          "67df58134a69a5b5b673fcb18b04ea80f6eb9ab2b0d1550fe307d1c8695ab222"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/072_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b134a36a7d8b3908ff214104940eec64695cd86212fd2c932acb2b4d363673c5",
+          "2600ac213ddcd6b69b0c5c9629ccc599a56ee080f8cde2189876007152b732e7"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/271_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b34c28cf04aad2bb62c68c07df3ca79d665eddccac34e4a358d2e59c39bd865e",
+          "7a02b4a0b029bca89fb90750de66f9cd7ca8df06ad1c0c62c04c592bb7bed2df"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/021_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "4ee9242a6f3ce3f739cd1dec47c289da8389fdb93df83093f6d4b06fcc33e477",
+          "f8e13048acea37c007efe9e7b91919856083688b38cee514dc89518572cadc3b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/087_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "325259023c027236a8e2a624ddd3922d29a52bb211992895b019e58f689ac444",
+          "9a2a2b29bee73a1e17ee8f4a61ce53881e078a83333b07b280f662c34e4f3a06"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/296_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "2895ced1004eabeded59aafff3ce1ccb6ed3cd6f8c04a7d6c420f8c43914bb13",
+          "f93a97a4bb712ed822f51c6e014c141e6b38d490938a890f24146bb1d97b3593"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/249_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9160f78e1f514bb64a4d227698dc4d91776c47b49adcc0da87e92a213df2dc74",
+          "3399f04c447a81558cba57d8cb11463fa081cfa5f73e8d60ad53183f12676003"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/164_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6f9cec1e2a0bd1d0fb750267b26a90fef492808fc6b0f34db6eb3abd06db342a",
+          "d0eb30499dd536479ba47f64ba88941b558659be9d494d1e10d31c1e0c9f8ad0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/129_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "388971fa60d6682e2b362766e1367f88772dc7926197b05c7e80ac98e9080cc1",
+          "04be0d523a070fed457ba173a64d0becd53481711f1fc421d1607e07a82876ef"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/170_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "faef13edfd4e64cf73f0a2c793c5574979b310859e23704c00090c8b37b4a0bb",
+          "4f03a9b2a5d0d29d3ed3552f156dcea8caec051af3b8a0b268442e5e2315df86"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/049_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1de04712fd1d1f98e94d31f638eaa148ec7c6db6420dfe561e1b5b32cd75b2ca",
+          "27d30290c6f97662de9320112cd52ae024bc5ff96d6d3c5ba5249a0c312b49f3"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/186_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f28e7ebb22c78553a0ca320679c613017c91bdeeff6d785551ca56b6a5baaeda",
+          "04c6caafe1e30ff9ce3a4989fa736699b7fb5e1f4bfb73af91a94acc2da4d4e0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/328_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "d2fa15218b2fd3df00ddaf72eefe5910dc736c34660238abda805c7d54614372",
+          "2e459168efb9dca62e10d321866a686cf509e499cf63f1b62713407bd73aa475"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/274_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "3cd9fb4c5d48f7dd249cbca988c3b0746f60c2c69199899195a942eed4400653",
+          "0a02ddbd1b0d63f03a995013dbb9b916c8c433cd110686f47ab9d14a2ad5c5b4"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/209_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f2b61b5e6326192af019b66b6cae870e2c39992bb97998a6f7e33750c57743aa",
+          "404e6e605ed7a49e24301df5b906eb11b083c641cab3fd3fe6e0bda9f8233719"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/051_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "42a37caae13e7ad13a25aaa5cfd1241d801bec3f94c150f35177a02322de8b73",
+          "f29c2650d51fb5edc15e7974e13e95e8c58dc9bf6f3ea79136559149ed7e0708"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/112_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "51233146c6196ab8d0f4fccef41d297c73aa836a059d84c50b546ecc925f5fbe",
+          "dbb3d30efd15a2b1c8fb10e0a5b1f6d3ea024c393a3225ffa9b02feda30f21d1"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/275_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ea0f1dd7f97230c5fef9c1adeac5b9d07ec13c577a82571b06a0fd4cd9dc8738",
+          "81f53b9a6f57e8cd27fda7259156ff38806d7d611e015c51eb9d2747716da0af"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/175_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "3a4c3b4da84c969deb7508996aaadf5e08b610001158d631223053fd83fc7030",
+          "f00156f34341704a891a3b81edc6ff1539b2661d2ac0d557c1f42cb71ff2c491"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/124_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "98a96fe62e1fd16da1aa217b4c77d89af57f3dd1d7eed0732944078c5170bbc4",
+          "10fc272a3fea9366dd716b0a87fd5362e8461b9992c37aefd6c2dac40faf9a9f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/215_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "08ac35fb65021f4441179311ab081c30c71555786ee1fd1c040d1d90bc39e47b",
+          "8b6a843003f557ba0a9f4d0624bffe1ec403f22c53802ede32067abd43b95bd1"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/122_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6f9d6f0a8ba44fa6fbaf78a92fe9c1628768ac4dcc911c8a57ff62347039a251",
+          "1d07836ae4344dc7b00cd87724347b8dc484d4ee5c0a876adf20c02014fc337d"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/210_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f420637899358264fc573de8eea3e146e0b17075e74cf1df5f72bc3967956e56",
+          "c8883ecca62c69e18062daadb174cab548116e0f88e7ed07934351f51a5b9399"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/019_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "d9bf7eb506883f543507788ae86db53ff982a22886d8c95285bc449f0c4873be",
+          "7e265df00d4f0195702afe35878bd1d5048ff0effbb8fa1e684703552b23a1b5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/387_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1162222cb819ffd43c6265e5bb421fd5b980e0d98360cfa328b51128ed9f2fa3",
+          "5b4b91e794b4aa24ae859613d103429bcc46826f4dba7f88905d56994fbcef26"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/138_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6153d04574e02ac3327c7f0840ccdf71b5892b19a87d80bab7617ffaa0b3511e",
+          "20d656bae77165de94d4e31a6d869a64c4fad12d28ee6dd4d54f3c5e68076e33"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/085_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9b269cb2bbab75da06bbc038b3039542972c021767b46527052ec1fb9a693d85",
+          "9de7fd4b50dbc9f111d952481475114833f78794d0fb9465c70050ce686c4c0a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/364_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "8db271619fbd5cd954547813440a13a5f5abe02cefc37210d63c262b65061d6b",
+          "0699e0511d5f1579c82685e87c22b1a60fece0b0d75f7871514642b340a9a868"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/167_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "e664db6fe0ac165d31a34894d0e95ead4914e790fadcbe56f87a8f723d647207",
+          "240e3385bff717a5ac2b4ce165f3fe0982cc032ea4579db3ae6c138a8c6df25c"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/159_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1b1dea80fc893c0a52fd5eae1e7aeb553b91a0f82053e75774123602f24abadf",
+          "fa215360abae52e06f6a3241d7473f53482dd00470a6f52997f29a947535d379"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/273_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f8b093567ea3bbd5efc5a83f02265877403cbbbdd0ff4b94be450d4ddd43e2e1",
+          "5881f09009939d4c32fa69bf78f7e4fe50b40ccf59eb2023d06ec15cd31b68ca"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/020_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1ce7f32bef8e394c60177fa66f7017f4392516ff8331c7757c9a38a93a5a90a3",
+          "b005bbc4d2b74405bc3c7bfaaa5d20fd79687d8b0619fadb991d57b341313637"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/029_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "a66c58d1779d4d19a09fe12cb35c3de092da3b7970f7a107ebbdbd3dd81bbc2a",
+          "f3672c74fa66a9ffac9a7dbf6eccb206d32794efe8f7e04d761f56c8f72ca77d"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/376_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "23c2b6683f54952507798569c6cfd87ab3463199d3f2cd0bb89c2fdd18e9b886",
+          "6c90e51dc45dcfa8bfd1e2a327ae7442641ec1ba0e0ba366bdcc5365b6adcdcd"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/365_regular.png",
+        "role": "fit",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "fcaf88a103e57cbbca88019d9aab0f393ab5b29f16cf21b72a543930636b50ec",
+          "eb5d14104c5f9153fa74eca7ee9b3bd0103151a35f25cd4053cbc6586679cd9d"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/216_regular.png",
+        "role": "selection",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "7aff274f02eec64a43085a415687766f9856757ccf7272ada23cb5b416179af1",
+          "612d4c0e050137f94cb589e257b52d5a563e363c55df801486be014e8725f690"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/009_regular.png",
+        "role": "selection",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1cd4fe2190610f90f557f76c26da499efb7ee071d30257e17818adee1c0e8323",
+          "76df2e05a2c4e4ec8410f6eaec79aefc127ad22e8b5e39019e6b0004042e8e38"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/133_regular.png",
+        "role": "selection",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "472794279397af566b0d2e76e3a8e8ba9ba96acf2b310b25aaa58eca1f6a4ffe",
+          "dafce8902958df0730a34bcb31117431e76079f3227dabb187914a3dea3a6e99"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/312_regular.png",
+        "role": "selection",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "4b00d8654f37b0ab2c61d6f1e2716ce5b341720efc584ed3ecc80ea29112bed9",
+          "ad24ec9b063bf46e96e7b53f1647eea87009244fcf255b1bc87034d8f419421a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/187_regular.png",
+        "role": "selection",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6c9b950937c169b0ea4770c0419713ecc05cd6f4d4ab15698739c9c98027c151",
+          "34d6f765dad6a4e31cdaf9213e1e54a01da1fd248eb88845f9086f691aa4e907"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/052_regular.png",
+        "role": "selection",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "d48b87bea593759a22de009766c11bd6bdf85eb8079476f6b06dd05bbf0db1d4",
+          "4055399480bf4709bd57dcef924decc97640890bb9be70ed57eb5e0811c836d8"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/238_regular.png",
+        "role": "selection",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b24622d10cfecad7af5427fe92743eaabdca2e7efef368509fe961bf7bca7903",
+          "58cc38c549eb046ac9efb0ab4b39b6879f4eadb85d4baf6793375f2d4df701a3"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      },
+      {
+        "id": "can/train/good/310_regular.png",
+        "role": "selection",
+        "grid": [
+          140,
+          64
+        ],
+        "shape": [
+          [
+            1,
+            8960,
+            4096
+          ],
+          [
+            1,
+            8960,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            8960,
+            1,
+            8960
+          ],
+          [
+            8960,
+            1,
+            8960
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "53a299f2b45a502cd56992d9789a39928b70966eb416b97aefac377998da50ec",
+          "969ae7f60f4118902cb1026cf024db1c8130a3d6ca2c7030c65bd9874b23aeb0"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 293601280
+      }
+    ],
+    "bytes": 16441671680,
+    "fill_seconds": 52.79655093999999,
+    "teacher_seconds_including_RGB_verification": [
+      1.4947390859999992,
+      0.7446512809999959,
+      0.7495243390000041,
+      0.7526252460000009,
+      0.6120806369999983,
+      0.6687579799999952,
+      0.6534829790000032,
+      0.6633209559999997,
+      0.7329042570000013,
+      1.0656666570000013,
+      0.7007461070000005,
+      0.6709214589999988,
+      0.6218160940000033,
+      0.6182954780000003,
+      0.6390720509999994,
+      0.6663868940000057,
+      0.7132553200000018,
+      0.7003213740000049,
+      0.628382540000004,
+      0.628416351999995,
+      0.5791956190000036,
+      0.6187747709999982,
+      0.7156311299999984,
+      0.6557363029999976,
+      0.5716896969999965,
+      0.6177100909999993,
+      0.651695826000001,
+      0.5966684380000018,
+      0.8463129040000013,
+      0.6477746209999964,
+      0.6288487409999988,
+      0.6409169129999981,
+      0.7065592900000013,
+      0.6167616259999988,
+      0.5740502300000045,
+      0.6450657999999976,
+      0.5796354699999995,
+      0.9288153349999959,
+      0.9770995060000018,
+      0.6349942089999985,
+      0.6241969520000055,
+      0.5784743529999901,
+      0.6950319240000056,
+      0.7620800509999981,
+      0.5741287350000022,
+      0.625298966999992,
+      0.6210600460000109,
+      0.6646072160000074,
+      0.8210042489999978,
+      0.6311555759999976,
+      0.5724382909999974,
+      1.0404978640000024,
+      0.7432795299999952,
+      0.6491923920000033,
+      0.6309619080000033,
+      0.5758680309999988
+    ],
+    "maximum_observed_rss_gib": 20.847923278808594,
+    "audit_rgb_opened": 0,
+    "validation_rgb_opened": 0,
+    "public_rgb_opened": 0,
+    "pinned_memory": false
+  },
+  "cache_matches_fresh_profile_all56": true,
+  "paired_initialization_equal": true,
+  "paired_draw_sha256": {
+    "1": "85e95bd5b8c6479df3017997a180b6c4b79a388c53ae1bf834c48e66abfead0e",
+    "2": "86aeab4419aed94572d653f8109bd32169d25f7e52f9905ef3fbca20c7a3d9bc"
+  },
+  "exposure_counts": {
+    "1": {
+      "can/train/good/396_regular.png": 10,
+      "can/train/good/022_regular.png": 11,
+      "can/train/good/323_regular.png": 11,
+      "can/train/good/091_regular.png": 11,
+      "can/train/good/180_regular.png": 11,
+      "can/train/good/357_regular.png": 11,
+      "can/train/good/217_regular.png": 11,
+      "can/train/good/083_regular.png": 10,
+      "can/train/good/010_regular.png": 11,
+      "can/train/good/330_regular.png": 10,
+      "can/train/good/336_regular.png": 11,
+      "can/train/good/056_regular.png": 10,
+      "can/train/good/030_regular.png": 10,
+      "can/train/good/375_regular.png": 10,
+      "can/train/good/072_regular.png": 10,
+      "can/train/good/271_regular.png": 10,
+      "can/train/good/021_regular.png": 10,
+      "can/train/good/087_regular.png": 10,
+      "can/train/good/296_regular.png": 11,
+      "can/train/good/249_regular.png": 10,
+      "can/train/good/164_regular.png": 11,
+      "can/train/good/129_regular.png": 10,
+      "can/train/good/170_regular.png": 11,
+      "can/train/good/049_regular.png": 10,
+      "can/train/good/186_regular.png": 11,
+      "can/train/good/328_regular.png": 11,
+      "can/train/good/274_regular.png": 10,
+      "can/train/good/209_regular.png": 10,
+      "can/train/good/051_regular.png": 10,
+      "can/train/good/112_regular.png": 10,
+      "can/train/good/275_regular.png": 11,
+      "can/train/good/175_regular.png": 10,
+      "can/train/good/124_regular.png": 10,
+      "can/train/good/215_regular.png": 10,
+      "can/train/good/122_regular.png": 10,
+      "can/train/good/210_regular.png": 10,
+      "can/train/good/019_regular.png": 10,
+      "can/train/good/387_regular.png": 11,
+      "can/train/good/138_regular.png": 11,
+      "can/train/good/085_regular.png": 11,
+      "can/train/good/364_regular.png": 10,
+      "can/train/good/167_regular.png": 11,
+      "can/train/good/159_regular.png": 10,
+      "can/train/good/273_regular.png": 10,
+      "can/train/good/020_regular.png": 10,
+      "can/train/good/029_regular.png": 11,
+      "can/train/good/376_regular.png": 10,
+      "can/train/good/365_regular.png": 11
+    },
+    "2": {
+      "can/train/good/396_regular.png": 10,
+      "can/train/good/022_regular.png": 10,
+      "can/train/good/323_regular.png": 10,
+      "can/train/good/091_regular.png": 11,
+      "can/train/good/180_regular.png": 10,
+      "can/train/good/357_regular.png": 10,
+      "can/train/good/217_regular.png": 10,
+      "can/train/good/083_regular.png": 11,
+      "can/train/good/010_regular.png": 10,
+      "can/train/good/330_regular.png": 10,
+      "can/train/good/336_regular.png": 11,
+      "can/train/good/056_regular.png": 11,
+      "can/train/good/030_regular.png": 10,
+      "can/train/good/375_regular.png": 10,
+      "can/train/good/072_regular.png": 11,
+      "can/train/good/271_regular.png": 11,
+      "can/train/good/021_regular.png": 11,
+      "can/train/good/087_regular.png": 10,
+      "can/train/good/296_regular.png": 10,
+      "can/train/good/249_regular.png": 11,
+      "can/train/good/164_regular.png": 10,
+      "can/train/good/129_regular.png": 10,
+      "can/train/good/170_regular.png": 11,
+      "can/train/good/049_regular.png": 10,
+      "can/train/good/186_regular.png": 11,
+      "can/train/good/328_regular.png": 10,
+      "can/train/good/274_regular.png": 10,
+      "can/train/good/209_regular.png": 11,
+      "can/train/good/051_regular.png": 10,
+      "can/train/good/112_regular.png": 11,
+      "can/train/good/275_regular.png": 10,
+      "can/train/good/175_regular.png": 11,
+      "can/train/good/124_regular.png": 10,
+      "can/train/good/215_regular.png": 10,
+      "can/train/good/122_regular.png": 10,
+      "can/train/good/210_regular.png": 10,
+      "can/train/good/019_regular.png": 10,
+      "can/train/good/387_regular.png": 11,
+      "can/train/good/138_regular.png": 11,
+      "can/train/good/085_regular.png": 10,
+      "can/train/good/364_regular.png": 11,
+      "can/train/good/167_regular.png": 10,
+      "can/train/good/159_regular.png": 10,
+      "can/train/good/273_regular.png": 11,
+      "can/train/good/020_regular.png": 11,
+      "can/train/good/029_regular.png": 11,
+      "can/train/good/376_regular.png": 10,
+      "can/train/good/365_regular.png": 11
+    }
+  },
+  "optimizer_steps_per_head": 500,
+  "audit_opened_after_weight_lock": true,
+  "parameter_counts": {
+    "mean_std_s1": 6838784,
+    "mean_hm_s1": 6838784,
+    "mean_std_s2": 6838784,
+    "mean_hm_s2": 6838784
+  },
+  "maximum_observed_host_rss_gib": 21.35201644897461,
+  "peak_vram_gib": 15.173906326293945,
+  "public_rgb_opened": 0,
+  "validation_rgb_opened": 0
+}

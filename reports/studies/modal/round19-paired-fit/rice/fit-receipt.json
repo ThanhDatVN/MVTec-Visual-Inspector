@@ -1,0 +1,2728 @@
+{
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "roles": {
+    "fit": [
+      "rice/train/good/131_regular.png",
+      "rice/train/good/055_regular.png",
+      "rice/train/good/020_regular.png",
+      "rice/train/good/309_regular.png",
+      "rice/train/good/188_regular.png",
+      "rice/train/good/251_regular.png",
+      "rice/train/good/277_regular.png",
+      "rice/train/good/276_regular.png",
+      "rice/train/good/196_regular.png",
+      "rice/train/good/181_regular.png",
+      "rice/train/good/074_regular.png",
+      "rice/train/good/118_regular.png",
+      "rice/train/good/042_regular.png",
+      "rice/train/good/223_regular.png",
+      "rice/train/good/080_regular.png",
+      "rice/train/good/299_regular.png",
+      "rice/train/good/070_regular.png",
+      "rice/train/good/079_regular.png",
+      "rice/train/good/050_regular.png",
+      "rice/train/good/126_regular.png",
+      "rice/train/good/259_regular.png",
+      "rice/train/good/234_regular.png",
+      "rice/train/good/279_regular.png",
+      "rice/train/good/010_regular.png",
+      "rice/train/good/298_regular.png",
+      "rice/train/good/179_regular.png",
+      "rice/train/good/082_regular.png",
+      "rice/train/good/024_regular.png",
+      "rice/train/good/029_regular.png",
+      "rice/train/good/266_regular.png",
+      "rice/train/good/287_regular.png",
+      "rice/train/good/162_regular.png",
+      "rice/train/good/236_regular.png",
+      "rice/train/good/192_regular.png",
+      "rice/train/good/148_regular.png",
+      "rice/train/good/129_regular.png",
+      "rice/train/good/088_regular.png",
+      "rice/train/good/150_regular.png",
+      "rice/train/good/068_regular.png",
+      "rice/train/good/274_regular.png",
+      "rice/train/good/183_regular.png",
+      "rice/train/good/139_regular.png",
+      "rice/train/good/134_regular.png",
+      "rice/train/good/071_regular.png",
+      "rice/train/good/280_regular.png",
+      "rice/train/good/286_regular.png",
+      "rice/train/good/108_regular.png",
+      "rice/train/good/169_regular.png"
+    ],
+    "selection": [
+      "rice/train/good/077_regular.png",
+      "rice/train/good/204_regular.png",
+      "rice/train/good/061_regular.png",
+      "rice/train/good/239_regular.png",
+      "rice/train/good/133_regular.png",
+      "rice/train/good/091_regular.png",
+      "rice/train/good/308_regular.png",
+      "rice/train/good/157_regular.png"
+    ],
+    "audit": [
+      "rice/train/good/175_regular.png",
+      "rice/train/good/197_regular.png",
+      "rice/train/good/094_regular.png",
+      "rice/train/good/233_regular.png",
+      "rice/train/good/238_regular.png",
+      "rice/train/good/120_regular.png",
+      "rice/train/good/252_regular.png",
+      "rice/train/good/069_regular.png"
+    ]
+  },
+  "key": "e3ae0ccfb3ba1e713ea14852f12724c3bd1e4cddcf9ef23e23249620d0ae755b",
+  "sha256": "48be43498484cb8c861e16fa53a1ddb5dbcedcd2e32d898cc311071e7b6eeff1",
+  "initial_selection_loss": {
+    "mean_std_s1": 1.0081597119569778,
+    "mean_hm_s1": 1.0081597119569778,
+    "mean_std_s2": 0.9989309310913086,
+    "mean_hm_s2": 0.9989309310913086
+  },
+  "selected_loss": {
+    "mean_std_s1": 0.08370959386229515,
+    "mean_hm_s1": 0.08087045699357986,
+    "mean_std_s2": 0.08324344083666801,
+    "mean_hm_s2": 0.08003362640738487
+  },
+  "selected_step": {
+    "mean_std_s1": 500,
+    "mean_hm_s1": 500,
+    "mean_std_s2": 500,
+    "mean_hm_s2": 500
+  },
+  "history": [
+    {
+      "step": 100,
+      "lr": 0.000189152637608584,
+      "train_loss": {
+        "mean_std_s1": 0.15467974543571472,
+        "mean_hm_s1": 0.14579534530639648,
+        "mean_std_s2": 0.15384584665298462,
+        "mean_hm_s2": 0.14431172609329224
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.15045365318655968,
+        "mean_hm_s1": 0.14229682832956314,
+        "mean_std_s2": 0.15071700140833855,
+        "mean_hm_s2": 0.14261317998170853
+      }
+    },
+    {
+      "step": 200,
+      "lr": 0.00014615258821876727,
+      "train_loss": {
+        "mean_std_s1": 0.10365930199623108,
+        "mean_hm_s1": 0.1047666072845459,
+        "mean_std_s2": 0.10470232367515564,
+        "mean_hm_s2": 0.10501694679260254
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.10113120451569557,
+        "mean_hm_s1": 0.10125676542520523,
+        "mean_std_s2": 0.10204925015568733,
+        "mean_hm_s2": 0.10112931579351425
+      }
+    },
+    {
+      "step": 300,
+      "lr": 8.79063061573281e-05,
+      "train_loss": {
+        "mean_std_s1": 0.09146061539649963,
+        "mean_hm_s1": 0.09141191840171814,
+        "mean_std_s2": 0.09264248609542847,
+        "mean_hm_s2": 0.091938316822052
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.09011324495077133,
+        "mean_hm_s1": 0.0886211097240448,
+        "mean_std_s2": 0.09021636098623276,
+        "mean_hm_s2": 0.08791721239686012
+      }
+    },
+    {
+      "step": 400,
+      "lr": 3.897735415432459e-05,
+      "train_loss": {
+        "mean_std_s1": 0.08726617693901062,
+        "mean_hm_s1": 0.08626222610473633,
+        "mean_std_s2": 0.08762204647064209,
+        "mean_hm_s2": 0.08628955483436584
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.08569841459393501,
+        "mean_hm_s1": 0.08306393027305603,
+        "mean_std_s2": 0.08539584279060364,
+        "mean_hm_s2": 0.08231375738978386
+      }
+    },
+    {
+      "step": 500,
+      "lr": 2e-05,
+      "train_loss": {
+        "mean_std_s1": 0.08757874369621277,
+        "mean_hm_s1": 0.08627024292945862,
+        "mean_std_s2": 0.08481919765472412,
+        "mean_hm_s2": 0.0834086537361145
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.08370959386229515,
+        "mean_hm_s1": 0.08087045699357986,
+        "mean_std_s2": 0.08324344083666801,
+        "mean_hm_s2": 0.08003362640738487
+      }
+    }
+  ],
+  "audit": {
+    "mean_std_s1": {
+      "losses": [
+        0.08466869592666626,
+        0.08352705836296082,
+        0.08455103635787964,
+        0.08473837375640869,
+        0.08419036865234375,
+        0.08252379298210144,
+        0.08346542716026306,
+        0.08365175127983093
+      ],
+      "std_ratios": [
+        [
+          0.6437339782714844,
+          0.7407559752464294
+        ],
+        [
+          0.6434215903282166,
+          0.7411904335021973
+        ],
+        [
+          0.6432816386222839,
+          0.7404457926750183
+        ],
+        [
+          0.6446090340614319,
+          0.7409148812294006
+        ],
+        [
+          0.6422315835952759,
+          0.7402251362800598
+        ],
+        [
+          0.6433029174804688,
+          0.7427687644958496
+        ],
+        [
+          0.644303023815155,
+          0.7401097416877747
+        ],
+        [
+          0.6416658759117126,
+          0.7417045831680298
+        ]
+      ]
+    },
+    "mean_hm_s1": {
+      "losses": [
+        0.08163732290267944,
+        0.08071675896644592,
+        0.08164995908737183,
+        0.08177512884140015,
+        0.0812411904335022,
+        0.07978254556655884,
+        0.08046063780784607,
+        0.08072307705879211
+      ],
+      "std_ratios": [
+        [
+          0.7101119756698608,
+          0.76072758436203
+        ],
+        [
+          0.7098349928855896,
+          0.7603329420089722
+        ],
+        [
+          0.7108447551727295,
+          0.7600435614585876
+        ],
+        [
+          0.7104477286338806,
+          0.7599061131477356
+        ],
+        [
+          0.7090251445770264,
+          0.7601619958877563
+        ],
+        [
+          0.7105435729026794,
+          0.7632774114608765
+        ],
+        [
+          0.7125340700149536,
+          0.7611421942710876
+        ],
+        [
+          0.7088366150856018,
+          0.7618339657783508
+        ]
+      ]
+    },
+    "mean_std_s2": {
+      "losses": [
+        0.0841914713382721,
+        0.0830695629119873,
+        0.08410000801086426,
+        0.08427715301513672,
+        0.08373311161994934,
+        0.08208620548248291,
+        0.08294752240180969,
+        0.08317464590072632
+      ],
+      "std_ratios": [
+        [
+          0.6478583812713623,
+          0.751858115196228
+        ],
+        [
+          0.6467934846878052,
+          0.7520744204521179
+        ],
+        [
+          0.6473252773284912,
+          0.7514258027076721
+        ],
+        [
+          0.6489599347114563,
+          0.7524210214614868
+        ],
+        [
+          0.6465045809745789,
+          0.7516334056854248
+        ],
+        [
+          0.6467827558517456,
+          0.753588080406189
+        ],
+        [
+          0.6472576260566711,
+          0.7510402202606201
+        ],
+        [
+          0.6457216143608093,
+          0.7524966597557068
+        ]
+      ]
+    },
+    "mean_hm_s2": {
+      "losses": [
+        0.08087223768234253,
+        0.07992491126060486,
+        0.08087944984436035,
+        0.08094075322151184,
+        0.08037102222442627,
+        0.0789870023727417,
+        0.07964247465133667,
+        0.0798923671245575
+      ],
+      "std_ratios": [
+        [
+          0.7191196084022522,
+          0.770296037197113
+        ],
+        [
+          0.7172131538391113,
+          0.7692784667015076
+        ],
+        [
+          0.7190563082695007,
+          0.7691009640693665
+        ],
+        [
+          0.7182684540748596,
+          0.7693496942520142
+        ],
+        [
+          0.716049075126648,
+          0.7694722414016724
+        ],
+        [
+          0.7161659002304077,
+          0.7716159224510193
+        ],
+        [
+          0.7185832262039185,
+          0.7696998119354248
+        ],
+        [
+          0.7173117995262146,
+          0.7706554532051086
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "mean_std_s1": {
+      "selected_initial_loss_ratio": 0.08303207603863005,
+      "mean_audit_loss": 0.08391456305980682,
+      "minimum_group_audit_spatial_std_ratio": 0.6433187052607536,
+      "passed": true
+    },
+    "mean_hm_s1": {
+      "selected_initial_loss_ratio": 0.08021591820664911,
+      "mean_audit_loss": 0.08099832758307457,
+      "minimum_group_audit_spatial_std_ratio": 0.7102723568677902,
+      "passed": true
+    },
+    "mean_std_s2": {
+      "selected_initial_loss_ratio": 0.08333252905256074,
+      "mean_audit_loss": 0.08344746008515358,
+      "minimum_group_audit_spatial_std_ratio": 0.647150456905365,
+      "passed": true
+    },
+    "mean_hm_s2": {
+      "selected_initial_loss_ratio": 0.08011927943801882,
+      "mean_audit_loss": 0.08018877729773521,
+      "minimum_group_audit_spatial_std_ratio": 0.7177209407091141,
+      "passed": true
+    }
+  },
+  "cache": {
+    "records": [
+      {
+        "id": "rice/train/good/131_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "60bbeb0906c3ed969b80764db60c49910bee20022b0e11a2d73c9b305567260d",
+          "dce6eaa493bb4e993ee8ca10dd046c4090072e447dbba83ab203840f4e1d53eb"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/055_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "44b95bd21bc691195644d1f3f7a43605a21a8bff2f626de671fe132ebd1e118b",
+          "370ae416d0e11fe6be91494011cd77fbedb3bc974a97abe1d6a0604debf66958"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/020_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "7567917b4111e6fc949eef2358b855eecd051a350a5badc325ea97104083fcba",
+          "44cd89295eb34a3e0dd2f6e4fcf6470c3c7f886635e1be7c3912013de7a6b216"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/309_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9e413b55e9c1e5f8e5165ecb584746e96b4f96f5e48c582e16de7facb1e35241",
+          "f0689edb55dcd504d8bfa266096f6c4479cb9a7710e0e41bcddaa8fc3df73805"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/188_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ebaffa80d13d45f51603a863ef88b153e65c12bf56d0b94fa7623e054aee74eb",
+          "081128512106a5c7e5dc642f12fc238a851e38f35f5614a7e58700eab779cc03"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/251_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6b62693040f5f7d2f0270a4c8e01d60216012725d173668b9ed1b57252607ed4",
+          "68c44c54a3ce3249e139a9ad94a8d8e284279dc29ff1d205794e89714bed6a7d"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/277_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "34ebd3c7e8655c621a2fd8af44f97b8a14842455eb37c42c4afa5a2ef47486a2",
+          "98553af4155beaef657e1a8e9b059836986637af81057804df6bfd843b8dd82f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/276_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "bb02a675ae4f4d61be08bcde7dc5409edd723a4bad13ab64c51db6ce4b23e2eb",
+          "04e89b5ca124f69c6417a0d403f9a72a3f97b915caa5cca4e222791a8f01b52e"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/196_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1420e32e33854d24f60b59fe25374e681359e9c62412a9da5425cbdb950449cd",
+          "c14561d275b09f88157c4e337cdfd063401edbcb6e63b0bcdb2a2c83c8b8154b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/181_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ba02844e1bbc6dd4785011761af4df6f4f0fc3210c39f80855246115f29c25c2",
+          "6b2d108b1e2eaba7b8b4d39fc057c916659b0f87a3ec73fd46e861896fbc6f98"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/074_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1b8d64062d8966f603fdf416e14a3df637856ba4887d14d70178cfb150b0ba7a",
+          "82e156ae58a86ebb912b6246000c47b96070dcf4c53616b0219d62eee8d626f6"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/118_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "cd7ca3c9bc7af8706597c726dac06c74a751ecd6c099a943fdec13fcd07d815f",
+          "562a92466a79247ca07838bb51709940c5b63e50d99f8e233691341d27672e99"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/042_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "44c2a72cdb1864f89e74245800adeb2ff3ab14428ac01c9c845f1750fd217455",
+          "4bf8ee1ca359d6de67b5cf61a31c737f01c6799e538d56f5d2c42dcab0f6065a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/223_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "a7728588d5f909084843b025bba800fcb4fec583239b928f133fc00a06786514",
+          "4f2a34b951e010e158e2a9be8487e2524e06eedfe69aacaef67882080fbfd09e"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/080_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9ea8792075f657b8b7b115ed48d5b2ff245faf7e0cc298364708d10c2a188fdd",
+          "05b9ed4c363ae002e5497f3bedaf1dedcd8f6839c9e31edbbc9ad2c084e5410b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/299_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "0c99f810e7e715b0e5023db7f25d0fc3a3142ccecbf2f580c491d883647e43d6",
+          "85dc4e5d882fba3f1bfab50f8c483faf0c130bb936556d1d3f1410702721f219"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/070_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "4e873dbe4dc1595f8a2e65b95b62113e20d99609ef9058618ad3c9b7e37ff18d",
+          "57dc0f44bc7c0fbe0774834b0a39294e1f9fbb36cbba0004e6666ef95df213c7"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/079_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "1ac41f4761f52daf468ecd6fa53bbc0d62d8ea9f39047402407b175df7fcf023",
+          "13e2a0388b613c6548cf67b29999f2db0a8053b137530acd22b3e710d949a32a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/050_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6922050da83423aed46dc53386dcf6788f219d21c024c388877a6d6a397653b3",
+          "e9dc54e9a23bd532045496497c46d224bf21c0cd5b4f2085e459dedd0ff79dc3"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/126_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "79582ae28447f92eadf5e6c2b0172db9beb1e7d06c7ad7eab7ee41302f1d4d46",
+          "eb938f6920460525e40901907ffa1f1bb46a01463512fc92847ce63a5e9c0cba"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/259_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "abbaeafc0237365197a1b7177795f711335d81b23950c90b77b8c8edec4a78d3",
+          "214c9d5519344314a8ef50749655a58abfefe78a6ee57ae1564a8ee360314774"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/234_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "11ffe4a7824cd028993ce316586ce3131310da4615c1309668b4514571e3906d",
+          "f01dfc286bf81886194a1b8ef532bfa578de87252117cbe7c3222e0d60ea24fd"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/279_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "812c282dbb04bdda4afb19085c7fd1c073af8c3393dc20573039030f46da8ceb",
+          "aefc91d1d031334eae415bc900cadfee04f666be111fd785b6eba287f756e1ad"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/010_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5af44b224ee7eafdc734a67f3aebf1e251678951f80c09905c1344cc07c88423",
+          "ee65c48a9bc73208ec47998a59d323d08d2dd7e3e72de7bbeb48dc632e459b9f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/298_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "94281932a3c1cfb176d5462acbdbaa48f5a1a23e986d77c67bce87a9c4945042",
+          "aafbcc36f6072d9327a01ac6f5001f226d0a4510f58087faaa684937bdccf4de"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/179_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "7867c4792a2604e38e61ce9b902411ba573606dd4e679b5e4ca9e77590a99f0e",
+          "3573b63d6a48fd2370bae12b04beae05508bf099e829a1884b104e7521ef3b06"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/082_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "2a0ece3eaf5cef0ff7f76c7d57ee31dfc21716e8ce8e61a996029e19893934fb",
+          "f5bd2b6c59c7c461f1e7820c92d32d1768897808507168f1aa16db51798696e9"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/024_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "58966e0c4439c1bb31fdc5e7b8ae98b8e50c929f3e5cb38608da221b12fa7b22",
+          "7948326303275855089d4c3ef6f360dbf0fe330ed8b6c4f7a3ad09560396d86b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/029_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "3245133bb3380fb9710b7df8550c84512854b3bc78fed44fc33d44a2f12b8414",
+          "ae42bce4c382058d2eb1aaf6da34b7acb25768a5e10d3313ef2437c28dfa1846"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/266_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6af3acbd05e7ff46ec8f39e0f2c0349a33d832d9a5f7976cf3750e20a2d5f03b",
+          "ef3bfff4045ea19041f875c539772ca4fc7461197933da8f8714774508ad9d76"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/287_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "d685add13c30040e2e5e2405fcbee50cceeca124a4b6deee4317d9bed36e0c51",
+          "6465feed79acda2b4bfe8aead4fc86731c6799e4a7753fdcdd8eb762cd27eed7"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/162_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "547228de8cb9191eb226416fd9c70e5648c9a828ec7846463f1e65b4cf02cf22",
+          "7b92da8ca37ea35d265477cc6510dff8b35c4756cd75db40ff41484446cf046a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/236_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "58a0fa9bfef3d8bb2df8f8a85cd0400523988f8d13877dd49a422f49157cc13e",
+          "7311f078e26889760e2920309591da46d7077c4da0c0f11727267499742b3184"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/192_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f9daef89e5d9b732a370a19b5fa23bbd2b1752a781bbab1bd37b54e2792b6859",
+          "b61f9e6d698da6466b40a9ebf58bed361851812801a6d9929a34e751d08bf1c5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/148_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "506aa5828ce740b740ec633b316983194fdcc8f195cfd6aca8c8ee7c0f55fb94",
+          "304323e3065e1fbf079d021126364745aec137e481758c5fa051a842a3ea2f15"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/129_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "8bd6ec3c66627abcd5af8a6ecf96066bb0dc157b62094662c8662ab25bcbe853",
+          "4a19c11489606b6b4a6b021c9096326df2c953c4afd3264ea77638720c96e13f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/088_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b31d7c047d3b8ec14ca31d5a7bdc09e53b6473a01e40f1f0a605f2fcf8637cd1",
+          "897877a13ac6d3612093ccbdb25cacfb6a7bba1bf5c2a25c7729e3c9617cbf8b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/150_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "34d44f9f7218cc425c39d9052a50717fcc26dbbcd63fc9b7de14a7d2c1b27b3c",
+          "3a0236f5c34a35d86a1342580b5d261c690f80c1839a96d18ae75dbc1f2e92f5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/068_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "84440a084e4b22f32725ab96d950bd1d7ec2b1cf22ddbd54299ced7ee73d7d87",
+          "aa9e1243d1e51b41534411a6d6b9b12906d4f1f062f64b66f29a3ea76429a816"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/274_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "aaca4dfc2107b12a856ac140f201051de642226d5e65c41bf1de809040c01559",
+          "ace61b889cfe40000ffd9ce0fd75830357c963ea703c01c4da623f8f971a4233"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/183_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "de084451bf38758c9ff7e2d6137d9b097faffdb09edaa071ca4ef20475749299",
+          "cdc4a3c70c082b298c7126406e98eba448db7848e2463aae28ceb47f3c39a7a6"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/139_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "c80f51dfbc15896d7c7019898403d05db73fe2d177e1af289f7f37f945f2e737",
+          "322c3e1f6ff3c7a5da038e4e8ab3e9f16e7a4cd8cc6fb26a0bdc5a4790002b21"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/134_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "2deabf2d6b39bf927ba66161ff3f6bfa7748ebc598b9112c27e303495e655714",
+          "0cc21bf108e4d8b204dd6b47c713b184565620dbfca94cfeb7943e6bf16a51e4"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/071_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "82ff3b73619058845589272a41015a32f2e60627cd2b83613a8ff25f3f09e678",
+          "406df6b4ebc5836169c4948d54624b34a8474b4424cfa46af2993568feacc5e5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/280_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "57d0df95ebed59a07e9d50035b7509fc0cb3bd24424bcca0a8c080190c701f3e",
+          "8f7509d586f1c33ea2397489b0652a4a75f3387bebfb28f4b9b4e7d64613aa90"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/286_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "d3e44153a1acf0dce26839a7dcfe43e772cccbb03519bb01758012cd6f0e4b87",
+          "71b7653b81fd67504ce12cd6b0f79dbf760a56c5e45f56746221f7dec542b3e7"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/108_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "d0ce87de92edad40c0d3d6beb45607b2b1cc74894f318978d236c0c6c2e74614",
+          "1a4e5564b7a8708811e319d5529474818051597efe622ab207e028b2563ffdd5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/169_regular.png",
+        "role": "fit",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "87c0ed289d4a9bd7bebc450a6b5617b53da0e0cef7cf2c5034194c56e9bbd36f",
+          "919f006c2fd598775f9db9a22120c3ed3ec434dd901a318fc9433687a31dcd85"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/077_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "8b05f28d9e37b776dcb830dfdc749ff237e0c4b5eae951cffbad52794d3f412f",
+          "1d4c9b10331d8d893aae67c40469498758188b2a0df6bb8c106278be14ccc723"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/204_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f0159b98f727ecf3168a8d61536402b59ed8a79afbe4b3c159d4fcf3cd248935",
+          "79f831748f0902985f674bdf9768f39e4c90e764c8568f1f10ff8c0b6f229280"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/061_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "0e40c8a4a369257ee8ed925a90b075ebdf05d02baa805cd72db5e17dc084e77a",
+          "17160303ff4da51a64ea8eea6a1c3b8f72e6181f3d67df1dda34d59c551efc1b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/239_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "78147cea1f746a143a626714510825e9faa5809acef66ce513462bd7af64b43f",
+          "4aaf29071bdd9e2047585ed1954e928967a9e35c3112bca1959e6b02072e1ec8"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/133_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "0a656f278a09d1343037629d13b776164cef6e6c1b9165c8274fcf04de19eee8",
+          "0f16cd7cc785b185bbf3e9ce4382c334b8e9c8ea951672c911696902c3906bfb"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/091_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "83bfa5d155af0c635999176d4e783441c2bbe1dcf4a772a06f39c723fecc2218",
+          "44c5f910375f5b6956a2a972ecf5bd6eb300807fb42f75ef4a714090868abb6d"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/308_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "d9704d614f9e170db332529670929fe8493e4af21dcaf8169efc6628c39c4c9a",
+          "97182ee11f9f98f46ef3fb0ac5899cbaaf384921895bc00772bfa9c0ceaec510"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      },
+      {
+        "id": "rice/train/good/157_regular.png",
+        "role": "selection",
+        "grid": [
+          153,
+          128
+        ],
+        "shape": [
+          [
+            1,
+            19584,
+            4096
+          ],
+          [
+            1,
+            19584,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            19584,
+            1,
+            19584
+          ],
+          [
+            19584,
+            1,
+            19584
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "61690d4c0d6095904f59ee35d137899d325cf64d2de3cab8ebda53a18dd3f64b",
+          "57b0091ba9954af50dfb87a4289354780155314c18d2586b9f77a15a4cf07e4e"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 641728512
+      }
+    ],
+    "bytes": 35936796672,
+    "fill_seconds": 143.559693339,
+    "teacher_seconds_including_RGB_verification": [
+      2.4982487609999993,
+      2.036054328999999,
+      1.8516549679999983,
+      2.0715914469999994,
+      1.8338794790000001,
+      1.886294583999998,
+      1.8390451319999954,
+      1.8490221730000016,
+      1.8480938469999941,
+      1.8376357100000007,
+      1.8673575139999983,
+      1.8078895619999997,
+      2.0969452960000012,
+      1.8348710570000009,
+      1.8327364860000017,
+      1.8500999469999968,
+      1.9780314209999972,
+      1.751973506000013,
+      1.8782693550000005,
+      1.817202033000001,
+      1.8065490299999993,
+      1.808512995000001,
+      2.1374984080000132,
+      1.815306837999998,
+      1.7497079689999993,
+      1.9502015199999931,
+      1.9601592949999969,
+      1.7987671570000003,
+      2.0111345950000015,
+      1.7487724880000002,
+      1.8165303690000059,
+      1.748029638999995,
+      1.7796006450000021,
+      1.7521766270000114,
+      1.8220374240000012,
+      1.745685965000007,
+      1.824295909,
+      1.8576772320000003,
+      1.8050958750000063,
+      1.8986826980000018,
+      1.809357153999997,
+      1.7548389369999882,
+      1.9139669000000055,
+      1.7979457769999954,
+      2.4162843409999937,
+      2.139254448999992,
+      1.932569323999985,
+      1.8434762839999905,
+      1.8132155350000119,
+      1.804443842000012,
+      1.7550274669999908,
+      1.864320752999987,
+      1.749639889000008,
+      1.8074349350000034,
+      1.9146264660000156,
+      1.8308671700000048
+    ],
+    "maximum_observed_rss_gib": 39.00496292114258,
+    "audit_rgb_opened": 0,
+    "validation_rgb_opened": 0,
+    "public_rgb_opened": 0,
+    "pinned_memory": false
+  },
+  "cache_matches_fresh_profile_all56": true,
+  "paired_initialization_equal": true,
+  "paired_draw_sha256": {
+    "1": "11a796f72bb7a8db7234f4e5625788b4b37be51b12b762cbc54ff07cde815758",
+    "2": "9460e21d0e1b58fa72e8ce1b2c303d6ee60caa19182d1904463d87a42660cddc"
+  },
+  "exposure_counts": {
+    "1": {
+      "rice/train/good/131_regular.png": 10,
+      "rice/train/good/055_regular.png": 11,
+      "rice/train/good/020_regular.png": 11,
+      "rice/train/good/309_regular.png": 11,
+      "rice/train/good/188_regular.png": 11,
+      "rice/train/good/251_regular.png": 11,
+      "rice/train/good/277_regular.png": 11,
+      "rice/train/good/276_regular.png": 10,
+      "rice/train/good/196_regular.png": 11,
+      "rice/train/good/181_regular.png": 10,
+      "rice/train/good/074_regular.png": 11,
+      "rice/train/good/118_regular.png": 10,
+      "rice/train/good/042_regular.png": 10,
+      "rice/train/good/223_regular.png": 10,
+      "rice/train/good/080_regular.png": 10,
+      "rice/train/good/299_regular.png": 10,
+      "rice/train/good/070_regular.png": 10,
+      "rice/train/good/079_regular.png": 10,
+      "rice/train/good/050_regular.png": 11,
+      "rice/train/good/126_regular.png": 10,
+      "rice/train/good/259_regular.png": 11,
+      "rice/train/good/234_regular.png": 10,
+      "rice/train/good/279_regular.png": 11,
+      "rice/train/good/010_regular.png": 10,
+      "rice/train/good/298_regular.png": 11,
+      "rice/train/good/179_regular.png": 11,
+      "rice/train/good/082_regular.png": 10,
+      "rice/train/good/024_regular.png": 10,
+      "rice/train/good/029_regular.png": 10,
+      "rice/train/good/266_regular.png": 10,
+      "rice/train/good/287_regular.png": 11,
+      "rice/train/good/162_regular.png": 10,
+      "rice/train/good/236_regular.png": 10,
+      "rice/train/good/192_regular.png": 10,
+      "rice/train/good/148_regular.png": 10,
+      "rice/train/good/129_regular.png": 10,
+      "rice/train/good/088_regular.png": 10,
+      "rice/train/good/150_regular.png": 11,
+      "rice/train/good/068_regular.png": 11,
+      "rice/train/good/274_regular.png": 11,
+      "rice/train/good/183_regular.png": 10,
+      "rice/train/good/139_regular.png": 11,
+      "rice/train/good/134_regular.png": 10,
+      "rice/train/good/071_regular.png": 10,
+      "rice/train/good/280_regular.png": 10,
+      "rice/train/good/286_regular.png": 11,
+      "rice/train/good/108_regular.png": 10,
+      "rice/train/good/169_regular.png": 11
+    },
+    "2": {
+      "rice/train/good/131_regular.png": 10,
+      "rice/train/good/055_regular.png": 10,
+      "rice/train/good/020_regular.png": 10,
+      "rice/train/good/309_regular.png": 11,
+      "rice/train/good/188_regular.png": 10,
+      "rice/train/good/251_regular.png": 10,
+      "rice/train/good/277_regular.png": 10,
+      "rice/train/good/276_regular.png": 11,
+      "rice/train/good/196_regular.png": 10,
+      "rice/train/good/181_regular.png": 10,
+      "rice/train/good/074_regular.png": 11,
+      "rice/train/good/118_regular.png": 11,
+      "rice/train/good/042_regular.png": 10,
+      "rice/train/good/223_regular.png": 10,
+      "rice/train/good/080_regular.png": 11,
+      "rice/train/good/299_regular.png": 11,
+      "rice/train/good/070_regular.png": 11,
+      "rice/train/good/079_regular.png": 10,
+      "rice/train/good/050_regular.png": 10,
+      "rice/train/good/126_regular.png": 11,
+      "rice/train/good/259_regular.png": 10,
+      "rice/train/good/234_regular.png": 10,
+      "rice/train/good/279_regular.png": 11,
+      "rice/train/good/010_regular.png": 10,
+      "rice/train/good/298_regular.png": 11,
+      "rice/train/good/179_regular.png": 10,
+      "rice/train/good/082_regular.png": 10,
+      "rice/train/good/024_regular.png": 11,
+      "rice/train/good/029_regular.png": 10,
+      "rice/train/good/266_regular.png": 11,
+      "rice/train/good/287_regular.png": 10,
+      "rice/train/good/162_regular.png": 11,
+      "rice/train/good/236_regular.png": 10,
+      "rice/train/good/192_regular.png": 10,
+      "rice/train/good/148_regular.png": 10,
+      "rice/train/good/129_regular.png": 10,
+      "rice/train/good/088_regular.png": 10,
+      "rice/train/good/150_regular.png": 11,
+      "rice/train/good/068_regular.png": 11,
+      "rice/train/good/274_regular.png": 10,
+      "rice/train/good/183_regular.png": 11,
+      "rice/train/good/139_regular.png": 10,
+      "rice/train/good/134_regular.png": 10,
+      "rice/train/good/071_regular.png": 11,
+      "rice/train/good/280_regular.png": 11,
+      "rice/train/good/286_regular.png": 11,
+      "rice/train/good/108_regular.png": 10,
+      "rice/train/good/169_regular.png": 11
+    }
+  },
+  "optimizer_steps_per_head": 500,
+  "audit_opened_after_weight_lock": true,
+  "parameter_counts": {
+    "mean_std_s1": 6838784,
+    "mean_hm_s1": 6838784,
+    "mean_std_s2": 6838784,
+    "mean_hm_s2": 6838784
+  },
+  "maximum_observed_host_rss_gib": 39.50615692138672,
+  "peak_vram_gib": 17.783013820648193,
+  "public_rgb_opened": 0,
+  "validation_rgb_opened": 0
+}

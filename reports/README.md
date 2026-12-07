@@ -47,6 +47,7 @@ a table in `studies/`.
 | R48 | Can normal-tail mapping recover mining utility inside F7? | CPU-only PCA/mining × current/tail, identical validation normals and264 reused public originals | All3 gates PASS: F7 macro0.703441→0.754847; mining-tail also exceeds PCA-tail. Twelve control metrics replay exactly, worker estimate0.047745 USD, app stopped; no mask/private promotion | [Normal-tail calibration](44-normal-tail-calibration.md) |
 
 | R49-R53 | Does mining-tail generalize to all8 development categories? | Six paired normal-only fits, fixed full-eight map/mask/float16 contrasts | Full-eight macro0.639820 to0.675193; quality FAIL because walnuts loses0.025865. Mining wins all6 paired comparisons; masks replay. No full private run | [Extension and readiness](45-eight-category-extension.md) |
+| Global composition | Can one global supplier combination retain both PCA and mining evidence? | Finite2×2 sum/max and mining cap3/10 family on all1,084 reused public originals | All3 new candidates pass; declared selection chooses sum10, native float16 macro0.688688 versus current0.639820. All8 improve; masks unchanged. Seed confirmation and full shadow replay pending | [Composition family](46-global-composition-family.md) |
 
 Bold rows are pre-registered tests on held-out data. Everything else is development evidence,
 labelled as such where it is reported.
