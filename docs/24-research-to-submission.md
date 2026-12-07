@@ -310,6 +310,32 @@ quantization metric error<=0.003. `server_selected_recipe.py` is shared by
 this proof and final export. Private fusion/export remains blocked until this
 proof passes; no private quality metric or parameter selection is performed.
 
+R49 qualifies account 3 on 24 registered normal and 24 registered public PNGs
+using the same frozen combined A10 proxy, original banks, SHA and native/F16
+checks, with exact public mask pixels. A USD 0.50 cap covers this probe. Only
+these 48 public/normal originals are uploaded to its private data volume via
+the SDK; no GT, credentials or dataset pixels enter Git or the image build.
+The R46 immutable bundle/data preparation must be closed first.
+
+After actual all-public quality and target-owner portability pass, R51 may
+run all4090 classic predictions on account 3 with the same frozen inference
+function. Its measured batch budget uses the public warm mean, 20% margin,
+separate cold/load costs and 120s per category, with USD 0.20 subsequent CPU,
+USD 0.40 egress and USD 2 reserve inside USD 30. The private normalizers,
+seed0 banks and mask rules cannot change. If this allocation does not fit,
+do not launch it; use another explicitly owned, qualified route within its
+own remaining ceiling. No private values determine a statistical choice.
+
+The final local renderer streams SHA-verified base/PCA/HM quarter maps through
+the exact public-qualified sum10 function, upsamples to original native size,
+writes/readbacks compressed float16 TIFF, and copies each original generated
+binary PNG unchanged. The public proof pins all eight tail-index hashes and
+shared fusion source bytes. Rendering has per-image hash checkpoints and
+provenance outside the official bundle. A synthetic compressed float16 TIFF
+readback passes locally. The actual 8180-file official check, final archive
+readback and archive SHA remain mandatory; no ready submission is claimed
+before those complete.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02

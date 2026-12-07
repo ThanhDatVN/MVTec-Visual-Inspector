@@ -21,5 +21,5 @@ def test_output_pack_indexes_exact_keyed_maps_and_rejects_mutation(tmp_path):
     root = unpack_indexed(target / "outputs.tar", tmp_path / "out", result["archive"]["index_sha256"])
     assert root["images"] == 1 and root["model_identity"] == "fixed"
     path.write_bytes(b"mutated")
-    with pytest.raises(AssertionError):
+    with pytest.raises(ValueError, match="corrupt"):
         pack_records(source, tmp_path / "bad", ["can"], field="pca", phase="private", model_identity="fixed")
