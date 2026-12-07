@@ -31,7 +31,7 @@ async def read_metadata(volume, path, *, maximum_bytes=8 << 20):
 
 async def main():
     assert os.environ.get("MVI_MODAL_ACCOUNT") == "5"
-    study = "round67-ungated-chunks"
+    study = "round69-ungated-recovery"
     stage, _ = closed(study)
     result = stage["result"]
     assert result["passed"] and result["official_checker_passed"] and result["archive_members_readback"]
@@ -44,6 +44,7 @@ async def main():
     estimate = 3 * archive["bytes"] / 2**30 * float(rates["egress_gib_cost"])
     future = launch["payload"]["contract"]["future_research_hold_usd"]
     retained = launch["payload"]["contract"]["retained_failed_export_envelope_usd"]
+    retained += launch["payload"]["contract"]["retained_closed_driver_hold_usd"]
     assert estimate <= egress and envelope["compute_upper_bound_usd"] + egress + future + retained + 2 <= 30
     name = Path(archive["path"]).name
     assert name.endswith(".tar.gz")

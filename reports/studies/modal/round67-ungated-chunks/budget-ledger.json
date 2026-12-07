@@ -1,0 +1,83 @@
+{
+  "cap_usd": 1.2,
+  "held_reservations_usd": 1.1334117708333336,
+  "attempts": [
+    {
+      "stage": "render-0000-0512",
+      "status": "failed",
+      "seconds": 0.2721830080000003,
+      "hourly_usd": 0.31720000000000004,
+      "error": "ModuleNotFoundError:No module named 'tifffile'"
+    },
+    {
+      "stage": "render-0512-1024",
+      "status": "failed",
+      "seconds": 0.0007687129999993658,
+      "hourly_usd": 0.31720000000000004,
+      "error": "ModuleNotFoundError:No module named 'tifffile'"
+    }
+  ],
+  "reservations_without_attempt_receipt": [
+    {
+      "account": 5,
+      "action": "finalize",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.21411000000000002,
+      "started_utc": 1796673022.9698904
+    },
+    {
+      "account": 5,
+      "action": "recovery",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.21411000000000002,
+      "started_utc": 1796673022.9701993
+    },
+    {
+      "account": 5,
+      "action": "render-1024-1536",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796673022.9711583
+    },
+    {
+      "account": 5,
+      "action": "render-1536-2048",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796673022.9714453
+    },
+    {
+      "account": 5,
+      "action": "render-2048-2560",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796673022.9717648
+    },
+    {
+      "account": 5,
+      "action": "render-2560-3072",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796673022.972097
+    },
+    {
+      "account": 5,
+      "action": "render-3072-3584",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796673022.9723697
+    },
+    {
+      "account": 5,
+      "action": "render-3584-4090",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796673022.9726667
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 0,
+    "failed": 2.4050079416999973e-05
+  },
+  "scope": "Missing started exposure retained in full; terminal failures/timeouts are not silently replayed"
+}
