@@ -252,7 +252,7 @@ moving to account4. The separately tested F7 supplier replacement fails
 (0.703441→0.679772), so production remains unchanged. The next proposed test isolates
 bonus calibration from supplier quality using cached normal scores.
 
-Latest bounded research (06 Dec 2026): the [R48 protocol and category-expansion plan](docs/23-calibration-and-category-expansion.md)
+Earlier bounded research (06 Dec 2026): the [R48 protocol and category-expansion plan](docs/23-calibration-and-category-expansion.md)
 now has a CPU worker, normal-only native-tail calibration, dual historical-control replay and
 three fixed quality contrasts. [R48 results](reports/44-normal-tail-calibration.md) pass all three:
 macro AU-PRO **0.703441 → 0.754847**, with both categories and regular/shift improving over F7.
@@ -278,3 +278,5 @@ no code was copied.
 ## Citation
 
 See [CITATION.cff](CITATION.cff).
+
+Latest bounded research (07 Dec 2026): [full-eight extension](reports/45-eight-category-extension.md) raises development macro AU-PRO0.639820 to0.675193, but fails the registered worst-category floor on walnuts (-0.025865). Hard-mining beats standard on all six extension categories; masks replay exactly and native float16 error is below0.000028. A [global supplier-complement test](docs/24-research-to-submission.md) is registered; full private inference remains conditional. The user-authorized budget is30 USD per Modal account, checked against live cumulative usage.
