@@ -23,7 +23,7 @@ def test_render_page_prepares_dependencies_before_import(monkeypatch, tmp_path):
 
 
 def test_finalizer_prepares_dependencies_before_import(monkeypatch, tmp_path):
-    class ReachedImport(Exception):
+    class ReachedImportError(Exception):
         pass
 
     prepared = []
@@ -33,9 +33,9 @@ def test_finalizer_prepares_dependencies_before_import(monkeypatch, tmp_path):
     def importing(name, *args, **kwargs):
         if name == "server_finalize_bundle":
             assert prepared, "finalizer imported in a cold environment"
-            raise ReachedImport
+            raise ReachedImportError
         return original(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", importing)
-    with pytest.raises(ReachedImport):
+    with pytest.raises(ReachedImportError):
         worker.finalize({}, tmp_path, "identity")

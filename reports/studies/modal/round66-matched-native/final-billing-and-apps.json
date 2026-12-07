@@ -1,0 +1,67 @@
+{
+  "account": 3,
+  "captured_at_utc": "2026-12-07T19:51:57.176925+00:00",
+  "root_call_id": "fc-01M98ZW61FWBY35ZDMXPDR84Q2",
+  "root_call": {
+    "status": "failed",
+    "phase": "normal",
+    "error": "RuntimeError:wallplugs-normal:FunctionTimeoutError:Task's current input in-01M98ZWCQVPEC3PEMYFKMYXH2P:1796671943438-0 hit its timeout of 480s"
+  },
+  "call_status_counts": {
+    "SUCCESS": 2,
+    "TIMEOUT": 1
+  },
+  "source_checks": {
+    "modal_round66_matched_native.py": true,
+    "modal_round66_models.py": true,
+    "modal_round60_probe_core.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_round4_features.py": true,
+    "modal_round7_common.py": true,
+    "modal_round7_nn.py": true,
+    "modal_local_subspaces.py": true,
+    "modal_streaming_moments.py": true,
+    "modal_full_protocol.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true,
+    "modal_pilot.py": true,
+    "modal_durable_control.py": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-Xi3bgfscDjOnbbwpvJmEV0",
+      "description": "mvi-round66-matched-native",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-08 02:32:04+07:00",
+      "stopped_at": "2026-12-08 02:40:37+07:00"
+    }
+  ],
+  "shutdown": {
+    "app_id": "ap-Xi3bgfscDjOnbbwpvJmEV0",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-08 02:40:37+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "24.42177441",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.01363054",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "22.43873322",
+      "Volumes": "1.96814386"
+    },
+    "adjustments": {
+      "Credits": "-22.44000000",
+      "Free Storage": "-1.96814386",
+      "Network Egress Allowance": "-0.01363054",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}
