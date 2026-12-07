@@ -472,3 +472,12 @@ fixture was rejected because tar preserved link members; independent file copies
 pass. Actual rendering already writes each TIFF separately and copies each mask
 with copyfile. The real native export must independently pass every final check.
 Fixture receipt: reports/studies/modal/official-count-fixture.json.
+
+Before final export, a separate CPU-only R58 profile on account5 uses eight
+SHA-registered public component fixtures, one per category, and synthetic zero
+masks for timing only. Cap0.10 USD,4CPU/16GiB/600s,three native render/write/readback
+repeats, no GPU/private images/GT. It requires exact native F16 byte parity,
+measures strict validation, official encoding checks, gzip and archive readback,
+and cannot qualify a real submission. Retain future export0.70 USD, egress and
+reserve2 within account5's30 USD ceiling. Use measured timing to verify or
+prospectively amend the still-unlaunched CPU export deadline; no model change.

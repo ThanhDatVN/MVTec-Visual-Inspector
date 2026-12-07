@@ -18,15 +18,13 @@ ROOT = Path(__file__).resolve().parents[1]
 STUDIES = ROOT / "reports/studies/modal"
 
 
-def main():
-    quality_path = STUDIES / "full-deployment-public-quality.json"
-    quality = json.loads(quality_path.read_text())
+def public_fixtures(quality):
     assert quality["passed"]
     parts = {f: pack(ROOT / f"artifacts/modal/output-packs/round44-{f}-public-pack/extracted") for f in ("base", "pca", "hm")}
     fixtures = []
     fixture_root = ROOT / "artifacts/private-export/native-render-fixtures"
     fixture_root.mkdir(parents=True, exist_ok=True)
-    paths = [quality_path, ROOT / "artifacts/private-export/input-manifest.json"]
+    paths = []
     for c in quality["categories"]:
         tail_path = STUDIES / "round23-head-pack/staging" / c / "index.json"
         assert hash_file(tail_path) == quality["normal_tail_sha256"][c]
@@ -47,6 +45,14 @@ def main():
     fixture_path = fixture_root / "fixtures.json"
     fixture_path.write_text(json.dumps(fixtures, indent=2) + "\n", encoding="utf-8")
     paths.append(fixture_path)
+    return paths, fixtures
+
+
+def main():
+    quality_path = STUDIES / "full-deployment-public-quality.json"
+    quality = json.loads(quality_path.read_text())
+    paths, fixtures = public_fixtures(quality)
+    paths.extend([quality_path, ROOT / "artifacts/private-export/input-manifest.json"])
     for study in ("round51-proxy-private", "round41-pca-private", "round41-mining-private"):
         report, _ = closed(study)
         assert report["result"]["passed"] and report["result"]["images"] == 4090
