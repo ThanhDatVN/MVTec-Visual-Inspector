@@ -1,0 +1,99 @@
+{
+  "stage": "Frozen seed0 private component cache; fusion/export awaits joint public gate",
+  "lane": "pca",
+  "account": 2,
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "images": {
+    "can": 642,
+    "fabric": 628,
+    "fruit_jelly": 510,
+    "rice": 554,
+    "sheet_metal": 284,
+    "vial": 552,
+    "wallplugs": 464,
+    "walnuts": 456
+  },
+  "seconds": {
+    "can": 1500,
+    "fabric": 3390,
+    "fruit_jelly": 1650,
+    "rice": 2820,
+    "sheet_metal": 1380,
+    "vial": 1560,
+    "wallplugs": 2430,
+    "walnuts": 2460
+  },
+  "controller_seconds": 17790,
+  "measurements": {
+    "can": {
+      "public_query_metadata_sha256": "a98a2402057a7a215a4e2e880b82b4d1edc6fd8d6954c6ca72846ebcb317e79f",
+      "warm_mean_seconds": 1.750618863118013,
+      "load_seconds": 21.904879708,
+      "cold_query_seconds": 3.853905260000001
+    },
+    "fabric": {
+      "public_query_metadata_sha256": "51738a157771b7cb976ec5873baa586c6e4e846f397ca6722f4d0b674582ba6e",
+      "warm_mean_seconds": 4.288623761109679,
+      "load_seconds": 15.906246965000001,
+      "cold_query_seconds": 5.627224392999999
+    },
+    "fruit_jelly": {
+      "public_query_metadata_sha256": "bf2699ac5a77146aa2ea714aed1e7d8ca5d0d5826ad802568779b3ba1d5a8a0c",
+      "warm_mean_seconds": 2.4047760848481015,
+      "load_seconds": 18.555676661,
+      "cold_query_seconds": 5.660339756999999
+    },
+    "rice": {
+      "public_query_metadata_sha256": "f212accb93e985245d55398fc27d1da2e8d8c4167830ef9223e5e76fb91030a3",
+      "warm_mean_seconds": 4.021250642129771,
+      "load_seconds": 15.813627821,
+      "cold_query_seconds": 6.036625542000003
+    },
+    "sheet_metal": {
+      "public_query_metadata_sha256": "94fa2b499bad71691db25a002ed31bd0de942efed0df6b228bb8f013f55d216b",
+      "warm_mean_seconds": 3.54873451977876,
+      "load_seconds": 15.830378155,
+      "cold_query_seconds": 5.4343891599999985
+    },
+    "vial": {
+      "public_query_metadata_sha256": "75244047059af4c07650a2d5a1bdd622237dbe3f0280256472a7666293001c87",
+      "warm_mean_seconds": 2.1067632013669066,
+      "load_seconds": 19.760085853000003,
+      "cold_query_seconds": 5.824670564000002
+    },
+    "wallplugs": {
+      "public_query_metadata_sha256": "0b02c06e8fae4b09898310e4d603ff5b4daf994b1ea7e03783a96133f36ca629",
+      "warm_mean_seconds": 4.072680189805369,
+      "load_seconds": 18.466712085,
+      "cold_query_seconds": 6.412153287999999
+    },
+    "walnuts": {
+      "public_query_metadata_sha256": "fd3411e5f3e209edda6a32de8867b3d7d54b7380b93e42416d068841057d1499",
+      "warm_mean_seconds": 4.1235376503020165,
+      "load_seconds": 53.054448033999996,
+      "cold_query_seconds": 6.3160388400000045
+    }
+  },
+  "timing_policy": "ceil30(1.20*(load+cold_query+public_warm_mean*private_images)+120)",
+  "public_result_sha256": "af2e2a350a01315a545bdf4ca42c6bb7d6931f183ea5c017152856d36ad4e6c1",
+  "budget_usd": 16.47,
+  "future_other_hold_usd": 1.0,
+  "egress_hold_usd": 0.6,
+  "allowed_overlap": [
+    "mvi-round36-original-classic"
+  ],
+  "private_gt_opened": 0,
+  "new_fit": false,
+  "seed": 0,
+  "fusion_export_blocked": true,
+  "retries": 0
+}
