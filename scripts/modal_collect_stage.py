@@ -8,12 +8,48 @@ import json
 import os
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
 import modal
+from modal.exception import NotFoundError
 from modal_baseline import results
+
+
+def metadata_names(remote, categories, listdir):
+    """Never enumerate the thousands of nested image checkpoints or prediction files."""
+    scopes = ["", "attempts", "started", *categories]
+
+    def scan(scope):
+        path = remote + ("/" + scope if scope else "")
+        for attempt in range(3):
+            try:
+                entries = listdir(path, recursive=False)
+                break
+            except NotFoundError:
+                if scope:
+                    return []
+                raise
+            except Exception:
+                if attempt == 2:
+                    raise
+                time.sleep(2 ** attempt)
+        names = []
+        for entry in entries:
+            name = entry.path.removeprefix(remote.lstrip("/") + "/").removeprefix(remote + "/")
+            parts = PurePosixPath(name).parts
+            assert ".." not in parts
+            top = len(parts) == 1 and name in ("calls.json", "result.json", "status.json", "ledger.jsonl", "spawn-intents.json", "controller-state.json", "bridge.json")
+            receipt = len(parts) == 2 and parts[0] in ("attempts", "started") and name.endswith(".json")
+            category = len(parts) == 2 and parts[0] in categories and parts[1] in ("query.json", "profile.json", "evaluation.json")
+            if top or receipt or category:
+                names.append(name)
+        return names
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        return sorted({name for names in pool.map(scan, scopes) for name in names})
 
 
 def main():
@@ -28,16 +64,7 @@ def main():
     account = launch["payload"]["contract"]["account"]
     assert os.environ.get("MVI_MODAL_ACCOUNT") == str(account)
     remote = launch["remote_directory"]
-    names = []
-    for entry in results.listdir(remote, recursive=True):
-        name = entry.path.removeprefix(remote.lstrip("/") + "/").removeprefix(remote + "/")
-        parts = PurePosixPath(name).parts
-        assert ".." not in parts
-        top = len(parts) == 1 and name in ("calls.json", "result.json", "status.json", "ledger.jsonl", "spawn-intents.json", "controller-state.json", "bridge.json")
-        receipt = len(parts) == 2 and parts[0] in ("attempts", "started") and name.endswith(".json")
-        category = len(parts) == 2 and parts[0] in launch["payload"]["contract"].get("categories", []) and parts[1] in ("query.json", "profile.json", "evaluation.json")
-        if top or receipt or category:
-            names.append(name)
+    names = metadata_names(remote, launch["payload"]["contract"].get("categories", []), results.listdir)
 
     def collect(name):
         raw = b"".join(results.read_file(remote + "/" + name))
