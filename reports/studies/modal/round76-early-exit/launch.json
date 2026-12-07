@@ -1,0 +1,163 @@
+{
+  "remote_directory": "/round76-early-exit/5bbb595c2706ebebcf13",
+  "call_id": "fc-01M997BNEHTPRSV9V301P7HWR3",
+  "payload": {
+    "contract": {
+      "stage": "Exact native feature equivalence and warm runtime for the installed EVA early-exit path",
+      "account": 4,
+      "budget_usd": 0.3,
+      "prior_public_download_hold_usd": 0.3,
+      "future_other_hold_usd": 2.45,
+      "overhead_reserve_usd": 2,
+      "allocation": "Allocate0.3 from the prior1.5 research hold, leaving1.2 research plus1.25 legacy egress. Preserve the prior public-download envelope separately.",
+      "categories": [
+        "can",
+        "fabric",
+        "fruit_jelly",
+        "rice",
+        "sheet_metal",
+        "vial",
+        "wallplugs",
+        "walnuts"
+      ],
+      "data_root": "/data/round14-seed",
+      "indices": {
+        "grouped": [
+          9,
+          17,
+          25,
+          33
+        ],
+        "single": [
+          17
+        ]
+      },
+      "repeats": 2,
+      "timm_version": "1.0.30",
+      "eva_module_sha256": "a8c9807ef5e8dabc725c1e2a89439760a900d6af6cdafefea18fc121173643a2",
+      "reference": "Frozen R60 feature_maps and installed EVA default stop_early=False; same preprocessing/model/weights/RoPE/dtype/normalization",
+      "candidate": "Same forward_intermediates call with stop_early=True. No layer pruning or parameter edits.",
+      "numerical_gate": "Every selected feature value and grid must be exactly equal for both repetitions, all eight normal originals and both index sets",
+      "runtime_gate": {
+        "median_warm_speedup_min": 1.1,
+        "worst_warm_speedup_min": 0.95
+      },
+      "timing": "CUDA synchronize around the complete feature helper; use second repeat of each matched full/early pair for warm speedup",
+      "worker_seconds": 180,
+      "controller_seconds": 1800,
+      "retries": 0,
+      "public_rgb_opened": 0,
+      "private_rgb_opened": 0,
+      "optimizer_steps": 0,
+      "private_eligible": false,
+      "promotion": "Normal exactness/performance only. Any later candidate must retain its actual full-public/native/seed gates before private use. Do not change frozen historical helpers or the current trial archive."
+    },
+    "normals": [
+      {
+        "id": "can/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "5c215f8ff9a18313affe3d012fdc23363d2673a3bb3eebf6ef916bd23ebd5ea1",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "can"
+      },
+      {
+        "id": "fabric/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "20b464765bdbd0c325d5b6846a37007db2611385789b4c4c3acf707b890d3c66",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "fabric"
+      },
+      {
+        "id": "fruit_jelly/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "7fbd1df652ee8fbdd0015755320e14d11aa2fdc750f9c98794d9a3cea6e3b494",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "fruit_jelly"
+      },
+      {
+        "id": "rice/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "2bacc449fe2ea32141f5f2a188b13b4ab0da7d933163825d6ca57f75a5f5e924",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "rice"
+      },
+      {
+        "id": "sheet_metal/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "ab36d14379fd33c655a6f4ca007a4a247c259c745e2fbfa45614715cf761bc81",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "sheet_metal"
+      },
+      {
+        "id": "vial/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "8b2b0e792bb7ec3637ab094260f195f2fdc7f23442fe587d8a7f62783a08e58f",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "vial"
+      },
+      {
+        "id": "wallplugs/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "051545709afeb3265b1caaaff06d33503ee1a22e7b58de5e9d1890a96ab802c9",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "wallplugs"
+      },
+      {
+        "id": "walnuts/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "f99ada00761eefda9ff97f1c4ffe10d5bdb436e4d0ef9f0e811e56cacf2bdb5b",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "walnuts"
+      }
+    ],
+    "prepared": {
+      "status": "prepared",
+      "checkpoint": "/__modal/volumes/vo-elNjmVzmVrx36Q2zjU9cRy/hf/hub/blobs/15/15c6c670829bf30ef636d01cf436f00b37c8a1421ddf17aa2af41d6a82b90668",
+      "resolved_blob_name": "15c6c670829bf30ef636d01cf436f00b37c8a1421ddf17aa2af41d6a82b90668",
+      "bytes": 26864183416,
+      "sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+      "test_images_opened": 0,
+      "gpu_calls": 0
+    },
+    "sources": {
+      "modal_round76_early_exit.py": "91200d383d97b129cd2238cbeb59e37c34404dd58a38c83674ba45deb97f1f47",
+      "modal_native_early_exit.py": "a55008a4f61562bb4bb81f7645d1a55d40194162d4ffefaf28cdf012b770770a",
+      "modal_dinov3_7b_maps.py": "e9039373ce9ed0d4aadbd6cd5fca8e821203a352d639b2f0b6c6823e0d0625df",
+      "modal_round60_probe_core.py": "a16cca83b967a1bacad430f00cfdb2f4cb6983f713ca0bccffac64c80e5982ce",
+      "modal_full_common.py": "67dcee14b610e9859c90c676f729b2f3bc0708a6ba9547fb0be73f95298ffb6a",
+      "modal_durable_control.py": "e568a9798daf6725f5ae368eca8a5187b2e01ca683a9a4a26d69045c660af46b",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_round14_common.py": "21517f96773e7957215de60363b9b925a663ab50b10fea6ca600af8097c555aa",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497"
+    },
+    "protocol_commit": "b29caa07a3562f41e73b6c95bbf03c7655d737bd",
+    "identity": "5bbb595c2706ebebcf1396f0d8a9bf4bdf4e0fedb321845c1c07c1281d73a8a4"
+  },
+  "rates": {
+    "gpu": 4.991199999999999,
+    "controller": 0.009912500000000001
+  },
+  "planned_usd": 0.2961921875,
+  "budget_guard": {
+    "gross_before_usd": 23.82340592,
+    "projected_upper_bound_usd": 28.87340592,
+    "main_cap_usd": 30
+  }
+}
