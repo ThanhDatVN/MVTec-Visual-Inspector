@@ -298,6 +298,18 @@ public and private packs remain on accounts 2 and 5 respectively. The local
 reader checks the exact archive index, record SHA and original keyed-source
 validation; raw data/arrays remain ignored artifacts, never repository files.
 
+R47 PASS on all24 normal originals and eight warm repeats with the frozen
+combined proxy: the new data confirms the R37 separated-process regression
+must not be used. R48 freezes its all1084 public query limits from those
+normal timings; require RMS<=1e-5, native F16<=1 ULP and exact mask pixels.
+The subsequent local public replay uses canonical and actual B with the exact
+public-verified PCA and HM arrays. It must reproduce canonical sum10 metrics
+within 1e-10, keep each actual category/subset within 0.003, pass the four
+historical utility contrasts, retain mask pixel/image counts, and keep F16
+quantization metric error<=0.003. `server_selected_recipe.py` is shared by
+this proof and final export. Private fusion/export remains blocked until this
+proof passes; no private quality metric or parameter selection is performed.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02

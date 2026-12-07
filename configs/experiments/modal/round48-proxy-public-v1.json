@@ -1,0 +1,67 @@
+{
+  "stage": "All-public frozen combined proxy classic after all24 normal delivery-equivalence checks",
+  "account": 2,
+  "phase": "test_public",
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "seconds": {
+    "can": 360,
+    "fabric": 810,
+    "fruit_jelly": 270,
+    "rice": 600,
+    "sheet_metal": 420,
+    "vial": 420,
+    "wallplugs": 660,
+    "walnuts": 720
+  },
+  "controller_seconds": 4860,
+  "measurements": {
+    "can": {
+      "normal_query_metadata_sha256": "477120ea0ffde02e12aa697a34e2f680eb6672af257b28b60c9edcce04d4a00f",
+      "images": 162
+    },
+    "fabric": {
+      "normal_query_metadata_sha256": "79d3bf031fc96a24deb6cb6fd678ceb86b3316137380d7243c57219475611ed1",
+      "images": 156
+    },
+    "fruit_jelly": {
+      "normal_query_metadata_sha256": "bfb7707a0802a4502d4c13467a1fe8df3b0e38c1178464dcb91784082fb51140",
+      "images": 80
+    },
+    "rice": {
+      "normal_query_metadata_sha256": "b3497cd85344cbf6b700039b36c9ddfe31c2f011882951423acd556b89fcf6e5",
+      "images": 132
+    },
+    "sheet_metal": {
+      "normal_query_metadata_sha256": "b5348394a2062df4ff98367ee5107a0eadf47abdd98e870f02ff365dab8f0998",
+      "images": 114
+    },
+    "vial": {
+      "normal_query_metadata_sha256": "f4adb17b85412dc43804138a19760360410c1589ba6a03ef14788e29a93b0bcc",
+      "images": 140
+    },
+    "wallplugs": {
+      "normal_query_metadata_sha256": "ec4b3c970312940cff44c38d3070861f38174527efabcb784ea7527537d05738",
+      "images": 150
+    },
+    "walnuts": {
+      "normal_query_metadata_sha256": "4ca948a0ecb96e429fdcf2bb1e561ba2a5f9a6d2b08243fff126e0fdc76cb0f3",
+      "images": 150
+    }
+  },
+  "budget_usd": 1.81,
+  "maximum_relative_rms": 1e-05,
+  "native_float16_maximum_ulp": 1,
+  "strong_mask_pixel_equal": true,
+  "combined_native_f16_quality_max_absolute_error": 0.003,
+  "private_execution_eligible": false,
+  "retries": 0
+}
