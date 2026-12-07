@@ -1,0 +1,23 @@
+{
+  "stage": "R56 global PCA/mining complement after R54 supplier regression",
+  "account": 4,
+  "budget_usd": 1.25,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "primary": "B +0.1*max(clip(PCA-1,0,3),clip((HM-q95)/(q99-q95),0,3))*(B>=1)",
+  "diagnostic_only": ["max of PCA-tail and mining-tail bonuses", "tail of jointly P95-normalized max(PCA,HM)"],
+  "deployment_eligible_arm": "complement_f16",
+  "decisions": {
+    "current": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+    "mining_tail": {"macro_aupro_delta_min": 0, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+    "pca_tail": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0}
+  },
+  "quantization_max_absolute_metric_error": 0.003,
+  "normal_calibration": "Joint supplier uses validation/good only, global all-eight barrier before scoring",
+  "execution": {"normal_seconds": 600, "score_seconds": 900, "controller_seconds": 10800, "retries": 0, "max_inflight": 2},
+  "new_gpu_inference": false,
+  "new_weights": false,
+  "mask_changes": false,
+  "category_or_seed_switching": false,
+  "private_submission": false,
+  "production_promotion": false
+}
