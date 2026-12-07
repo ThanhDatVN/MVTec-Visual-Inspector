@@ -9,6 +9,7 @@ from modal_round14_common import read, sha
 
 def pack_records(source, destination, categories, *, field, phase, model_identity):
     import modal_baseline as baseline
+    from modal_head_common import verified
 
     from inspector.utils.hashing import hash_object
 
@@ -30,6 +31,7 @@ def pack_records(source, destination, categories, *, field, phase, model_identit
         assert doc["passed"] and doc["model_identity"] == model_identity
         rows, items = [], []
         for record in doc["records"]:
+            assert verified(source / record["path"], record["key"])
             split = Path(record["id"]).parts[1]
             assert split in (("test_private", "test_private_mixed") if phase == "private" else ("test_public",))
             suffix = hash_object(record["id"])[:24]
