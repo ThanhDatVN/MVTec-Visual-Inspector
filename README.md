@@ -9,11 +9,13 @@ on reused public development data and passes both additional seed confirmations.
 See [support-gate results](reports/51-support-gate-comparison.md),
 [seed confirmation](reports/53-ungated-seed-confirmation.md) and the
 [matched native ablation](docs/27-matched-native-ablation.md).
-Its new native archive is being finalized. Server scores below belong to the earlier v6 release.
+Its [new native trial archive is ready](reports/55-ungated-trial-submission.md):
+4,090 images / 8,180 files, official checker and complete cloud/local readback passed.
+Server scores below belong to the earlier v6 release.
 The [matched native family](reports/56-matched-native-family.md) and
 [nonlinear direction pilot](reports/58-directed-public-pilot.md) find no eligible candidate.
 An [exact early-exit profile](reports/59-native-early-exit.md) speeds feature extraction
-by1.15×/1.98× on eight normals. The [CPU spatial-refinement family](reports/60-spatial-refinement.md)
+by 1.15×/1.98× on eight normals. The [CPU spatial-refinement family](reports/60-spatial-refinement.md)
 also fails the incumbent safeguards. The [trial decision](docs/33-trial-decision.md)
 retains the globally fixed ungated recipe.
 

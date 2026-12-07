@@ -11,7 +11,7 @@
 | Uniform/RGB diffusion | Macro-0,005432/-0,000351, can giảm quá safeguard. RGB thắng uniform nhưng chưa thắng incumbent | Không mở seed/private |
 | EVA early exit | Cùng feature/grid chính xác ở8 normals; warm feature speedup1,153×/1,981× | Giữ helper opt-in; cần actual gates khi tích hợp model mới |
 
-Bản thử có một công thức toàn cục, cùng PCA/mining tails và mask mạnh gốc. Private component caches đã được tính đầy đủ bằng các backend được xác nhận; thay support gate chỉ cần CPU render toàn bộ4090 originals. Archive mới phải qua checker chính thức, readback8180 members, toàn archive SHA và render/input lineage trên cloud lẫn local trước khi ghi READY.
+Bản thử có một công thức toàn cục, cùng PCA/mining tails và mask mạnh gốc. Private component caches đã được tính đầy đủ bằng các backend được xác nhận; thay support gate chỉ cần CPU render toàn bộ 4.090 originals. Archive mới đã qua checker chính thức, readback đủ 8.180 members, toàn archive SHA và render/input lineage trên cloud lẫn local; trạng thái **READY** được ghi trong [báo cáo bàn giao](../reports/55-ungated-trial-submission.md).
 
 Các kiểm tra tiếp nhận gồm598 CPU tests, lint phần thay đổi, publication audit trên cả history mới và SHA của source/metadata được khóa. Không đưa RGB, GT, vendor weights hoặc prediction archives vào Git/HF source backup. Private HF bundle được tải lại, kiểm SHA và thử restore HEAD thực tế. GitHub push dùng remote người dùng chỉ định, qua bước đăng nhập của chủ tài khoản.
 

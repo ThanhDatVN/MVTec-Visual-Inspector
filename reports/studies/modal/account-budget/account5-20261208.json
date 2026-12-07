@@ -1,21 +1,21 @@
 {
   "account": 5,
-  "captured_at_utc": "2026-12-07T20:49:44.960706+00:00",
-  "captured_at_asia_saigon": "2026-12-08T03:49:44.960706+07:00",
+  "captured_at_utc": "2026-12-07T22:35:38.517964+00:00",
+  "captured_at_asia_saigon": "2026-12-08T05:35:38.517964+07:00",
   "billing": {
     "start": "2026-12-01 00:00:00+00:00",
     "end": "2027-01-01 00:00:00+00:00",
-    "metered_cost": "18.25839869",
+    "metered_cost": "18.51839938",
     "metered_cost_breakdown": {
-      "Network Egress": "0.02503519",
+      "Network Egress": "0.02503587",
       "LLM Tokens": "0E-8",
-      "Ephemeral Apps": "17.52182850",
+      "Ephemeral Apps": "17.77738699",
       "Volumes": "0.71336351"
     },
     "adjustments": {
-      "Credits": "-17.52000000",
+      "Credits": "-17.78000000",
       "Free Storage": "-0.71336351",
-      "Network Egress Allowance": "-0.02503519",
+      "Network Egress Allowance": "-0.02503587",
       "Plan Cost": "0E-8",
       "Reservation Adjustment": "-0E-8"
     },
@@ -26,39 +26,15 @@
     {
       "app_id": "ap-btDDOBs9FPLrurOU1odhQA",
       "description": "mvi-round72-ungated-finish",
-      "state": "ephemeral (detached)",
-      "tasks": "3",
+      "state": "stopped",
+      "tasks": "0",
       "created_at": "2026-12-08 03:44:51+07:00",
-      "stopped_at": null
-    },
-    {
-      "app_id": "ap-KmKWiltuVsMPCNPLk0e2EC",
-      "description": "mvi-round69-ungated-recovery",
-      "state": "stopped",
-      "tasks": "0",
-      "created_at": "2026-12-08 03:00:59+07:00",
-      "stopped_at": "2026-12-08 03:22:34+07:00"
-    },
-    {
-      "app_id": "ap-j1QqjtmSSr6yXeNkSr8tKk",
-      "description": "mvi-round67-ungated-chunks",
-      "state": "stopped",
-      "tasks": "0",
-      "created_at": "2026-12-08 02:49:57+07:00",
-      "stopped_at": "2026-12-08 02:50:58+07:00"
-    },
-    {
-      "app_id": "ap-HvCehreDxRK7e6LqMQTfYR",
-      "description": "mvi-round64-ungated-export",
-      "state": "stopped",
-      "tasks": "0",
-      "created_at": "2026-12-08 02:14:06+07:00",
-      "stopped_at": "2026-12-08 02:35:16+07:00"
+      "stopped_at": "2026-12-08 04:40:28+07:00"
     }
   ],
-  "active_owned_tasks": 3,
+  "active_owned_tasks": 0,
   "user_account_limit_usd": 30,
   "future_overhead_reserve_usd": 2,
-  "new_allocation_room_after_reserve_usd": 9.74160131,
+  "new_allocation_room_after_reserve_usd": 9.481600619999998,
   "scope": "Cumulative account meter; not per-study invoice or authorization to spend more than30"
 }
