@@ -50,11 +50,11 @@ def main(field: str, phase: str):
     assert field in ("base", "pca", "hm") and phase in ("public", "private")
     name = "configs/experiments/modal/round44-output-pack-v1.json"
     original = read(baseline.REPO / name)
-    account = 5 if field == "hm" else 2
+    account = 5 if field == "hm" else (3 if field == "base" and phase == "private" else 2)
     assert os.environ.get("MVI_MODAL_ACCOUNT") == str(account)
     cfg = {**original, "account": account, "field": field, "phase": phase}
     lane = "mining" if field == "hm" else "pca"
-    source_name = "round42-" + phase + "-join" if field == "base" else ("round30-" + lane + "-shadow" if phase == "public" else "round41-" + lane + "-private")
+    source_name = ("round48-proxy-public" if phase == "public" else "round51-proxy-private") if field == "base" else ("round30-" + lane + "-shadow" if phase == "public" else "round41-" + lane + "-private")
     report, source = closed(source_name)
     assert report["result"]["passed"]
     p = {"contract": cfg, "source_directory": read(ROOT / source_name / "launch.json")["remote_directory"],

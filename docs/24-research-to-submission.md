@@ -289,6 +289,15 @@ criteria. No weights, scalers or tolerance changes; compare every normal
 explicitly. Only a passing R47 permits R48 all-public classic replay, with
 unchanged strong-mask pixels and the final fixed-fusion quality gate.
 
+The unlaunched separate-process R38/R42 path is superseded by R47/R48. R48
+preserves actual B and original B together in each keyed public shard so a
+local CPU check can replay the canonical historical sum10 score as well as
+the actual implementation. R44 base/public packing reads R48, base/private
+packing will read the qualified combined-proxy R51 on account 3. PCA/HM
+public and private packs remain on accounts 2 and 5 respectively. The local
+reader checks the exact archive index, record SHA and original keyed-source
+validation; raw data/arrays remain ignored artifacts, never repository files.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
