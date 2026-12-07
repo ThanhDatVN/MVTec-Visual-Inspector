@@ -6,7 +6,7 @@ from pathlib import Path
 
 from modal_pca_native_fusion_report import decision
 
-ARMS = ("current", "pca_tail", "std", "hm", "mining_tail", "complement", "complement_f16")
+ARMS = ("current", "pca_tail", "std", "hm", "mining_tail", "max3", "complement", "complement_f16")
 
 
 def calibrate(p, directory):
@@ -58,10 +58,14 @@ def score(task, p, directory):
     for row in records:
         base, pca = [array(root, row, field) for field in ("base", "pca")]
         std, hm = [array(Path(directory), head_rows[row["id"]], fields[n]) for n in ("mean_std", "mean_hm")]
-        mapped = np.clip((hm - tails["mean_hm"]["q95"]) / tails["mean_hm"]["width"], 0, 3)
+        mapped = (hm - tails["mean_hm"]["q95"]) / tails["mean_hm"]["width"]
+        cp, recipe = np.clip(pca - 1, 0, 3), p["selected_recipe"]
+        bonus = np.clip(mapped, 0, recipe["tail_clip"])
+        combined = cp + bonus if recipe["operation"] == "sum" else np.maximum(cp, bonus)
         values = {"current": array(root, row, "current"), "pca_tail": fusion(base, pca, tail=tails["pca"]),
                   "std": std, "hm": hm, "mining_tail": fusion(base, hm, tail=tails["mean_hm"]),
-                  "complement": base + .1 * np.maximum(np.clip(pca - 1, 0, 3), mapped) * (base >= 1)}
+                  "max3": base + .1 * np.maximum(cp, np.clip(mapped, 0, 3)) * (base >= 1),
+                  "complement": base + .1 * combined * (base >= 1)}
         entry, size = entries[row["id"]], tuple(row["native"])
         if entry["mask"]:
             path = data_root / entry["mask"]
@@ -74,6 +78,9 @@ def score(task, p, directory):
         for name, value in values.items():
             native = postprocess_map(value, input_size=size, native_size=size, sigma=0.)
             assert np.isfinite(native).all() and native.shape == truth.shape
+            if name == "max3":
+                native = native.astype(np.float16).astype(np.float32)
+                assert np.isfinite(native).all()
             quantized = native.astype(np.float16).astype(np.float32) if name == "complement" else None
             assert quantized is None or np.isfinite(quantized).all()
             for subset in members:
@@ -112,7 +119,8 @@ def verdict(rows, cfg):
                    for values in row["aupro_005"].values())
     gates = {}
     for name, control, candidate in (("primary", "current", "complement_f16"), ("pca_tail", "pca_tail", "complement_f16"),
-                                     ("retained_gain", "mining_tail", "complement_f16"), ("objective", "std", "hm")):
+                                     ("retained_gain", "mining_tail", "complement_f16"), ("max3", "max3", "complement_f16"),
+                                     ("objective", "std", "hm")):
         pairs = {cat: {"control": r["aupro_005"][control], "candidate": r["aupro_005"][candidate]} for cat, r in rows.items()}
         gates[name] = decision({"replay_passed": True, "categories": pairs}, {"categories": cfg["categories"], "decision": cfg["decisions"][name]})
     error = max(abs(r["aupro_005"]["complement"][s] - r["aupro_005"]["complement_f16"][s]) for r in rows.values() for s in ("all", "regular", "shift"))
