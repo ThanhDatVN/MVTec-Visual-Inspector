@@ -236,6 +236,22 @@ USD 2 reserve, all within USD 30 including live prior usage. PCA gets a separate
 measured registration only after its own full public replay completes. Original
 failed H100 PCA remains rejected; deploy PCA on its original A100-80GB.
 
+R42 joins the two unchanged classic processes on CPU. On public inputs it
+stores both actual B and original B, checks RMS<=1e-5 and native F16<=1 ULP,
+and reports fusion-gate change counts. The zero gate-change requirement of
+R37 applies to its normal qualification set; actual public fixed-fusion
+metrics, including any changed public gate pixels, must pass the prospective
+0.003 per-category/subset quality bound and all old utility contrasts. Strong
+public masks still require exact original pixels in the legacy worker.
+
+R44 packages only validated, SHA-registered prediction records into an exact
+indexed archive for local CPU replay and export. Its per-pack CPU cap is USD
+0.20; keep USD 0.60 per account for remaining output egress, USD 2 reserve,
+and all outstanding private worker envelopes. A worker envelope is released
+only after collecting its durable completed/failed receipt; active/ambiguous
+slots remain fully reserved. Local extraction checks every indexed member and
+all byte hashes. Normalized private scores are not used to choose a recipe.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
