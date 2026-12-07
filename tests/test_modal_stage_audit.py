@@ -18,7 +18,7 @@ def test_owned_audit_keeps_independent_active_tasks_visible_and_rejects_live_own
     receipt = {"launch_sha256": hash_file(folder / "launch.json"), "final_receipt_sha256": hash_file(folder / "final-billing-and-apps.json"),
                "owned_app_info": {"app_id": "owned", "lifecycle": {"state": "stopped"}}, "owned_active_tasks": 0,
                "other_active_mvi_apps": [{"description": "mvi-round41-private-components", "tasks": "3"}],
-               "gross_usd": 9., "other_open_envelopes_usd": 16.}
+               "gross_usd": 9., "cumulative_envelope": {"projected_upper_bound_usd": 28.}}
     (folder / "owned-closeout.json").write_text(json.dumps(receipt))
     result, _ = owned(folder, tmp_path)
     assert result["result"]["passed"] and result["closeout"]["other_active_mvi_apps"][0]["tasks"] == "3"

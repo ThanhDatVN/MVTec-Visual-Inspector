@@ -9,8 +9,8 @@ import modal
 from modal._utils.async_utils import synchronize_api
 from modal.volume import _expected_block_lengths, _Volume
 from modal_bundle_io import unpack_indexed
+from modal_envelope_budget import projected
 from modal_local_blocks import download
-from modal_open_budget import remaining
 from modal_proto import api_pb2
 from modal_round14_common import read
 
@@ -28,8 +28,8 @@ async def main():
     w = modal.Workspace.from_context()
     gross, rates = float((await w.billing.summary.aio()).metered_cost), await w.billing.rates.aio()
     estimate = row["bytes"] / 2**30 * float(rates["egress_gib_cost"])
-    holds = sum(remaining(s, args.account) for s in ("round41-mining-private", "round41-pca-private", "round51-proxy-private"))
-    assert 3 * estimate <= launch["payload"]["contract"]["egress_hold_usd"] and gross + holds + 3 * estimate + 2 <= 30
+    envelope = projected(args.account, gross)
+    assert 3 * estimate <= envelope["egress_hold_usd"] and envelope["projected_upper_bound_usd"] <= 30
     volume = _Volume.from_name("mvi-research-results")
     await volume.hydrate()
     response = await volume.client._stub.VolumeGetFile2(api_pb2.VolumeGetFile2Request(

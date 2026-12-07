@@ -359,6 +359,20 @@ no numerical/quality criterion. R50 reuses the unchanged R44 pack worker after
 this audit. During packing, any still-active public classic slots are also held
 fully and identified explicitly. Downloading its archive needs no new GPU work.
 
+Operational envelope accounting correction before the first R50 pack launch:
+adding a full private reservation to its live meter repeatedly counts the same
+already incurred GPU burn. Instead retain the recorded pre-private gross plus
+the entire private cap and all then-open public caps as one cumulative bound;
+add every separately registered subsequent CPU cap once. Compare against the
+live meter conservatively, retain USD2 overhead/lag reserve, and hold USD1
+total output egress on account2 and USD0.60 on accounts3/5. Account2's worst
+registered bound including its three output-pack caps is USD29.896707. Never
+release or retry a GPU slot merely to make this projection fit. Once an owned
+full stage is actually terminal/stopped with a final billing receipt, its unused
+future reservation is released and the current cumulative meter replaces that
+anchor. All original ledgers/failed guards remain recorded. This arithmetic
+change affects scheduling and accounting only; model/quality gates are unchanged.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02

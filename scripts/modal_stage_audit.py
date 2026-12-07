@@ -31,7 +31,7 @@ def owned(folder, repo):
     assert receipt["owned_app_info"]["lifecycle"]["state"] == "stopped" and receipt["owned_active_tasks"] == 0
     assert all(int(a["tasks"]) == 0 for a in final["apps"])
     assert all(a["description"] == "mvi-round41-private-components" for a in receipt["other_active_mvi_apps"])
-    assert receipt["gross_usd"] + receipt["other_open_envelopes_usd"] + .6 + 2 <= 30
+    assert receipt["cumulative_envelope"]["projected_upper_bound_usd"] <= 30
     assert all(hash_file(repo / "scripts" / n) == h for n, h in launch["payload"]["sources"].items())
     assert budget["held_reservations_usd"] <= budget["cap_usd"]
     calls = read("calls.json")
