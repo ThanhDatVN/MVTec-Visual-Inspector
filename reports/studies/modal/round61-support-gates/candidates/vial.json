@@ -1,0 +1,35 @@
+{
+  "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+  "category": "vial",
+  "images": 140,
+  "phase": "candidates",
+  "aupro_005": {
+    "soft_f32": {
+      "all": 0.866003248984113,
+      "regular": 0.8645828668735062,
+      "shift": 0.8664036980589487
+    },
+    "soft_f16": {
+      "all": 0.8660005504293835,
+      "regular": 0.8645739990090556,
+      "shift": 0.8664011291225822
+    },
+    "ungated_f32": {
+      "all": 0.865976538095204,
+      "regular": 0.8645534594478506,
+      "shift": 0.8663768721127563
+    },
+    "ungated_f16": {
+      "all": 0.8659739750925197,
+      "regular": 0.8645444516744751,
+      "shift": 0.8663732296351231
+    }
+  },
+  "mask_sha_and_counts_match": true,
+  "replay_max_absolute_error": null,
+  "quantization_errors": {
+    "soft": 8.867864450534668e-06,
+    "ungated": 9.007773375424577e-06
+  },
+  "passed": true
+}

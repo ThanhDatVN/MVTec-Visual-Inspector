@@ -1,0 +1,719 @@
+{
+  "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+  "phase": "candidates",
+  "passed": true,
+  "categories": {
+    "can": {
+      "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+      "category": "can",
+      "images": 162,
+      "phase": "candidates",
+      "aupro_005": {
+        "soft_f32": {
+          "all": 0.30582937399948856,
+          "regular": 0.3367596382351913,
+          "shift": 0.29803159704441634
+        },
+        "soft_f16": {
+          "all": 0.30582634617290905,
+          "regular": 0.3367857444753359,
+          "shift": 0.2980318100466771
+        },
+        "ungated_f32": {
+          "all": 0.30845380884544477,
+          "regular": 0.3401978686936941,
+          "shift": 0.30045253425021323
+        },
+        "ungated_f16": {
+          "all": 0.3084437026663185,
+          "regular": 0.34022915102730145,
+          "shift": 0.30045567744890933
+        }
+      },
+      "mask_sha_and_counts_match": true,
+      "replay_max_absolute_error": null,
+      "quantization_errors": {
+        "soft": 2.6106240144596615e-05,
+        "ungated": 3.128233360732979e-05
+      },
+      "passed": true
+    },
+    "fabric": {
+      "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+      "category": "fabric",
+      "images": 156,
+      "phase": "candidates",
+      "aupro_005": {
+        "soft_f32": {
+          "all": 0.7958050949631832,
+          "regular": 0.8119980680603667,
+          "shift": 0.7943874012359159
+        },
+        "soft_f16": {
+          "all": 0.7957996601814434,
+          "regular": 0.8119804533666016,
+          "shift": 0.794379515671916
+        },
+        "ungated_f32": {
+          "all": 0.7944082522934489,
+          "regular": 0.8112113030132908,
+          "shift": 0.7928390961967281
+        },
+        "ungated_f16": {
+          "all": 0.7943967267455687,
+          "regular": 0.8111900257003737,
+          "shift": 0.792809229935045
+        }
+      },
+      "mask_sha_and_counts_match": true,
+      "replay_max_absolute_error": null,
+      "quantization_errors": {
+        "soft": 1.7614693765044542e-05,
+        "ungated": 2.986626168310913e-05
+      },
+      "passed": true
+    },
+    "fruit_jelly": {
+      "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+      "category": "fruit_jelly",
+      "images": 80,
+      "phase": "candidates",
+      "aupro_005": {
+        "soft_f32": {
+          "all": 0.5367340762535441,
+          "regular": 0.534159725636683,
+          "shift": 0.5379699216123424
+        },
+        "soft_f16": {
+          "all": 0.5367258848759084,
+          "regular": 0.5341530590089396,
+          "shift": 0.5379682820831697
+        },
+        "ungated_f32": {
+          "all": 0.5367104077353185,
+          "regular": 0.5341335731665734,
+          "shift": 0.5379499737080076
+        },
+        "ungated_f16": {
+          "all": 0.5367040179097752,
+          "regular": 0.5341246103817625,
+          "shift": 0.5379473592756764
+        }
+      },
+      "mask_sha_and_counts_match": true,
+      "replay_max_absolute_error": null,
+      "quantization_errors": {
+        "soft": 8.19137763563571e-06,
+        "ungated": 8.962784810884195e-06
+      },
+      "passed": true
+    },
+    "rice": {
+      "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+      "category": "rice",
+      "images": 132,
+      "phase": "candidates",
+      "aupro_005": {
+        "soft_f32": {
+          "all": 0.7782065233764048,
+          "regular": 0.7768895613371418,
+          "shift": 0.7788621463311419
+        },
+        "soft_f16": {
+          "all": 0.7782064119170871,
+          "regular": 0.776864324766737,
+          "shift": 0.7788624701850119
+        },
+        "ungated_f32": {
+          "all": 0.778240618062582,
+          "regular": 0.7764066321353265,
+          "shift": 0.7789822403320786
+        },
+        "ungated_f16": {
+          "all": 0.7782371619471998,
+          "regular": 0.7763795279739002,
+          "shift": 0.7789837097021155
+        }
+      },
+      "mask_sha_and_counts_match": true,
+      "replay_max_absolute_error": null,
+      "quantization_errors": {
+        "soft": 2.5236570404874037e-05,
+        "ungated": 2.7104161426261264e-05
+      },
+      "passed": true
+    },
+    "sheet_metal": {
+      "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+      "category": "sheet_metal",
+      "images": 114,
+      "phase": "candidates",
+      "aupro_005": {
+        "soft_f32": {
+          "all": 0.7888125716360891,
+          "regular": 0.7922623257616731,
+          "shift": 0.7874520070468041
+        },
+        "soft_f16": {
+          "all": 0.7888089252938748,
+          "regular": 0.7922452743212449,
+          "shift": 0.7874457369080079
+        },
+        "ungated_f32": {
+          "all": 0.7890354703723438,
+          "regular": 0.7922725784223158,
+          "shift": 0.7877270080847726
+        },
+        "ungated_f16": {
+          "all": 0.789034274419706,
+          "regular": 0.7922520510158604,
+          "shift": 0.7877231322511169
+        }
+      },
+      "mask_sha_and_counts_match": true,
+      "replay_max_absolute_error": null,
+      "quantization_errors": {
+        "soft": 1.7051440428184073e-05,
+        "ungated": 2.0527406455417285e-05
+      },
+      "passed": true
+    },
+    "vial": {
+      "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+      "category": "vial",
+      "images": 140,
+      "phase": "candidates",
+      "aupro_005": {
+        "soft_f32": {
+          "all": 0.866003248984113,
+          "regular": 0.8645828668735062,
+          "shift": 0.8664036980589487
+        },
+        "soft_f16": {
+          "all": 0.8660005504293835,
+          "regular": 0.8645739990090556,
+          "shift": 0.8664011291225822
+        },
+        "ungated_f32": {
+          "all": 0.865976538095204,
+          "regular": 0.8645534594478506,
+          "shift": 0.8663768721127563
+        },
+        "ungated_f16": {
+          "all": 0.8659739750925197,
+          "regular": 0.8645444516744751,
+          "shift": 0.8663732296351231
+        }
+      },
+      "mask_sha_and_counts_match": true,
+      "replay_max_absolute_error": null,
+      "quantization_errors": {
+        "soft": 8.867864450534668e-06,
+        "ungated": 9.007773375424577e-06
+      },
+      "passed": true
+    },
+    "wallplugs": {
+      "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+      "category": "wallplugs",
+      "images": 150,
+      "phase": "candidates",
+      "aupro_005": {
+        "soft_f32": {
+          "all": 0.7647685436917745,
+          "regular": 0.8076471980212959,
+          "shift": 0.7620853937534018
+        },
+        "soft_f16": {
+          "all": 0.764769053313365,
+          "regular": 0.807634398181369,
+          "shift": 0.7620831392233396
+        },
+        "ungated_f32": {
+          "all": 0.7645549528022391,
+          "regular": 0.8072164666332862,
+          "shift": 0.7619168259075229
+        },
+        "ungated_f16": {
+          "all": 0.764549552061017,
+          "regular": 0.807198295761627,
+          "shift": 0.7619126249718788
+        }
+      },
+      "mask_sha_and_counts_match": true,
+      "replay_max_absolute_error": null,
+      "quantization_errors": {
+        "soft": 1.2799839926969092e-05,
+        "ungated": 1.8170871659117793e-05
+      },
+      "passed": true
+    },
+    "walnuts": {
+      "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+      "category": "walnuts",
+      "images": 150,
+      "phase": "candidates",
+      "aupro_005": {
+        "soft_f32": {
+          "all": 0.7755833218513877,
+          "regular": 0.7997668765790436,
+          "shift": 0.7706657624425841
+        },
+        "soft_f16": {
+          "all": 0.7755804477414028,
+          "regular": 0.7997572367398321,
+          "shift": 0.7706652357410267
+        },
+        "ungated_f32": {
+          "all": 0.7759916742974646,
+          "regular": 0.8006020861281141,
+          "shift": 0.7710147695202385
+        },
+        "ungated_f16": {
+          "all": 0.7759894586077206,
+          "regular": 0.8005931461755172,
+          "shift": 0.7710150353576778
+        }
+      },
+      "mask_sha_and_counts_match": true,
+      "replay_max_absolute_error": null,
+      "quantization_errors": {
+        "soft": 9.639839211428303e-06,
+        "ungated": 8.939952596875855e-06
+      },
+      "passed": true
+    }
+  },
+  "pinned": {
+    "config": "f015a09f9363019fdbc64044f42aaebc8788bca62543527a5f3521aa35fa6031",
+    "script": "f7a0dad24f264864d42126faa65df022dca2dc5cb0311133b33fa6f22488a002",
+    "proof": "5de784effcf9e81a7e4e84d449dad6336cc737cee3990e175a09b133849bf846",
+    "packs": {
+      "base": "dd09623087ff265d1057a8a86ce9be2da4478f98eb550e27f6efec3b34c1fb97",
+      "pca": "272c36f7080432ed17eb7b39798639ca8e6b40323ea3f2682f42f11dab5171ba",
+      "hm": "f4dbf76f725dfbb87934046a386e6f5578e2e50f729d1fe862e59375a5014a30"
+    },
+    "tails": {
+      "can": "72b43a3221b5a63216fba6328d827890ffbd2a4761ca465b368fc24bb5718162",
+      "fabric": "e19055fc682b32907910701835a047df613d53a26b7f5dc1d1e7ee45a42c5ee5",
+      "fruit_jelly": "56f1b783cbdda8b8eeb1fc2597ee18015ab92d38c892d623f55bfd9974e14d09",
+      "rice": "714651e07b9b0fe8bca2fd809c37165b330a8f931e00053d651678b73be4063c",
+      "sheet_metal": "6b1b3f44466007b89b50832dc86b916b8df7c3e3d06c5c89edd024797a10ddde",
+      "vial": "f7c3d06602c02200b7f21ceb9b0a35116338cb35127bb0a8339af44823411aa5",
+      "wallplugs": "615cb246705c9d8a317d409b1039c340cf670284ab637f3e05924876c36940fb",
+      "walnuts": "4cda595d5d142a70b6497663d44b6d845ea72101136e2618f585394ab7f5a6c1"
+    },
+    "reference": "8b07b8b7bdee3a6146418445d2717b82f11645ee09476e770d7998157f4e6b14",
+    "manifest": "30557d5170f42c335803b38a658066d19b8c9b3d9cee397b4e4934ceb55cfcf4"
+  },
+  "private_quality_evaluated": false,
+  "private_gt_opened": 0,
+  "web_submitted": false,
+  "verdicts": {
+    "soft": {
+      "gates": {
+        "incumbent": {
+          "means": {
+            "all": {
+              "control": 0.6886884271371777,
+              "candidate": 0.7014646599906718
+            },
+            "regular": {
+              "control": 0.6960882125668056,
+              "candidate": 0.7154993112336394
+            },
+            "shift": {
+              "control": 0.6880748387342117,
+              "candidate": 0.6994796648727163
+            }
+          },
+          "macro_deltas": {
+            "all": 0.012776232853494052,
+            "regular": 0.01941109866683377,
+            "shift": 0.011404826138504576
+          },
+          "per_category_deltas": {
+            "can": 0.02551308741659708,
+            "fabric": 0.014212699663254114,
+            "fruit_jelly": 0.0004949689631976728,
+            "rice": 0.02365950699468289,
+            "sheet_metal": 0.024152083255349566,
+            "vial": -0.00018365055049074375,
+            "wallplugs": -0.0002110702889357441,
+            "walnuts": 0.01457223737429758
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        },
+        "current": {
+          "means": {
+            "all": {
+              "control": 0.6398199271856772,
+              "candidate": 0.7014646599906718
+            },
+            "regular": {
+              "control": 0.6549682667454559,
+              "candidate": 0.7154993112336394
+            },
+            "shift": {
+              "control": 0.6390253084689287,
+              "candidate": 0.6994796648727163
+            }
+          },
+          "macro_deltas": {
+            "all": 0.061644732804994606,
+            "regular": 0.06053104448818347,
+            "shift": 0.0604543564037876
+          },
+          "per_category_deltas": {
+            "can": 0.05832783297842151,
+            "fabric": 0.1894299801331768,
+            "fruit_jelly": 0.019051143870475462,
+            "rice": 0.05331291479606681,
+            "sheet_metal": 0.10030402339563638,
+            "vial": 0.0007870924231156984,
+            "wallplugs": 0.04638135048237957,
+            "walnuts": 0.025563524360684542
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        },
+        "mining_tail": {
+          "means": {
+            "all": {
+              "control": 0.6751946446652519,
+              "candidate": 0.7014646599906718
+            },
+            "regular": {
+              "control": 0.6841018824157237,
+              "candidate": 0.7154993112336394
+            },
+            "shift": {
+              "control": 0.6744158425559598,
+              "candidate": 0.6994796648727163
+            }
+          },
+          "macro_deltas": {
+            "all": 0.026270015325419838,
+            "regular": 0.03139742881791574,
+            "shift": 0.025063822316756523
+          },
+          "per_category_deltas": {
+            "can": 0.05562363158153549,
+            "fabric": 0.022162067619289627,
+            "fruit_jelly": 0.0028006540337629504,
+            "rice": 0.025288839790855278,
+            "sheet_metal": 0.023411649936307066,
+            "vial": 0.008978681191026405,
+            "wallplugs": 0.02047176790965266,
+            "walnuts": 0.05142283054092989
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        },
+        "pca_tail": {
+          "means": {
+            "all": {
+              "control": 0.6416945114444078,
+              "candidate": 0.7014646599906718
+            },
+            "regular": {
+              "control": 0.6573836905629054,
+              "candidate": 0.7154993112336394
+            },
+            "shift": {
+              "control": 0.6406764436695568,
+              "candidate": 0.6994796648727163
+            }
+          },
+          "macro_deltas": {
+            "all": 0.059770148546263946,
+            "regular": 0.05811562067073406,
+            "shift": 0.058803221203159506
+          },
+          "per_category_deltas": {
+            "can": 0.05172329666399761,
+            "fabric": 0.18252410595411894,
+            "fruit_jelly": 0.020593336650699068,
+            "rice": 0.05159808991912218,
+            "sheet_metal": 0.10283165454682186,
+            "vial": -6.879726568520539e-05,
+            "wallplugs": 0.043941676221126436,
+            "walnuts": 0.02501782567991029
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        },
+        "max3": {
+          "means": {
+            "all": {
+              "control": 0.6776494817441812,
+              "candidate": 0.7014646599906718
+            },
+            "regular": {
+              "control": 0.6874517821467907,
+              "candidate": 0.7154993112336394
+            },
+            "shift": {
+              "control": 0.676731844801606,
+              "candidate": 0.6994796648727163
+            }
+          },
+          "macro_deltas": {
+            "all": 0.023815178246490598,
+            "regular": 0.02804752908684871,
+            "shift": 0.022747820071110314
+          },
+          "per_category_deltas": {
+            "can": 0.0440416930758889,
+            "fabric": 0.023366646233932586,
+            "fruit_jelly": 0.01327372897245771,
+            "rice": 0.028265588916911,
+            "sheet_metal": 0.039202074642822216,
+            "vial": 0.0020626966964927274,
+            "wallplugs": 0.011541813207917917,
+            "walnuts": 0.028767184225502507
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        }
+      },
+      "macro": 0.7014646599906718,
+      "eligible_seed0": true
+    },
+    "ungated": {
+      "gates": {
+        "incumbent": {
+          "means": {
+            "all": {
+              "control": 0.6886884271371777,
+              "candidate": 0.7016661086812283
+            },
+            "regular": {
+              "control": 0.6960882125668056,
+              "candidate": 0.7158139074638522
+            },
+            "shift": {
+              "control": 0.6880748387342117,
+              "candidate": 0.6996524998221929
+            }
+          },
+          "macro_deltas": {
+            "all": 0.012977681544050546,
+            "regular": 0.019725694897046564,
+            "shift": 0.011577661087981195
+          },
+          "per_category_deltas": {
+            "can": 0.02813044391000652,
+            "fabric": 0.012809766227379393,
+            "fruit_jelly": 0.0004731019970644068,
+            "rice": 0.023690257024795658,
+            "sheet_metal": 0.02437743238118073,
+            "vial": -0.00021022588735453152,
+            "wallplugs": -0.00043057154128367525,
+            "walnuts": 0.014981248240615419
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        },
+        "current": {
+          "means": {
+            "all": {
+              "control": 0.6398199271856772,
+              "candidate": 0.7016661086812283
+            },
+            "regular": {
+              "control": 0.6549682667454559,
+              "candidate": 0.7158139074638522
+            },
+            "shift": {
+              "control": 0.6390253084689287,
+              "candidate": 0.6996524998221929
+            }
+          },
+          "macro_deltas": {
+            "all": 0.0618461814955511,
+            "regular": 0.060845640718396266,
+            "shift": 0.06062719135326422
+          },
+          "per_category_deltas": {
+            "can": 0.060945189471830946,
+            "fabric": 0.18802704669730208,
+            "fruit_jelly": 0.019029276904342196,
+            "rice": 0.05334366482617958,
+            "sheet_metal": 0.10052937252146754,
+            "vial": 0.0007605170862519106,
+            "wallplugs": 0.04616184923003164,
+            "walnuts": 0.02597253522700238
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        },
+        "mining_tail": {
+          "means": {
+            "all": {
+              "control": 0.6751946446652519,
+              "candidate": 0.7016661086812283
+            },
+            "regular": {
+              "control": 0.6841018824157237,
+              "candidate": 0.7158139074638522
+            },
+            "shift": {
+              "control": 0.6744158425559598,
+              "candidate": 0.6996524998221929
+            }
+          },
+          "macro_deltas": {
+            "all": 0.02647146401597633,
+            "regular": 0.031712025048128534,
+            "shift": 0.025236657266233142
+          },
+          "per_category_deltas": {
+            "can": 0.05824098807494493,
+            "fabric": 0.020759134183414907,
+            "fruit_jelly": 0.0027787870676296844,
+            "rice": 0.025319589820968047,
+            "sheet_metal": 0.02363699906213823,
+            "vial": 0.008952105854162618,
+            "wallplugs": 0.02025226665730473,
+            "walnuts": 0.051831841407247725
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        },
+        "pca_tail": {
+          "means": {
+            "all": {
+              "control": 0.6416945114444078,
+              "candidate": 0.7016661086812283
+            },
+            "regular": {
+              "control": 0.6573836905629054,
+              "candidate": 0.7158139074638522
+            },
+            "shift": {
+              "control": 0.6406764436695568,
+              "candidate": 0.6996524998221929
+            }
+          },
+          "macro_deltas": {
+            "all": 0.05997159723682044,
+            "regular": 0.05843021690094685,
+            "shift": 0.058976056152636125
+          },
+          "per_category_deltas": {
+            "can": 0.05434065315740705,
+            "fabric": 0.18112117251824422,
+            "fruit_jelly": 0.020571469684565802,
+            "rice": 0.05162883994923495,
+            "sheet_metal": 0.10305700367265302,
+            "vial": -9.537260254899316e-05,
+            "wallplugs": 0.043722174968778504,
+            "walnuts": 0.025426836546228127
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        },
+        "max3": {
+          "means": {
+            "all": {
+              "control": 0.6776494817441812,
+              "candidate": 0.7016661086812283
+            },
+            "regular": {
+              "control": 0.6874517821467907,
+              "candidate": 0.7158139074638522
+            },
+            "shift": {
+              "control": 0.676731844801606,
+              "candidate": 0.6996524998221929
+            }
+          },
+          "macro_deltas": {
+            "all": 0.024016626937047092,
+            "regular": 0.028362125317061504,
+            "shift": 0.022920655020586933
+          },
+          "per_category_deltas": {
+            "can": 0.04665904956929834,
+            "fabric": 0.021963712798057866,
+            "fruit_jelly": 0.013251862006324444,
+            "rice": 0.02829633894702377,
+            "sheet_metal": 0.03942742376865338,
+            "vial": 0.0020361213596289396,
+            "wallplugs": 0.011322311955569986,
+            "walnuts": 0.029176195091820345
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": true,
+            "worst_category": true,
+            "regular_shift": true
+          },
+          "passes_fusion_pilot": true
+        }
+      },
+      "macro": 0.7016661086812281,
+      "eligible_seed0": true
+    }
+  },
+  "seed0_winner": "ungated",
+  "selected_for_deployment": false,
+  "seed_confirmation_required": true
+}

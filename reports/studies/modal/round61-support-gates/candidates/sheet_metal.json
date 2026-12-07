@@ -1,0 +1,35 @@
+{
+  "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+  "category": "sheet_metal",
+  "images": 114,
+  "phase": "candidates",
+  "aupro_005": {
+    "soft_f32": {
+      "all": 0.7888125716360891,
+      "regular": 0.7922623257616731,
+      "shift": 0.7874520070468041
+    },
+    "soft_f16": {
+      "all": 0.7888089252938748,
+      "regular": 0.7922452743212449,
+      "shift": 0.7874457369080079
+    },
+    "ungated_f32": {
+      "all": 0.7890354703723438,
+      "regular": 0.7922725784223158,
+      "shift": 0.7877270080847726
+    },
+    "ungated_f16": {
+      "all": 0.789034274419706,
+      "regular": 0.7922520510158604,
+      "shift": 0.7877231322511169
+    }
+  },
+  "mask_sha_and_counts_match": true,
+  "replay_max_absolute_error": null,
+  "quantization_errors": {
+    "soft": 1.7051440428184073e-05,
+    "ungated": 2.0527406455417285e-05
+  },
+  "passed": true
+}

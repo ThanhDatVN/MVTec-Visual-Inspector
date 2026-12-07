@@ -1,0 +1,233 @@
+{
+  "remote_directory": "/round60-native-mechanism/638e37b312bc58023bfc",
+  "call_id": "fc-01M98WTGKP0R4HDBS6E334SDDH",
+  "payload": {
+    "contract": {
+      "stage": "Normal and synthetic native7B mechanism probe, no candidate quality evaluation",
+      "account": 5,
+      "budget_usd": 1.0,
+      "categories": [
+        "can",
+        "fabric",
+        "fruit_jelly",
+        "rice",
+        "sheet_metal",
+        "vial",
+        "wallplugs",
+        "walnuts"
+      ],
+      "normal_selection": "Lexicographically first validation/good original in each R3 SHA-pinned manifest; disjoint from training fit; eight originals, no GT",
+      "layers_zero_based": [
+        1,
+        5,
+        9,
+        17,
+        25,
+        33,
+        38,
+        39
+      ],
+      "sizes_pixels": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "positions_fraction_xy": [
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.75,
+          0.75
+        ]
+      ],
+      "perturbation": "RGB alternating checkerboard +/-16, clipped to uint8, centered fixed box",
+      "nuisance_control": "One global multiplicative lighting change 1.05, clipped uint8 per original",
+      "roi": {
+        "side_pixels": 256,
+        "scales": [
+          1,
+          2
+        ],
+        "position_index": 0,
+        "interpolation": "bilinear",
+        "origin": "floor to patch16 grid around fixed position; no score or GT routing"
+      },
+      "semantic_free": {
+        "unique_native_geometries": 5,
+        "fit": [
+          "flat128",
+          "seed0 uniform RGB noise [112,144]",
+          "Gaussian33 blurred same noise"
+        ],
+        "heldout": "Gaussian33 blurred independent seed1 uniform RGB noise",
+        "tokens_per_image": 128,
+        "pca_q": 144,
+        "pca_iterations": 2,
+        "ranks": [
+          8,
+          32,
+          128
+        ],
+        "centering": "Within each image over all tokens before sampling; shared pooled basis per layer across geometries, no category routing",
+        "random_control": "Independent Gaussian orthonormal basis per layer, same ranks"
+      },
+      "forward_upper_bound": {
+        "native_normal_synthetic": 96,
+        "small_roi": 96,
+        "semantic_free": 20,
+        "warm_repeat": 1,
+        "total": 213
+      },
+      "gpu": "H100",
+      "seconds": 600,
+      "cpu": 4,
+      "memory_gib": 64,
+      "max_containers": 1,
+      "retries": 0,
+      "numerical_gates": {
+        "repeat_max_absolute_error": 0,
+        "basis_orthogonality_max_absolute_error": 0.0001,
+        "finite_features_and_metrics": true
+      },
+      "mechanism_screen": {
+        "positional_followup": "Heldout semantic-free centered variance removal rank32 >=0.5 and >=5x matched random control, AND median synthetic delta energy retained >=0.8 across originals at sizes2/4/8. Otherwise do not train debiased PCA.",
+        "detail_followup": "ROI2x median local cosine delta >=1.5x ROI1x for sizes2/4/8 in >=6 of8 categories at layer39, with local/halo response >=2x off-support at size8. This only opens normal-calibrated matched-ROI ablation.",
+        "layer_followup": "A shallower predeclared layer must beat layer39 median cosine delta >=1.5x for sizes2/4/8 in >=6 categories, with >=2x local/off response at size8. Then preregister a matched directed-prediction ablation. Do not select category-specific layers."
+      },
+      "account_future_holds_usd": {
+        "previous_and_next_archive_egress": 6.0,
+        "bounded_followup_research": 2.5,
+        "possible_new_native_cpu_export": 0.7,
+        "unmetered_overhead": 2.0
+      },
+      "private_images_opened": 0,
+      "public_anomaly_images_opened": 0,
+      "public_gt_opened": 0,
+      "production_promotion": false,
+      "candidate_private_eligibility": false
+    },
+    "normals": [
+      {
+        "id": "can/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "5c215f8ff9a18313affe3d012fdc23363d2673a3bb3eebf6ef916bd23ebd5ea1",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "can",
+        "bytes": 2095581
+      },
+      {
+        "id": "fabric/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "20b464765bdbd0c325d5b6846a37007db2611385789b4c4c3acf707b890d3c66",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "fabric",
+        "bytes": 8691002
+      },
+      {
+        "id": "fruit_jelly/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "7fbd1df652ee8fbdd0015755320e14d11aa2fdc750f9c98794d9a3cea6e3b494",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "fruit_jelly",
+        "bytes": 1356599
+      },
+      {
+        "id": "rice/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "2bacc449fe2ea32141f5f2a188b13b4ab0da7d933163825d6ca57f75a5f5e924",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "rice",
+        "bytes": 6769513
+      },
+      {
+        "id": "sheet_metal/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "ab36d14379fd33c655a6f4ca007a4a247c259c745e2fbfa45614715cf761bc81",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "sheet_metal",
+        "bytes": 3213233
+      },
+      {
+        "id": "vial/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "8b2b0e792bb7ec3637ab094260f195f2fdc7f23442fe587d8a7f62783a08e58f",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "vial",
+        "bytes": 781875
+      },
+      {
+        "id": "wallplugs/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "051545709afeb3265b1caaaff06d33503ee1a22e7b58de5e9d1890a96ab802c9",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "wallplugs",
+        "bytes": 2342433
+      },
+      {
+        "id": "walnuts/validation/good/000_regular.png",
+        "split": "validation",
+        "label": 0,
+        "sha256": "f99ada00761eefda9ff97f1c4ffe10d5bdb436e4d0ef9f0e811e56cacf2bdb5b",
+        "mask": null,
+        "mask_sha256": null,
+        "category": "walnuts",
+        "bytes": 6014940
+      }
+    ],
+    "context": {
+      "remote_path": "/round60-context/27b5239e834388b03fe9d596/normal-only.tar",
+      "sha256": "27b5239e834388b03fe9d59611349d026c1ecbee9c283113c6c1fc82dff7989c"
+    },
+    "prepared": {
+      "checkpoint": "/cache/15c6c670829bf30ef636d01cf436f00b37c8a1421ddf17aa2af41d6a82b90668",
+      "sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+      "bytes": 26864183416,
+      "resolved_blob_name": "15c6c670829bf30ef636d01cf436f00b37c8a1421ddf17aa2af41d6a82b90668"
+    },
+    "sources": {
+      "modal_round60_native_mechanism.py": "645cd569e00440b0fd2b3a1dd04ee83691564d43ddd19e5c98ec8fc2a5145266",
+      "modal_round60_probe_core.py": "a16cca83b967a1bacad430f00cfdb2f4cb6983f713ca0bccffac64c80e5982ce",
+      "modal_dinov3_7b_maps.py": "e9039373ce9ed0d4aadbd6cd5fca8e821203a352d639b2f0b6c6823e0d0625df",
+      "modal_full_common.py": "67dcee14b610e9859c90c676f729b2f3bc0708a6ba9547fb0be73f95298ffb6a",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497",
+      "modal_round14_common.py": "21517f96773e7957215de60363b9b925a663ab50b10fea6ca600af8097c555aa",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+      "modal_pilot.py": "5f80dc01c9f524f873626edd962676515336ab4a43bf25c791bea7cc0669349e"
+    },
+    "protocol_commit": "12c83f153aee2b1413ea6de0f1c0148ac1017889",
+    "identity": "638e37b312bc58023bfc474f1b72bb18cece85742856ec70cb62664eb4801766"
+  },
+  "planned_usd": 0.8734599999999999,
+  "hourly_usd": 4.991199999999999,
+  "budget_guard": {
+    "gross_before_usd": 17.6583917,
+    "new_cap_usd": 1.0,
+    "future_holds_usd": {
+      "previous_and_next_archive_egress": 6.0,
+      "bounded_followup_research": 2.5,
+      "possible_new_native_cpu_export": 0.7,
+      "unmetered_overhead": 2.0
+    },
+    "projected_upper_bound_usd": 29.8583917,
+    "main_cap_usd": 30
+  }
+}

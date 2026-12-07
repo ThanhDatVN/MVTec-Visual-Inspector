@@ -34,6 +34,8 @@ git history of these files is therefore part of the evidence.
 | 23 | [Calibration and category expansion](23-calibration-and-category-expansion.md) | R48 CPU supplier × mapping factorial, fixed contrasts and budget; normal-only profiling before six-category mining extension |
 
 | 24 | [Research to submission](24-research-to-submission.md) | Full-eight mining/tail checks, alternatives, mask replay and conditions for a new server archive |
+| 25 | [Next mechanism tests](25-next-mechanism-tests.md) | Public region diagnostics and normal/synthetic hypotheses after sum10 |
+| 26 | [Support gates and native probes](26-support-and-native-probes.md) | Prospective R61 gate comparison and capped R60 native7B mechanism screen |
 
 [templates/model-card.md](templates/model-card.md) is the template behind
 [MODEL_CARD.md](../MODEL_CARD.md).
