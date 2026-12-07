@@ -1,0 +1,79 @@
+{
+  "stage": "Full fixed combined-proxy classic inference after actual public quality and target-owner qualification",
+  "account": 4,
+  "phase": "private",
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "images": {
+    "can": 642,
+    "fabric": 628,
+    "fruit_jelly": 510,
+    "rice": 554,
+    "sheet_metal": 284,
+    "vial": 552,
+    "wallplugs": 464,
+    "walnuts": 456
+  },
+  "seconds": {
+    "can": 1260,
+    "fabric": 2700,
+    "fruit_jelly": 1590,
+    "rice": 2550,
+    "sheet_metal": 930,
+    "vial": 1530,
+    "wallplugs": 2130,
+    "walnuts": 2190
+  },
+  "controller_seconds": 15480,
+  "budget_usd": 6.08,
+  "measurements": {
+    "can": {
+      "public_query_metadata_sha256": "8e1ec4a88576ea517219314d288ddb77fc726a09a1ca0ea57c23ad4ac79920e9",
+      "warm_mean_seconds": 1.4472641723416153
+    },
+    "fabric": {
+      "public_query_metadata_sha256": "6467a6bcd9cf9844f240c120ba04cf4129d1a8c7db92aa2c0bbd11f7d8cf9261",
+      "warm_mean_seconds": 3.3695329600838706
+    },
+    "fruit_jelly": {
+      "public_query_metadata_sha256": "6093967066413f800b3e770de21ea4a8fa5500996ba3f626982c8c59396ddc19",
+      "warm_mean_seconds": 2.308991580417722
+    },
+    "rice": {
+      "public_query_metadata_sha256": "93dd1b418b55e373b704015424d04707419f7a8a3175f4d761728f4bd78e0fd1",
+      "warm_mean_seconds": 3.5796782566870213
+    },
+    "sheet_metal": {
+      "public_query_metadata_sha256": "a65edaeaee1903ee7fc57303006a0c11e17dbd6431330df3de8cf9464c5c9f44",
+      "warm_mean_seconds": 2.2369872336194687
+    },
+    "vial": {
+      "public_query_metadata_sha256": "88ec28d87d5d482171dffb505ccbc22d656729693779541634d71776ce26a7ab",
+      "warm_mean_seconds": 2.051919750812951
+    },
+    "wallplugs": {
+      "public_query_metadata_sha256": "334b9f8d123b3dec0e8c1215d441ed8a76fdfcc02b7eefb871b87e035f45c808",
+      "warm_mean_seconds": 3.542131639597316
+    },
+    "walnuts": {
+      "public_query_metadata_sha256": "b9824da98915fc4fbe2d5c0daa97ebf455971c5bde6c6a1dea14272e0790fe92",
+      "warm_mean_seconds": 3.6866922657315455
+    }
+  },
+  "max_inflight": 4,
+  "queue_allowance_seconds": 2700,
+  "timing_policy": "ceil30(1.20*(load+cold_query+public_warm_mean*N)+120)",
+  "public_quality_sha256": "5de784effcf9e81a7e4e84d449dad6336cc737cee3990e175a09b133849bf846",
+  "seed": 0,
+  "new_fit": false,
+  "private_gt_opened": 0,
+  "retries": 0
+}
