@@ -1,0 +1,76 @@
+"""Download the officially checked submission and independently read back every archive member."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import tarfile
+from pathlib import Path
+
+import modal
+from modal._utils.async_utils import synchronize_api
+from modal.volume import _expected_block_lengths, _Volume
+from modal_envelope_budget import projected
+from modal_local_blocks import download
+from modal_proto import api_pb2
+from modal_round14_common import read
+from modal_stage_audit import closed
+
+from inspector.utils.hashing import hash_file
+
+
+async def main():
+    assert os.environ.get("MVI_MODAL_ACCOUNT") == "5"
+    study = "round52-native-export"
+    stage, _ = closed(study)
+    result = stage["result"]
+    assert result["passed"] and result["official_checker_passed"] and result["archive_members_readback"]
+    launch = read(Path("reports/studies/modal") / study / "launch.json")
+    archive = result["archive"]
+    workspace = modal.Workspace.from_context()
+    gross, rates = float((await workspace.billing.summary.aio()).metered_cost), await workspace.billing.rates.aio()
+    envelope = projected(5, gross)
+    egress = launch["payload"]["contract"]["egress_hold_usd"]
+    estimate = 3 * archive["bytes"] / 2**30 * float(rates["egress_gib_cost"])
+    assert estimate <= egress and envelope["compute_upper_bound_usd"] + egress + 2 <= 30
+    name = Path(archive["path"]).name
+    assert name.endswith(".tar.gz")
+    target = Path("artifacts/submissions") / name.removesuffix(".tar.gz")
+    target.mkdir(parents=True, exist_ok=True)
+    volume = modal.Volume.from_name("mvi-research-results")
+    validation = result["validation"]
+    raw = b"".join(volume.read_file(launch["remote_directory"] + "/" + validation["path"]))
+    assert len(raw) == validation["bytes"] and hashlib.sha256(raw).hexdigest() == validation["sha256"]
+    (target / "validation.json").write_bytes(raw)
+    report = json.loads(raw)
+    assert report["archive_sha256"] == archive["sha256"] and report["images"] == 4090 and report["files"] == 8180
+    internal = _Volume.from_name("mvi-research-results")
+    await internal.hydrate()
+    response = await internal.client._stub.VolumeGetFile2(api_pb2.VolumeGetFile2Request(
+        volume_id=internal.object_id, path=launch["remote_directory"] + "/" + archive["path"], client_pads_blocks=True))
+    assert response.len == archive["bytes"] and response.start == 0
+    public = {"filename": name, "sha256": archive["sha256"], "bytes": archive["bytes"]}
+    grant = {**public, "blocks": [{"url": url, "bytes": size} for url, size in zip(response.get_urls,
+             _expected_block_lengths(response.start, response.len, len(response.get_urls)))]}
+    path = await download(public, grant, target)
+    expected = {name.removesuffix(".tar.gz") + "/" + rel: digest for rel, digest in report["sha256"].items()}
+    with tarfile.open(path, "r:gz") as tar:
+        members = tar.getmembers()
+        assert len(members) == 8180 and {m.name for m in members} == set(expected) and all(m.isfile() for m in members)
+        for member in members:
+            digest = hashlib.sha256()
+            with tar.extractfile(member) as source:
+                while block := source.read(4 << 20):
+                    digest.update(block)
+            assert digest.hexdigest() == expected[member.name]
+    assert hash_file(path) == archive["sha256"]
+    (target / "SHA256SUMS.txt").write_text(archive["sha256"] + "  " + name + "\n", encoding="utf-8")
+    local = {"passed": True, "archive": str(path.resolve()), "archive_sha256": archive["sha256"], "archive_bytes": archive["bytes"],
+             "images": 4090, "files": 8180, "local_archive_members_readback": True, "official_checker_passed": True,
+             "private_quality_evaluated": False, "web_submitted": False}
+    (target / "local-readback.json").write_text(json.dumps(local, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(local))
+
+
+if __name__ == "__main__":
+    synchronize_api(main)()
