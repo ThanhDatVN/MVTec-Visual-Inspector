@@ -1,0 +1,21 @@
+{
+  "stage": "Prospective finite support-gate comparison on reused public development",
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "incumbent": "hard",
+  "candidates": ["soft", "ungated"],
+  "gate_definitions": {"hard": "B>=1", "soft": "clip(B,0,1)", "ungated": "1"},
+  "fixed_formula": "B+0.1*(clip(PCA-1,0,3)+clip((HM-q95)/width,0,10))*gate(B)",
+  "deployment_seed": 0,
+  "incumbent_proof_sha256": "5de784effcf9e81a7e4e84d449dad6336cc737cee3990e175a09b133849bf846",
+  "incumbent_replay_max_metric_error": 1e-10,
+  "primary_decision": {"macro_aupro_delta_min": 0.003, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0},
+  "historical_decisions": "All four unchanged R21 contrasts must also pass",
+  "quantization_max_absolute_metric_error": 0.003,
+  "selection": "Highest all-eight native float16 macro among eligible candidates; exact tie prefers soft; none means retain hard. No category or seed routing.",
+  "seed_confirmation": "An eligible seed0 winner still needs paired seeds1/2, all eight categories, native float16, same gates against each seed hard incumbent and four historical controls before private export",
+  "negative_sampling": {"budget_per_category": 2000000, "seed": 0, "thresholds": 512},
+  "compute": "Local CPU, workers<=2; no new GPU inference or fit",
+  "binary_masks": "Byte-identical existing strong masks, verify every SHA and reference counts",
+  "private_quality_evaluated": false,
+  "production_promotion": false
+}
