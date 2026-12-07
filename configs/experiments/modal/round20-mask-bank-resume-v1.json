@@ -1,0 +1,46 @@
+{
+  "stage": "Explicit six-category mask-bank continuation after controller interruption",
+  "account": 1,
+  "budget_usd": 2.3,
+  "future_transfer_and_pack_cap_usd": 0.75,
+  "categories": [
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "recipe": "configs/recipes/candidate-v3-patchcore-1280.yaml",
+  "seed": 0,
+  "data_roles": "Original full train/good only for deterministic bank rebuild; validation/public RGB only for raw-response replay, no GT pixels",
+  "replay": "All saved M02 validation/public raw maps after the same float16 storage roundtrip must be byte equal",
+  "bank_lock": "Persist and SHA bank before any validation/public query; no refit or tuning after mismatch",
+  "execution": {
+    "gpu": "A10",
+    "cpu": 4,
+    "memory_gib": 32,
+    "worker_seconds": 900,
+    "controller_seconds": 7200,
+    "max_inflight": 2,
+    "retries": 0
+  },
+  "private_inference": false,
+  "production_promotion": false,
+  "historical_rice_reproduction_gate": "FAIL unchanged",
+  "all_categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "completed_parent_categories": [
+    "can",
+    "fabric"
+  ],
+  "controller": "Durable calls and spawn intents; original wall-clock7200s envelope, no repeated worker submission"
+}
