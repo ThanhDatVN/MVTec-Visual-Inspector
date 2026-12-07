@@ -156,7 +156,7 @@ def main(lane: str):
     assert gross + cfg["budget_usd"] + 2 <= 30
     apps = json.loads(subprocess.check_output([sys.executable, "-m", "modal", "app", "list", "--json"], text=True))
     assert not any(int(a["tasks"]) for a in apps if a["description"].startswith("mvi-"))
-    rates = {"gpu": float(live["gpu_hour_cost_" + cfg["gpu"].lower()]) + 4 * float(live["cpu_hour_cost"]) + (32 if lane == "classic" else 64) * float(live["mem_gib_hour_cost"]),
+    rates = {"gpu": float(live["gpu_hour_cost_" + ("a10g" if lane == "classic" else "h100")]) + 4 * float(live["cpu_hour_cost"]) + (32 if lane == "classic" else 64) * float(live["mem_gib_hour_cost"]),
              "controller": .125 * float(live["cpu_hour_cost"]) + .5 * float(live["mem_gib_hour_cost"])}
     planned = (8 * 270 * rates["gpu"] + 7230 * rates["controller"]) / 3600
     assert planned <= cfg["budget_usd"] and not (ROOT / study / "launch.json").exists()
