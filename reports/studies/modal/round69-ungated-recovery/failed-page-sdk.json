@@ -1,0 +1,53 @@
+{
+  "exception": "AssertionError",
+  "message": "",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\thanh\\OneDrive\\Desktop\\MVTec Visual Inspector\\scripts\\modal_render_failure_diagnostic.py\", line 18, in main\n    value = call.get(timeout=0)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"concurrent\\futures\\_base.py\", line 456, in result\n  File \"concurrent\\futures\\_base.py\", line 401, in __get_result\n  File \"C:\\Users\\thanh\\OneDrive\\Desktop\\MVTec Visual Inspector\\.venv-modal\\Lib\\site-packages\\synchronicity\\synchronizer.py\", line 509, in wrapper_coro\n    return await inner_task\n           ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\thanh\\OneDrive\\Desktop\\MVTec Visual Inspector\\.venv-modal\\Lib\\site-packages\\synchronicity\\synchronizer.py\", line 368, in coro_wrapped\n    value = await coro\n            ^^^^^^^^^^\n  File \"C:\\Users\\thanh\\OneDrive\\Desktop\\MVTec Visual Inspector\\.venv-modal\\Lib\\site-packages\\synchronicity\\exceptions.py\", line 33, in coro_wrapped\n    return await coro\n           ^^^^^^^^^^\n  File \"C:\\Users\\thanh\\OneDrive\\Desktop\\MVTec Visual Inspector\\.venv-modal\\Lib\\site-packages\\modal\\_object.py\", line 49, in wrapped\n    return await method(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\thanh\\OneDrive\\Desktop\\MVTec Visual Inspector\\.venv-modal\\Lib\\site-packages\\modal\\_functions.py\", line 2450, in get\n    return await self._invocation().poll_function(timeout=timeout, index=index)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\thanh\\OneDrive\\Desktop\\MVTec Visual Inspector\\.venv-modal\\Lib\\site-packages\\modal\\_functions.py\", line 286, in poll_function\n    return await _process_result(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\thanh\\OneDrive\\Desktop\\MVTec Visual Inspector\\.venv-modal\\Lib\\site-packages\\modal\\_utils\\function_utils.py\", line 588, in _process_result\n    raise exc_with_hints(exc)\n  File \"<ta-01M992PXMEJQPR4M9Y4WT3XZCR>:/root/modal_round69_ungated_recovery.py\", line 104, in page_worker\n  File \"<ta-01M992PXMEJQPR4M9Y4WT3XZCR>:/workspace/scripts/modal_full_common.py\", line 30, in attempt\nAssertionError\n",
+  "graph": [
+    {
+      "call_id": "fc-01M991H6M5ZCBHVBH6Y4W82VQP",
+      "status": "SUCCESS",
+      "children": [
+        {
+          "call_id": "fc-01M991HHQWBS5J21365JTPJ678",
+          "status": "SUCCESS",
+          "children": []
+        },
+        {
+          "call_id": "fc-01M991HM678HZGKY1X73J40MZS",
+          "status": "SUCCESS",
+          "children": []
+        },
+        {
+          "call_id": "fc-01M991VYV9FPTHKKRK8V5YN64H",
+          "status": "SUCCESS",
+          "children": []
+        },
+        {
+          "call_id": "fc-01M991W1KW08TS5V3920D528EG",
+          "status": "SUCCESS",
+          "children": []
+        },
+        {
+          "call_id": "fc-01M9925RWP0WT5TYNCM4B627EK",
+          "status": "SUCCESS",
+          "children": []
+        },
+        {
+          "call_id": "fc-01M9925VAFVRN6DFD4Y1JEHP26",
+          "status": "SUCCESS",
+          "children": []
+        },
+        {
+          "call_id": "fc-01M992FDEY3222YJKT1JX6PEE7",
+          "status": "FAILURE",
+          "children": []
+        },
+        {
+          "call_id": "fc-01M992FG795BDTPCMCMEZ22222",
+          "status": "SUCCESS",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

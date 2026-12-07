@@ -11,7 +11,7 @@ from modal.exception import NotFoundError
 
 def main():
     assert os.environ.get("MVI_MODAL_ACCOUNT") == "5"
-    launch = json.loads(Path("reports/studies/modal/round64-ungated-export/launch.json").read_text())
+    launch = json.loads(Path("reports/studies/modal/round72-ungated-finish/launch.json").read_text())
     volume, remote = modal.Volume.from_name("mvi-research-results"), launch["remote_directory"]
 
     def entries(relative):
@@ -24,7 +24,7 @@ def main():
     for folder in entries("render-checkpoints"):
         name = PurePosixPath(folder.path).name
         count += sum(e.path.endswith(".json") for e in entries("render-checkpoints/" + name + "/images"))
-    package = [{"name": PurePosixPath(e.path).name, "bytes": e.size} for e in entries("package")]
+    package = [{"name": PurePosixPath(e.path).name, "bytes": e.size} for folder in ("package", "package-recovery") for e in entries(folder)]
     try:
         status = modal.FunctionCall.from_id(launch["call_id"]).get(timeout=0)
     except TimeoutError:
