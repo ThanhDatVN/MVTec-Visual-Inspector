@@ -193,6 +193,30 @@ PNG inputs from original official archives, checks bytes and native headers,
 and computes no features. Original PNG modes are 2790 RGB and 1300 grayscale;
 the unchanged model input loader converts both to RGB. No ground truth is read.
 
+R39 reproduces the same tiny DINO drift on the original owner's A10G: three
+or four raw float16 pixels differ per normal, maximum absolute error 0.0004883.
+This rejects account transfer as the sole explanation; it does not establish
+the underlying floating-point cause. Native CNN remains exact. The restored
+joined B on account 2 has normal relative RMS at most 6.37e-6, native float16
+maps differ by at most one ULP, and no B>=1 decision changes.
+
+Before further public or private features, R37 v2 explicitly replaces the
+unlaunched v1 acceptance for deployment qualification with: relative RMS<=1e-5
+(the historical mining replay scale), native float16 difference<=1 ULP, and
+zero changed fusion-gate pixels, on all 24 normal originals. Preserve/report
+the old 1e-7 failure and bit-identity failure. This is an output-precision
+criterion, not a claim to exact float32 reproduction. It grants public replay
+only. Full-public combined native-float16 AU-PRO must then differ by<=0.003
+per category and regular/shift scope, retain the previously registered utility
+gates, and preserve strong binary masks exactly. No private values choose any
+bound, model, statistic or threshold.
+
+R38 public timeouts charge cold compilation once, separately from per-image
+warm inference: ceil30(1.5*(load+first_normal+max(other_two_normals)*N)+60).
+The first proposed generator multiplied compilation by every image and was
+revised before any R38 config was committed or launched. Public measurements
+will replace these three-normal estimates for full-run allocation.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
