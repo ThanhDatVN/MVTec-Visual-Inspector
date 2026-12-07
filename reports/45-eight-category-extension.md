@@ -1,6 +1,6 @@
-# R49-R53: eight-category extension and submission readiness
+# R49-R54: eight-category extension and submission readiness
 
-06 December 2026, Asia/Saigon. All public evidence is reused development. No private quality result is available.
+Protocol06 December, full-eight result07 December2026, Asia/Saigon. All public evidence is reused development. No private quality result is available.
 
 The six-category paired fit passed all normal/resource gates. This establishes a valid comparison, not an accuracy improvement.
 
@@ -15,7 +15,28 @@ The six-category paired fit passed all normal/resource gates. This establishes a
 
 Both heads use 48 fit originals, 8 selection originals and 8 audit originals. Each head receives 500 optimizer updates with identical initialization, image order and dropout per pair. Checkpoint selection uses normal cosine loss; the audit opens only after weights are hashed. All 56 cached target records match fresh profile hashes and strides.
 
-Full-eight quality decision is unavailable: `{"status": "pending"}`. Full private inference and the new submission archive remain conditional.
+**Full-eight quality gate: FAIL.**
+
+| contrast | macro delta | regular delta | shift delta | worst category delta | pass |
+|---|---:|---:|---:|---:|---|
+| primary | +0.035373 | +0.029126 | +0.035386 | -0.025865 | False |
+| extension_objective | +0.039866 | +0.043095 | +0.039266 | +0.010732 | True |
+| supplier_at_tail | +0.033498 | +0.026711 | +0.033735 | -0.026411 | False |
+
+| category | F7 PCA current | mining-tail float16 | delta | mining minus standard |
+|---|---:|---:|---:|---:|
+| can | 0.247499 | 0.250200 | +0.002701 | +0.051353 |
+| fabric | 0.606370 | 0.773641 | +0.167271 | +0.049527 |
+| fruit_jelly | 0.517675 | 0.533927 | +0.016252 | +0.010732 |
+| rice | 0.724893 | 0.752917 | +0.028024 | +0.061299 |
+| sheet_metal | 0.688505 | 0.765393 | +0.076888 | +0.027204 |
+| vial | 0.865213 | 0.857019 | -0.008194 | +0.039321 |
+| wallplugs | 0.718388 | 0.744293 | +0.025905 | +0.048551 |
+| walnuts | 0.750017 | 0.724152 | -0.025865 | +0.026967 |
+
+Maximum native float16/float32 AU-PRO error: 0.00002745. Strong M02 mask pixel/image counts preserved: True.
+
+![Locked category contrasts](figures/round16-eight-category-contrasts.png)
 
 The original reference export failed on a legacy category marker; recovery verifies the original global identity and reproduces every old mask byte from the frozen raw fusion and rule. The failed run and its charges remain recorded. The first direct bridge failed before downloading (HTTP403); the SDK HTTP client transfer passed all file hashes. No account credentials or temporary download URLs are written to reports.
 
@@ -34,4 +55,8 @@ Worker estimates exclude controllers, startup/build, storage and egress. Cumulat
 
 Research alternatives, fixed gates and export requirements: [research plan](../docs/24-research-to-submission.md). The official checker is downloaded from MVTec and remains unmodified. The local preflight additionally requires 4,090 input identities, 8,180 native outputs, finite float16 maps, binary PNG masks, exact file sets and SHA readback. The user will upload a validated archive; no web submission has been made.
 
-Validation: 518 CPU tests pass (`pytest --ignore=tests/models -q`). Local Torch model collection remains limited by c10.dll; this is not a full Torch-suite pass. The actual H100 profile and paired-fit receipts provide remote numerical/resource evidence.
+Validation: 524 CPU tests pass (`pytest --ignore=tests/models -q`). Local Torch model collection remains limited by c10.dll; this is not a full Torch-suite pass. The actual H100 profile and paired-fit receipts provide remote numerical/resource evidence.
+
+The original R53 can scoring entry has no completion receipt; 0.081943 USD remains held for the unresolved start. The root failed and was stopped. R54 explicitly recovered CPU scoring without repeating GPU inference; its measured worker estimate is 0.130356 USD against cap 1.00 USD. Fabric and all current-control metrics replay exactly; neither the old failure nor its reservation was erased.
+
+Since the worst-category safeguard failed, round17 seed replication and full private inference remain unlaunched. The next hypothesis retains both suppliers globally: see the R56 complement pre-registration in the research plan.

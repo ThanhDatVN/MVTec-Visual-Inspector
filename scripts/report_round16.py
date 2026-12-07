@@ -47,10 +47,13 @@ def main():
         fits[cat] = {k: fit[k] for k in ("sha256", "selected_loss", "selected_step", "checks", "maximum_observed_host_rss_gib", "peak_vram_gib")}
 
     screen, verdict = None, None
-    name = "round16-eight-screen"
+    screen_name = "round16-eight-screen"
+    if (BASE / "round16-score-recovery/closeout.json").exists():
+        screen_name = "round16-score-recovery"
+    name = screen_name
     if (BASE / name / "closeout.json").exists():
         stage, p = closed(name)
-        assert not stage["unresolved_started_reservations"]
+        assert not stage["result"] or not stage["unresolved_started_reservations"]
         screen = stage
         if stage["result"]:
             result = stage["result"]
@@ -61,12 +64,12 @@ def main():
                 assert row == read(BASE / name / cat / "evaluation.json")
                 assert row["mask_reference_equal"] and max(row["current_absolute_errors"].values()) <= 1e-10
             assert not result["private_submission"] and not result["production_promotion"]
-    summary = {"stages": stages, "paired_fit": fits, "screen": screen,
+    summary = {"stages": stages, "paired_fit": fits, "screen": screen, "screen_study": screen_name,
                "quality_verdict": verdict, "full_private_started": False,
                "scope": "Reused development; training/resource pass alone does not establish anomaly quality"}
     (BASE / "round16-summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    lines = ["# R49-R53: eight-category extension and submission readiness", "",
-             "06 December 2026, Asia/Saigon. All public evidence is reused development. No private quality result is available.", "",
+    lines = ["# R49-R54: eight-category extension and submission readiness", "",
+             "Protocol06 December, full-eight result07 December2026, Asia/Saigon. All public evidence is reused development. No private quality result is available.", "",
              "The six-category paired fit passed all normal/resource gates. This establishes a valid comparison, not an accuracy improvement.", "",
              "| category | selected std loss | selected mining loss | audit std / mining | peak host GiB | peak GPU GiB |",
              "|---|---:|---:|---:|---:|---:|"]
@@ -80,6 +83,7 @@ def main():
               "Checkpoint selection uses normal cosine loss; the audit opens only after weights are hashed. "
               "All 56 cached target records match fresh profile hashes and strides.", ""]
     if verdict:
+        render(screen["result"])
         lines += [f"**Full-eight quality gate: {'PASS' if verdict['passed'] else 'FAIL'}.**", "",
                   "| contrast | macro delta | regular delta | shift delta | worst category delta | pass |",
                   "|---|---:|---:|---:|---:|---|"]
@@ -95,6 +99,7 @@ def main():
                          f"{m['hm_tail_f16']['all'] - m['current']['all']:+.6f} | {m['hm']['all'] - m['std']['all']:+.6f} |")
         lines += ["", f"Maximum native float16/float32 AU-PRO error: {verdict['quantization_max_absolute_metric_error']:.8f}. "
                   f"Strong M02 mask pixel/image counts preserved: {verdict['masks_preserved']}.", ""]
+        lines += ["![Locked category contrasts](figures/round16-eight-category-contrasts.png)", ""]
     else:
         status = screen["receipt"]["root_call"] if screen else {"status": "pending"}
         lines += [f"Full-eight quality decision is unavailable: `{json.dumps(status)}`. "
@@ -114,10 +119,56 @@ def main():
               "The official checker is downloaded from MVTec and remains unmodified. The local preflight additionally requires "
               "4,090 input identities, 8,180 native outputs, finite float16 maps, binary PNG masks, exact file sets and SHA readback. "
               "The user will upload a validated archive; no web submission has been made.", "",
-              "Validation: 518 CPU tests pass (`pytest --ignore=tests/models -q`). Local Torch model collection remains limited by c10.dll; "
+              "Validation: 524 CPU tests pass (`pytest --ignore=tests/models -q`). Local Torch model collection remains limited by c10.dll; "
               "this is not a full Torch-suite pass. The actual H100 profile and paired-fit receipts provide remote numerical/resource evidence.", ""]
+    if screen_name == "round16-score-recovery" and screen:
+        original, _ = closed("round16-eight-screen")
+        unknown = original["unresolved_started_reservations"]
+        lines += ["The original R53 can scoring entry has no completion receipt; "
+                  f"{sum(r['reserved_usd'] for r in unknown):.6f} USD remains held for the unresolved start. "
+                  "The root failed and was stopped. R54 explicitly recovered CPU scoring without repeating GPU inference; "
+                  f"its measured worker estimate is {sum(screen['budget']['measured_active_usd'].values()):.6f} USD "
+                  f"against cap {screen['budget']['cap_usd']:.2f} USD. "
+                  "Fabric and all current-control metrics replay exactly; neither the old failure nor its reservation was erased.", "",
+                  "Since the worst-category safeguard failed, round17 seed replication and full private inference remain unlaunched. "
+                  "The next hypothesis retains both suppliers globally: see the R56 complement pre-registration in the research plan.", ""]
     (ROOT / "reports/45-eight-category-extension.md").write_text("\n".join(lines), encoding="utf-8")
     print(json.dumps({"stages_audited": len(stages), "paired_fit_categories": len(fits), "quality_verdict": verdict}))
+
+
+def render(result):
+    import matplotlib
+    import numpy as np
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    cats = list(result["categories"])
+    rows = result["categories"]
+    x = np.arange(len(cats))
+    fig, axes = plt.subplots(2, 1, figsize=(11, 7), layout="constrained")
+    for name, offset, label, color in (("current", -.18, "F7 PCA current", "#7f8c8d"),
+                                        ("hm_tail_f16", .18, "Mining-tail native float16", "#2278b5")):
+        axes[0].bar(x + offset, [rows[c]["aupro_005"][name]["all"] for c in cats], .35, label=label, color=color)
+    axes[0].set_ylim(0, 1)
+    axes[0].set_ylabel("AU-PRO@0.05")
+    axes[0].legend(loc="lower right")
+    for subset, offset, color in (("all", -.23, "#2278b5"), ("regular", 0, "#27935b"), ("shift", .23, "#c76d22")):
+        deltas = [rows[c]["aupro_005"]["hm_tail_f16"][subset] - rows[c]["aupro_005"]["current"][subset] for c in cats]
+        axes[1].bar(x + offset, deltas, .22, label=subset, color=color)
+    axes[1].axhline(0, color="black", linewidth=.7)
+    axes[1].axhline(-.02, color="#9b2525", linestyle="--", linewidth=.8, label="Worst-category floor (all)")
+    axes[1].set_ylabel("Mining-tail minus current")
+    axes[1].legend(ncol=4, loc="upper center", fontsize=8)
+    for ax in axes:
+        ax.set_xticks(x, cats, rotation=15)
+        ax.grid(axis="y", alpha=.2)
+        ax.set_axisbelow(True)
+    fig.suptitle("Fixed full-eight development comparison; reused public data")
+    output = ROOT / "reports/figures/round16-eight-category-contrasts.png"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output, dpi=160)
+    plt.close(fig)
 
 
 if __name__ == "__main__":
