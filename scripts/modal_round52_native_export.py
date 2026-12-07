@@ -115,7 +115,7 @@ def main():
     from modal_stage_audit import closed
 
     assert os.environ.get("MVI_MODAL_ACCOUNT") == "5"
-    name = "configs/experiments/modal/round52-native-export-v1.json"
+    name = "configs/experiments/modal/round52-native-export-v2.json"
     cfg = read(baseline.REPO / name)
     context = read(baseline.REPO / "artifacts/private-export/native-export-context.json")
     path = baseline.REPO / context["archive"]
