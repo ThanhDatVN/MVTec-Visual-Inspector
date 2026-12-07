@@ -76,7 +76,8 @@ def pipeline(p, directory, rates):
     status = {"status": "running", "phase": "portability"}
     try:
         rows = control.run(cats, key=lambda c: c + "-port", spawn=lambda c: worker.spawn(c, p, directory, rates["gpu"]).object_id,
-                           get=lambda call, remaining: modal.FunctionCall.from_id(call).get(timeout=remaining), worker_seconds=120, width=2)
+                           get=lambda call, remaining: modal.FunctionCall.from_id(call).get(timeout=remaining),
+                           worker_seconds=120 + p["contract"].get("queue_allowance_seconds", 0), width=2)
         assert all(r["passed"] for r in rows.values())
         baseline.results.reload()
         baseline.write_json(Path(directory) / "result.json", {"passed": True, "categories": rows, "private_rgb_opened": 0,
