@@ -373,6 +373,29 @@ future reservation is released and the current cumulative meter replaces that
 anchor. All original ledgers/failed guards remain recorded. This arithmetic
 change affects scheduling and accounting only; model/quality gates are unchanged.
 
+R52 final-export CPU route, registered before private fusion/export: after all
+three full parent stages pass and their private output packs are checked, move
+the exact SHA-indexed base/PCA archives directly from accounts3/2 to account5;
+its HM archive and exact private RGB inputs are already there. Only scoped
+read URLs transfer, never account credentials. Keep the per-owner output-egress
+bounds above. On account5, run the same `server_render_submission.py` and
+`server_finalize_bundle.py` on CPU (4CPU,16GiB,7200s), cap USD0.70, with USD1
+final egress and USD2 reserve. Even retaining the entire mining cap and both
+HM output-pack caps, this cumulative worst-case bound is USD29.717220.
+
+The ignored exact-byte context contains required closed receipts, original
+input inventory, frozen tail indexes, the unchanged official checker/utilities,
+the exact tifffile2026.3.3 pure-Python wheel, and eight public score-map fixtures.
+It includes no private labels. Restore only exact indexed allowlisted paths,
+verify every SHA, install that local wheel with no index/dependencies, and
+first require native-F16 byte hashes for all eight public geometries to match
+the local public renderer. Then render the actual private outputs, validate
+all8180 files and run the unchanged official archive checker/readback. Persist
+provenance outside the official bundle. Download only the final archive and
+validation metadata; independently read/hash every archive member locally.
+This avoids downloading every private quarter map to the laptop and uses no
+GPU. All quality/model gates remain unchanged; the user still submits manually.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
