@@ -1,0 +1,2654 @@
+{
+  "category": "fruit_jelly",
+  "deployment_seed": 0,
+  "source_weights_sha256": "33bf55f9f0f64edb78f8ad88938b9e4f8cfb4f33d8ca4805707d18ca424e63fc",
+  "weights": {
+    "path": "fruit_jelly/weights.npz",
+    "sha256": "a934e78cb6796aca5cf0869f9cf36565bfa527a4ccb6369da8ae372bf9030d75",
+    "bytes": 25382744,
+    "key": "b7afb4d4f129d49f101a74c38bd17e178a379fcea1cfa462ace5aef15d208e87"
+  },
+  "decoder": {
+    "width": 256,
+    "heads": 8,
+    "blocks": 4,
+    "mlp_ratio": 4,
+    "dropout": 0.2,
+    "attention_eps": 1e-08
+  },
+  "teacher_layers": [
+    9,
+    17,
+    25,
+    33
+  ],
+  "p95": 0.1579726793422651,
+  "tail": {
+    "q95": 1.0000000086638465,
+    "q99": 1.2504181368713034,
+    "width": 0.2504181282074569,
+    "range": [
+      0.16957563161849976,
+      2.0494613647460938
+    ],
+    "bins": 65536,
+    "native_pixels": 118104000,
+    "originals": 37,
+    "source_split": "validation",
+    "image_fpr_claim": false
+  },
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "records": {
+    "validation": [
+      {
+        "id": "fruit_jelly/validation/good/000_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/3bd5cd2ec630f9720e04a8b0.npz",
+        "sha256": "28205d134769cc1aa55deb038553e63949beb36a4deccf6d857125163f8bcf2b",
+        "bytes": 700387,
+        "key": "4b3636d08d9ab660fa0411883606f248803d41f57d0cc686904e0615f04165ca"
+      },
+      {
+        "id": "fruit_jelly/validation/good/001_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/5b1ecb2a4a95b4bf4987cd0b.npz",
+        "sha256": "20df5b2497f0aa5bd3b86afeffd8f2810cb8676d2d6b149273606736b93c3c61",
+        "bytes": 700489,
+        "key": "c4e4d41c214d1da58c1f834b2c83a859d5b7b66ea82fd2dfcc6da53f5156867b"
+      },
+      {
+        "id": "fruit_jelly/validation/good/002_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/3d07e99510cf71aed7819814.npz",
+        "sha256": "5726638e5189a71169469fc00dd53f42c0bc324fa3023a3028ca68a50037e93b",
+        "bytes": 699872,
+        "key": "1eeaa6aa3707105fbfc26e0c66740b4517d922dc176bf957830cb72f3f9b8238"
+      },
+      {
+        "id": "fruit_jelly/validation/good/003_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/40f5e90f9ad6735c45d7393b.npz",
+        "sha256": "c8de4955109a735987994550352ce232c5822dfd4822b8f6006a32440bc89ea4",
+        "bytes": 699214,
+        "key": "dea49c82204a0a03454f9c040a2ab50c3b13bf815dc6db9ca4fb79168e9a9087"
+      },
+      {
+        "id": "fruit_jelly/validation/good/004_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/c6311fd4d3b6226b60ddc83f.npz",
+        "sha256": "12433bf0b5294d6b8bece40cb55fd88ba4c3f853ac83ad15795c649614b7a020",
+        "bytes": 699886,
+        "key": "28b875e2dfa0ad73f078c72be5522e73a8c51f1073693862614135ac2e435850"
+      },
+      {
+        "id": "fruit_jelly/validation/good/005_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/d883cef7974c27204ce03f62.npz",
+        "sha256": "350f22c6b26c5bce1cb5ffd5a6ea6476b8519966b0378216290c8f24648c02dd",
+        "bytes": 699151,
+        "key": "94f5cf5a12bd0c4fbdc6ac10f609dd61c3f5b878ca9cb76a050da8fbe5771657"
+      },
+      {
+        "id": "fruit_jelly/validation/good/006_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/ef2a54c2cf0d25d56292a7cb.npz",
+        "sha256": "05d0390646d6ce757b8b14601a7c47dd2a024f081de037f4f248a380a09faefc",
+        "bytes": 700104,
+        "key": "59f8df99d496e36b3b964425d81bbb6ec32c692c8559cd2f0ffa8bc9aa391292"
+      },
+      {
+        "id": "fruit_jelly/validation/good/007_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/fd52bd8b0c029a48ac0fd7a1.npz",
+        "sha256": "92a816b6e17f860406448d2f16b8f978caabae08629a779ed6d57caafcf1d369",
+        "bytes": 699313,
+        "key": "55d08de5cf8c601c0e7155cc84ba50155d1f44e0e84943e62b739fc204e7a9a9"
+      },
+      {
+        "id": "fruit_jelly/validation/good/008_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/4e9d8c95bba23c524e13a0fc.npz",
+        "sha256": "37099a0af04deb6cd9a1454959dfd7da5f0f2c697b8850d1a8273dd8022ac31c",
+        "bytes": 698983,
+        "key": "dfcf5e30b9d83070add683c96295871353964d72765d141c3e652efa9d8ae842"
+      },
+      {
+        "id": "fruit_jelly/validation/good/009_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/651f1ba85534932af2cebcf5.npz",
+        "sha256": "4ea5e180f28e584bcffc3709a33507d9996252e73f83778e021e67b5e6544b0d",
+        "bytes": 699959,
+        "key": "88e0de1f0e919862aa6110eb1509df0d82b83854e86553066408a8bbd405d8ef"
+      },
+      {
+        "id": "fruit_jelly/validation/good/010_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/d45c27156661bd94a10ab6ef.npz",
+        "sha256": "64fc10340f7c5b251299254b8a4976d046f3cb60b3dd6bed051bfa1df596668d",
+        "bytes": 699305,
+        "key": "606cf8334062e495b61dec5570d7b93b437cd654a338ae6f99cc0e9fe775e1b4"
+      },
+      {
+        "id": "fruit_jelly/validation/good/011_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/fe73b6b0e8a997575e88e529.npz",
+        "sha256": "164232812983c2cbb58582f33925d31a7ab58c52cd31083b258084e34e8160a2",
+        "bytes": 699508,
+        "key": "44a43e9d35acaefe4420e282537010f40ec280e49a64c3f1e02dcde432c6ef05"
+      },
+      {
+        "id": "fruit_jelly/validation/good/012_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/c5630900db05697107283d19.npz",
+        "sha256": "8fe53aafcc46c72b018c50133ec3c90ea1af035c6d35d0feb0351c1a515b62d5",
+        "bytes": 699757,
+        "key": "3d7815be47b7224aa83b40bba2e91067c802ffb03862f1ecb11985f72d112e24"
+      },
+      {
+        "id": "fruit_jelly/validation/good/013_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/c9a34e3a6f7b2ae683a3e15d.npz",
+        "sha256": "2ff36ea8f49a7d3be1efda82d14f295017e1c3dc254472ab561dfc6e83f39dc2",
+        "bytes": 699184,
+        "key": "23a8676376fee6679410ed226af085f74b8cb0c1fff52e7fa3290f56a0529725"
+      },
+      {
+        "id": "fruit_jelly/validation/good/014_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/f97821b951055a00fb1305df.npz",
+        "sha256": "7b106eac5e92cd5f8acfe22ab98febee7a4e77f43d3dc7c56b5c0383d4edb38f",
+        "bytes": 700123,
+        "key": "90994e2a48034e9403a0c899790bc3e6b88174afb4481133211db817cc6eae22"
+      },
+      {
+        "id": "fruit_jelly/validation/good/015_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/39de1bb89b64dc56c99874d4.npz",
+        "sha256": "0dc11568d8cfc159b62f1601765e816f5413c589b8f7fda5dcf8b848e6932b11",
+        "bytes": 700020,
+        "key": "bcb6be20e74f52677e47b888b3a9fb3b5fccb37081c4398afb53512edebff8ac"
+      },
+      {
+        "id": "fruit_jelly/validation/good/016_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/2e5319ad7caea58292f8cc60.npz",
+        "sha256": "84fe9bbbd8f506fcb6a8c11ad883c447b0b40adbec4ebc140c53deb33845aaf9",
+        "bytes": 699913,
+        "key": "6e10a5efb826a920c85f8c9c73acdd275a8c3233f36a86fd75f784249025cf85"
+      },
+      {
+        "id": "fruit_jelly/validation/good/017_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/9d09a4e39349f121d0599a72.npz",
+        "sha256": "3046cb12fcf204ce1a56d4624045a1330951356ed0b43f4e16fc5c2b81422dcd",
+        "bytes": 700487,
+        "key": "8e57bac72f6575f616a7fdbbebef2dcbbc2f65bc2f0508300847564af47d7ec7"
+      },
+      {
+        "id": "fruit_jelly/validation/good/018_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/f3a558175101d29f7790c89c.npz",
+        "sha256": "f2c099797983341118cb9a46dfba4025dffe6e305094e337318d62b7ec1f34c4",
+        "bytes": 699841,
+        "key": "350f7818c3011421666769b7fa3e36d5e47edc7937d07d97d90630613e865587"
+      },
+      {
+        "id": "fruit_jelly/validation/good/019_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/af1bc5dd1c03684bd9e12fd9.npz",
+        "sha256": "535cb67a83426c99646f2c1c441ec3284518ab6d1a5a7701dfbae5208348d88a",
+        "bytes": 698323,
+        "key": "7c99cbb9194cdfaf2d5bf55d3e725de3146c8c62a9fa311badcdfa7c810a9295"
+      },
+      {
+        "id": "fruit_jelly/validation/good/020_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/da5a50f1cc9caf55f47b9401.npz",
+        "sha256": "e259ac29cb5a8f4682bf9a5023aa5e7912be0324f256b6b3ff985920a3b6bb89",
+        "bytes": 699747,
+        "key": "f4964d1847d780aefa42ef64b5145283951857e49016efed7dcf744a7d58c3ad"
+      },
+      {
+        "id": "fruit_jelly/validation/good/021_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/64ba1e9df2399cc045dca301.npz",
+        "sha256": "db3f848d7433ba05e52da4a1db00ad7300762c1c1f4bf18ff52a8fba22b020bb",
+        "bytes": 699893,
+        "key": "00174c95d3ad55d4b2c861ec0809993f44ca02b501fbfc671c169dddee7045f4"
+      },
+      {
+        "id": "fruit_jelly/validation/good/022_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/ca3afc1fdee1d77f9d96f376.npz",
+        "sha256": "3a26074f6110f7d0e55198e7cb192fb60d141c182d635be0c32e3d8a4a6c45d3",
+        "bytes": 699723,
+        "key": "3a349461031948a0a65757a1c41185ce8e33ca7782e2c8780dbd0d8a7ee2dd75"
+      },
+      {
+        "id": "fruit_jelly/validation/good/023_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/b00355d77091ae234c0ee77b.npz",
+        "sha256": "a733ef2cbfda9809e3a75c33c760bb6b7f967f3f00e52a681450f9cffd66c8ee",
+        "bytes": 700648,
+        "key": "ee62909d849db6ce75861e1cb1c8b6ff279af70069380ffee1897e1ff38de1e3"
+      },
+      {
+        "id": "fruit_jelly/validation/good/024_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/7066ef37a02e197b79456a68.npz",
+        "sha256": "3f41b46deec256274c077bc7725593a24c765e3e91bed3de39f1eb6922b009ee",
+        "bytes": 701601,
+        "key": "abee90fbe38a4e0f45a8dc362230805a8574f61653c9f49352b988fc004032f6"
+      },
+      {
+        "id": "fruit_jelly/validation/good/025_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/de4304bb78a8a0da917d76d0.npz",
+        "sha256": "3450cade8436278023cb97b668638b8cad41390d1dbc2cf5c2a509d32d2eedbd",
+        "bytes": 698195,
+        "key": "b601cd5596b2fd3d674d888d49e425472c776cf9dd01a090c73028496aa3fca0"
+      },
+      {
+        "id": "fruit_jelly/validation/good/026_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/7f3a1fa15ac40f5a198e4c97.npz",
+        "sha256": "102e9d909f8ce0c02cb5fbe6ed411b5a2b8f336f6116096261819def52fecdde",
+        "bytes": 699204,
+        "key": "69091ac94c1168068edea3531de991bca284370957e5259eeae55149195d6480"
+      },
+      {
+        "id": "fruit_jelly/validation/good/027_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/49425f435fe46fe8d949756c.npz",
+        "sha256": "887966f16c98261ad4a79c373dbc097b72caca10d107505e3a654f6cf34dc79d",
+        "bytes": 699275,
+        "key": "52b38f3dd8ff3d1ce8efffcb722818d9ceab16b920d063e83b87ae4fb946e7af"
+      },
+      {
+        "id": "fruit_jelly/validation/good/028_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/15bada898139ddd5edb08158.npz",
+        "sha256": "563dccbeab92c2c4bce78364b3af2323e7fc4c9f04b42eb9181c98500658322f",
+        "bytes": 700623,
+        "key": "b4531b2f694a490c74ace0db3328f07de25266d664a722427e7b83945d67b34f"
+      },
+      {
+        "id": "fruit_jelly/validation/good/029_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/d07975d0dd5209ef8294c6e0.npz",
+        "sha256": "fa3b9409e8a21ea0aa6691fcb8f5f7647e8d33df97ce33012d0ad23df21d59a6",
+        "bytes": 699081,
+        "key": "ab357977c6f0555af0f8ac56608d1cc5fe10d0e158aa6983639c1444f5c797fe"
+      },
+      {
+        "id": "fruit_jelly/validation/good/030_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/d805ee4f820b20a1162fd5ed.npz",
+        "sha256": "026f6107c7de059201c546eab0fd65ef53b52d078c3a4fcc3afd0af1fd3104af",
+        "bytes": 699379,
+        "key": "fad81b432be5b551efc22e99d9f3f3f4f688d2fb3751e0e68acde88c0a4e3a84"
+      },
+      {
+        "id": "fruit_jelly/validation/good/031_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/aff842f6531806a08522037c.npz",
+        "sha256": "f197176fbbd839ce357350a09bdc42da5402788af3e214aa79f9e0860a090b59",
+        "bytes": 700311,
+        "key": "41282631e4e6135644bbe15ead18cd68b320be4b8cb5c6405e203cdd29cc3821"
+      },
+      {
+        "id": "fruit_jelly/validation/good/032_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/5e0f5d77085802bce8af7d44.npz",
+        "sha256": "3b5ad179f8609d3c81685be461ba3b36a7c9b748397db4d6fa9d136dd9810cb3",
+        "bytes": 699181,
+        "key": "eb6e0d1db7376622eccfada37f9227054b0b332e16e5be428e497af94db94a4b"
+      },
+      {
+        "id": "fruit_jelly/validation/good/033_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/c19ccc4be69e6ad6f5e881c6.npz",
+        "sha256": "a1207d7592d512257250eb523bd14dc92018e3e74c0805298f54f8ef80750d65",
+        "bytes": 698294,
+        "key": "d153b6d86fe550ac2ef58fcab1c29f35c46feb19356c7224ddef6af5b633e201"
+      },
+      {
+        "id": "fruit_jelly/validation/good/034_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/c1ef4e7befb1e05ef7b3a4aa.npz",
+        "sha256": "20d29d22409d3c137be592e2dd5a91dfd5887dd97785442984ceb14d89e4c63d",
+        "bytes": 700871,
+        "key": "f7740fcccfc928ac7bbe3e7452d2c4f9524e4523ce7a81a9e094fa80c53173d2"
+      },
+      {
+        "id": "fruit_jelly/validation/good/035_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/8ccf8734a5b8ead234f09f32.npz",
+        "sha256": "a111ecf35ca179ecd9cf089487d83c045fc0702effa9b83ee429de41ef160b82",
+        "bytes": 701071,
+        "key": "d7485959a5248a49ee7013e90eec860780b43fc652e0264003093ec25d698cb3"
+      },
+      {
+        "id": "fruit_jelly/validation/good/036_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/validation/f067fd8ed79e6736a90cb3e6.npz",
+        "sha256": "f2457f443f83ab4ad1488bfa94e58fdaa6369d6ce7c26b49b8be087fa711fe47",
+        "bytes": 699219,
+        "key": "3b28b7d915bc6430217f59bdd19708a3bf799c7757420b8f6cf1c2ad1a9f810b"
+      }
+    ],
+    "test_public": [
+      {
+        "id": "fruit_jelly/test_public/bad/000_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/fa7d8eaaa856a71fe2e18748.npz",
+        "sha256": "d1d7f97dd8bb19c75800b2f7e18c7c6618a643770af558f1b0a789f5559d1942",
+        "bytes": 701259,
+        "key": "183fa18db7d2d4b0ca1ded5a97a0f885ffeb0911aca1b6cf2a3da0c623cfa6cd"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/000_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/d9d5a3ab69cfd654304f408d.npz",
+        "sha256": "e6993856f75051385dcf3198c3d6d18d81080c6cfad8ef5f5015fa0adafbdc0f",
+        "bytes": 700749,
+        "key": "c7c1e4c8ee181c5caf43ac37888b59ac15cc25a38fe93a6862eee7fe7438403e"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/000_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/f9ce92f991f336cb9f5f01cc.npz",
+        "sha256": "1e49a105e12ac13961efcd03194f1ac9283864470d93c68616fa7b43b185c02c",
+        "bytes": 700539,
+        "key": "50a5ef26360d78e0e258c3460dc9f5ed413d95bf08434af6662a10acb67143d1"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/000_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/d59eaf6be32a4b65e407579a.npz",
+        "sha256": "dbbc8dd5018869828d1d651f5768909cb3d1f760f06b1a7404bd59d191e3ef2a",
+        "bytes": 700447,
+        "key": "f7deb435d854a5afe634a9006d285d98e16adc414194da20e2917994f1d290b6"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/001_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/0e11b55071742af5d73d6c64.npz",
+        "sha256": "3a9b169cc14c00a7dec4f5beea9ad993f1ec4c9a8f80296e574632b9a1387341",
+        "bytes": 701887,
+        "key": "24123f58ee3d418454975e3fc9718d51cc7708c94ea77ba94f90c1cae32d3061"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/001_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/6309e57af8f72db2403380cf.npz",
+        "sha256": "b77cc769dd567edb87101e94e2d585bbb2ccd2990fcb6faf9288a4b280e39db5",
+        "bytes": 701640,
+        "key": "ff3a21ed4383d7703d17bc840ef4f68d96e967b398eeaacdc8ebe7d9ec1e48fc"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/001_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/908138eae0238838d8a947b1.npz",
+        "sha256": "2fd02492636a44695a945a43a1056123de5e0a8fd13def0c34af5d72216c0abe",
+        "bytes": 701625,
+        "key": "7993fa680ba4db888d853f17307873450f35543a21b5230b1acdeda08f87170d"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/001_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/4810c6660695fe7389e24dd4.npz",
+        "sha256": "c1cf08c978616684e39a1191c47a8d0ae392bfa0277ab3d991ef27f0652234f9",
+        "bytes": 701599,
+        "key": "17cc68f7858396579fe78ccd866e19fe70f4d15994d8c853503ce3b11400fceb"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/002_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/d7020d41b444d9eb54d2cb8f.npz",
+        "sha256": "a6fb84b95e6e885770d929182a76bf3fd1392893844f68d46b8f72276b924520",
+        "bytes": 701414,
+        "key": "18ec673771f179b1944b9070b2e82f095ffb58dd5fb384ca9ee622b040cc613e"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/002_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/5cee1b2a22019c24cecbe044.npz",
+        "sha256": "96f4125b8577e65bb0cc426be33eb9d00cd9ba0a743a6e98ddcfe9fe138e2db4",
+        "bytes": 701254,
+        "key": "1b5505eafe38735856244a42b75a2266942627f08f3c3b4fc96ca5f23f31dc37"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/002_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/4f72dbd2bb6c083e4ae721ef.npz",
+        "sha256": "256dbe2a50365b3ec024295877523375433fe7031f76efd819f0cc643120f23d",
+        "bytes": 700877,
+        "key": "ebbfad52bdb4329aa731bbec4d98327625a7ed9ea69fd81011084a0a8e147466"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/002_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/9885ee006248870a6e477493.npz",
+        "sha256": "c915446b09a2bfe582de7f304b38818140d1ca92a38d94f7b1a7235d050dec78",
+        "bytes": 700642,
+        "key": "d6d7fe448b710a516191f70d97ba03a80c839e2e5bf762ec7c3728cb815c8716"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/003_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/7226818763e2c11ea427b95e.npz",
+        "sha256": "fe154cdcb04ad8ddfcb710c0e700d0b37a7155d7b82cabd35a75cf67525401cf",
+        "bytes": 699857,
+        "key": "f6fa4500dd2d251078eb4be81b2052e605abccfe31fc1115351319e582baf6c1"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/003_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/557f8ff3384ecc43c5a0a5f3.npz",
+        "sha256": "2cffe87fb3427e08c47dcb023e9a4670372f846d6b5c0579abba564e6595c048",
+        "bytes": 700155,
+        "key": "c22f02e1aec2edea2ad236fed598205b2345b7f20ed11e716777dc3b33e4de69"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/003_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/2ffe4b7b33f36f044601f75b.npz",
+        "sha256": "fffbc2149f0304cf6dac6f504364f1c47936513b4415ae5d4ab88ca27b264bad",
+        "bytes": 699780,
+        "key": "9a22dd3183d4027df46c72e4dff92f5178951fcfc49369247e0a56923d2a460b"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/003_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/3acb1d8da37f998076083652.npz",
+        "sha256": "c59908ad99e4c6a79e966b0728c86d728418ec4b4f7aa0e3e97ff670bed4da9f",
+        "bytes": 699608,
+        "key": "ee504a78158b801421f4245dd8c336a14e15bcff947aef95c59ebc3d070bace4"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/004_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/f6f48ad2f6d1705486377204.npz",
+        "sha256": "8689062fd54800a49e7c08e9783d19fef64de2345e5778705a5a9aef7c31fbc4",
+        "bytes": 699845,
+        "key": "96a19fcc10fbbb251b38ceb7a9a90332873bad07f3f498f5139e6c1bef8c36ef"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/004_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/0b6eb4bff2dd43799a2b4547.npz",
+        "sha256": "1a635313c7971d363f5defaac4f326697838793bb6eb88ed71d771c7d96f2b50",
+        "bytes": 698865,
+        "key": "930af5cace90fbb50b3bcaa48640c112d048ada8ad8f22afd09a2e02f12ce6b4"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/004_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/1494f2568dedefca290938c2.npz",
+        "sha256": "6fe574526ecd3396cdb35266e0cc31eaf383dd599bfed9f6c6df1a1a093df73a",
+        "bytes": 699222,
+        "key": "967085daa45b39a80c4770f83de821c1b64d5c6023e965bdbc812d79de8da971"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/004_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/4844be6a41dffe578ad85d8d.npz",
+        "sha256": "3b56b97137bb50739fc68e4f24430a866cca2c37e333c339922cd871dbd08fcf",
+        "bytes": 699033,
+        "key": "254384d1f6457ef0ec4c4e68472b4d873c00c9cdeba60ecd1b4ec5f8de22fdf7"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/005_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/6b091fc862feebf7b369bb73.npz",
+        "sha256": "cbc58ba528904cbd446e2cc3d11f45e515b7f9b9cee2b63db86b20c9f39f4f91",
+        "bytes": 700265,
+        "key": "c8081942b72c0fbda44507c9d9a59943e2d0f1db5a85f5536671e674e173e937"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/005_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/bf3f2141c1dceb3c35d71a77.npz",
+        "sha256": "ed64ccca616c03bcd89c83f317ea9dcd9a8a65ed7a61fb1f6e53038bc96f511f",
+        "bytes": 700306,
+        "key": "176f55941d673b01f839236f82cf6e14403f105e43d06fdd2996343a2dd92e2d"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/005_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/388d113f23b6c4cb70b0baca.npz",
+        "sha256": "a8ea7c1d72de028ea8816c563687ae9c05294ec0db159c3bac2db74a01362595",
+        "bytes": 700133,
+        "key": "c301bd1a2088c5e736877ffee0372f5ab7cfaaa016520162c2e3b76b244b15d7"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/005_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/2ee333383de2bab57a3175a7.npz",
+        "sha256": "640f5357195415540013ba534627acf5bf44a969754f69ab343a086d2f37a65d",
+        "bytes": 699753,
+        "key": "1561e8a347bbf5b60d5ec6909dfa9c27568b9f994c85365013f727a124a0f741"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/006_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/3e45bc8ae46baee650913847.npz",
+        "sha256": "4c82b7170d42c1502e4c4b04c026c9a95929ba4d6826162e84253f5fd5a4aaf9",
+        "bytes": 700769,
+        "key": "d9ba28db41a6bae9f011d05928caa2abee9b8f9989ae65deb4ede47a72ab9d51"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/006_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/1244392b64b44ae80122e8a2.npz",
+        "sha256": "0dda7688f236c95dbf59e3daf23bc3e2b51279dcde0a7a6a3b6e27621cdffdc6",
+        "bytes": 700721,
+        "key": "cd573e53dd38e04a337f9b66857f75b3a27dd4c5d7fbbdca58842c83cac66a58"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/006_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/7e14397b3d0be1615792a627.npz",
+        "sha256": "af4a4c2628a05b49e63c8b489fb4d4f8e9f8f47c209deb22c708ca22bc9b22e9",
+        "bytes": 700727,
+        "key": "695ec2d0da2e9585a2f2cf1c1d885c0beaee1ad904ecf7eafae343926e9d74ae"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/006_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/da01899dcf19d896c501eb8b.npz",
+        "sha256": "99b0f0b2f3d7deaeb767db085c0ca25734fc0ef579cc700c87d921800debfec8",
+        "bytes": 699821,
+        "key": "a7ad64de151ef458b4b9ed70992f100ccdcda577c3ed97e3bca8e25fc6b9f414"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/007_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/2a07f0a0744f63d260182562.npz",
+        "sha256": "33277c0758845ca08c6382a7d49f2f5cd9aaaed86bc7e801b24c9ea9150e7a6d",
+        "bytes": 699685,
+        "key": "2c8dc907e238644fc50f85d28d04b9e4c51b49bfb48c0ca125a6be221fe1ebaa"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/007_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/bef79b13296c9b80cc15d37f.npz",
+        "sha256": "6e361cd50cf87c2bc1734cab2d739b4bf4c34c1b899b403aade422a80113380c",
+        "bytes": 699879,
+        "key": "b99281418430af7827b1f68b10aa212e532dc39da98e4b072c117b34c1609648"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/007_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/a2d328889fd05d9bab813578.npz",
+        "sha256": "6dc7b96cc0ad0e8127b5b445d6a9fbcf0f9c2e42a84f77dbf74e98a33c71dfe5",
+        "bytes": 699786,
+        "key": "530669c4cf96b186a420bb92e9b0937b53c8761e34309d2160dfdc22425a534e"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/007_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/d640ddbf6964e21eb5f81916.npz",
+        "sha256": "1ec7f0e5fb17cae75675f9193e797a576e628ccea6dbb760dbe3c5610ec3fdbd",
+        "bytes": 699552,
+        "key": "840db1bb5df7c946835fc9e11cbc67a5a00ae738e8df1e437bc32c22c9076df2"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/008_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/4822e853ba0b914506a53293.npz",
+        "sha256": "b3468802e59889bb64803d65e5de11748a848f05e0c0c725a16440691bf012eb",
+        "bytes": 700266,
+        "key": "2f4755e83fa95ce25c7efd724c1c1e5ea6e058bb5d2738c611e5ed73d3e2e271"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/008_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/8f690365591932ec463a2b91.npz",
+        "sha256": "bb5d970b0c45392af88dfe97bfc7987e67dbe2993f3d54c8f83f3f1f0438007d",
+        "bytes": 699870,
+        "key": "de2c2da3498c596fbdec0bb5a0ad26db58d67d800fef3e24833b13c797a8b00c"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/008_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/583e7b9f0c9a8495e52fbd1a.npz",
+        "sha256": "c3f70027616b2439db56bdfb7fc8b1d695230dc8500750012c66a0420af6c2a9",
+        "bytes": 700055,
+        "key": "91ec022fcc568fa75d0b277df23dd596c4e250c33360512a71409269d3400bf5"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/008_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/230332d2c79a109154165633.npz",
+        "sha256": "854386b0844f13475fa807feaaeda899d4efe66e6b443b8f7f757dfe1e31fa25",
+        "bytes": 699462,
+        "key": "947d9f432653cf686bcefc356758a29f7fcb3b1c35595ebb88ebf151ab219c87"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/009_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/8d5b5173e2e2eb18c7528b93.npz",
+        "sha256": "7cd020a157a28f47e8866c5b1ca8c8d2e9b5f1e7281719d1c5da4a7efb6b60da",
+        "bytes": 699891,
+        "key": "f41692c66693df6a9d1110703d374d4c5544c5e2ccc673118d25459bab901f9a"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/009_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/abd66b2ed5b1ce2def323e3b.npz",
+        "sha256": "ce85672b87e1bf75845e2e95ec3273cf7826adb483a25fe93b4ad9fd1e338086",
+        "bytes": 699663,
+        "key": "71330fa72414ac2bd53395dc7e24ae47980e5bd515f367cb190e65215d0d5e83"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/009_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/ccc04900dd8b7d8d3cba4c32.npz",
+        "sha256": "2a6cf392e6f00a98faa76e7fc43d087d69f726dfefe581abde774a39e81f5b82",
+        "bytes": 699392,
+        "key": "d3334994d394541a6c87eb8eae2b535a741d24b9383010b2dcf55b659b02d99d"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/009_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/c044da3cc572c18b0305e2e9.npz",
+        "sha256": "c7c4ca93cc7d6aae18f789fb481bdba72ca3f7fe941b0b0f8f2f393f790c9384",
+        "bytes": 699244,
+        "key": "0a497f905793b40825a148e7fdae33b1451fe2a1bdd25f6fa7d75af44a21b748"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/010_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/eb45bc35f42c8bafdc695e78.npz",
+        "sha256": "8a7813d29ce0a4dfd7bda5f428879d7a0be12f1edad00892be1fb80553e89ca5",
+        "bytes": 698531,
+        "key": "70e328d4f775bec0670c54d0c4cb7432659a08200365bf21ec3ccbb7db43924c"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/010_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/b35928e90574e07eaaf74928.npz",
+        "sha256": "a066ae8f4641acba9c74d8055fcecabab71f9bd788547b70dc679b3934f4b7a2",
+        "bytes": 698869,
+        "key": "96fe0105aa33b913b1e47792b94bd9644b13b10da37c588d030fe4f6672ef68a"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/010_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/bbcee2b19ff1509084446c6f.npz",
+        "sha256": "ed656f87c7d55f652a36c40355b167d2373fbca2c7b7b8fd4821dd34a5386cdc",
+        "bytes": 698954,
+        "key": "f84ec05a81bd0ef017022cf20c24c40df8e76dc24b15015cac50c0fd8d0a79d3"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/010_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/825a9ef0e101bed75fe7801f.npz",
+        "sha256": "bbef300d52f2a4e18c0185b07793ec8ac1b46c774dca8b49b6e805a42199357a",
+        "bytes": 698603,
+        "key": "02f14073e4f1b10f8878d5d8485f007b6859dcfc799df817f0d20dc7121926a1"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/011_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/4e68fee1cd1a60fa9811fe1b.npz",
+        "sha256": "76e2486cadcf58a41f96ca84bbf7e2f97c193463d26d38ec3ef63714c6eb15fc",
+        "bytes": 699806,
+        "key": "1dc3be4a4e7fb95e4f7beefdfc3bcc20bf71b5635f0d68a4b695b0f01014a230"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/011_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/9dcf264f40a77d4d16ae873b.npz",
+        "sha256": "d46a172c4527bae29779007e6ae3a4d72db1faddc7771c135342bf744cd283e9",
+        "bytes": 699610,
+        "key": "2409ff9094a19d6c053169701fe41a0ceba8b85f2726db15d417830bf08944ce"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/011_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/2b52ce66f9dd1dfad7674c39.npz",
+        "sha256": "012b54b787782dfdebd5dd9dc5b14812816d5abdd925eca801b38fcb2e5efefa",
+        "bytes": 699824,
+        "key": "413c522d16cfa486fa14d6a3c00fe701bdad0e726e13dd62d097fd474a745d89"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/011_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/90358e68adcd39c2d749b98d.npz",
+        "sha256": "af25e41e4ed4dab4cb81a59c042208e435cd558bc33bf277359da5b2557889e8",
+        "bytes": 699137,
+        "key": "2f9f6c350fd5f04559c724b830c94af6c779ba5c60de8c2af4b4f83d8302d957"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/012_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/b2eac5fac2364ecd1df8f006.npz",
+        "sha256": "395d45f836cb6b2774931bb9571848aa578e62c04a6ff947aa01798eb102ee19",
+        "bytes": 701401,
+        "key": "ef005abeebee60eb99b6101c722248f979e98897f8747240bb25dc8f27a1d7fe"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/012_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/19eec00982f480343429b10c.npz",
+        "sha256": "31953dd1ea2b75c2c7ecfbba08990fa97cb0664d657ffa5593894cdd477f13dd",
+        "bytes": 701456,
+        "key": "2e528c02d29e6b26b3f29cc88f5023f27939348b490a8b208f1afc373a20846f"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/012_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/239a2f4c5c24b2cbdce1253a.npz",
+        "sha256": "1a4723e552307349c28169c045db79ab672e8b4df82c4a72695d2c48499c75f1",
+        "bytes": 700740,
+        "key": "d3f50e9b5662210b1b2414a55d175a361eee2dac26e2db85bacdccee376b158e"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/012_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/202ae0e005e5275b700490e8.npz",
+        "sha256": "d5cd4c756492006aaca6d9c16d90d60a86f657c5205c18d0b7c1d08a361fca67",
+        "bytes": 700198,
+        "key": "800c2f8f5dd0367a9159944363577aa76157839a41b3033df03445b1ec01f75c"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/013_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/31afe63fe98c119929ebe591.npz",
+        "sha256": "4f645f885d589cf224c303ce16850bc4b58723cccd20144eac0366a75408fd61",
+        "bytes": 700925,
+        "key": "7d9de539863cd79750c34285bdbb1275b527e5a0f0c121db9f82e095806d1361"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/013_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/2d91b8d59b5052bac3b72d52.npz",
+        "sha256": "09c338bf8358bd9b9352f8ffaf0ef0c2d55ea181e7a9109bb62c16416531ce92",
+        "bytes": 700933,
+        "key": "cd4be780640ae61fcb1ba9c26d14d1c6854c117485e418d41c427ec7db94e194"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/013_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/edfc8bd85e39983e06054d61.npz",
+        "sha256": "fc9e328d5fd4c4c046ea9bd5559c4f02dcd748672c56672fdc9291bff4780222",
+        "bytes": 700526,
+        "key": "84a65462a326d05880a17f863bc47f8b7867ef942b9d839f010cf91ed0a9f103"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/013_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/8b8cf7554015fc39d0cbe0ce.npz",
+        "sha256": "ab59775e6591c58d81b5ea11a21370146aaadf8c022fd9ee034c90c11292fc2e",
+        "bytes": 700302,
+        "key": "e91d3d95e4bac3555be8feeaa92114c261abd94549473d4d6b5272b627225510"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/014_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/36e0223f83318d06ef895ecf.npz",
+        "sha256": "ee0b1ff9dada6e6d72fe6337a2318400f48e24bcaf1015690bf31b86a01a4622",
+        "bytes": 699883,
+        "key": "1d2dfe6ac0f25567ecec9c3f52d5f876b67b6a96c88db048b5388d0cc9479ab4"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/014_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/4bb99c552f581fe3c74c1368.npz",
+        "sha256": "2ba3db60fedb3c9b45b5376f18213e601d6934fb3871c4a607dfbbbe9d188176",
+        "bytes": 699329,
+        "key": "fac24f482f8fd50e0759f8f28f7454463e6fb2748d07837d8595da65a7ebf06e"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/014_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/7182a189c7048b113d2746b3.npz",
+        "sha256": "3fd0b0671faa04cd17a34eb24ab8a1507030589aa0a797f928c15b0435d8a99e",
+        "bytes": 699033,
+        "key": "19cea7e94715603202328202ca507db02fa568c63484a28e9a5beebda92e7994"
+      },
+      {
+        "id": "fruit_jelly/test_public/bad/014_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 1,
+        "path": "fruit_jelly/golden/test_public/4c8c65153dd27836485063e4.npz",
+        "sha256": "83b67b0233dea1a9003860b0680cf72562b85e84590139f473ce5cdc50188f6d",
+        "bytes": 698745,
+        "key": "8fe6a09b10732ccf54ac5efd0a2c4f0e5167609b2b9bbd83a13a4bc255dc3e9e"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/000_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/60152068169ea584f77ff240.npz",
+        "sha256": "1679074d3ed543b8ff741125d946b76f3957b83c2ea6971fcd9b9f79e9b7fb8e",
+        "bytes": 700517,
+        "key": "86f894b7bd1897c1e3949b3a1f1d057fc77e3e91b53b406b2898b339bde07f4b"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/000_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/50542f0368c0c90dae683679.npz",
+        "sha256": "6fec0591156ee1c5d569fb045263c1f347996915e015b3f4d415bff0a6057f4e",
+        "bytes": 700128,
+        "key": "20f1011cd6e9507d83e79f874890d35481dd082f32f7fe62095f95147839f229"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/000_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/582b7311e4441e90a4e2559b.npz",
+        "sha256": "021f78bcb1402cc94c531b3abcc1ef285cd092937465f221a1f15c70aa2c0e82",
+        "bytes": 699815,
+        "key": "83792c706005dc23ebd2389899edaa991e786504baf15695dd10758246610024"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/000_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/89624f446024ea8b2f351f58.npz",
+        "sha256": "73e7617dd20861603058bbe83ec59742283a8518b2abda840e92f747f214b987",
+        "bytes": 699917,
+        "key": "f8d07b4edabed0578fdc540b3a025d999e9920ad8331927ad4515500c29ab416"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/001_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/6927c66b3243b6028d31dc04.npz",
+        "sha256": "66b26fd6c34782e29119a4c7b9a78fa431f866d3f46817c41a29e61bbcdd03f2",
+        "bytes": 699726,
+        "key": "6d3ae868eaed7bf3a0fd4ef004887b53de60bbfec244a6735cd9cbbd3d717cc4"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/001_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/80c1930d437931f6392bda8c.npz",
+        "sha256": "933cecbc6aa100b77b749234a80673261d5fefede50cc9937975d9cf623aaad3",
+        "bytes": 699363,
+        "key": "8135d23d264c4e235ccbf6f009bb4d7bcd0d2a416b69b98d59c6de9cdfda9a48"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/001_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/c2c03b5c1b7a7cb5aa1c3afd.npz",
+        "sha256": "dfddb8ef7eedd4be37b2a1a87d8b21d91e33848de607b8d39a4824e3eb7baf4c",
+        "bytes": 699036,
+        "key": "3f9fa1d77ee1b208f71831804ddc2265cf4374e1c33994b20815fc59027a9149"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/001_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/7f6fb441e8ad77e7a29f2d5f.npz",
+        "sha256": "6ac57e825449535350661c34a7470add2b979151080e642852387f3fd952520b",
+        "bytes": 698999,
+        "key": "617dcc6b8813c277ab6c0463d4f2f072f8563795c5170c2426b6441e6b6b9824"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/002_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/cebc89d36b6e703c1eb3988a.npz",
+        "sha256": "701b66a9ebd7413bd1e6b6040437f08bf0e9407b137daf4631d37bfa579dfeef",
+        "bytes": 700540,
+        "key": "9049965b2d96b2738355c5872dcc2cecd8f25e3a6d01f3640dd632e5327e2fe5"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/002_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/c4f8f79e02cd0ccdd31e7ea7.npz",
+        "sha256": "8c6e0a101064c8eda4d068aa612b778075379934bebd93064ccf2a9363dbd88f",
+        "bytes": 699744,
+        "key": "828859471952896da5002e19aa36cf119ad891bb9985ee44ebeb410710a5b885"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/002_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/171d0b39327a69f333ce5a18.npz",
+        "sha256": "48b57c6043e5771b0ea75e516c741c3d0e6424c7ee1d680863e4b8dd54a8655a",
+        "bytes": 700161,
+        "key": "66485cc0bf863a60d9763c8cb1f620ef26a4e18c410743d0ecc2cc2160d3fdf7"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/002_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/fde7b88e66179660e6d44618.npz",
+        "sha256": "4f8bb39b07fa3cc40b2c6320686ce7ad1f1b3032f8485b3d38aa6d2e9ca79f9f",
+        "bytes": 700087,
+        "key": "7a4e7af3e57fc4d485e352f305d353cacd4c5ab3bc9b35a8e68485f4bb698b08"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/003_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/1240e671d04573780323407e.npz",
+        "sha256": "20f3b4b1c0143339ae6d7137fb2943f8e9a7850f5f7905a0a1501a39c6927b72",
+        "bytes": 700121,
+        "key": "80397eb70b3e2faaa881ee36dd606966883f14ec866d7b2283a352603ae5f107"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/003_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/e3fe6913f1ad6724e5f49da0.npz",
+        "sha256": "d8232765f9575586361d3cb64463027daffdbf8fd06f11cbeed71381c89d322e",
+        "bytes": 700088,
+        "key": "abbcffeb274fded1486c36e3f076d4165e40eb2b21895e72395c6667afa55d45"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/003_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/20817904e327d5e409faef13.npz",
+        "sha256": "83d9df9c2dc87715b76fb86365eb8c8bab70f6dc1fcdfc59d09275136bed3f2d",
+        "bytes": 700048,
+        "key": "d88be2d54d13630501b892353c0455f7c6148d57e2004f5b33ead636cbf06a1f"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/003_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/cfd0c6580e9016c5807e78bf.npz",
+        "sha256": "4ed55f662eaa4c51a08508355bd22c7d91b9d03ad4e8491c77bb48f26bf9a8fe",
+        "bytes": 699658,
+        "key": "193c7ef088fe79672b29a65d23315a1c93ac36f1316d38d2e23d5179087e18c9"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/004_overexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/ee773f8e15d77735f98e9ab2.npz",
+        "sha256": "2a9836d66119bcb34ed64ebf1ac798999dc3f7b98ff01b32103c78d08458ce51",
+        "bytes": 700688,
+        "key": "1951c51066b20b087102b0b48861106285636949365ab34bdf3effc1d5c76d20"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/004_regular.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/e5029c182dd3aa548239c0ef.npz",
+        "sha256": "ca0a6bf1eb3e314d09837833ec978f5b3fd8c546b12a17c465f224ac162f80ea",
+        "bytes": 700033,
+        "key": "9cab5dd21c89f96cae91b839dce38c54c47fb341803a26f67b62a32541899fa0"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/004_shift_1.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/b902b164bba5831f400e104d.npz",
+        "sha256": "39e26d74edb7c680d420fe29b6c1937e9cf16a9813b9b7329cc1e6f5b1992fb0",
+        "bytes": 700217,
+        "key": "5b99f4514acc2ac68fcc725d629e334ba32fa95304c53b9992fa96b91be3b373"
+      },
+      {
+        "id": "fruit_jelly/test_public/good/004_underexposed.png",
+        "native": [
+          2100,
+          1520
+        ],
+        "label": 0,
+        "path": "fruit_jelly/golden/test_public/0640221930d9ca5e4a549aec.npz",
+        "sha256": "6229bf3bac2ad42873de86d5e18fcb55100fdae36b42f5c1266bc0990073a92d",
+        "bytes": 699908,
+        "key": "29b8b236716ed769a33680641bc3b894e224a2b30dd19934c03293e10ac4feb2"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "fruit_jelly/weights.npz",
+      "sha256": "a934e78cb6796aca5cf0869f9cf36565bfa527a4ccb6369da8ae372bf9030d75",
+      "bytes": 25382744
+    },
+    {
+      "path": "fruit_jelly/weights.json",
+      "sha256": "c7265daab7faa2c7c424e2e7c8a060d8be4bd20412bb4eef6d3e456646ab5837",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/3bd5cd2ec630f9720e04a8b0.npz",
+      "sha256": "28205d134769cc1aa55deb038553e63949beb36a4deccf6d857125163f8bcf2b",
+      "bytes": 700387
+    },
+    {
+      "path": "fruit_jelly/golden/validation/3bd5cd2ec630f9720e04a8b0.json",
+      "sha256": "c1cdb596b56d03bde6f9f303eada3f320d0ced258f89c4a87afd865e25166ce2",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/5b1ecb2a4a95b4bf4987cd0b.npz",
+      "sha256": "20df5b2497f0aa5bd3b86afeffd8f2810cb8676d2d6b149273606736b93c3c61",
+      "bytes": 700489
+    },
+    {
+      "path": "fruit_jelly/golden/validation/5b1ecb2a4a95b4bf4987cd0b.json",
+      "sha256": "1aa12c07d22c080a64ee24183f18da70b0ec6060b0046ef64b99f19922aa6081",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/3d07e99510cf71aed7819814.npz",
+      "sha256": "5726638e5189a71169469fc00dd53f42c0bc324fa3023a3028ca68a50037e93b",
+      "bytes": 699872
+    },
+    {
+      "path": "fruit_jelly/golden/validation/3d07e99510cf71aed7819814.json",
+      "sha256": "1b59a6b03dbb249fc8cd3c095bf79f97442105dbd8179e5781595b33bf683e93",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/40f5e90f9ad6735c45d7393b.npz",
+      "sha256": "c8de4955109a735987994550352ce232c5822dfd4822b8f6006a32440bc89ea4",
+      "bytes": 699214
+    },
+    {
+      "path": "fruit_jelly/golden/validation/40f5e90f9ad6735c45d7393b.json",
+      "sha256": "d24b361d58f0507c7b82c163fbef3819bd7347d3f6046ce5912663b7f33c5e0b",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c6311fd4d3b6226b60ddc83f.npz",
+      "sha256": "12433bf0b5294d6b8bece40cb55fd88ba4c3f853ac83ad15795c649614b7a020",
+      "bytes": 699886
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c6311fd4d3b6226b60ddc83f.json",
+      "sha256": "bba5cb8f8a5017abf0de19ded123b789966345a29bdba1cd4703f15f1b151fc0",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/d883cef7974c27204ce03f62.npz",
+      "sha256": "350f22c6b26c5bce1cb5ffd5a6ea6476b8519966b0378216290c8f24648c02dd",
+      "bytes": 699151
+    },
+    {
+      "path": "fruit_jelly/golden/validation/d883cef7974c27204ce03f62.json",
+      "sha256": "7a70fef12e569952258b91b52b7556f77ca36ccc2c6fdf848bc438152fe68bf6",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/ef2a54c2cf0d25d56292a7cb.npz",
+      "sha256": "05d0390646d6ce757b8b14601a7c47dd2a024f081de037f4f248a380a09faefc",
+      "bytes": 700104
+    },
+    {
+      "path": "fruit_jelly/golden/validation/ef2a54c2cf0d25d56292a7cb.json",
+      "sha256": "bfce027ebd95225249b484708cbb2715d1e675536c13ca6cee24de611505d942",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/fd52bd8b0c029a48ac0fd7a1.npz",
+      "sha256": "92a816b6e17f860406448d2f16b8f978caabae08629a779ed6d57caafcf1d369",
+      "bytes": 699313
+    },
+    {
+      "path": "fruit_jelly/golden/validation/fd52bd8b0c029a48ac0fd7a1.json",
+      "sha256": "000c08f5d0d6cef190f65a347f7250a419e2e3d886d8ef24dccc1296639eb420",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/4e9d8c95bba23c524e13a0fc.npz",
+      "sha256": "37099a0af04deb6cd9a1454959dfd7da5f0f2c697b8850d1a8273dd8022ac31c",
+      "bytes": 698983
+    },
+    {
+      "path": "fruit_jelly/golden/validation/4e9d8c95bba23c524e13a0fc.json",
+      "sha256": "72d41d9b3785bfb09d718b9bbc443f962d2062b7d460f59c8cd1d5ff8016f58e",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/651f1ba85534932af2cebcf5.npz",
+      "sha256": "4ea5e180f28e584bcffc3709a33507d9996252e73f83778e021e67b5e6544b0d",
+      "bytes": 699959
+    },
+    {
+      "path": "fruit_jelly/golden/validation/651f1ba85534932af2cebcf5.json",
+      "sha256": "66cfd8cd7df7e7f1e34f987692aa7ca560f7427c8ad97d63d01381563da6de61",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/d45c27156661bd94a10ab6ef.npz",
+      "sha256": "64fc10340f7c5b251299254b8a4976d046f3cb60b3dd6bed051bfa1df596668d",
+      "bytes": 699305
+    },
+    {
+      "path": "fruit_jelly/golden/validation/d45c27156661bd94a10ab6ef.json",
+      "sha256": "3049f2860a37e4aff6ad736ac94b6c33f0534bb9cc0ca01354bd88d5b89675a2",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/fe73b6b0e8a997575e88e529.npz",
+      "sha256": "164232812983c2cbb58582f33925d31a7ab58c52cd31083b258084e34e8160a2",
+      "bytes": 699508
+    },
+    {
+      "path": "fruit_jelly/golden/validation/fe73b6b0e8a997575e88e529.json",
+      "sha256": "51768f657a352cd14f7a6a2adf7244e0a531c5d3f0626c6f35b23491627020f1",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c5630900db05697107283d19.npz",
+      "sha256": "8fe53aafcc46c72b018c50133ec3c90ea1af035c6d35d0feb0351c1a515b62d5",
+      "bytes": 699757
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c5630900db05697107283d19.json",
+      "sha256": "bb975626053675996adb8ea2f82b1b12dc50f0e4819576a8e65707c27e06cf25",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c9a34e3a6f7b2ae683a3e15d.npz",
+      "sha256": "2ff36ea8f49a7d3be1efda82d14f295017e1c3dc254472ab561dfc6e83f39dc2",
+      "bytes": 699184
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c9a34e3a6f7b2ae683a3e15d.json",
+      "sha256": "c986a859f59841bcd0e81494c03d25d0c4cde90766245dfce214b46ac1f423a9",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/f97821b951055a00fb1305df.npz",
+      "sha256": "7b106eac5e92cd5f8acfe22ab98febee7a4e77f43d3dc7c56b5c0383d4edb38f",
+      "bytes": 700123
+    },
+    {
+      "path": "fruit_jelly/golden/validation/f97821b951055a00fb1305df.json",
+      "sha256": "480d61b190e5eb3a3cea72d7085d6a36de0ef71da19f887dde73c733889edb80",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/39de1bb89b64dc56c99874d4.npz",
+      "sha256": "0dc11568d8cfc159b62f1601765e816f5413c589b8f7fda5dcf8b848e6932b11",
+      "bytes": 700020
+    },
+    {
+      "path": "fruit_jelly/golden/validation/39de1bb89b64dc56c99874d4.json",
+      "sha256": "02cd86b8e61dbed1cdadaa4e9d241ed59deef745406818cec778cbd598305c5b",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/2e5319ad7caea58292f8cc60.npz",
+      "sha256": "84fe9bbbd8f506fcb6a8c11ad883c447b0b40adbec4ebc140c53deb33845aaf9",
+      "bytes": 699913
+    },
+    {
+      "path": "fruit_jelly/golden/validation/2e5319ad7caea58292f8cc60.json",
+      "sha256": "4f085a31f001f12312d3380b85b0a235c9080220b8db91a56f226970c186a1dd",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/9d09a4e39349f121d0599a72.npz",
+      "sha256": "3046cb12fcf204ce1a56d4624045a1330951356ed0b43f4e16fc5c2b81422dcd",
+      "bytes": 700487
+    },
+    {
+      "path": "fruit_jelly/golden/validation/9d09a4e39349f121d0599a72.json",
+      "sha256": "407add26bcc76f455daa2e966c808adabf3428b934c4c1fba41e7474d1aeaceb",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/f3a558175101d29f7790c89c.npz",
+      "sha256": "f2c099797983341118cb9a46dfba4025dffe6e305094e337318d62b7ec1f34c4",
+      "bytes": 699841
+    },
+    {
+      "path": "fruit_jelly/golden/validation/f3a558175101d29f7790c89c.json",
+      "sha256": "c4d0dea802b95a0306589f1ed855ccc02145f9e73203f0b7ef98ac114ed46ef1",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/af1bc5dd1c03684bd9e12fd9.npz",
+      "sha256": "535cb67a83426c99646f2c1c441ec3284518ab6d1a5a7701dfbae5208348d88a",
+      "bytes": 698323
+    },
+    {
+      "path": "fruit_jelly/golden/validation/af1bc5dd1c03684bd9e12fd9.json",
+      "sha256": "e22c08e319616e63fd762281d0d0812789dc861471a389c79bada63a2db7dab3",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/da5a50f1cc9caf55f47b9401.npz",
+      "sha256": "e259ac29cb5a8f4682bf9a5023aa5e7912be0324f256b6b3ff985920a3b6bb89",
+      "bytes": 699747
+    },
+    {
+      "path": "fruit_jelly/golden/validation/da5a50f1cc9caf55f47b9401.json",
+      "sha256": "ddf50dd60af8f8d26244626a5222ae4d4788f5b1453f4e648b4cd193581a7c68",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/64ba1e9df2399cc045dca301.npz",
+      "sha256": "db3f848d7433ba05e52da4a1db00ad7300762c1c1f4bf18ff52a8fba22b020bb",
+      "bytes": 699893
+    },
+    {
+      "path": "fruit_jelly/golden/validation/64ba1e9df2399cc045dca301.json",
+      "sha256": "91320e8d82741873c7eb32fa3d87be0ef6c19617cb465a18df80bf28a50233bb",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/ca3afc1fdee1d77f9d96f376.npz",
+      "sha256": "3a26074f6110f7d0e55198e7cb192fb60d141c182d635be0c32e3d8a4a6c45d3",
+      "bytes": 699723
+    },
+    {
+      "path": "fruit_jelly/golden/validation/ca3afc1fdee1d77f9d96f376.json",
+      "sha256": "d11e75e9cf4e7f7dac23589ed87c1c34389e21bc5605468e7e56d342592d0aa5",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/b00355d77091ae234c0ee77b.npz",
+      "sha256": "a733ef2cbfda9809e3a75c33c760bb6b7f967f3f00e52a681450f9cffd66c8ee",
+      "bytes": 700648
+    },
+    {
+      "path": "fruit_jelly/golden/validation/b00355d77091ae234c0ee77b.json",
+      "sha256": "e84a91b10592002be96028a7ab84131e458632dea96b753b63a29accc0773539",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/7066ef37a02e197b79456a68.npz",
+      "sha256": "3f41b46deec256274c077bc7725593a24c765e3e91bed3de39f1eb6922b009ee",
+      "bytes": 701601
+    },
+    {
+      "path": "fruit_jelly/golden/validation/7066ef37a02e197b79456a68.json",
+      "sha256": "d7625312fbdf700101d8f24abb14c17b1c3c11bd8f96c5d1a0aeb4095a8725b8",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/de4304bb78a8a0da917d76d0.npz",
+      "sha256": "3450cade8436278023cb97b668638b8cad41390d1dbc2cf5c2a509d32d2eedbd",
+      "bytes": 698195
+    },
+    {
+      "path": "fruit_jelly/golden/validation/de4304bb78a8a0da917d76d0.json",
+      "sha256": "981164147384723e7ad25cd7c68f0923c98c11ea990b460ab0aafe9ffa0e61a8",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/7f3a1fa15ac40f5a198e4c97.npz",
+      "sha256": "102e9d909f8ce0c02cb5fbe6ed411b5a2b8f336f6116096261819def52fecdde",
+      "bytes": 699204
+    },
+    {
+      "path": "fruit_jelly/golden/validation/7f3a1fa15ac40f5a198e4c97.json",
+      "sha256": "ef56770f07d148e3e87cfae53b16913ce0751154b4429722f8755fe5b001e74c",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/49425f435fe46fe8d949756c.npz",
+      "sha256": "887966f16c98261ad4a79c373dbc097b72caca10d107505e3a654f6cf34dc79d",
+      "bytes": 699275
+    },
+    {
+      "path": "fruit_jelly/golden/validation/49425f435fe46fe8d949756c.json",
+      "sha256": "b72f12da4691f9339dfc86cf4dc8810f630a2a776719240b505d66cbd18be65f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/15bada898139ddd5edb08158.npz",
+      "sha256": "563dccbeab92c2c4bce78364b3af2323e7fc4c9f04b42eb9181c98500658322f",
+      "bytes": 700623
+    },
+    {
+      "path": "fruit_jelly/golden/validation/15bada898139ddd5edb08158.json",
+      "sha256": "cdf7f98dc5cd688f7a4e1969a9d802e520e539ef6a266c5f67f383b2567332bd",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/d07975d0dd5209ef8294c6e0.npz",
+      "sha256": "fa3b9409e8a21ea0aa6691fcb8f5f7647e8d33df97ce33012d0ad23df21d59a6",
+      "bytes": 699081
+    },
+    {
+      "path": "fruit_jelly/golden/validation/d07975d0dd5209ef8294c6e0.json",
+      "sha256": "2c3e2fa4c6df033bd50526285c0af26d6a880f93254547c7118f90db4a198a10",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/d805ee4f820b20a1162fd5ed.npz",
+      "sha256": "026f6107c7de059201c546eab0fd65ef53b52d078c3a4fcc3afd0af1fd3104af",
+      "bytes": 699379
+    },
+    {
+      "path": "fruit_jelly/golden/validation/d805ee4f820b20a1162fd5ed.json",
+      "sha256": "4d6426458874ca803e053b5b36821a0432def7cae63dc0977c108a132594899d",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/aff842f6531806a08522037c.npz",
+      "sha256": "f197176fbbd839ce357350a09bdc42da5402788af3e214aa79f9e0860a090b59",
+      "bytes": 700311
+    },
+    {
+      "path": "fruit_jelly/golden/validation/aff842f6531806a08522037c.json",
+      "sha256": "0eb561e55d5ea94e776e15ae9bd4aa7c57cdf9d0a400847747a28fe508db4ae0",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/5e0f5d77085802bce8af7d44.npz",
+      "sha256": "3b5ad179f8609d3c81685be461ba3b36a7c9b748397db4d6fa9d136dd9810cb3",
+      "bytes": 699181
+    },
+    {
+      "path": "fruit_jelly/golden/validation/5e0f5d77085802bce8af7d44.json",
+      "sha256": "5282d05afd7d6129cf791a2431d2131d3bac96f7acdf4f933228cec5ac034c3a",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c19ccc4be69e6ad6f5e881c6.npz",
+      "sha256": "a1207d7592d512257250eb523bd14dc92018e3e74c0805298f54f8ef80750d65",
+      "bytes": 698294
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c19ccc4be69e6ad6f5e881c6.json",
+      "sha256": "a76d64888899f1c030dff616c99ea47e20718cd98c7df4d5b8bdde4eb321f464",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c1ef4e7befb1e05ef7b3a4aa.npz",
+      "sha256": "20d29d22409d3c137be592e2dd5a91dfd5887dd97785442984ceb14d89e4c63d",
+      "bytes": 700871
+    },
+    {
+      "path": "fruit_jelly/golden/validation/c1ef4e7befb1e05ef7b3a4aa.json",
+      "sha256": "0ce9f9e1a4150527f5ac6fb70b70d56738b26121925d58778cb9c4a12f5e0901",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/8ccf8734a5b8ead234f09f32.npz",
+      "sha256": "a111ecf35ca179ecd9cf089487d83c045fc0702effa9b83ee429de41ef160b82",
+      "bytes": 701071
+    },
+    {
+      "path": "fruit_jelly/golden/validation/8ccf8734a5b8ead234f09f32.json",
+      "sha256": "78a0650ebad26c6d7a4ad9efd7032e5fd492fa4714926998bab4dbc9d32fbcbc",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/validation/f067fd8ed79e6736a90cb3e6.npz",
+      "sha256": "f2457f443f83ab4ad1488bfa94e58fdaa6369d6ce7c26b49b8be087fa711fe47",
+      "bytes": 699219
+    },
+    {
+      "path": "fruit_jelly/golden/validation/f067fd8ed79e6736a90cb3e6.json",
+      "sha256": "08c2d643d179cd890687404c318eadb595344d938ffa4ae4e7ddff566831cf2d",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/fa7d8eaaa856a71fe2e18748.npz",
+      "sha256": "d1d7f97dd8bb19c75800b2f7e18c7c6618a643770af558f1b0a789f5559d1942",
+      "bytes": 701259
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/fa7d8eaaa856a71fe2e18748.json",
+      "sha256": "1692274b45ade59330a777b10deffd660f6106b433ef64593ab2e7027a8b1c26",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/d9d5a3ab69cfd654304f408d.npz",
+      "sha256": "e6993856f75051385dcf3198c3d6d18d81080c6cfad8ef5f5015fa0adafbdc0f",
+      "bytes": 700749
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/d9d5a3ab69cfd654304f408d.json",
+      "sha256": "13e7450bbc45a2d5076e81770141a834989ad5bc8f0ba96a2c80cc63439703d3",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/f9ce92f991f336cb9f5f01cc.npz",
+      "sha256": "1e49a105e12ac13961efcd03194f1ac9283864470d93c68616fa7b43b185c02c",
+      "bytes": 700539
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/f9ce92f991f336cb9f5f01cc.json",
+      "sha256": "2b8401f1601f16a66a224b71f1b9b3ddfaedb0dbcfc5c279aba361bdab0936f6",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/d59eaf6be32a4b65e407579a.npz",
+      "sha256": "dbbc8dd5018869828d1d651f5768909cb3d1f760f06b1a7404bd59d191e3ef2a",
+      "bytes": 700447
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/d59eaf6be32a4b65e407579a.json",
+      "sha256": "a85ee779a25ab4723affeb94c87932d91a118ba49550db3e40870c7e933c5b9c",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/0e11b55071742af5d73d6c64.npz",
+      "sha256": "3a9b169cc14c00a7dec4f5beea9ad993f1ec4c9a8f80296e574632b9a1387341",
+      "bytes": 701887
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/0e11b55071742af5d73d6c64.json",
+      "sha256": "285b73e0e701d2037033a53f7a5d14d4713a8a50708094330ebbb76c6bba9055",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/6309e57af8f72db2403380cf.npz",
+      "sha256": "b77cc769dd567edb87101e94e2d585bbb2ccd2990fcb6faf9288a4b280e39db5",
+      "bytes": 701640
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/6309e57af8f72db2403380cf.json",
+      "sha256": "4befe89cd459f1a6caeafd360fba493bffee801a9561b35551d2c644c7f7c31e",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/908138eae0238838d8a947b1.npz",
+      "sha256": "2fd02492636a44695a945a43a1056123de5e0a8fd13def0c34af5d72216c0abe",
+      "bytes": 701625
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/908138eae0238838d8a947b1.json",
+      "sha256": "2185731ba144c2b85d5963aec007c3c02ada2292e27ebde9b24a037687a46511",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4810c6660695fe7389e24dd4.npz",
+      "sha256": "c1cf08c978616684e39a1191c47a8d0ae392bfa0277ab3d991ef27f0652234f9",
+      "bytes": 701599
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4810c6660695fe7389e24dd4.json",
+      "sha256": "5968dba53626037a9e13ef090a914204dd3ea9edcfce8ed7116ed23eacbf3073",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/d7020d41b444d9eb54d2cb8f.npz",
+      "sha256": "a6fb84b95e6e885770d929182a76bf3fd1392893844f68d46b8f72276b924520",
+      "bytes": 701414
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/d7020d41b444d9eb54d2cb8f.json",
+      "sha256": "7b17fab75052366073269d81e37f2d69c70082f34daa6267c60359ec14ec9660",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/5cee1b2a22019c24cecbe044.npz",
+      "sha256": "96f4125b8577e65bb0cc426be33eb9d00cd9ba0a743a6e98ddcfe9fe138e2db4",
+      "bytes": 701254
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/5cee1b2a22019c24cecbe044.json",
+      "sha256": "2b849bb6e306ff2eaf3b56bbd13c52945392732fba1f08f765503eb8115d0f8f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4f72dbd2bb6c083e4ae721ef.npz",
+      "sha256": "256dbe2a50365b3ec024295877523375433fe7031f76efd819f0cc643120f23d",
+      "bytes": 700877
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4f72dbd2bb6c083e4ae721ef.json",
+      "sha256": "0a8746fe3e3d7c89c36309662d7adb85504afe6ef61e81015f0c26375b8eb6b5",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/9885ee006248870a6e477493.npz",
+      "sha256": "c915446b09a2bfe582de7f304b38818140d1ca92a38d94f7b1a7235d050dec78",
+      "bytes": 700642
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/9885ee006248870a6e477493.json",
+      "sha256": "b24a6fb07c4714ddaaf713859f58982a21bb3e1e92ca0e1f97aed7e9caf7adb4",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/7226818763e2c11ea427b95e.npz",
+      "sha256": "fe154cdcb04ad8ddfcb710c0e700d0b37a7155d7b82cabd35a75cf67525401cf",
+      "bytes": 699857
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/7226818763e2c11ea427b95e.json",
+      "sha256": "badb6b3adfbe2496056c92229be8a14d3c829114887fcfd805f4d21a54124e3f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/557f8ff3384ecc43c5a0a5f3.npz",
+      "sha256": "2cffe87fb3427e08c47dcb023e9a4670372f846d6b5c0579abba564e6595c048",
+      "bytes": 700155
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/557f8ff3384ecc43c5a0a5f3.json",
+      "sha256": "902f43d7c3d5fa15aa88621b45452acb01de807f841a452ac880bc6537771d15",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2ffe4b7b33f36f044601f75b.npz",
+      "sha256": "fffbc2149f0304cf6dac6f504364f1c47936513b4415ae5d4ab88ca27b264bad",
+      "bytes": 699780
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2ffe4b7b33f36f044601f75b.json",
+      "sha256": "7a63d0c6f435fb7ff1e1a0760b0c74a9405d54368ede95439c28da1a0bd4d755",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/3acb1d8da37f998076083652.npz",
+      "sha256": "c59908ad99e4c6a79e966b0728c86d728418ec4b4f7aa0e3e97ff670bed4da9f",
+      "bytes": 699608
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/3acb1d8da37f998076083652.json",
+      "sha256": "8a0993b3a48562bae38906c54d848a9e23910f43c488f4ab648e27566207f91a",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/f6f48ad2f6d1705486377204.npz",
+      "sha256": "8689062fd54800a49e7c08e9783d19fef64de2345e5778705a5a9aef7c31fbc4",
+      "bytes": 699845
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/f6f48ad2f6d1705486377204.json",
+      "sha256": "eaec697f972c77bc1f4030b38c339c21970f8965b7d6882eacdadcea81c246c5",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/0b6eb4bff2dd43799a2b4547.npz",
+      "sha256": "1a635313c7971d363f5defaac4f326697838793bb6eb88ed71d771c7d96f2b50",
+      "bytes": 698865
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/0b6eb4bff2dd43799a2b4547.json",
+      "sha256": "c3a545872db227959862ab08d8bd2faabeb6e87998efb445008c31fc4892406e",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/1494f2568dedefca290938c2.npz",
+      "sha256": "6fe574526ecd3396cdb35266e0cc31eaf383dd599bfed9f6c6df1a1a093df73a",
+      "bytes": 699222
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/1494f2568dedefca290938c2.json",
+      "sha256": "9fbd811a4422756f9cbef1e3d54239fe681e28ffa8d6817229603b4c0838d914",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4844be6a41dffe578ad85d8d.npz",
+      "sha256": "3b56b97137bb50739fc68e4f24430a866cca2c37e333c339922cd871dbd08fcf",
+      "bytes": 699033
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4844be6a41dffe578ad85d8d.json",
+      "sha256": "f948b74fac7cb7155fb8efdfc722b6749ea4ed1bfd6304d66607be00bf67f86f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/6b091fc862feebf7b369bb73.npz",
+      "sha256": "cbc58ba528904cbd446e2cc3d11f45e515b7f9b9cee2b63db86b20c9f39f4f91",
+      "bytes": 700265
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/6b091fc862feebf7b369bb73.json",
+      "sha256": "5fe9053fa263948c2d1f62a2f8b14d8653a0325a8b6e0ed0de747fd1b7132d72",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/bf3f2141c1dceb3c35d71a77.npz",
+      "sha256": "ed64ccca616c03bcd89c83f317ea9dcd9a8a65ed7a61fb1f6e53038bc96f511f",
+      "bytes": 700306
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/bf3f2141c1dceb3c35d71a77.json",
+      "sha256": "545090af593b2a37933c165b7b5b420e502a79eb3856d03bb7e0744d04c172e9",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/388d113f23b6c4cb70b0baca.npz",
+      "sha256": "a8ea7c1d72de028ea8816c563687ae9c05294ec0db159c3bac2db74a01362595",
+      "bytes": 700133
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/388d113f23b6c4cb70b0baca.json",
+      "sha256": "f140be11191a2b6c141005ef1956abc646ded447b11d8498f957094d0fb6d1a1",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2ee333383de2bab57a3175a7.npz",
+      "sha256": "640f5357195415540013ba534627acf5bf44a969754f69ab343a086d2f37a65d",
+      "bytes": 699753
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2ee333383de2bab57a3175a7.json",
+      "sha256": "33f41ffcf204cdcd7f4600db122e76d9165f5c83f4b38e863847aabc9dae369b",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/3e45bc8ae46baee650913847.npz",
+      "sha256": "4c82b7170d42c1502e4c4b04c026c9a95929ba4d6826162e84253f5fd5a4aaf9",
+      "bytes": 700769
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/3e45bc8ae46baee650913847.json",
+      "sha256": "5078b0c0e51ada14c383c1ff82adc38bc1e8541b69d2a62fd84d49ae24e3c023",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/1244392b64b44ae80122e8a2.npz",
+      "sha256": "0dda7688f236c95dbf59e3daf23bc3e2b51279dcde0a7a6a3b6e27621cdffdc6",
+      "bytes": 700721
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/1244392b64b44ae80122e8a2.json",
+      "sha256": "97986832d3948313205021fa0a923db79c7f2102ae371b32c527c7a83051749a",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/7e14397b3d0be1615792a627.npz",
+      "sha256": "af4a4c2628a05b49e63c8b489fb4d4f8e9f8f47c209deb22c708ca22bc9b22e9",
+      "bytes": 700727
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/7e14397b3d0be1615792a627.json",
+      "sha256": "b2a74e2e7826c035a4b25fa288eba9f4ad803abe52553ffb0b10ad4dfa1f2306",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/da01899dcf19d896c501eb8b.npz",
+      "sha256": "99b0f0b2f3d7deaeb767db085c0ca25734fc0ef579cc700c87d921800debfec8",
+      "bytes": 699821
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/da01899dcf19d896c501eb8b.json",
+      "sha256": "e86a40bc1924cf7f195c5cf1107f86259bfa196ca25938a7c33e50a4dba33af1",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2a07f0a0744f63d260182562.npz",
+      "sha256": "33277c0758845ca08c6382a7d49f2f5cd9aaaed86bc7e801b24c9ea9150e7a6d",
+      "bytes": 699685
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2a07f0a0744f63d260182562.json",
+      "sha256": "cf4c7cdab3d4694d54928e8450d46b90450df9371ec267268920b9582a003e36",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/bef79b13296c9b80cc15d37f.npz",
+      "sha256": "6e361cd50cf87c2bc1734cab2d739b4bf4c34c1b899b403aade422a80113380c",
+      "bytes": 699879
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/bef79b13296c9b80cc15d37f.json",
+      "sha256": "c32954a93b8449bce817e5a4066c22b903286e0c2a12f7ce507e5dec3c838d1f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/a2d328889fd05d9bab813578.npz",
+      "sha256": "6dc7b96cc0ad0e8127b5b445d6a9fbcf0f9c2e42a84f77dbf74e98a33c71dfe5",
+      "bytes": 699786
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/a2d328889fd05d9bab813578.json",
+      "sha256": "a7f1ddaa1ad1000a0215f9545e812f968328be4e3ac38f83c093ef99b16570da",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/d640ddbf6964e21eb5f81916.npz",
+      "sha256": "1ec7f0e5fb17cae75675f9193e797a576e628ccea6dbb760dbe3c5610ec3fdbd",
+      "bytes": 699552
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/d640ddbf6964e21eb5f81916.json",
+      "sha256": "aae0a755d69d53cd776895df2248050fd568b7798b808775e1db2d58d8b32735",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4822e853ba0b914506a53293.npz",
+      "sha256": "b3468802e59889bb64803d65e5de11748a848f05e0c0c725a16440691bf012eb",
+      "bytes": 700266
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4822e853ba0b914506a53293.json",
+      "sha256": "0f9c1169c9a1c525507ddc156e3cdb8130ee64aca2c04a6fdb397f60b83708c5",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/8f690365591932ec463a2b91.npz",
+      "sha256": "bb5d970b0c45392af88dfe97bfc7987e67dbe2993f3d54c8f83f3f1f0438007d",
+      "bytes": 699870
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/8f690365591932ec463a2b91.json",
+      "sha256": "62f4678b2d9a03d6f463714ad6db8d68006271016c69a3a76db003cf47127307",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/583e7b9f0c9a8495e52fbd1a.npz",
+      "sha256": "c3f70027616b2439db56bdfb7fc8b1d695230dc8500750012c66a0420af6c2a9",
+      "bytes": 700055
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/583e7b9f0c9a8495e52fbd1a.json",
+      "sha256": "7651a040bea1d33a2cc2b57312f64bdfc281d162ac68f0ff6cc0e1bac80d97d1",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/230332d2c79a109154165633.npz",
+      "sha256": "854386b0844f13475fa807feaaeda899d4efe66e6b443b8f7f757dfe1e31fa25",
+      "bytes": 699462
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/230332d2c79a109154165633.json",
+      "sha256": "598f37d33d0984d03512c60b3b3b9f4d890eeabf43aa97a12d63cfd712352f4c",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/8d5b5173e2e2eb18c7528b93.npz",
+      "sha256": "7cd020a157a28f47e8866c5b1ca8c8d2e9b5f1e7281719d1c5da4a7efb6b60da",
+      "bytes": 699891
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/8d5b5173e2e2eb18c7528b93.json",
+      "sha256": "4fd6c910dfbc06065b83d7cfa8ee460e0fddb386a372357b0707742c843c8403",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/abd66b2ed5b1ce2def323e3b.npz",
+      "sha256": "ce85672b87e1bf75845e2e95ec3273cf7826adb483a25fe93b4ad9fd1e338086",
+      "bytes": 699663
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/abd66b2ed5b1ce2def323e3b.json",
+      "sha256": "7fc9311e164cc4a8dc0563bebc0012a9b226c6b100e2bd915e3d166d1faf506c",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/ccc04900dd8b7d8d3cba4c32.npz",
+      "sha256": "2a6cf392e6f00a98faa76e7fc43d087d69f726dfefe581abde774a39e81f5b82",
+      "bytes": 699392
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/ccc04900dd8b7d8d3cba4c32.json",
+      "sha256": "a62a316ebb77d425769feb504a0fc72ce92127b3c6fc290dd30cc977da7288e7",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/c044da3cc572c18b0305e2e9.npz",
+      "sha256": "c7c4ca93cc7d6aae18f789fb481bdba72ca3f7fe941b0b0f8f2f393f790c9384",
+      "bytes": 699244
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/c044da3cc572c18b0305e2e9.json",
+      "sha256": "208c3db5ea83d655d8dd64698d7bc69879f2eb6478de8384578dc4df6f2a6d0f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/eb45bc35f42c8bafdc695e78.npz",
+      "sha256": "8a7813d29ce0a4dfd7bda5f428879d7a0be12f1edad00892be1fb80553e89ca5",
+      "bytes": 698531
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/eb45bc35f42c8bafdc695e78.json",
+      "sha256": "9568bbfbe91aed2b5d2126884759671ce8172b8da2918be2cff76c8f7a73b4fc",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/b35928e90574e07eaaf74928.npz",
+      "sha256": "a066ae8f4641acba9c74d8055fcecabab71f9bd788547b70dc679b3934f4b7a2",
+      "bytes": 698869
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/b35928e90574e07eaaf74928.json",
+      "sha256": "2d2c8a1f891a8a22b1f3f6cb40d5994de3392997447244bd1d1050728af56da3",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/bbcee2b19ff1509084446c6f.npz",
+      "sha256": "ed656f87c7d55f652a36c40355b167d2373fbca2c7b7b8fd4821dd34a5386cdc",
+      "bytes": 698954
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/bbcee2b19ff1509084446c6f.json",
+      "sha256": "77d97cc2d3f21f219576b72df11e1f9947a2bb3cc61e7f7c69c74a1680390bae",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/825a9ef0e101bed75fe7801f.npz",
+      "sha256": "bbef300d52f2a4e18c0185b07793ec8ac1b46c774dca8b49b6e805a42199357a",
+      "bytes": 698603
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/825a9ef0e101bed75fe7801f.json",
+      "sha256": "6595c7a6e6d00a61144fe26c4ba9a2c7826fecbbf01ac81ce3e2b7030a09cd8c",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4e68fee1cd1a60fa9811fe1b.npz",
+      "sha256": "76e2486cadcf58a41f96ca84bbf7e2f97c193463d26d38ec3ef63714c6eb15fc",
+      "bytes": 699806
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4e68fee1cd1a60fa9811fe1b.json",
+      "sha256": "ae0950c380737f0f4c3f599dcd54f6e6efa4e5b746f16b5dee13a007f2cd99c0",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/9dcf264f40a77d4d16ae873b.npz",
+      "sha256": "d46a172c4527bae29779007e6ae3a4d72db1faddc7771c135342bf744cd283e9",
+      "bytes": 699610
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/9dcf264f40a77d4d16ae873b.json",
+      "sha256": "9884547c0e27d3b89ef66c9e10f049e4025659fed7ff311ca3b7950d4ac34718",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2b52ce66f9dd1dfad7674c39.npz",
+      "sha256": "012b54b787782dfdebd5dd9dc5b14812816d5abdd925eca801b38fcb2e5efefa",
+      "bytes": 699824
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2b52ce66f9dd1dfad7674c39.json",
+      "sha256": "6ac953674873b2378fa0259f216ac053bfda6276dad5cc16e0d1d221fb1aa886",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/90358e68adcd39c2d749b98d.npz",
+      "sha256": "af25e41e4ed4dab4cb81a59c042208e435cd558bc33bf277359da5b2557889e8",
+      "bytes": 699137
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/90358e68adcd39c2d749b98d.json",
+      "sha256": "a332fb2b7946751b5fee739bca4e5512c218d3e0828a29a982e058511ed93e09",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/b2eac5fac2364ecd1df8f006.npz",
+      "sha256": "395d45f836cb6b2774931bb9571848aa578e62c04a6ff947aa01798eb102ee19",
+      "bytes": 701401
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/b2eac5fac2364ecd1df8f006.json",
+      "sha256": "f4784fe5fadaf0534544add0d6e6389c8726e380d1af022a8cc23ea3cc6dafd9",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/19eec00982f480343429b10c.npz",
+      "sha256": "31953dd1ea2b75c2c7ecfbba08990fa97cb0664d657ffa5593894cdd477f13dd",
+      "bytes": 701456
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/19eec00982f480343429b10c.json",
+      "sha256": "9ee2435e9507dfd9029ffd713095dd0fb93b4ddca191bd4ce1c39cb97297baea",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/239a2f4c5c24b2cbdce1253a.npz",
+      "sha256": "1a4723e552307349c28169c045db79ab672e8b4df82c4a72695d2c48499c75f1",
+      "bytes": 700740
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/239a2f4c5c24b2cbdce1253a.json",
+      "sha256": "d68fe270bdee78fe3abd89572236b9ba5d88c367331886c1440bdc4c980978ef",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/202ae0e005e5275b700490e8.npz",
+      "sha256": "d5cd4c756492006aaca6d9c16d90d60a86f657c5205c18d0b7c1d08a361fca67",
+      "bytes": 700198
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/202ae0e005e5275b700490e8.json",
+      "sha256": "cf0fd048b8e9dfead2409ea7ba7a5aef0fd9599892c49ad12e609bb80efed619",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/31afe63fe98c119929ebe591.npz",
+      "sha256": "4f645f885d589cf224c303ce16850bc4b58723cccd20144eac0366a75408fd61",
+      "bytes": 700925
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/31afe63fe98c119929ebe591.json",
+      "sha256": "10221317bff2fe7911c9730cabb5158e0c268d89e7d2e52efc95d04069a71506",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2d91b8d59b5052bac3b72d52.npz",
+      "sha256": "09c338bf8358bd9b9352f8ffaf0ef0c2d55ea181e7a9109bb62c16416531ce92",
+      "bytes": 700933
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/2d91b8d59b5052bac3b72d52.json",
+      "sha256": "213895e9b887a231f66f2e292b36c40b218c6dd44fbadc8651176092de55d65a",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/edfc8bd85e39983e06054d61.npz",
+      "sha256": "fc9e328d5fd4c4c046ea9bd5559c4f02dcd748672c56672fdc9291bff4780222",
+      "bytes": 700526
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/edfc8bd85e39983e06054d61.json",
+      "sha256": "887bcf86d1503e07cf1f52c626626345591854e9dba977a4de25a461af68f47b",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/8b8cf7554015fc39d0cbe0ce.npz",
+      "sha256": "ab59775e6591c58d81b5ea11a21370146aaadf8c022fd9ee034c90c11292fc2e",
+      "bytes": 700302
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/8b8cf7554015fc39d0cbe0ce.json",
+      "sha256": "19c2fd44ab16d4e8c89cceedbf66fabfe7a89afbc7ac66f4b6a587f8bee16067",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/36e0223f83318d06ef895ecf.npz",
+      "sha256": "ee0b1ff9dada6e6d72fe6337a2318400f48e24bcaf1015690bf31b86a01a4622",
+      "bytes": 699883
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/36e0223f83318d06ef895ecf.json",
+      "sha256": "95bf83911d9184a63a77097e0c17b643fa1098783f0a3380d6312c8ca900611f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4bb99c552f581fe3c74c1368.npz",
+      "sha256": "2ba3db60fedb3c9b45b5376f18213e601d6934fb3871c4a607dfbbbe9d188176",
+      "bytes": 699329
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4bb99c552f581fe3c74c1368.json",
+      "sha256": "23006b171c99afafaf7604b831d776b0fff6a3bf7dd4114e65154fdb86bcf5db",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/7182a189c7048b113d2746b3.npz",
+      "sha256": "3fd0b0671faa04cd17a34eb24ab8a1507030589aa0a797f928c15b0435d8a99e",
+      "bytes": 699033
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/7182a189c7048b113d2746b3.json",
+      "sha256": "41f2d3a366deae00e1efc78962a717d394bfcf425b2c06d691944e001194525f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4c8c65153dd27836485063e4.npz",
+      "sha256": "83b67b0233dea1a9003860b0680cf72562b85e84590139f473ce5cdc50188f6d",
+      "bytes": 698745
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/4c8c65153dd27836485063e4.json",
+      "sha256": "94446b715a18438b80caad95afcb700433b14488ea473e705eeff0a849828e6f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/60152068169ea584f77ff240.npz",
+      "sha256": "1679074d3ed543b8ff741125d946b76f3957b83c2ea6971fcd9b9f79e9b7fb8e",
+      "bytes": 700517
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/60152068169ea584f77ff240.json",
+      "sha256": "41871a70f02201a5b39f932b1c7ce94576101b49a1d36c9495ff87c359b15255",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/50542f0368c0c90dae683679.npz",
+      "sha256": "6fec0591156ee1c5d569fb045263c1f347996915e015b3f4d415bff0a6057f4e",
+      "bytes": 700128
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/50542f0368c0c90dae683679.json",
+      "sha256": "6225036a7bc5934ce55cfbba1fd715b1b254b2565642048d441a23680f18121e",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/582b7311e4441e90a4e2559b.npz",
+      "sha256": "021f78bcb1402cc94c531b3abcc1ef285cd092937465f221a1f15c70aa2c0e82",
+      "bytes": 699815
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/582b7311e4441e90a4e2559b.json",
+      "sha256": "1d8ece0fd489ccf32da651c8c716dcbeab9bc4e66493a52eda239731330cd2c8",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/89624f446024ea8b2f351f58.npz",
+      "sha256": "73e7617dd20861603058bbe83ec59742283a8518b2abda840e92f747f214b987",
+      "bytes": 699917
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/89624f446024ea8b2f351f58.json",
+      "sha256": "4715e2b3af062d6d9d9d10ba463278cf2812cd8ada3f60c313caa2c2f535e058",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/6927c66b3243b6028d31dc04.npz",
+      "sha256": "66b26fd6c34782e29119a4c7b9a78fa431f866d3f46817c41a29e61bbcdd03f2",
+      "bytes": 699726
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/6927c66b3243b6028d31dc04.json",
+      "sha256": "4b27c4a54f364c27dc5d56ff17250d7b287d3ba9b343e130a9dd0c6219ba73fe",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/80c1930d437931f6392bda8c.npz",
+      "sha256": "933cecbc6aa100b77b749234a80673261d5fefede50cc9937975d9cf623aaad3",
+      "bytes": 699363
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/80c1930d437931f6392bda8c.json",
+      "sha256": "db98e0b74f617e0985124decaad714397ec76995599897298836935a83228358",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/c2c03b5c1b7a7cb5aa1c3afd.npz",
+      "sha256": "dfddb8ef7eedd4be37b2a1a87d8b21d91e33848de607b8d39a4824e3eb7baf4c",
+      "bytes": 699036
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/c2c03b5c1b7a7cb5aa1c3afd.json",
+      "sha256": "8e072aac679eda62ff4acde0570e9e546836f05598a8a1f51652b406d74ebf00",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/7f6fb441e8ad77e7a29f2d5f.npz",
+      "sha256": "6ac57e825449535350661c34a7470add2b979151080e642852387f3fd952520b",
+      "bytes": 698999
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/7f6fb441e8ad77e7a29f2d5f.json",
+      "sha256": "4192f1810290e1a3ee1e69a73331030839311d65a5df1c105bdae3b14516c35c",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/cebc89d36b6e703c1eb3988a.npz",
+      "sha256": "701b66a9ebd7413bd1e6b6040437f08bf0e9407b137daf4631d37bfa579dfeef",
+      "bytes": 700540
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/cebc89d36b6e703c1eb3988a.json",
+      "sha256": "abee57b85f05901051914b113be87d90a432d23624b61ea5c9df5c617d2df1f0",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/c4f8f79e02cd0ccdd31e7ea7.npz",
+      "sha256": "8c6e0a101064c8eda4d068aa612b778075379934bebd93064ccf2a9363dbd88f",
+      "bytes": 699744
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/c4f8f79e02cd0ccdd31e7ea7.json",
+      "sha256": "b49011f420b185263e9284c225a4c48de13c1424eef9e23a9dcf655a23c0d7c9",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/171d0b39327a69f333ce5a18.npz",
+      "sha256": "48b57c6043e5771b0ea75e516c741c3d0e6424c7ee1d680863e4b8dd54a8655a",
+      "bytes": 700161
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/171d0b39327a69f333ce5a18.json",
+      "sha256": "08bc3e4a4157a0bfbcf0752b4c64db0dc8bb49579597d03acaa204a9ac2fa92f",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/fde7b88e66179660e6d44618.npz",
+      "sha256": "4f8bb39b07fa3cc40b2c6320686ce7ad1f1b3032f8485b3d38aa6d2e9ca79f9f",
+      "bytes": 700087
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/fde7b88e66179660e6d44618.json",
+      "sha256": "209426ae5281ee7d154699361b8d5683344078c8401c8c5406a7e3b9812888c4",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/1240e671d04573780323407e.npz",
+      "sha256": "20f3b4b1c0143339ae6d7137fb2943f8e9a7850f5f7905a0a1501a39c6927b72",
+      "bytes": 700121
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/1240e671d04573780323407e.json",
+      "sha256": "093f456f107c67cf3301325ee78ef90275c13f73917e14d09258ba56db8f405d",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/e3fe6913f1ad6724e5f49da0.npz",
+      "sha256": "d8232765f9575586361d3cb64463027daffdbf8fd06f11cbeed71381c89d322e",
+      "bytes": 700088
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/e3fe6913f1ad6724e5f49da0.json",
+      "sha256": "64a6df5efb91d4f9d358cfda5155b9b9f891f7b831ebd66b2c8ae6d9c101a625",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/20817904e327d5e409faef13.npz",
+      "sha256": "83d9df9c2dc87715b76fb86365eb8c8bab70f6dc1fcdfc59d09275136bed3f2d",
+      "bytes": 700048
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/20817904e327d5e409faef13.json",
+      "sha256": "5ee117c8f9c914d08f78c00a3da7781d634e310e48c460f72dfc1a38ee5a8453",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/cfd0c6580e9016c5807e78bf.npz",
+      "sha256": "4ed55f662eaa4c51a08508355bd22c7d91b9d03ad4e8491c77bb48f26bf9a8fe",
+      "bytes": 699658
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/cfd0c6580e9016c5807e78bf.json",
+      "sha256": "b70d0a11262c0fd695ce217c2f1bd38161e4ddc5495531f48c7b468788239d83",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/ee773f8e15d77735f98e9ab2.npz",
+      "sha256": "2a9836d66119bcb34ed64ebf1ac798999dc3f7b98ff01b32103c78d08458ce51",
+      "bytes": 700688
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/ee773f8e15d77735f98e9ab2.json",
+      "sha256": "c663fe63716ebdbee3c4b3c5c357c17374495d4f388e5b3b17272764467de7c6",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/e5029c182dd3aa548239c0ef.npz",
+      "sha256": "ca0a6bf1eb3e314d09837833ec978f5b3fd8c546b12a17c465f224ac162f80ea",
+      "bytes": 700033
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/e5029c182dd3aa548239c0ef.json",
+      "sha256": "77ce22841ea4cf3751093ed80a29a3747866e3f2201fd3c85de0c211ef79f248",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/b902b164bba5831f400e104d.npz",
+      "sha256": "39e26d74edb7c680d420fe29b6c1937e9cf16a9813b9b7329cc1e6f5b1992fb0",
+      "bytes": 700217
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/b902b164bba5831f400e104d.json",
+      "sha256": "a3b4219493488c2eaa496315469ec09139bcee43c5c0bea75283e25f013b68d0",
+      "bytes": 159
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/0640221930d9ca5e4a549aec.npz",
+      "sha256": "6229bf3bac2ad42873de86d5e18fcb55100fdae36b42f5c1266bc0990073a92d",
+      "bytes": 699908
+    },
+    {
+      "path": "fruit_jelly/golden/test_public/0640221930d9ca5e4a549aec.json",
+      "sha256": "d03898a39743062d2306e2f68f2130407a53a97c8c2d1047c0a2436d23e16cbd",
+      "bytes": 159
+    }
+  ]
+}

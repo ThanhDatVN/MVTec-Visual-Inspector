@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "id": "vial/validation/good/000_regular.png",
+      "native": [
+        1400,
+        1900
+      ],
+      "path": "vial/maps/3d634a64d585f3959db3df67.npz",
+      "key": "d8fe7b1526bb31667ba46323b4eec737be2202e061d9cbbe9ea216c0f3c31a56",
+      "sha256": "6887f02a2b918b0b175fda664d886bc7ac48d33d8f208a3da66c0cb8489a7078",
+      "validated": true,
+      "input_sha256": "8b2b0e792bb7ec3637ab094260f195f2fdc7f23442fe587d8a7f62783a08e58f",
+      "binary": {
+        "path": "vial/masks/3d634a64d585f3959db3df67.png",
+        "sha256": "dbb28acd73ccbdb17c3c2ec6e342115a2e5a2c3cb97c0cbabf55ab21ba7bdb65"
+      },
+      "check": {
+        "relative_rms": 0.0,
+        "bit_equal": true,
+        "maximum_absolute_error": 0.0,
+        "native_float16_maximum_ulp": 0,
+        "native_float16_unequal_pixels": 0,
+        "fusion_gate_changed_pixels": 0,
+        "historical_1e7_gate_passed": true,
+        "delivery_equivalence_passed": true
+      }
+    },
+    {
+      "id": "vial/validation/good/001_regular.png",
+      "native": [
+        1400,
+        1900
+      ],
+      "path": "vial/maps/e0b27f73a41eaff673693c62.npz",
+      "key": "72412f4e5e6a6c55deba857964c9bed00d39f410e1ef80f1505ad1413851aaac",
+      "sha256": "4ca9d94b15dbfb452923f65d6f0b3a67994dd354d36288d994ea87640516857d",
+      "validated": true,
+      "input_sha256": "fd70d9f44dca2a11eaae9b6945be41828944a12dbe1ceaea0ced9724f35cf92d",
+      "binary": {
+        "path": "vial/masks/e0b27f73a41eaff673693c62.png",
+        "sha256": "44a55c4142686f969cf1656b79f40239511b9b0fb02ce1c083c0b97fbba6c8f4"
+      },
+      "check": {
+        "relative_rms": 0.0,
+        "bit_equal": true,
+        "maximum_absolute_error": 0.0,
+        "native_float16_maximum_ulp": 0,
+        "native_float16_unequal_pixels": 0,
+        "fusion_gate_changed_pixels": 0,
+        "historical_1e7_gate_passed": true,
+        "delivery_equivalence_passed": true
+      }
+    },
+    {
+      "id": "vial/validation/good/002_regular.png",
+      "native": [
+        1400,
+        1900
+      ],
+      "path": "vial/maps/baccff9e52cfa423282c89d9.npz",
+      "key": "3c6e9ae7084f51479475b81aadb1871a440d082e5f608f21b8025e6b66fb357e",
+      "sha256": "2f8629512ce52cb95a7cdebbdd160d75a0b11b23c17e213de092fd87602eceb1",
+      "validated": true,
+      "input_sha256": "2aa64a1e0f8c9a6612c0b5fa3b420b5c41d5c7d0f202a16d9e7ac5f1ccee9c71",
+      "binary": {
+        "path": "vial/masks/baccff9e52cfa423282c89d9.png",
+        "sha256": "3559a0d2d3cde2d62b89b22d6228f4fcc3c000a7e9469569938c1acd21794a2e"
+      },
+      "check": {
+        "relative_rms": 0.0,
+        "bit_equal": true,
+        "maximum_absolute_error": 0.0,
+        "native_float16_maximum_ulp": 0,
+        "native_float16_unequal_pixels": 0,
+        "fusion_gate_changed_pixels": 0,
+        "historical_1e7_gate_passed": true,
+        "delivery_equivalence_passed": true
+      }
+    }
+  ],
+  "images": 3,
+  "load_seconds": 4.891630348,
+  "query_seconds": [
+    14.782169115999999,
+    1.2797067419999983,
+    1.4590872439999991,
+    1.0589812810000012
+  ],
+  "checks": [
+    {
+      "id": "vial/validation/good/000_regular.png",
+      "relative_rms": 0.0,
+      "bit_equal": true,
+      "maximum_absolute_error": 0.0,
+      "native_float16_maximum_ulp": 0,
+      "native_float16_unequal_pixels": 0,
+      "fusion_gate_changed_pixels": 0,
+      "historical_1e7_gate_passed": true,
+      "delivery_equivalence_passed": true
+    },
+    {
+      "id": "vial/validation/good/001_regular.png",
+      "relative_rms": 0.0,
+      "bit_equal": true,
+      "maximum_absolute_error": 0.0,
+      "native_float16_maximum_ulp": 0,
+      "native_float16_unequal_pixels": 0,
+      "fusion_gate_changed_pixels": 0,
+      "historical_1e7_gate_passed": true,
+      "delivery_equivalence_passed": true
+    },
+    {
+      "id": "vial/validation/good/002_regular.png",
+      "relative_rms": 0.0,
+      "bit_equal": true,
+      "maximum_absolute_error": 0.0,
+      "native_float16_maximum_ulp": 0,
+      "native_float16_unequal_pixels": 0,
+      "fusion_gate_changed_pixels": 0,
+      "historical_1e7_gate_passed": true,
+      "delivery_equivalence_passed": true
+    }
+  ],
+  "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+  "phase": "validation",
+  "historical_1e7_gate_passed": true,
+  "warm_repeat_bit_equal": true,
+  "strong_mask_pixels_preserved": false,
+  "private_gt_opened": 0,
+  "private_quality_evaluated": false
+}

@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "id": "walnuts/validation/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "path": "walnuts/maps/cfa78759c3910710ad2312f6.npz",
+      "key": "fcd6ea298658bc52f5b298d0b6767e770889cd042f01140d68700363e358e1f8",
+      "sha256": "c6669f3dce887b34a829e115f68ecf91f1e20ff738e82fcb84712e84409b1369",
+      "validated": true,
+      "input_sha256": "f99ada00761eefda9ff97f1c4ffe10d5bdb436e4d0ef9f0e811e56cacf2bdb5b",
+      "binary": {
+        "path": "walnuts/masks/cfa78759c3910710ad2312f6.png",
+        "sha256": "71751badebe5f04be7af3fa82c2c94f08ec7762c6647992a10abf75888684dcf"
+      },
+      "check": {
+        "relative_rms": 0.0,
+        "bit_equal": true,
+        "maximum_absolute_error": 0.0,
+        "native_float16_maximum_ulp": 0,
+        "native_float16_unequal_pixels": 0,
+        "fusion_gate_changed_pixels": 0,
+        "historical_1e7_gate_passed": true,
+        "delivery_equivalence_passed": true
+      }
+    },
+    {
+      "id": "walnuts/validation/good/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "path": "walnuts/maps/d843071e52cb765a955cd25c.npz",
+      "key": "181a99537ba4f1d106f65f39842fb4ca851e50da740845799c88f57d1bbfb9fb",
+      "sha256": "493c7afda5892cc055df3aad65f5182d6f5eca509455ce149289029c7f1c5efa",
+      "validated": true,
+      "input_sha256": "32f245441593dde92406984c15a4cf884a2ec8489190fd6ed58a6eee586696ee",
+      "binary": {
+        "path": "walnuts/masks/d843071e52cb765a955cd25c.png",
+        "sha256": "23eaed105dafcb6900645eba66b19cbea2eca18b50666ab88e567eaa884cad17"
+      },
+      "check": {
+        "relative_rms": 0.0,
+        "bit_equal": true,
+        "maximum_absolute_error": 0.0,
+        "native_float16_maximum_ulp": 0,
+        "native_float16_unequal_pixels": 0,
+        "fusion_gate_changed_pixels": 0,
+        "historical_1e7_gate_passed": true,
+        "delivery_equivalence_passed": true
+      }
+    },
+    {
+      "id": "walnuts/validation/good/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "path": "walnuts/maps/0d4bb9bf11b5e2f59559f424.npz",
+      "key": "dde29a23f6083cb6d6a3f5497c4fda26213377956fb6c5ce127a6079b1fcb3e5",
+      "sha256": "ee8f51ab0165df731171b462b6d04495cde507424828ec2dc9e6d0c205f1e888",
+      "validated": true,
+      "input_sha256": "04f2ea5b5f8fb3b56abb41255a72d346d5b85727cbe1cdd0db4e2423cc1bab03",
+      "binary": {
+        "path": "walnuts/masks/0d4bb9bf11b5e2f59559f424.png",
+        "sha256": "2d08daf84c6071248d00d43a8a89bb1d33136bbdf24e9f35fc1bce4252ae3012"
+      },
+      "check": {
+        "relative_rms": 0.0,
+        "bit_equal": true,
+        "maximum_absolute_error": 0.0,
+        "native_float16_maximum_ulp": 0,
+        "native_float16_unequal_pixels": 0,
+        "fusion_gate_changed_pixels": 0,
+        "historical_1e7_gate_passed": true,
+        "delivery_equivalence_passed": true
+      }
+    }
+  ],
+  "images": 3,
+  "load_seconds": 5.167752157,
+  "query_seconds": [
+    17.221608224,
+    2.566257235000002,
+    2.669461008999999,
+    2.3273725329999984
+  ],
+  "checks": [
+    {
+      "id": "walnuts/validation/good/000_regular.png",
+      "relative_rms": 0.0,
+      "bit_equal": true,
+      "maximum_absolute_error": 0.0,
+      "native_float16_maximum_ulp": 0,
+      "native_float16_unequal_pixels": 0,
+      "fusion_gate_changed_pixels": 0,
+      "historical_1e7_gate_passed": true,
+      "delivery_equivalence_passed": true
+    },
+    {
+      "id": "walnuts/validation/good/001_regular.png",
+      "relative_rms": 0.0,
+      "bit_equal": true,
+      "maximum_absolute_error": 0.0,
+      "native_float16_maximum_ulp": 0,
+      "native_float16_unequal_pixels": 0,
+      "fusion_gate_changed_pixels": 0,
+      "historical_1e7_gate_passed": true,
+      "delivery_equivalence_passed": true
+    },
+    {
+      "id": "walnuts/validation/good/002_regular.png",
+      "relative_rms": 0.0,
+      "bit_equal": true,
+      "maximum_absolute_error": 0.0,
+      "native_float16_maximum_ulp": 0,
+      "native_float16_unequal_pixels": 0,
+      "fusion_gate_changed_pixels": 0,
+      "historical_1e7_gate_passed": true,
+      "delivery_equivalence_passed": true
+    }
+  ],
+  "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+  "phase": "validation",
+  "historical_1e7_gate_passed": true,
+  "warm_repeat_bit_equal": true,
+  "strong_mask_pixels_preserved": false,
+  "private_gt_opened": 0,
+  "private_quality_evaluated": false
+}

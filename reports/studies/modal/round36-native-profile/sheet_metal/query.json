@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "operational_only": true,
+  "records": [
+    {
+      "id": "sheet_metal/validation/good/000_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "path": "sheet_metal/validation/3a92ea5a0dfff374088b75cd.npz",
+      "key": "cebe75274cabb223c821f2aebdabe4b79006f5531a1e398b5d895dd829e92ead",
+      "sha256": "ec8d4eac913a7ffe48a6bcae375df9aaab958a21f58b3c7a6ec91d0288806596",
+      "input_sha256": "ab36d14379fd33c655a6f4ca007a4a247c259c745e2fbfa45614715cf761bc81"
+    },
+    {
+      "id": "sheet_metal/validation/good/001_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "path": "sheet_metal/validation/008169d1284597a759d0881d.npz",
+      "key": "0ad4eacf23aad2a924773becb498df0fc396b8664e9540b5d780213c63362113",
+      "sha256": "f551d44f920f2bf3deccb15c0cc781bb3be7fb2f76dd27d35514ce0b285ff540",
+      "input_sha256": "76f97448f788712cf52c9b8366c710713165b939411d2b5dcdedaf2e2330f931"
+    },
+    {
+      "id": "sheet_metal/validation/good/002_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "path": "sheet_metal/validation/1e2929ccccfba53a3d0dfa13.npz",
+      "key": "45c50beb0035baf6557e4683066da9b1353b03d57757cbb1903ecf823aba7d62",
+      "sha256": "2648f1e0c9c1a0b7662902c5158d3ed9d01031b586639a295fe0380cba71b343",
+      "input_sha256": "9e4024fadcf9f5840857d7412be3f206be27749734fa001cf77b64782599925c"
+    }
+  ],
+  "images": 3,
+  "load_seconds": 0.2722825379999989,
+  "query_seconds": [
+    1.5670154290000013,
+    0.6821646779999995,
+    0.6646842860000035,
+    0.5789814249999949
+  ],
+  "maximum_observed_rss_gib": 6.154346466064453,
+  "peak_vram_gib": 1.2221159934997559,
+  "warm_repeat_bit_equal": true,
+  "backend": {
+    "gpu": "NVIDIA A10",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6",
+    "cublas_workspace": ":4096:8",
+    "deterministic_algorithms": true,
+    "tf32_matmul": false,
+    "tf32_cudnn": false
+  },
+  "private_rgb_opened": 0,
+  "public_gt_opened": 0,
+  "optimizer_steps": 0,
+  "reused_component_images": 0,
+  "model_identity": "3b42ab4fe078cded6dddf83aae845851c0243e17f25c2688590528e5b051d229"
+}

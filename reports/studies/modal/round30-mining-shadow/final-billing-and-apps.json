@@ -1,0 +1,67 @@
+{
+  "captured_at_utc": "2026-12-07T13:15:55.183314+00:00",
+  "account": 5,
+  "root_call_id": "fc-01M987MNQPGW0AQESB4CY0Y8EZ",
+  "root_call": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-Q1oJuU93Q6yXAMv9iiCVM6",
+      "description": "mvi-round30-public-shadow",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 19:28:31+07:00",
+      "stopped_at": "2026-12-07 19:55:06+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round35_profiles.py": true,
+    "modal_component_models.py": true,
+    "modal_split_models.py": true,
+    "modal_full_models.py": true,
+    "modal_full_protocol.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_durable_control.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true,
+    "modal_bank_checkpoint.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_round4_features.py": true,
+    "modal_routing_gradient.py": true,
+    "modal_context_reconstruction.py": true,
+    "modal_round7_nn.py": true,
+    "modal_round16_scoring.py": true,
+    "ad2_e21_fusion.py": true,
+    "modal_full_shadow_query.py": true,
+    "modal_round30_shadow.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-Q1oJuU93Q6yXAMv9iiCVM6",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-07 19:55:06+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "5.24369505",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02033155",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "4.50990756",
+      "Volumes": "0.71336351"
+    },
+    "adjustments": {
+      "Credits": "-4.51000000",
+      "Free Storage": "-0.71336351",
+      "Network Egress Allowance": "-0.02033155",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

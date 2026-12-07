@@ -1,0 +1,65 @@
+{
+  "captured_at_utc": "2026-12-07T12:00:34.369961+00:00",
+  "account": 2,
+  "root_call_id": "fc-01M985TZ43GY84QB7TCS3YGZKG",
+  "root_call": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-SVtk6GjGNLzyTStj7wNzsU",
+      "description": "mvi-round32-component-diagnostic",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 18:57:01+07:00",
+      "stopped_at": "2026-12-07 18:58:57+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round28_profile.py": true,
+    "modal_full_models.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_durable_control.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true,
+    "modal_bank_checkpoint.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_round4_features.py": true,
+    "modal_routing_gradient.py": true,
+    "modal_context_reconstruction.py": true,
+    "modal_round7_nn.py": true,
+    "modal_round16_scoring.py": true,
+    "modal_full_protocol.py": true,
+    "ad2_e21_fusion.py": true,
+    "modal_round32_diagnostic.py": true,
+    "modal_bundle_io.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-SVtk6GjGNLzyTStj7wNzsU",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-07 18:58:57+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "3.28159400",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.01964117",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "1.69969542",
+      "Volumes": "1.56195283"
+    },
+    "adjustments": {
+      "Credits": "-1.70000000",
+      "Free Storage": "-1.56195283",
+      "Network Egress Allowance": "-0.01964117",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}
