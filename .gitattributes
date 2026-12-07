@@ -165,3 +165,12 @@ scripts/server_selected_recipe.py text eol=lf
 scripts/server_render_submission.py text eol=lf
 scripts/server_validate_bundle.py text eol=lf
 scripts/server_finalize_bundle.py text eol=lf
+scripts/public_region_diagnostics.py text eol=lf
+# These already-closed receipts bind exact Windows launch/final bytes.
+# Preserve those original bytes instead of invalidating the recorded SHA on checkout.
+reports/studies/modal/round48-proxy-public/launch.json -text whitespace=cr-at-eol
+reports/studies/modal/round48-proxy-public/final-billing-and-apps.json -text whitespace=cr-at-eol
+reports/studies/modal/round44-base-public-pack/launch.json -text whitespace=cr-at-eol
+reports/studies/modal/round44-base-public-pack/final-billing-and-apps.json -text whitespace=cr-at-eol
+reports/studies/modal/round44-pca-public-pack/launch.json -text whitespace=cr-at-eol
+reports/studies/modal/round44-pca-public-pack/final-billing-and-apps.json -text whitespace=cr-at-eol
