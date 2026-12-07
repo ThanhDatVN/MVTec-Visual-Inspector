@@ -94,7 +94,7 @@ def main():
     assert os.environ.get("MVI_MODAL_ACCOUNT") == "4"
     name = "configs/experiments/modal/round54-classic-owner-portability-v1.json"
     cfg = read(baseline.REPO / name)
-    assets, _ = closed("round53-classic-account4")
+    assets, _ = closed("round57-classic-account4")
     qualified, source = closed("round47-proxy-normal")
     assert assets["result"]["passed"] and qualified["result"]["passed"]
     fixtures = {}
@@ -131,6 +131,6 @@ def main():
     job = pipeline.spawn(p, directory, rates)
     baseline.write_json(ROOT / STUDY / "launch.json", {"remote_directory": directory.removeprefix("/results"), "call_id": job.object_id,
                         "payload": p, "rates": rates, "planned_usd": planned,
-                        "budget_guard": {"gross_before_usd": gross, "new_cap_usd": cfg["budget_usd"], "egress_hold_usd": .4,
+                        "budget_guard": {"gross_before_usd": gross, "new_cap_usd": cfg["budget_usd"], "future_compute_hold_usd": 6.27, "egress_hold_usd": .6,
                                          "reserve_usd": 2, "main_cap_usd": 30}})
     print(json.dumps({"call_id": job.object_id, "planned_usd": planned, "uploaded_public_normal_originals": 48}))

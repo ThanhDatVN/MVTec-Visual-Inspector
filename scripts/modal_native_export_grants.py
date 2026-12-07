@@ -30,13 +30,13 @@ async def main():
             path.unlink()
         print(json.dumps({"files": len(files), "scoped_urls_logged": False}))
         return
-    account = 3 if args.field == "base" else 2
-    assert os.environ.get("MVI_MODAL_ACCOUNT") == str(account)
     study = f"round44-{args.field}-private-pack"
+    launch = read(Path("reports/studies/modal") / study / "launch.json")
+    account = launch["payload"]["contract"]["account"]
+    assert account in ((3, 4) if args.field == "base" else (2,)) and os.environ.get("MVI_MODAL_ACCOUNT") == str(account)
     stage, _ = closed(study)
     assert stage["result"]["passed"]
     archive = stage["result"]["archive"]
-    launch = read(Path("reports/studies/modal") / study / "launch.json")
     row = {"filename": args.field + ".tar", "sha256": archive["sha256"], "bytes": archive["bytes"], "index_sha256": archive["index_sha256"]}
     workspace = modal.Workspace.from_context()
     gross, rates = float((await workspace.billing.summary.aio()).metered_cost), await workspace.billing.rates.aio()
