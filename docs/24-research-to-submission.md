@@ -185,3 +185,15 @@ R35 mining passes all8 with bit-equal normalized maps, and R35 original A100 PCA
 Round36 restores those original process boundaries: separate A10 workers for M02 legacy (no CUBLAS workspace override, ordinary deterministic-cuDNN setting, DINO-only query pass followed by mask-CNN-only pass) and R20 native CNN (CUBLAS4096:8, deterministic algorithms, both TF32 modes off). Both use the immutable original banks, weights, scalers and mask policy. Each normal profile has cap1 USD, eight4CPU/32GiB/240s slots, controller7200s, two workers, retry0 and durable call IDs. Infer the first three frozen validation/good originals and repeat the first to require stable component/mask pixels; outputs are operational evidence only until joint comparison. It may overlap the registered PCA profile/public and the other component profile, holding3.30 USD plus the entire open PCA-public cap in addition to its own cap and reserve2. All outputs use separate directories. Per-image keyed/SHA checkpoints support an explicitly budgeted continuation without refitting or discarding verified results; private data still requires a separate passed permit and registered runner.
 
 Round37 is a CPU-only joint normal gate on account2, cap0.05 USD,4CPU/16GiB/300s, retry0. After both component profiles close, verify original process flags, all metadata/array hashes, warm-repeat equality and the same24 normal identities/shapes; recombine `max(DINO/P95,nativeCNN/P95)` and require the original B RMS≤1e-7 for every image. No public RGB/GT is opened. Only a passed joint result may enable the later separate-component all-public runners. No previous numerical failure or threshold is rewritten. A local synthetic test confirms the original raw-float16, native smoothing, quarter sampling and per-supplier scaling match the frozen explicit reconstruction.
+# Original-owner numerical diagnosis (R39, normal inputs only)
+
+Before any private query, run a single capped USD 0.10 A10 probe in account 1,
+using its original DINO weights, fitted walnuts bank and three original M02
+normal images. Compare raw float16 predictions to the immutable M02 cache.
+This distinguishes an account-transfer hypothesis from restored-model/runtime
+portability. Account 2 native CNN already matches those same three originals
+exactly; DINO quarter maps differ by relative RMS 7.69e-6 to 8.64e-6, and the
+joined B differs by up to 6.37e-6. The old 1e-7 gates remain failed; this probe
+cannot grant private eligibility or select a new model. Keep account 1's
+USD 0.65 egress hold and USD 2 reserve inside its cumulative USD 30 ceiling.
+
