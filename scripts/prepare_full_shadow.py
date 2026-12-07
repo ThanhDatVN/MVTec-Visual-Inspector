@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lane", choices=("classic", "teacher"), required=True)
+    parser.add_argument("--lane", choices=("classic", "pca", "mining"), required=True)
     args = parser.parse_args()
-    study = "round28-" + args.lane + "-profile"
+    study = "round35-" + args.lane + "-profile"
     folder = ROOT / "reports/studies/modal" / study
     audited, p = closed(study)
     assert audited["result"]["passed"]
@@ -32,7 +32,7 @@ def main():
     cfg = {"stage": "All-public restored-model shadow inference, no private inputs", "account": p["contract"]["account"],
            "lane": args.lane, "phase": "test_public", "categories": list(images), "images": images,
            "seconds": seconds, "controller_seconds": controller, "budget_usd": math.ceil(planned * 100) / 100,
-           "profile_result_sha256": sha(folder / "result.json"), "normal_timing_safety": 1.5,
+           "profile_study": study, "profile_result_sha256": sha(folder / "result.json"), "normal_timing_safety": 1.5,
            "maximum_relative_rms": p["contract"]["maximum_relative_rms"],
            "strong_masks": "Every classic public output must match its frozen native mask pixel for pixel",
            "combined_native_float16_metric_tolerance": .003, "combined_scoring_still_required": True,

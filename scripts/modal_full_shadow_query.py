@@ -12,17 +12,13 @@ def compute(cat, p, directory):
     import numpy as np
     import psutil
     import torch
-    from modal_full_models import (
-        category_index,
-        classic_models,
-        classic_predict,
-        teacher_models,
-        teacher_predict,
-    )
+    from modal_component_models import classic_models
+    from modal_full_models import category_index, classic_predict
     from modal_full_protocol import relative_rms
     from modal_head_common import fingerprint, save_npz, verified
     from modal_round14_common import read, sha
     from modal_round16_scoring import array
+    from modal_split_models import mining_models, mining_predict, pca_models, pca_predict
     from PIL import Image
 
     from inspector.data.transforms import load_image
@@ -37,10 +33,15 @@ def compute(cat, p, directory):
         models = classic_models(bundles["classic"], cat)
         root, index = category_index(bundles["classic"], cat)
         fields = {"base": (root, index)}
+    elif lane == "pca":
+        models = pca_models(bundles, cat, p["sources"])
+        root, index = category_index(bundles["pca"], cat)
+        fields = {"pca": (root, index)}
     else:
-        models = teacher_models(bundles, cat, p["sources"])
-        fields = {f: category_index(bundles[f], cat) for f in ("pca", "hm")}
-        root, index = fields["hm"]
+        assert lane == "mining"
+        models = mining_models(bundles, cat, p["sources"])
+        root, index = category_index(bundles["hm"], cat)
+        fields = {"hm": (root, index)}
     torch.cuda.synchronize()
     load_seconds = time.perf_counter() - started
     records = index["records"]["test_public"]
@@ -78,7 +79,7 @@ def compute(cat, p, directory):
                 with Image.open(root / binary["path"]) as original:
                     assert np.array_equal(mask, np.asarray(original) > 0), identity + ": strong-mask pixels differ"
             else:
-                actual = teacher_predict(models, image)
+                actual = (pca_predict if lane == "pca" else mining_predict)(models, image)
             errors = {f: relative_rms(a, array(fields[f][0], lookup[f][identity], f)) for f, a in actual.items()}
             assert all(v <= p["contract"]["maximum_relative_rms"][f] for f, v in errors.items()), identity + ": " + str(errors)
             save_npz(path, actual, key)

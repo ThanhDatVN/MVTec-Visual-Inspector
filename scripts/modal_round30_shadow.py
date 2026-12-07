@@ -21,14 +21,20 @@ app = modal.App("mvi-round30-public-shadow", image=baseline.image)
 
 
 @app.function(gpu="A10", cpu=4, memory=32768, timeout=3600, volumes=baseline.mounts,
-              env={"HF_HUB_OFFLINE": "1"}, min_containers=0, max_containers=2, scaledown_window=2, retries=0)
+              env={"HF_HUB_OFFLINE": "1", "CUBLAS_WORKSPACE_CONFIG": ":4096:8"}, min_containers=0, max_containers=2, scaledown_window=2, retries=0)
 def classic_worker(cat, p, directory, hourly):
     return attempt(p, directory, cat + "-shadow", p["contract"]["seconds"][cat], hourly, lambda: compute(cat, p, directory))
 
 
 @app.function(gpu="H100", cpu=4, memory=65536, timeout=3600, volumes=baseline.mounts,
               env={"CUBLAS_WORKSPACE_CONFIG": ":4096:8", "HF_HUB_OFFLINE": "1"}, min_containers=0, max_containers=2, scaledown_window=2, retries=0)
-def teacher_worker(cat, p, directory, hourly):
+def mining_worker(cat, p, directory, hourly):
+    return attempt(p, directory, cat + "-shadow", p["contract"]["seconds"][cat], hourly, lambda: compute(cat, p, directory))
+
+
+@app.function(gpu="A100-80GB", cpu=4, memory=65536, timeout=3600, volumes=baseline.mounts,
+              env={"CUBLAS_WORKSPACE_CONFIG": ":4096:8", "HF_HUB_OFFLINE": "1"}, min_containers=0, max_containers=2, scaledown_window=2, retries=0)
+def pca_worker(cat, p, directory, hourly):
     return attempt(p, directory, cat + "-shadow", p["contract"]["seconds"][cat], hourly, lambda: compute(cat, p, directory))
 
 
@@ -50,7 +56,7 @@ def pipeline(p, directory, rates):
         baseline.results.commit()
 
     try:
-        fn = classic_worker if cfg["lane"] == "classic" else teacher_worker
+        fn = {"classic": classic_worker, "pca": pca_worker, "mining": mining_worker}[cfg["lane"]]
         rows = control.run(cfg["categories"], key=lambda c: c + "-shadow",
                            spawn=lambda c: fn.with_options(timeout=cfg["seconds"][c]).spawn(c, p, directory, rates["gpu"]).object_id,
                            get=lambda call, remaining: modal.FunctionCall.from_id(call).get(timeout=remaining),
@@ -69,25 +75,31 @@ def pipeline(p, directory, rates):
 
 @app.local_entrypoint()
 def main(lane: str):
-    assert lane in ("classic", "teacher")
+    assert lane in ("classic", "pca", "mining")
     name = "configs/experiments/modal/round30-" + lane + "-shadow-v1.json"
     cfg = read(baseline.REPO / name)
-    assert cfg["lane"] == lane and cfg["phase"] == "test_public" and cfg["account"] == (2 if lane == "classic" else 5)
+    assert cfg["lane"] == lane and cfg["phase"] == "test_public" and cfg["account"] == (5 if lane == "mining" else 2)
     assert os.environ.get("MVI_MODAL_ACCOUNT") == str(cfg["account"])
-    study, parent_name = "round30-" + lane + "-shadow", "round28-" + lane + "-profile"
+    study, parent_name = "round30-" + lane + "-shadow", "round35-" + lane + "-profile"
     profile, p = closed(parent_name)
     assert profile["result"]["passed"] and sha(ROOT / parent_name / "result.json") == cfg["profile_result_sha256"]
     p["contract"] = cfg
     p["sources"].update({n: sha(baseline.REPO / "scripts" / n) for n in ("modal_full_shadow_query.py", "modal_round30_shadow.py")})
     # Stable computation identity excludes transport, controller and timeout choices.
-    p["model_identity"] = fingerprint({"lane": lane, "bundles": p["bundles"], "sources": {n: p["sources"][n] for n in
-                                        ("modal_full_models.py", "modal_dinov3_7b_maps.py", "modal_routing_gradient.py", "modal_context_reconstruction.py")}})
+    selected = "hm" if lane == "mining" else lane
+    artifacts = {selected: p["bundles"][selected]["index_sha256"]}
+    if lane != "classic":
+        artifacts["checkpoint"] = p["bundles"]["checkpoint"]["sha256"]
+    p["model_identity"] = fingerprint({"lane": lane, "artifacts": artifacts, "sources": {n: p["sources"][n] for n in
+                                        ("modal_full_models.py", "modal_component_models.py", "modal_split_models.py", "modal_dinov3_7b_maps.py",
+                                         "modal_routing_gradient.py", "modal_context_reconstruction.py")}})
     w = modal.Workspace.from_context()
     gross, live = float(w.billing.summary().metered_cost), w.billing.rates()
     assert gross + cfg["budget_usd"] + 2 <= 30
     apps = json.loads(subprocess.check_output([sys.executable, "-m", "modal", "app", "list", "--json"], text=True))
     assert not any(int(a["tasks"]) for a in apps if a["description"].startswith("mvi-"))
-    rates = {"gpu": float(live["gpu_hour_cost_" + ("a10g" if lane == "classic" else "h100")]) + 4 * float(live["cpu_hour_cost"]) + (32 if lane == "classic" else 64) * float(live["mem_gib_hour_cost"]),
+    key = {"classic": "a10g", "pca": "a100_80gb", "mining": "h100"}[lane]
+    rates = {"gpu": float(live["gpu_hour_cost_" + key]) + 4 * float(live["cpu_hour_cost"]) + (32 if lane == "classic" else 64) * float(live["mem_gib_hour_cost"]),
              "controller": .125 * float(live["cpu_hour_cost"]) + .5 * float(live["mem_gib_hour_cost"])}
     planned = (sum(s + 30 for s in cfg["seconds"].values()) * rates["gpu"] + (cfg["controller_seconds"] + 30) * rates["controller"]) / 3600
     assert planned <= cfg["budget_usd"] and not (ROOT / study / "launch.json").exists()
