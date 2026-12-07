@@ -25,10 +25,10 @@ def normal_worker(cat, p, directory, hourly):
     return attempt(p, directory, cat + "-normal", 360, hourly, lambda: compute(cat, "validation", p, directory))
 
 
-@app.function(gpu="H100!", cpu=4, memory=65536, timeout=720, volumes=baseline.mounts,
+@app.function(gpu="H100!", cpu=4, memory=65536, timeout=630, volumes=baseline.mounts,
               env={"CUBLAS_WORKSPACE_CONFIG": ":4096:8"}, min_containers=0, max_containers=2, scaledown_window=2, retries=0)
 def public_worker(cat, p, directory, hourly):
-    return attempt(p, directory, cat + "-public", 720, hourly, lambda: compute(cat, "test_public", p, directory))
+    return attempt(p, directory, cat + "-public", 630, hourly, lambda: compute(cat, "test_public", p, directory))
 
 
 @app.function(cpu=4, memory=16384, timeout=360, volumes=baseline.mounts,
@@ -51,7 +51,7 @@ def pipeline(p, directory, rates):
     cats = cfg["categories"]
     tasks = [(cat, seed) for cat in cats for seed in (1, 2)]
     slots = [("controller", 18000, rates["controller"]), ("calibrate", 360, rates["cpu"])]
-    slots += [(c + "-" + mode, seconds, rates["gpu"]) for mode, seconds in (("normal", 360), ("public", 720)) for c in cats]
+    slots += [(c + "-" + mode, seconds, rates["gpu"]) for mode, seconds in (("normal", 360), ("public", 630)) for c in cats]
     slots += [(f"{c}-s{s}-score", 900, rates["cpu"]) for c, s in tasks]
     reserve(p, directory, slots)
     status, calls = {"status": "running", "phase": "normal"}, {}
@@ -127,7 +127,7 @@ def main():
     rates = {"cpu": 4 * float(live["cpu_hour_cost"]) + 16 * float(live["mem_gib_hour_cost"]),
              "gpu": float(live["gpu_hour_cost_h100"]) + 4 * float(live["cpu_hour_cost"]) + 64 * float(live["mem_gib_hour_cost"]),
              "controller": .125 * float(live["cpu_hour_cost"]) + .5 * float(live["mem_gib_hour_cost"])}
-    planned = (6840 * rates["gpu"] + 11550 * rates["cpu"] + 18030 * rates["controller"]) / 3600
+    planned = (6300 * rates["gpu"] + 11550 * rates["cpu"] + 18030 * rates["controller"]) / 3600
     assert planned <= cfg["budget_usd"] and not (STUDIES / STUDY / "launch.json").exists()
     name = "configs/experiments/modal/round19-confirm-screen-v1.json"
     assert cfg == json.loads(subprocess.check_output(["git", "show", "HEAD:" + name]))

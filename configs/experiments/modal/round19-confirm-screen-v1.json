@@ -1,7 +1,7 @@
 {
   "stage": "R59 paired seed1/2 replication of the fixed global complement",
   "account": 4,
-  "budget_usd": 10.75,
+  "budget_usd": 10.0,
   "categories": [
     "can",
     "fabric",
@@ -45,7 +45,7 @@
   },
   "execution": {
     "normal_seconds": 360,
-    "public_seconds": 720,
+    "public_seconds": 630,
     "calibration_seconds": 360,
     "score_seconds": 900,
     "controller_seconds": 18000,
@@ -54,5 +54,6 @@
   "masks": "Byte-preserved strong M02/v5-style masks; native pixel/image counts must replay for all subsets",
   "production_promotion": false,
   "private_submission": false,
-  "deployment_seed": 0
+  "deployment_seed": 0,
+  "timeout_amendment": "R53 measured public queries at most378.98s;630s allows over50 percent headroom for four small heads. No numerical or quality rule changes."
 }

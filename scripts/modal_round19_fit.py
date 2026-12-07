@@ -36,13 +36,13 @@ def make_payload():
     p["identity"] = fingerprint({k: v for k, v in p.items() if k != "identity"})
     workspace = modal.Workspace.from_context()
     gross, live = float(workspace.billing.summary().metered_cost), workspace.billing.rates()
-    assert gross + 4.5 + 10.75 + 2 <= 30
+    assert gross + 4.5 + 10.0 + 2 <= 30
     apps = json.loads(subprocess.check_output([sys.executable, "-m", "modal", "app", "list", "--json"], text=True))
     assert not any(int(a["tasks"]) for a in apps if a["description"].startswith("mvi-"))
     rates = {"cpu": 4 * float(live["cpu_hour_cost"]) + 16 * float(live["mem_gib_hour_cost"]),
              "gpu": float(live["gpu_hour_cost_h100"]) + 4 * float(live["cpu_hour_cost"]) + 64 * float(live["mem_gib_hour_cost"]),
              "controller": .125 * float(live["cpu_hour_cost"]) + .5 * float(live["mem_gib_hour_cost"])}
-    return p, rates, {"gross_before_usd": gross, "new_cap_usd": 4.5, "remaining_screen_envelope_usd": 10.75,
+    return p, rates, {"gross_before_usd": gross, "new_cap_usd": 4.5, "remaining_screen_envelope_usd": 10.0,
                        "reserve_usd": 2, "main_cap_usd": 30}
 
 
