@@ -1,0 +1,92 @@
+"""Audit source publication without printing credential matches or artifact contents."""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def main():
+    commit = git("rev-parse", "HEAD").decode().strip()
+    patterns = {"hf_token": rb"\bhf_[A-Za-z0-9]{25,}\b", "github_token": rb"\bgh[pousr]_[A-Za-z0-9]{30,}\b",
+                "github_fine_grained": rb"\bgithub_pat_[A-Za-z0-9_]{35,}\b", "modal_key": rb"\b(?<!-)(?:ak|as)-[A-Za-z0-9_-]{20,}\b",
+                "signed_grant": rb"(?:X-Amz-Signature|X-Goog-Signature)=[A-Za-z0-9%]{16,}",
+                "private_key": rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"}
+    compiled = {name: re.compile(value) for name, value in patterns.items()}
+    findings = []
+    tracked = git("ls-files", "-z").decode().split("\0")[:-1]
+    for name in tracked:
+        data = (ROOT / name).read_bytes()
+        for kind, pattern in compiled.items():
+            if pattern.search(data):
+                findings.append({"scope": "working_tree", "path": name, "kind": kind})
+    objects = {}
+    for line in git("rev-list", "--objects", "HEAD", "--not", "origin/main").decode().splitlines():
+        oid, _, name = line.partition(" ")
+        objects.setdefault(oid, name)
+    request = ("\n".join(objects) + "\n").encode()
+    metadata = subprocess.run(["git", "cat-file", "--batch-check"], cwd=ROOT, input=request, capture_output=True, check=True).stdout
+    total = sum(int(line.split()[2]) for line in metadata.splitlines() if line.split()[1] == b"blob")
+    assert total <= 1 << 30, "Inspect oversized publication history separately"
+    data = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input=request, capture_output=True, check=True).stdout
+    cursor, blobs = 0, 0
+    for oid in objects:
+        end = data.index(b"\n", cursor)
+        header = data[cursor:end].split()
+        size = int(header[2])
+        body = data[end+1:end+1+size]
+        assert header[0].decode() == oid and len(body) == size
+        cursor = end + 1 + size + 1
+        if header[1] != b"blob":
+            continue
+        blobs += 1
+        for kind, pattern in compiled.items():
+            if pattern.search(body):
+                findings.append({"scope": "new_history", "path": objects[oid], "kind": kind})
+    checks = []
+    context_path = ROOT / "reports/studies/modal/round64-ungated-export/launch.json"
+    if context_path.exists():
+        context = json.loads(context_path.read_text())["payload"]["context"]["files"]
+        for row in context:
+            if row["path"] not in tracked:
+                continue
+            current = hashlib.sha256((ROOT / row["path"]).read_bytes()).hexdigest()
+            versioned = hashlib.sha256(git("show", "HEAD:" + row["path"])).hexdigest()
+            checks.append({"path": row["path"], "working_matches_context": current == row["sha256"], "git_matches_context": versioned == row["sha256"]})
+    references = []
+    for study, field, paths in (
+        ("round65-normal-recovery", "failed_parent", {"launch_sha256": "round62-normal-mechanisms/launch.json", "final_sha256": "round62-normal-mechanisms/final-billing-and-apps.json"}),
+        ("round69-ungated-recovery", "failed_parent", {"launch_sha256": "round64-ungated-export/launch.json", "final_sha256": "round64-ungated-export/final-billing-and-apps.json"}),
+        ("round69-ungated-recovery", "failed_driver", {"launch_sha256": "round67-ungated-chunks/launch.json", "final_sha256": "round67-ungated-chunks/final-billing-and-apps.json"}),
+    ):
+        path = ROOT / "reports/studies/modal" / study / "launch.json"
+        if path.exists():
+            body = json.loads(path.read_text())["payload"][field]
+            references += [("reports/studies/modal/" + relative, body[key]) for key, relative in paths.items()]
+    path = ROOT / "reports/studies/modal/round68-matched-recovery/launch.json"
+    if path.exists():
+        references.append(("reports/studies/modal/round66-matched-native/launch.json", json.loads(path.read_text())["payload"]["failed_parent_launch_sha256"]))
+    for name, digest in references:
+        current = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        versioned = hashlib.sha256(git("show", "HEAD:" + name)).hexdigest()
+        checks.append({"path": name, "working_matches_context": current == digest, "git_matches_context": versioned == digest})
+    mismatches = [r for r in checks if not r["working_matches_context"] or not r["git_matches_context"]]
+    result = {"source_commit": commit, "tracked_files_checked": len(tracked), "new_history_blobs_checked": blobs,
+              "new_history_uncompressed_bytes": total, "secret_findings": findings,
+              "context_metadata_files_checked": len(checks), "metadata_byte_mismatches": mismatches,
+              "passed": not findings and not mismatches, "scope": "No credentials, raw datasets, weights or prediction archives are added by this audit"}
+    target = ROOT / "reports/studies/modal/git-publication-audit.json"
+    target.write_bytes((json.dumps(result, indent=2) + "\n").encode())
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()
