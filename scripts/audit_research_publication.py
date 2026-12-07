@@ -75,8 +75,13 @@ def main():
     path = ROOT / "reports/studies/modal/round68-matched-recovery/launch.json"
     if path.exists():
         references.append(("reports/studies/modal/round66-matched-native/launch.json", json.loads(path.read_text())["payload"]["failed_parent_launch_sha256"]))
+    path = ROOT / "reports/studies/modal/round74-directed-normal/launch.json"
+    if path.exists():
+        payload = json.loads(path.read_text())["payload"]
+        references += [("reports/studies/modal/round71-public-completion/local-candidates.json", payload["closed_linear_family_sha256"]),
+                       ("reports/studies/modal/round73-additive-native/result.json", payload["closed_additive_sha256"])]
     # A checkout must retain the same frozen source bytes as the latest payloads.
-    for study in ("round69-ungated-recovery", "round70-scorer-bridge", "round71-public-completion", "round72-ungated-finish"):
+    for study in ("round69-ungated-recovery", "round70-scorer-bridge", "round71-public-completion", "round72-ungated-finish", "round74-directed-normal"):
         path = ROOT / "reports/studies/modal" / study / "launch.json"
         if path.exists():
             references += [("scripts/" + name, digest) for name, digest in json.loads(path.read_text())["payload"]["sources"].items()]
