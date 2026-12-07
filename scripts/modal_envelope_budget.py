@@ -8,9 +8,11 @@ from pathlib import Path
 def projected(account, gross, new_cap=0., *, repo=None):
     root = Path(repo) if repo else Path(__file__).resolve().parents[1]
     studies = root / "reports/studies/modal"
-    anchor_name = {2: "round41-pca-private", 3: "round51-proxy-private", 5: "round41-mining-private"}[account]
+    anchor_name = {2: "round41-pca-private", 3: "round51-proxy-private", 4: "round51-proxy-private", 5: "round41-mining-private"}[account]
     folder = studies / anchor_name
     active_anchor = (folder / "launch.json").exists() and not (folder / "final-billing-and-apps.json").exists()
+    if active_anchor:
+        active_anchor = json.loads((folder / "launch.json").read_text())["payload"]["contract"]["account"] == account
     extra = []
     for name in ("round44-base-public-pack", "round44-pca-public-pack", "round44-hm-public-pack", "round44-base-private-pack",
                  "round44-pca-private-pack", "round44-hm-private-pack", "round52-native-export"):

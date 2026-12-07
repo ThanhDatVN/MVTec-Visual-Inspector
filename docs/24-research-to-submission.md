@@ -412,6 +412,34 @@ no private classic GPU inference ran there. Account4 must independently pass
 the same 48-image qualification and the actual all-public joint proof before
 full classic inference. No weights, statistics, mask rules or seed change.
 
+R53 stops after a transfer timeout; no private RGB fetch or GPU inference ran.
+Keep its failed root, spent bridge receipt and unstarted slots. R57 replaces
+only that transport operation with persistent bounded chunks, retaining full
+old byte ranges and requiring the complete original archive SHA before the
+unchanged indexed extractor runs. Use the already SHA-verified account3 mirror
+of the identical classic archive; authorize at most USD1.50 source3 egress
+(three complete reads), with its current USD22.451974 plus that hold and USD2
+reserve below USD30. No further old source1 read is needed. Account4's new CPU
+cap remains USD1 plus USD6.80 future qualification/full/pack, USD0.60 egress and
+USD2 reserve, using the live meter after closing failed R53. The successful
+R57 assets then feed R54/R51. Never repeat an ambiguous started GPU slot.
+
+Public PCA output download rejected a successful HTTP response that was short
+by several MiB; padding it had corrupted block80. A fresh scoped read differed
+only there. Replacing that generated cache block restored the exact registered
+whole-archive SHA; all1084 indexed public outputs then extracted successfully.
+The resumable transport now rejects successful output-block deficits >64KiB,
+verifies local block write/read SHA, and retains the mandatory whole-file SHA.
+Its regression test covers the short-success response. No numerical gate is
+changed to accept a transport error.
+
+For subsequent private packing, retain existing public pack receipts and use
+a separate single-read/prefetch packer: at most eight files buffered, each
+<=32MiB, producer-validated key/SHA metadata, exact one-pass source hash, exact
+indexed file set and mandatory final archive SHA/readback. This removes repeated
+remote small-file reads from the old packer; prediction and mask bytes do not
+change. The same USD0.20 CPU cap remains. Public old-pack jobs are not mutated.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02

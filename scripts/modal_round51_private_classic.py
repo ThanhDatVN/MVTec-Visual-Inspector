@@ -62,9 +62,9 @@ def pipeline(p, directory, rates):
 
 
 @app.local_entrypoint()
-def main():
-    assert os.environ.get("MVI_MODAL_ACCOUNT") == "3"
-    name = "configs/experiments/modal/round51-proxy-private-v1.json"
+def main(account: int = 4):
+    assert account in (3, 4) and os.environ.get("MVI_MODAL_ACCOUNT") == str(account)
+    name = "configs/experiments/modal/round51-proxy-private-v" + ("2" if account == 4 else "1") + ".json"
     cfg = read(baseline.REPO / name)
     quality_path = ROOT / "full-deployment-public-quality.json"
     quality = read(quality_path)
@@ -72,8 +72,8 @@ def main():
     assert quality["deployment_seed"] == 0 and quality["selected_recipe"] == {"operation": "sum", "tail_clip": 10}
     assert all(sha(baseline.REPO / "scripts" / n) == digest for n, digest in quality["source_sha256"].items())
     public, p = closed("round48-proxy-public")
-    port, pp = closed("round49-classic-owner-portability")
-    assets, ap = closed("round46-classic-account3")
+    port, pp = closed("round54-classic-owner-portability" if account == 4 else "round49-classic-owner-portability")
+    assets, ap = closed("round57-classic-account4" if account == 4 else "round46-classic-account3")
     assert public["result"]["passed"] and port["result"]["passed"] and assets["result"]["passed"]
     assert p["model_identity"] == pp["model_identity"] == quality["model_identities"]["base"]
     p.update(contract=cfg, bundles=assets["result"]["bundles"], records=ap["records"], data_root=assets["result"]["data_root"],

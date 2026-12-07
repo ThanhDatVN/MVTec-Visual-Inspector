@@ -36,8 +36,17 @@ async def download(public, grant, destination):
                         body = await response.read()
                     transferred += len(body)
                     assert len(body) <= block["bytes"]
+                    # Output tar/npz archives have at most small zero padding.
+                    # A successful but much shorter interior response can be
+                    # an incomplete volume read, not a legitimate zero tail.
+                    if block["bytes"] - len(body) > 65536:
+                        raise RuntimeError("Suspiciously truncated successful block response")
+                    padded = body.ljust(block["bytes"], b"\0")
+                    import hashlib
+                    expected_sha = hashlib.sha256(padded).hexdigest()
                     temporary = path.with_suffix(".partial")
-                    temporary.write_bytes(body.ljust(block["bytes"], b"\0"))
+                    temporary.write_bytes(padded)
+                    assert hash_file(temporary) == expected_sha
                     temporary.replace(path)
                     return path
                 except Exception as exc:
