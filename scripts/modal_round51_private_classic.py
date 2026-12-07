@@ -23,7 +23,7 @@ app = modal.App("mvi-" + STUDY, image=baseline.image)
 
 @app.function(gpu="A10", cpu=4, memory=32768, timeout=7200, volumes=baseline.mounts,
               env={"HF_HUB_OFFLINE": "1", "CUBLAS_WORKSPACE_CONFIG": ":4096:8"},
-              min_containers=0, max_containers=2, scaledown_window=2, retries=0)
+              min_containers=0, max_containers=4, scaledown_window=2, retries=0)
 def worker(cat, p, directory, hourly):
     return attempt(p, directory, cat + "-private", p["contract"]["seconds"][cat], hourly, lambda: compute(cat, p, directory))
 
@@ -49,7 +49,8 @@ def pipeline(p, directory, rates):
         rows = control.run(cfg["categories"], key=lambda c: c + "-private",
                            spawn=lambda c: worker.with_options(timeout=cfg["seconds"][c]).spawn(c, p, directory, rates["gpu"]).object_id,
                            get=lambda call, remaining: modal.FunctionCall.from_id(call).get(timeout=remaining),
-                           worker_seconds=max(cfg["seconds"].values()), width=2, after_batch=persist)
+                           worker_seconds=max(cfg["seconds"].values()) + cfg.get("queue_allowance_seconds", 0),
+                           width=cfg.get("max_inflight", 2), after_batch=persist)
         assert all(r["passed"] for r in rows.values()) and sum(r["images"] for r in rows.values()) == 4090
         baseline.results.reload()
         baseline.write_json(Path(directory) / "result.json", {"passed": True, "categories": rows, "images": 4090,

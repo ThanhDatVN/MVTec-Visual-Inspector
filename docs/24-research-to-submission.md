@@ -440,6 +440,17 @@ indexed file set and mandatory final archive SHA/readback. This removes repeated
 remote small-file reads from the old packer; prediction and mask bytes do not
 change. The same USD0.20 CPU cap remains. Public old-pack jobs are not mutated.
 
+Account4's full classic controller may request up to four independent A10
+categories concurrently, while retaining every original per-GPU hard timeout
+and the unchanged sum-of-all-slots USD6.08 cap. The worker function/weights and
+image order within each category are unchanged. Allow an additional largest
+worker timeout for queue waiting, charged only to the already reserved tiny
+CPU controller; queued GPU calls do not enlarge the compute envelopes. The
+controller still retains its overall fixed deadline. R54 qualification also
+allows480s queue waiting while keeping each GPU's120s hard execution limit and
+USD0.50 total cap unchanged. These scheduling choices precede private classic
+features and do not alter numerical, mask or actual public quality gates.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02

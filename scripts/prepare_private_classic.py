@@ -33,6 +33,7 @@ def main():
     cfg = {"stage": "Full fixed combined-proxy classic inference after actual public quality and target-owner qualification",
            "account": args.account, "phase": "private", "categories": cats, "images": counts, "seconds": seconds,
            "controller_seconds": controller, "budget_usd": math.ceil(planned * 100) / 100, "measurements": measurements,
+           "max_inflight": 4 if args.account == 4 else 2, "queue_allowance_seconds": max(seconds.values()) if args.account == 4 else 0,
            "timing_policy": "ceil30(1.20*(load+cold_query+public_warm_mean*N)+120)",
            "public_quality_sha256": sha(quality_path), "seed": 0, "new_fit": False, "private_gt_opened": 0, "retries": 0}
     path = Path("configs/experiments/modal/round51-proxy-private-v" + ("2" if args.account == 4 else "1") + ".json")
