@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "fit_originals_late": 64,
+  "fit_originals_directed_self": 48,
+  "validation_originals": 3,
+  "checks": {
+    "raw38": {
+      "normal_tokens": 1253376,
+      "rank": 1057,
+      "orthogonality_error": 4.440892098500626e-15,
+      "probe_expected_025": 0.24999999999999986,
+      "energy_relative_error": 1.6731593802254378e-15
+    },
+    "debiased38": {
+      "normal_tokens": 1253376,
+      "rank": 1351,
+      "orthogonality_error": 7.216449660063518e-15,
+      "probe_expected_025": 0.25000000000000033,
+      "energy_relative_error": 1.1347656910019144e-13
+    },
+    "raw39": {
+      "normal_tokens": 1253376,
+      "rank": 789,
+      "orthogonality_error": 4.218847493575595e-15,
+      "probe_expected_025": 0.2500000000000001,
+      "energy_relative_error": 3.3256386246894274e-14
+    },
+    "debiased39": {
+      "normal_tokens": 1253376,
+      "rank": 1158,
+      "orthogonality_error": 4.884981308350689e-15,
+      "probe_expected_025": 0.24999999999999983,
+      "energy_relative_error": 1.955246319459994e-14
+    },
+    "directed": {
+      "rank": 256,
+      "ridge": 3.6078802691515594e-05,
+      "paired_native_tokens": 940032,
+      "self_ridge": 7.622141622172293e-05,
+      "self_control": "Same reduced-rank ridge estimator17->17; eigensystem closed form",
+      "same_parameter_storage_per_arm": 2105344
+    }
+  },
+  "fit_seconds": 100.45529814899999,
+  "normal_profile": [
+    {
+      "id": "wallplugs/validation/good/000_regular.png",
+      "oracle_score_seconds": 0.0547934979999809,
+      "float32_score_seconds": 0.04441256400002658,
+      "float32_relative_rms": {
+        "raw": 1.4902079752608208e-07,
+        "debiased": 1.8376493101245273e-07,
+        "directed": 4.874036423785945e-07,
+        "self": 4.577415082573935e-08
+      },
+      "baseline_score_rms": {
+        "raw": 1.1173435303323729,
+        "debiased": 0.8047913946581727,
+        "directed": 21.433737299217572,
+        "self": 10.311012330793934
+      },
+      "synthetic": [
+        {
+          "size": 2,
+          "standardized_local_score_increment": {
+            "raw": 0.0033906034974657442,
+            "debiased": 0.004235349195139502,
+            "directed": 0.015297147256771785,
+            "self": 0.03649582540142872
+          }
+        },
+        {
+          "size": 4,
+          "standardized_local_score_increment": {
+            "raw": 0.12678476183417378,
+            "debiased": 0.13508958826463172,
+            "directed": 0.2185033233670238,
+            "self": 0.3352950148436542
+          }
+        },
+        {
+          "size": 8,
+          "standardized_local_score_increment": {
+            "raw": 4.259978774904553,
+            "debiased": 4.5425394614142185,
+            "directed": 4.6468361226486214,
+            "self": 3.2452495101394736
+          }
+        }
+      ],
+      "lighting_standardized_rms_change": {
+        "raw": 0.03856265769726912,
+        "debiased": 0.03942441256427766,
+        "directed": 0.026415918199451424,
+        "self": 0.02121638987956005
+      }
+    },
+    {
+      "id": "wallplugs/validation/good/001_regular.png",
+      "oracle_score_seconds": 0.054657593000001725,
+      "float32_score_seconds": 0.04447816300000795,
+      "float32_relative_rms": {
+        "raw": 1.5154002662607726e-07,
+        "debiased": 1.824112636882006e-07,
+        "directed": 4.80130202899329e-07,
+        "self": 4.663874811482078e-08
+      },
+      "baseline_score_rms": {
+        "raw": 1.1135968516078891,
+        "debiased": 0.7995109375267129,
+        "directed": 21.707668613590986,
+        "self": 10.584223802846232
+      },
+      "synthetic": [
+        {
+          "size": 2,
+          "standardized_local_score_increment": {
+            "raw": 0.004390208999293109,
+            "debiased": 0.0038223945146716233,
+            "directed": 0.05202457586756189,
+            "self": 0.034002412403213424
+          }
+        },
+        {
+          "size": 4,
+          "standardized_local_score_increment": {
+            "raw": 0.06166838191007118,
+            "debiased": 0.06453817637261407,
+            "directed": 0.3277828705889226,
+            "self": 0.43266016731363827
+          }
+        },
+        {
+          "size": 8,
+          "standardized_local_score_increment": {
+            "raw": 2.7367807617529385,
+            "debiased": 2.9382881831961587,
+            "directed": 3.877365723930052,
+            "self": 3.2042093442902146
+          }
+        }
+      ],
+      "lighting_standardized_rms_change": {
+        "raw": 0.030504888856947063,
+        "debiased": 0.0312672482083427,
+        "directed": 0.024255076732408964,
+        "self": 0.020354331925107993
+      }
+    },
+    {
+      "id": "wallplugs/validation/good/002_regular.png",
+      "oracle_score_seconds": 0.05510137100003476,
+      "float32_score_seconds": 0.04522253899995121,
+      "float32_relative_rms": {
+        "raw": 1.4586164127874389e-07,
+        "debiased": 1.7874820934701304e-07,
+        "directed": 4.666619841053356e-07,
+        "self": 4.630315061930412e-08
+      },
+      "baseline_score_rms": {
+        "raw": 1.176634312578094,
+        "debiased": 0.847581761081923,
+        "directed": 22.55985993234605,
+        "self": 10.871618093803995
+      },
+      "synthetic": [
+        {
+          "size": 2,
+          "standardized_local_score_increment": {
+            "raw": 0.0036061063943172325,
+            "debiased": 0.0035252590975709095,
+            "directed": 0.03932706421310056,
+            "self": 0.016773666752033647
+          }
+        },
+        {
+          "size": 4,
+          "standardized_local_score_increment": {
+            "raw": 0.025557893370498422,
+            "debiased": 0.026876185301967184,
+            "directed": 0.21312328194740487,
+            "self": 0.2989899068730155
+          }
+        },
+        {
+          "size": 8,
+          "standardized_local_score_increment": {
+            "raw": 1.9480199103673608,
+            "debiased": 2.1325102467713815,
+            "directed": 3.315721306692551,
+            "self": 3.130408151229002
+          }
+        }
+      ],
+      "lighting_standardized_rms_change": {
+        "raw": 0.028994817458672634,
+        "debiased": 0.029685960675064692,
+        "directed": 0.022612904582644592,
+        "self": 0.019052062537820814
+      }
+    }
+  ],
+  "saved_moments": {
+    "path": "/results/round65-normal-recovery/8b33e5ddea7886d93243/wallplugs/normal-moments.npz",
+    "bytes": 671222800,
+    "sha256": "634aa54035ce6cbbac39a398a7dbeae210c3c3722a3aa9a9eab88319e21d3dea"
+  },
+  "saved_fitted": {
+    "path": "/results/round65-normal-recovery/8b33e5ddea7886d93243/wallplugs/normal-fitted.npz",
+    "bytes": 178622950,
+    "sha256": "6bdc3c4e8f31433a4cbe6c32f25977c39668aeefc749f5b4e811daae4c0ed3f2"
+  },
+  "private_eligible": false,
+  "public_quality_evaluated": false
+}
