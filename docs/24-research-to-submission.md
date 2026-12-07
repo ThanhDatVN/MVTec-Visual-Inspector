@@ -187,6 +187,13 @@ Round36 restores those original process boundaries: separate A10 workers for M02
 Round37 is a CPU-only joint normal gate on account2, cap0.05 USD,4CPU/16GiB/300s, retry0. After both component profiles close, verify original process flags, all metadata/array hashes, warm-repeat equality and the same24 normal identities/shapes; recombine `max(DINO/P95,nativeCNN/P95)` and require the original B RMS≤1e-7 for every image. No public RGB/GT is opened. Only a passed joint result may enable the later separate-component all-public runners. No previous numerical failure or threshold is rewritten. A local synthetic test confirms the original raw-float16, native smoothing, quarter sampling and per-supplier scaling match the frozen explicit reconstruction.
 # Original-owner numerical diagnosis (R39, normal inputs only)
 
+R40 registers private image staging on accounts 2 and 5, with a USD 1 ceiling
+per owner, before inference eligibility. This copies only the 4090 SHA-pinned
+PNG inputs from original official archives, checks bytes and native headers,
+and computes no features. Original PNG modes are 2790 RGB and 1300 grayscale;
+the unchanged model input loader converts both to RGB. No ground truth is read.
+
+
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
 normal images. Compare raw float16 predictions to the immutable M02 cache.
