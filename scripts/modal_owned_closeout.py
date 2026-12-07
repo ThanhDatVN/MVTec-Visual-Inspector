@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import modal
-from modal_open_budget import remaining
+from modal_envelope_budget import projected
 
 from inspector.utils.hashing import hash_file
 
@@ -32,14 +32,15 @@ def main():
     assert info["lifecycle"]["state"] == "stopped" and info["app_id"] == app_id
     assert all(a["app_id"] != app_id and a["description"] == "mvi-round41-private-components" for a in others)
     gross = float(modal.Workspace.from_context().billing.summary().metered_cost)
-    held = sum(remaining(s, account) for s in ("round41-mining-private", "round41-pca-private"))
-    assert gross + held + .6 + 2 <= 30
+    envelope = projected(account, gross)
+    assert envelope["projected_upper_bound_usd"] <= 30
     receipt = {"account": account, "captured_at_utc": datetime.now(timezone.utc).isoformat(), "owned_app_info": info,
-               "owned_active_tasks": 0, "other_active_mvi_apps": others, "gross_usd": gross, "other_open_envelopes_usd": held,
+               "owned_active_tasks": 0, "other_active_mvi_apps": others, "gross_usd": gross, "cumulative_envelope": envelope,
                "launch_sha256": hash_file(folder / "launch.json"), "final_receipt_sha256": hash_file(folder / "final-billing-and-apps.json"),
                "scope": "Owned stage terminal and stopped; independent explicitly reserved private component calls may continue"}
     (folder / "owned-closeout.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"study": args.study, "owned_active_tasks": 0, "other_active_apps": len(others), "gross_usd": gross, "other_open_usd": held}))
+    print(json.dumps({"study": args.study, "owned_active_tasks": 0, "other_active_apps": len(others), "gross_usd": gross,
+                      "projected_upper_bound_usd": envelope["projected_upper_bound_usd"]}))
 
 
 if __name__ == "__main__":
