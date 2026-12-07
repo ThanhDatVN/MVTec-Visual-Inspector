@@ -1,0 +1,69 @@
+{
+  "captured_at_utc": "2026-12-07T15:22:07.140940+00:00",
+  "account": 4,
+  "root_call_id": "fc-01M98GZKNQWKDARHYY6Z2C2FS1",
+  "root_call": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-YODv1HH7XwN07eURGVA6cD",
+      "description": "mvi-round54-classic-owner-portability",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 22:10:49+07:00",
+      "stopped_at": "2026-12-07 22:15:47+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round35_profiles.py": true,
+    "modal_component_models.py": true,
+    "modal_split_models.py": true,
+    "modal_full_models.py": true,
+    "modal_full_protocol.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_durable_control.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true,
+    "modal_bank_checkpoint.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_round4_features.py": true,
+    "modal_routing_gradient.py": true,
+    "modal_context_reconstruction.py": true,
+    "modal_round7_nn.py": true,
+    "modal_round16_scoring.py": true,
+    "ad2_e21_fusion.py": true,
+    "modal_round47_proxy_classic.py": true,
+    "modal_proxy_classic_query.py": true,
+    "modal_deployment_equivalence.py": true,
+    "modal_round54_portability.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-YODv1HH7XwN07eURGVA6cD",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-07 22:15:47+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "19.44275670",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02237293",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "17.45121559",
+      "Volumes": "1.97038376"
+    },
+    "adjustments": {
+      "Credits": "-17.45000000",
+      "Free Storage": "-1.97038376",
+      "Network Egress Allowance": "-0.02237293",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

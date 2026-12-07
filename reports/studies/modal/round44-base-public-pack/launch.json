@@ -1,0 +1,84 @@
+{
+  "remote_directory": "/round44-base-public-pack/e16448be8bf054d2d7ab",
+  "call_id": "fc-01M98EFCTBHDB5Y4MR63WFDFAA",
+  "payload": {
+    "contract": {
+      "stage": "Frozen output pack after actual owned-stage shutdown, allowing separately reserved private GPU work",
+      "categories": [
+        "can",
+        "fabric",
+        "fruit_jelly",
+        "rice",
+        "sheet_metal",
+        "vial",
+        "wallplugs",
+        "walnuts"
+      ],
+      "budget_usd": 0.2,
+      "egress_hold_usd": 1.0,
+      "owner_egress_hold_usd": {
+        "2": 1.0,
+        "3": 0.6,
+        "5": 0.6
+      },
+      "allowed_overlap": [
+        "mvi-round41-private-components",
+        "mvi-round47-proxy-classic"
+      ],
+      "private_gt_opened": 0,
+      "new_gpu_inference": false,
+      "retries": 0,
+      "account": 2,
+      "field": "base",
+      "phase": "public"
+    },
+    "source_directory": "/round48-proxy-public/4f35b045718414c591bc",
+    "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+    "metadata_sha256": {
+      "can": "8e1ec4a88576ea517219314d288ddb77fc726a09a1ca0ea57c23ad4ac79920e9",
+      "fabric": "6467a6bcd9cf9844f240c120ba04cf4129d1a8c7db92aa2c0bbd11f7d8cf9261",
+      "fruit_jelly": "6093967066413f800b3e770de21ea4a8fa5500996ba3f626982c8c59396ddc19",
+      "rice": "93dd1b418b55e373b704015424d04707419f7a8a3175f4d761728f4bd78e0fd1",
+      "sheet_metal": "a65edaeaee1903ee7fc57303006a0c11e17dbd6431330df3de8cf9464c5c9f44",
+      "vial": "88ec28d87d5d482171dffb505ccbc22d656729693779541634d71776ce26a7ab",
+      "wallplugs": "334b9f8d123b3dec0e8c1215d441ed8a76fdfcc02b7eefb871b87e035f45c808",
+      "walnuts": "b9824da98915fc4fbe2d5c0daa97ebf455971c5bde6c6a1dea14272e0790fe92"
+    },
+    "sources": {
+      "modal_output_pack_launch.py": "59f9e0830b040911a5a7a64359bb1b6af80dfcbb633880781b07aa4680dab82a",
+      "modal_round44_pack.py": "c4f0547dbbdb84c74feba5c7dc9f95538b474e5eb6a13fb328b9f5ec94b70926",
+      "modal_output_pack.py": "677243995e01ddd46fe9ade2ec1d81d459f9bc00378d3e56aeffc833c8ee60f0",
+      "modal_full_common.py": "67dcee14b610e9859c90c676f729b2f3bc0708a6ba9547fb0be73f95298ffb6a",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497",
+      "modal_round14_common.py": "21517f96773e7957215de60363b9b925a663ab50b10fea6ca600af8097c555aa",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b"
+    },
+    "protocol_commit": "98859da285a7e2d3339aa5005412e99e09c85a68",
+    "identity": "e16448be8bf054d2d7aba2e11b531bd989d92af15a684cab5c01551ecae19636"
+  },
+  "planned_usd": 0.16124333333333338,
+  "budget_guard": {
+    "gross_before_usd": 11.95934052,
+    "new_cap_usd": 0.2,
+    "cumulative_envelope": {
+      "gross_usd": 11.95934052,
+      "anchor_study": "round41-pca-private",
+      "anchor_upper_bound_usd": 26.296707209166666,
+      "additional_registered_compute_caps": [
+        {
+          "study": "round44-pca-public-pack",
+          "cap_usd": 0.2
+        }
+      ],
+      "new_compute_cap_usd": 0.2,
+      "compute_upper_bound_usd": 26.696707209166664,
+      "egress_hold_usd": 1.0,
+      "reserve_usd": 2,
+      "projected_upper_bound_usd": 29.696707209166664
+    },
+    "egress_hold_usd": 1.0,
+    "reserve_usd": 2,
+    "main_cap_usd": 30
+  }
+}
