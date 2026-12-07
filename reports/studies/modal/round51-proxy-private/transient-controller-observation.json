@@ -1,0 +1,39 @@
+{
+  "study": "round51-proxy-private",
+  "observation_only": true,
+  "observed_at_utc": "2026-12-07T16:12:35Z",
+  "transient_call_graph_counts": {
+    "FAILURE": 1,
+    "SUCCESS": 6,
+    "PENDING": 2
+  },
+  "transient_root_call_id": "fc-01M98HVPQTZGDRRYPRTPDCHA0Q",
+  "transient_root_input_id": "in-01M98HVPR48B6JWZBKGTGRJYS0",
+  "root_result_during_observation": "get(timeout=0) raised TimeoutError while the graph marked the pipeline FAILURE",
+  "app_log_observation": "Runner terminated (SIGTERM), exit code: 143. Remaining GPU children continued writing checkpoints.",
+  "cause": "Unconfirmed; no OOM/timeout/account-transfer cause inferred.",
+  "verified_at_utc": "2026-12-07T16:18:25Z",
+  "verified_root_result": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "verified_call_graph_counts": {
+    "SUCCESS": 9
+  },
+  "manual_recovery_launched": false,
+  "manual_gpu_reruns": 0,
+  "scope": "Preserve the transient observation alongside the actual final success; final source/child/result audits are required separately.",
+  "sigterm_task_identity": "Unconfirmed; the app log line alone does not identify the terminated process.",
+  "recovery_mechanism": "Unconfirmed; the final root returned success with the same eight recorded GPU call IDs.",
+  "verified_gpu_call_ids": {
+    "can-private": "fc-01M98HWHS8AEZMN6P9D3CVNTKT",
+    "fabric-private": "fc-01M98HWMY0MT1EA2SCFHHN5J9C",
+    "fruit_jelly-private": "fc-01M98HWQYWKW3PXC4WD6687316",
+    "rice-private": "fc-01M98HWV2518H6K0C769N64WPX",
+    "sheet_metal-private": "fc-01M98KERT6S5YKQ8V777VB0NTQ",
+    "vial-private": "fc-01M98KEVDHSHJAXTPX7PG03GYF",
+    "wallplugs-private": "fc-01M98KEYHBEZS23WXQ8G1MKFVB",
+    "walnuts-private": "fc-01M98KF0YM7EJF6S3Z6W1H8366"
+  }
+}

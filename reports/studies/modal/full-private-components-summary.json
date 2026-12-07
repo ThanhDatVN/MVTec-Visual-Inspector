@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "images_per_component": 4090,
+  "components": {
+    "base": {
+      "study": "round51-proxy-private",
+      "images": 4090,
+      "passed": true,
+      "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+      "result_sha256": "8bbba3039abf3935bafcd0a09d0591b7455e693603605aee33c4ac04d3d6cdf8",
+      "source_files_unchanged": 24,
+      "unresolved_started_reservations": 0,
+      "app_stopped": true,
+      "cap_usd": 6.08,
+      "worker_active_estimate_usd": {
+        "completed": 3.554277721129374,
+        "failed": 0
+      },
+      "cumulative_gross_at_closeout_usd": "23.23262511"
+    },
+    "pca": {
+      "study": "round41-pca-private",
+      "images": 4090,
+      "passed": true,
+      "model_identity": "2f4f6404dbd7855fc138d9481f9f739093788621021fa5ebc88f8e4ede29fd88",
+      "result_sha256": "7f41a6fad79a8849b8026079a2b5bdd32572e93d37b62cbab3918e839c8703d6",
+      "source_files_unchanged": 24,
+      "unresolved_started_reservations": 0,
+      "app_stopped": true,
+      "cap_usd": 16.47,
+      "worker_active_estimate_usd": {
+        "completed": 12.292088889124381,
+        "failed": 0
+      },
+      "cumulative_gross_at_closeout_usd": "22.23960210"
+    },
+    "hm": {
+      "study": "round41-mining-private",
+      "images": 4090,
+      "passed": true,
+      "model_identity": "c7cf978bc3ded6375bf16286b767c09e9c1aec68061c3915f82229f8f36c5918",
+      "result_sha256": "9a1320be8da91d2125987cf3b0b793021fa4c8f9f8a53c678c0a2541480b3a69",
+      "source_files_unchanged": 23,
+      "unresolved_started_reservations": 0,
+      "app_stopped": true,
+      "cap_usd": 20.34,
+      "worker_active_estimate_usd": {
+        "completed": 11.854804235185785,
+        "failed": 0
+      },
+      "cumulative_gross_at_closeout_usd": "17.60694387"
+    }
+  },
+  "public_quality_sha256": "5de784effcf9e81a7e4e84d449dad6336cc737cee3990e175a09b133849bf846",
+  "deployment_seed": 0,
+  "selected_recipe": {
+    "operation": "sum",
+    "tail_clip": 10
+  },
+  "private_gt_opened": 0,
+  "private_quality_evaluated": false,
+  "native_archive_ready": false,
+  "scope": "Completed frozen private component inference, not a private quality or final archive qualification. Worker-active costs exclude controller/startup/storage/egress."
+}
