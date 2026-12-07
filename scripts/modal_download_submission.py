@@ -20,6 +20,15 @@ from server_verify_render_provenance import verify
 from inspector.utils.hashing import hash_file
 
 
+async def read_metadata(volume, path, *, maximum_bytes=8 << 20):
+    body = bytearray()
+    async for chunk in volume.read_file.aio(path):
+        body.extend(chunk)
+        if len(body) > maximum_bytes:
+            raise ValueError("Metadata exceeds the registered byte bound")
+    return bytes(body)
+
+
 async def main():
     assert os.environ.get("MVI_MODAL_ACCOUNT") == "5"
     study = "round52-native-export"
@@ -40,12 +49,12 @@ async def main():
     target.mkdir(parents=True, exist_ok=True)
     volume = modal.Volume.from_name("mvi-research-results")
     validation = result["validation"]
-    raw = b"".join(volume.read_file(launch["remote_directory"] + "/" + validation["path"]))
+    raw = await read_metadata(volume, launch["remote_directory"] + "/" + validation["path"], maximum_bytes=validation["bytes"])
     assert len(raw) == validation["bytes"] and hashlib.sha256(raw).hexdigest() == validation["sha256"]
     (target / "validation.json").write_bytes(raw)
     report = json.loads(raw)
     assert report["archive_sha256"] == archive["sha256"] and report["images"] == 4090 and report["files"] == 8180
-    provenance_raw = b"".join(volume.read_file(launch["remote_directory"] + "/render-provenance.json"))
+    provenance_raw = await read_metadata(volume, launch["remote_directory"] + "/render-provenance.json")
     assert len(provenance_raw) <= 8 << 20
     provenance = json.loads(provenance_raw)
     manifest = Path("artifacts/private-export/input-manifest.json")
