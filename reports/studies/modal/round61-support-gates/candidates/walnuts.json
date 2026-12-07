@@ -1,0 +1,35 @@
+{
+  "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+  "category": "walnuts",
+  "images": 150,
+  "phase": "candidates",
+  "aupro_005": {
+    "soft_f32": {
+      "all": 0.7755833218513877,
+      "regular": 0.7997668765790436,
+      "shift": 0.7706657624425841
+    },
+    "soft_f16": {
+      "all": 0.7755804477414028,
+      "regular": 0.7997572367398321,
+      "shift": 0.7706652357410267
+    },
+    "ungated_f32": {
+      "all": 0.7759916742974646,
+      "regular": 0.8006020861281141,
+      "shift": 0.7710147695202385
+    },
+    "ungated_f16": {
+      "all": 0.7759894586077206,
+      "regular": 0.8005931461755172,
+      "shift": 0.7710150353576778
+    }
+  },
+  "mask_sha_and_counts_match": true,
+  "replay_max_absolute_error": null,
+  "quantization_errors": {
+    "soft": 9.639839211428303e-06,
+    "ungated": 8.939952596875855e-06
+  },
+  "passed": true
+}

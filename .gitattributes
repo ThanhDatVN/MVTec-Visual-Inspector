@@ -174,6 +174,13 @@ scripts/modal_download_submission.py text eol=lf
 scripts/server_verify_render_provenance.py text eol=lf
 scripts/research_support_gates.py text eol=lf
 scripts/modal_round60*.py text eol=lf
+scripts/modal_round63*.py text eol=lf
+scripts/report_native_mechanism.py text eol=lf
+scripts/publish_hf_research_backup.py text eol=lf
+configs/experiments/modal/round60-native-mechanism-v1.json text eol=lf
+configs/experiments/modal/round61-support-gates-v1.json text eol=lf
+configs/experiments/modal/round63-support-seeds-v1.json text eol=lf
+reports/studies/modal/round61-support-gates/** text eol=lf
 # These already-closed receipts bind exact Windows launch/final bytes.
 # Preserve those original bytes instead of invalidating the recorded SHA on checkout.
 reports/studies/modal/round48-proxy-public/launch.json -text whitespace=cr-at-eol
