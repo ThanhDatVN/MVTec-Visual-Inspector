@@ -1,0 +1,78 @@
+{
+  "account": 1,
+  "captured_at_utc": "2026-12-07T11:22:55.426791+00:00",
+  "owned_app_info": {
+    "description": "mvi-round22-fitted-pack",
+    "app_id": "ap-zD7dnp9bF05O9ecmzurLmZ",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-07 18:09:54+07:00",
+      "created_by": "fzwjfpo",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-07 18:20:52+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "pipeline": {
+        "id": "fu-ZOcp4fIIHq6vdvtKCpiSdx",
+        "summary": {}
+      },
+      "worker": {
+        "id": "fu-FI7HY8UQas6GAqqIIW5INO",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-zD7dnp9bF05O9ecmzurLmZ",
+      "description": "mvi-round22-fitted-pack",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 18:09:54+07:00",
+      "stopped_at": "2026-12-07 18:20:52+07:00"
+    },
+    {
+      "app_id": "ap-vNJXTbweM7sjKP20E4MoKP",
+      "description": "mvi-round20-mask-bank-resume",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 17:19:39+07:00",
+      "stopped_at": "2026-12-07 17:37:04+07:00"
+    },
+    {
+      "app_id": "ap-LxDxUXdjr2Auk2XCgotSwY",
+      "description": "mvi-round20-mask-bank-recovery",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 16:42:27+07:00",
+      "stopped_at": "2026-12-07 16:51:12+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "24.38393291",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.03270389",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "22.72855761",
+      "Volumes": "1.62122902"
+    },
+    "adjustments": {
+      "Credits": "-22.73000000",
+      "Free Storage": "-1.62122902",
+      "Network Egress Allowance": "-0.03270389",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 30,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Cumulative meter, not study invoice"
+}

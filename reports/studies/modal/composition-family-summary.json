@@ -1,0 +1,885 @@
+{
+  "selection": {
+    "passed": true,
+    "winner": "add10",
+    "selected_recipe": {
+      "operation": "sum",
+      "tail_clip": 10
+    },
+    "choices": {
+      "add3": {
+        "passed": true,
+        "gates": {
+          "current": {
+            "means": {
+              "all": {
+                "control": 0.6398199271856772,
+                "candidate": 0.6869708019078347
+              },
+              "regular": {
+                "control": 0.6549682667454559,
+                "candidate": 0.6945619936269971
+              },
+              "shift": {
+                "control": 0.6390253084689287,
+                "candidate": 0.6863404400142845
+              }
+            },
+            "macro_deltas": {
+              "all": 0.04715087472215751,
+              "regular": 0.03959372688154117,
+              "shift": 0.047315131545355826
+            },
+            "per_category_deltas": {
+              "can": 0.032816600604275964,
+              "fabric": 0.16983670094993786,
+              "fruit_jelly": 0.018489652732858852,
+              "rice": 0.027762379273617244,
+              "sheet_metal": 0.07110533178556222,
+              "vial": 0.0009413959365348612,
+              "wallplugs": 0.04679543902635441,
+              "walnuts": 0.00945949746811836
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          },
+          "mining_tail": {
+            "means": {
+              "all": {
+                "control": 0.6751946446652519,
+                "candidate": 0.6869708019078347
+              },
+              "regular": {
+                "control": 0.6841018824157237,
+                "candidate": 0.6945619936269971
+              },
+              "shift": {
+                "control": 0.6744158425559598,
+                "candidate": 0.6863404400142845
+              }
+            },
+            "macro_deltas": {
+              "all": 0.011776157242582741,
+              "regular": 0.010460111211273437,
+              "shift": 0.011924597458324748
+            },
+            "per_category_deltas": {
+              "can": 0.03011239920738995,
+              "fabric": 0.002568788436050684,
+              "fruit_jelly": 0.0022391628961463406,
+              "rice": -0.0002616957315942914,
+              "sheet_metal": -0.0057870416737670904,
+              "vial": 0.009132984704445568,
+              "wallplugs": 0.020885856453627505,
+              "walnuts": 0.035318803648363706
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          },
+          "pca_tail": {
+            "means": {
+              "all": {
+                "control": 0.6416945114444078,
+                "candidate": 0.6869708019078347
+              },
+              "regular": {
+                "control": 0.6573836905629054,
+                "candidate": 0.6945619936269971
+              },
+              "shift": {
+                "control": 0.6406764436695568,
+                "candidate": 0.6863404400142845
+              }
+            },
+            "macro_deltas": {
+              "all": 0.04527629046342685,
+              "regular": 0.037178303064091756,
+              "shift": 0.04566399634472773
+            },
+            "per_category_deltas": {
+              "can": 0.026212064289852066,
+              "fabric": 0.16293082677088,
+              "fruit_jelly": 0.020031845513082458,
+              "rice": 0.026047554396672612,
+              "sheet_metal": 0.0736329629367477,
+              "vial": 8.550624773395743e-05,
+              "wallplugs": 0.04435576476510128,
+              "walnuts": 0.008913798787344107
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          },
+          "max3": {
+            "means": {
+              "all": {
+                "control": 0.6776494817441812,
+                "candidate": 0.6869708019078347
+              },
+              "regular": {
+                "control": 0.6874517821467907,
+                "candidate": 0.6945619936269971
+              },
+              "shift": {
+                "control": 0.676731844801606,
+                "candidate": 0.6863404400142845
+              }
+            },
+            "macro_deltas": {
+              "all": 0.009321320163653501,
+              "regular": 0.007110211480206408,
+              "shift": 0.009608595212678539
+            },
+            "per_category_deltas": {
+              "can": 0.018530460701743356,
+              "fabric": 0.0037733670506936434,
+              "fruit_jelly": 0.0127122378348411,
+              "rice": 0.002715053394461431,
+              "sheet_metal": 0.010003383032748059,
+              "vial": 0.00221700020991189,
+              "wallplugs": 0.011955901751892761,
+              "walnuts": 0.012663157332936326
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          }
+        },
+        "quantization_max_absolute_metric_error": 4.7477200922907414e-05
+      },
+      "max10": {
+        "passed": true,
+        "gates": {
+          "current": {
+            "means": {
+              "all": {
+                "control": 0.6398199271856772,
+                "candidate": 0.6815400324023363
+              },
+              "regular": {
+                "control": 0.6549682667454559,
+                "candidate": 0.6906390677285374
+              },
+              "shift": {
+                "control": 0.6390253084689287,
+                "candidate": 0.6807337215756423
+              }
+            },
+            "macro_deltas": {
+              "all": 0.04172010521665914,
+              "regular": 0.03567080098308151,
+              "shift": 0.04170841310671358
+            },
+            "per_category_deltas": {
+              "can": 0.01429264083099871,
+              "fabric": 0.17288234953337467,
+              "fruit_jelly": 0.006425827973327358,
+              "rice": 0.029276011612072272,
+              "sheet_metal": 0.07237614673953918,
+              "vial": -0.0010847676832628217,
+              "wallplugs": 0.03663216432998184,
+              "walnuts": 0.0029604683972416224
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          },
+          "mining_tail": {
+            "means": {
+              "all": {
+                "control": 0.6751946446652519,
+                "candidate": 0.6815400324023363
+              },
+              "regular": {
+                "control": 0.6841018824157237,
+                "candidate": 0.6906390677285374
+              },
+              "shift": {
+                "control": 0.6744158425559598,
+                "candidate": 0.6807337215756423
+              }
+            },
+            "macro_deltas": {
+              "all": 0.006345387737084374,
+              "regular": 0.006537185312813776,
+              "shift": 0.006317879019682504
+            },
+            "per_category_deltas": {
+              "can": 0.011588439434112696,
+              "fabric": 0.005614437019487495,
+              "fruit_jelly": -0.009824661863385153,
+              "rice": 0.0012519366068607374,
+              "sheet_metal": -0.0045162267197901285,
+              "vial": 0.007106821084647885,
+              "wallplugs": 0.010722581757254934,
+              "walnuts": 0.028819774577486967
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          },
+          "pca_tail": {
+            "means": {
+              "all": {
+                "control": 0.6416945114444078,
+                "candidate": 0.6815400324023363
+              },
+              "regular": {
+                "control": 0.6573836905629054,
+                "candidate": 0.6906390677285374
+              },
+              "shift": {
+                "control": 0.6406764436695568,
+                "candidate": 0.6807337215756423
+              }
+            },
+            "macro_deltas": {
+              "all": 0.03984552095792848,
+              "regular": 0.033255377165632094,
+              "shift": 0.04005727790608549
+            },
+            "per_category_deltas": {
+              "can": 0.007688104516574812,
+              "fabric": 0.1659764753543168,
+              "fruit_jelly": 0.007968020753550964,
+              "rice": 0.02756118673512764,
+              "sheet_metal": 0.07490377789072467,
+              "vial": -0.0019406573720637255,
+              "wallplugs": 0.03419249006872871,
+              "walnuts": 0.0024147697164673687
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          },
+          "max3": {
+            "means": {
+              "all": {
+                "control": 0.6776494817441812,
+                "candidate": 0.6815400324023363
+              },
+              "regular": {
+                "control": 0.6874517821467907,
+                "candidate": 0.6906390677285374
+              },
+              "shift": {
+                "control": 0.676731844801606,
+                "candidate": 0.6807337215756423
+              }
+            },
+            "macro_deltas": {
+              "all": 0.003890550658155134,
+              "regular": 0.003187285581746746,
+              "shift": 0.004001876774036295
+            },
+            "per_category_deltas": {
+              "can": 6.500928466102174e-06,
+              "fabric": 0.006819015634130454,
+              "fruit_jelly": 0.0006484130753096062,
+              "rice": 0.0042286857329164595,
+              "sheet_metal": 0.01127419798672502,
+              "vial": 0.00019083659011420728,
+              "wallplugs": 0.0017926270555201906,
+              "walnuts": 0.006164128262059587
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          }
+        },
+        "quantization_max_absolute_metric_error": 2.457223381935325e-05
+      },
+      "add10": {
+        "passed": true,
+        "gates": {
+          "current": {
+            "means": {
+              "all": {
+                "control": 0.6398199271856772,
+                "candidate": 0.6886884182668473
+              },
+              "regular": {
+                "control": 0.6549682667454559,
+                "candidate": 0.6960882125668056
+              },
+              "shift": {
+                "control": 0.6390253084689287,
+                "candidate": 0.6880748388495415
+              }
+            },
+            "macro_deltas": {
+              "all": 0.048868491081170196,
+              "regular": 0.0411199458213497,
+              "shift": 0.04904953038061277
+            },
+            "per_category_deltas": {
+              "can": 0.03281474556182443,
+              "fabric": 0.17521720950728004,
+              "fruit_jelly": 0.01855617490727779,
+              "rice": 0.029653407801383924,
+              "sheet_metal": 0.07615194014028681,
+              "vial": 0.0009707429736064421,
+              "wallplugs": 0.04659242077131531,
+              "walnuts": 0.010991286986386961
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          },
+          "mining_tail": {
+            "means": {
+              "all": {
+                "control": 0.6751946446652519,
+                "candidate": 0.6886884182668473
+              },
+              "regular": {
+                "control": 0.6841018824157237,
+                "candidate": 0.6960882125668056
+              },
+              "shift": {
+                "control": 0.6744158425559598,
+                "candidate": 0.6880748388495415
+              }
+            },
+            "macro_deltas": {
+              "all": 0.013493773601595427,
+              "regular": 0.01198633015108197,
+              "shift": 0.013658996293581693
+            },
+            "per_category_deltas": {
+              "can": 0.030110544164938413,
+              "fabric": 0.007949296993392863,
+              "fruit_jelly": 0.0023056850705652776,
+              "rice": 0.0016293327961723891,
+              "sheet_metal": -0.0007404333190424994,
+              "vial": 0.009162331741517149,
+              "wallplugs": 0.020682838198588405,
+              "walnuts": 0.036850593166632306
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          },
+          "pca_tail": {
+            "means": {
+              "all": {
+                "control": 0.6416945114444078,
+                "candidate": 0.6886884182668473
+              },
+              "regular": {
+                "control": 0.6573836905629054,
+                "candidate": 0.6960882125668056
+              },
+              "shift": {
+                "control": 0.6406764436695568,
+                "candidate": 0.6880748388495415
+              }
+            },
+            "macro_deltas": {
+              "all": 0.046993906822439535,
+              "regular": 0.03870452200390029,
+              "shift": 0.047398395179984676
+            },
+            "per_category_deltas": {
+              "can": 0.02621020924740053,
+              "fabric": 0.16831133532822218,
+              "fruit_jelly": 0.020098367687501395,
+              "rice": 0.027938582924439292,
+              "sheet_metal": 0.0786795712914723,
+              "vial": 0.00011485328480553836,
+              "wallplugs": 0.04415274651006218,
+              "walnuts": 0.010445588305612707
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          },
+          "max3": {
+            "means": {
+              "all": {
+                "control": 0.6776494817441812,
+                "candidate": 0.6886884182668473
+              },
+              "regular": {
+                "control": 0.6874517821467907,
+                "candidate": 0.6960882125668056
+              },
+              "shift": {
+                "control": 0.676731844801606,
+                "candidate": 0.6880748388495415
+              }
+            },
+            "macro_deltas": {
+              "all": 0.011038936522666187,
+              "regular": 0.00863643042001494,
+              "shift": 0.011342994047935484
+            },
+            "per_category_deltas": {
+              "can": 0.01852860565929182,
+              "fabric": 0.009153875608035822,
+              "fruit_jelly": 0.012778760009260037,
+              "rice": 0.004606081922228111,
+              "sheet_metal": 0.01504999138747265,
+              "vial": 0.002246347246983471,
+              "wallplugs": 0.011752883496853661,
+              "walnuts": 0.014194946851204926
+            },
+            "checks": {
+              "control_replay": true,
+              "all_categories": true,
+              "macro_aupro": true,
+              "worst_category": true,
+              "regular_shift": true
+            },
+            "passes_fusion_pilot": true
+          }
+        },
+        "quantization_max_absolute_metric_error": 4.673872924204625e-05
+      }
+    },
+    "new_candidates_passed": true,
+    "retained_validated_control": false,
+    "deployment_seed": 0,
+    "category_or_seed_switching": false
+  },
+  "complement": {
+    "passed": true,
+    "gates": {
+      "current": {
+        "means": {
+          "all": {
+            "control": 0.6398199271856772,
+            "candidate": 0.6776494817441812
+          },
+          "regular": {
+            "control": 0.6549682667454559,
+            "candidate": 0.6874517821467907
+          },
+          "shift": {
+            "control": 0.6390253084689287,
+            "candidate": 0.676731844801606
+          }
+        },
+        "macro_deltas": {
+          "all": 0.03782955455850401,
+          "regular": 0.03248351540133476,
+          "shift": 0.03770653633267729
+        },
+        "per_category_deltas": {
+          "can": 0.014286139902532607,
+          "fabric": 0.16606333389924421,
+          "fruit_jelly": 0.005777414898017752,
+          "rice": 0.025047325879155813,
+          "sheet_metal": 0.06110194875281416,
+          "vial": -0.001275604273377029,
+          "wallplugs": 0.03483953727446165,
+          "walnuts": -0.003203659864817965
+        },
+        "checks": {
+          "control_replay": true,
+          "all_categories": true,
+          "macro_aupro": true,
+          "worst_category": true,
+          "regular_shift": true
+        },
+        "passes_fusion_pilot": true
+      },
+      "mining_tail": {
+        "means": {
+          "all": {
+            "control": 0.6751946446652519,
+            "candidate": 0.6776494817441812
+          },
+          "regular": {
+            "control": 0.6841018824157237,
+            "candidate": 0.6874517821467907
+          },
+          "shift": {
+            "control": 0.6744158425559598,
+            "candidate": 0.676731844801606
+          }
+        },
+        "macro_deltas": {
+          "all": 0.0024548370789292395,
+          "regular": 0.0033498997310670298,
+          "shift": 0.0023160022456462093
+        },
+        "per_category_deltas": {
+          "can": 0.011581938505646594,
+          "fabric": -0.0012045786146429593,
+          "fruit_jelly": -0.01047307493869476,
+          "rice": -0.002976749126055722,
+          "sheet_metal": -0.01579042470651515,
+          "vial": 0.006915984494533678,
+          "wallplugs": 0.008929954701734744,
+          "walnuts": 0.02265564631542738
+        },
+        "checks": {
+          "control_replay": true,
+          "all_categories": true,
+          "macro_aupro": true,
+          "worst_category": true,
+          "regular_shift": true
+        },
+        "passes_fusion_pilot": true
+      },
+      "pca_tail": {
+        "means": {
+          "all": {
+            "control": 0.6416945114444078,
+            "candidate": 0.6776494817441812
+          },
+          "regular": {
+            "control": 0.6573836905629054,
+            "candidate": 0.6874517821467907
+          },
+          "shift": {
+            "control": 0.6406764436695568,
+            "candidate": 0.676731844801606
+          }
+        },
+        "macro_deltas": {
+          "all": 0.03595497029977335,
+          "regular": 0.030068091583885348,
+          "shift": 0.03605540113204919
+        },
+        "per_category_deltas": {
+          "can": 0.00768160358810871,
+          "fabric": 0.15915745972018636,
+          "fruit_jelly": 0.007319607678241358,
+          "rice": 0.02333250100221118,
+          "sheet_metal": 0.06362957990399964,
+          "vial": -0.0021314939621779327,
+          "wallplugs": 0.03239986301320852,
+          "walnuts": -0.0037493585455922185
+        },
+        "checks": {
+          "control_replay": true,
+          "all_categories": true,
+          "macro_aupro": true,
+          "worst_category": true,
+          "regular_shift": true
+        },
+        "passes_fusion_pilot": true
+      }
+    },
+    "quantization_max_absolute_metric_error": 3.084741937386948e-05,
+    "deployment_eligible_arm": "complement_f16"
+  },
+  "stage_budgets": {
+    "complement": {
+      "cap_usd": 1.25,
+      "held_reservations_usd": 0.7408767708333335,
+      "attempts": [
+        {
+          "stage": "can-score",
+          "status": "completed",
+          "seconds": 105.21843859100001,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "fabric-score",
+          "status": "completed",
+          "seconds": 178.349223779,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "fruit_jelly-score",
+          "status": "completed",
+          "seconds": 95.201416961,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "normal",
+          "status": "completed",
+          "seconds": 369.437176592,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "rice-score",
+          "status": "completed",
+          "seconds": 152.550433317,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "sheet_metal-score",
+          "status": "completed",
+          "seconds": 236.68796654,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "vial-score",
+          "status": "completed",
+          "seconds": 97.474060771,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "wallplugs-score",
+          "status": "completed",
+          "seconds": 169.13099607999996,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "walnuts-score",
+          "status": "completed",
+          "seconds": 218.088886756,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        }
+      ],
+      "reservations_without_attempt_receipt": [],
+      "measured_active_usd": {
+        "completed": 0.14292843436821012,
+        "failed": 0
+      },
+      "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+    },
+    "family": {
+      "cap_usd": 1.0,
+      "held_reservations_usd": 0.6853667708333335,
+      "attempts": [
+        {
+          "stage": "can-score",
+          "status": "completed",
+          "seconds": 97.329390881,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "fabric-score",
+          "status": "completed",
+          "seconds": 178.680605748,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "fruit_jelly-score",
+          "status": "completed",
+          "seconds": 96.928667445,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "rice-score",
+          "status": "completed",
+          "seconds": 184.688557812,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "sheet_metal-score",
+          "status": "completed",
+          "seconds": 158.266057174,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "vial-score",
+          "status": "completed",
+          "seconds": 150.645125005,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "wallplugs-score",
+          "status": "completed",
+          "seconds": 273.67865293700004,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        },
+        {
+          "stage": "walnuts-score",
+          "status": "completed",
+          "seconds": 198.56088667200004,
+          "hourly_usd": 0.31720000000000004,
+          "error": null
+        }
+      ],
+      "reservations_without_attempt_receipt": [],
+      "measured_active_usd": {
+        "completed": 0.11796121214816467,
+        "failed": 0
+      },
+      "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+    }
+  },
+  "source_checks": {
+    "complement": {
+      "ad2_e21_fusion.py": true,
+      "modal_baseline.py": true,
+      "modal_context_reconstruction.py": true,
+      "modal_dinov3_7b_maps.py": true,
+      "modal_directional_residual.py": true,
+      "modal_extension_protocol.py": true,
+      "modal_fixed_reference_nn.py": true,
+      "modal_head_common.py": true,
+      "modal_layer_diagnostics.py": true,
+      "modal_local_subspaces.py": true,
+      "modal_pca_native_fusion.py": true,
+      "modal_pca_native_fusion_report.py": true,
+      "modal_raw_reference_nn.py": true,
+      "modal_residual_statistics.py": true,
+      "modal_round11_common.py": true,
+      "modal_round11_query.py": true,
+      "modal_round11_scoring.py": true,
+      "modal_round13_cache.py": true,
+      "modal_round13_common.py": true,
+      "modal_round13_fit.py": true,
+      "modal_round13_query.py": true,
+      "modal_round13_screen.py": true,
+      "modal_round13_train.py": true,
+      "modal_round14_common.py": true,
+      "modal_round16_assets.py": true,
+      "modal_round16_common.py": true,
+      "modal_round16_prepare.py": true,
+      "modal_round16_profile.py": true,
+      "modal_round2_common.py": true,
+      "modal_round4_features.py": true,
+      "modal_round7_baseline.py": true,
+      "modal_round7_common.py": true,
+      "modal_round7_nn.py": true,
+      "modal_round7_reference.py": true,
+      "modal_round7_warm.py": true,
+      "modal_round8_query.py": true,
+      "modal_round8_reconstruction.py": true,
+      "modal_round8_smoke.py": true,
+      "modal_round8_train.py": true,
+      "modal_round9_score.py": true,
+      "modal_routing_gradient.py": true,
+      "modal_streaming_moments.py": true,
+      "modal_round16_fit.py": true,
+      "modal_round16_training.py": true,
+      "modal_round16_screen.py": true,
+      "modal_round16_query.py": true,
+      "modal_round16_scoring.py": true,
+      "modal_eight_category_gates.py": true,
+      "modal_tail_calibration.py": true,
+      "modal_round16_score_recovery.py": true,
+      "modal_round18_screen.py": true,
+      "modal_round18_complement.py": true
+    },
+    "family": {
+      "ad2_e21_fusion.py": true,
+      "modal_baseline.py": true,
+      "modal_context_reconstruction.py": true,
+      "modal_dinov3_7b_maps.py": true,
+      "modal_directional_residual.py": true,
+      "modal_extension_protocol.py": true,
+      "modal_fixed_reference_nn.py": true,
+      "modal_head_common.py": true,
+      "modal_layer_diagnostics.py": true,
+      "modal_local_subspaces.py": true,
+      "modal_pca_native_fusion.py": true,
+      "modal_pca_native_fusion_report.py": true,
+      "modal_raw_reference_nn.py": true,
+      "modal_residual_statistics.py": true,
+      "modal_round11_common.py": true,
+      "modal_round11_query.py": true,
+      "modal_round11_scoring.py": true,
+      "modal_round13_cache.py": true,
+      "modal_round13_common.py": true,
+      "modal_round13_fit.py": true,
+      "modal_round13_query.py": true,
+      "modal_round13_screen.py": true,
+      "modal_round13_train.py": true,
+      "modal_round14_common.py": true,
+      "modal_round16_assets.py": true,
+      "modal_round16_common.py": true,
+      "modal_round16_prepare.py": true,
+      "modal_round16_profile.py": true,
+      "modal_round2_common.py": true,
+      "modal_round4_features.py": true,
+      "modal_round7_baseline.py": true,
+      "modal_round7_common.py": true,
+      "modal_round7_nn.py": true,
+      "modal_round7_reference.py": true,
+      "modal_round7_warm.py": true,
+      "modal_round8_query.py": true,
+      "modal_round8_reconstruction.py": true,
+      "modal_round8_smoke.py": true,
+      "modal_round8_train.py": true,
+      "modal_round9_score.py": true,
+      "modal_routing_gradient.py": true,
+      "modal_streaming_moments.py": true,
+      "modal_round16_fit.py": true,
+      "modal_round16_training.py": true,
+      "modal_round16_screen.py": true,
+      "modal_round16_query.py": true,
+      "modal_round16_scoring.py": true,
+      "modal_eight_category_gates.py": true,
+      "modal_tail_calibration.py": true,
+      "modal_round16_score_recovery.py": true,
+      "modal_round18_screen.py": true,
+      "modal_round18_complement.py": true,
+      "modal_round21_family.py": true,
+      "modal_composition_family.py": true
+    }
+  },
+  "mask_reference_preserved": true,
+  "scope": "Reused-development global model selection; seed public confirmation and full export remain separate gates"
+}

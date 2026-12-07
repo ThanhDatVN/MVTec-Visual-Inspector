@@ -1,0 +1,4458 @@
+{
+  "category": "fabric",
+  "deployment_seed": 0,
+  "source_weights_sha256": "efbdfa1da725d1e16d1236c0b93babddf1fa93a0e9880461fae87efe1dbf1c71",
+  "weights": {
+    "path": "fabric/weights.npz",
+    "sha256": "2378fe02d593777fd089fa04559a0ed1e868b0c21fa7f286b467e50b11096dc9",
+    "bytes": 25381188,
+    "key": "bcd401f0d0c7f0b86f09e0726d20045117a4f7e85bcc74bc8658317cff3b51e8"
+  },
+  "decoder": {
+    "width": 256,
+    "heads": 8,
+    "blocks": 4,
+    "mlp_ratio": 4,
+    "dropout": 0.2,
+    "attention_eps": 1e-08
+  },
+  "teacher_layers": [
+    9,
+    17,
+    25,
+    33
+  ],
+  "p95": 0.13130753134993256,
+  "tail": {
+    "q95": 1.0000000159898264,
+    "q99": 1.159788634724464,
+    "width": 0.15978861873463757,
+    "range": [
+      0.30682963132858276,
+      2.2049458026885986
+    ],
+    "bins": 65536,
+    "native_pixels": 215580672,
+    "originals": 43,
+    "source_split": "validation",
+    "image_fpr_claim": false
+  },
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "records": {
+    "validation": [
+      {
+        "id": "fabric/validation/good/000_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/ccf699ed6b0c1a6cefd99249.npz",
+        "sha256": "7b0499758ae0c3da2d068da7f2b46c64c9a099518053d172f8a5424a982d9cae",
+        "bytes": 1067623,
+        "key": "4e2e33c421ad54ae8c3d806be21642dbc53180eb4968ec8db089b817ccf2eccb"
+      },
+      {
+        "id": "fabric/validation/good/001_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/38a74ba66900550db3b44535.npz",
+        "sha256": "0c9cdaf1a0aec445dbaade7114f1bbdb494a0e7c0b3bebc51ee3454d040d283f",
+        "bytes": 1063559,
+        "key": "e98745f97dd1867e936b117d6c380bcc48a9cc29d593b48ca72ec970855cc0bd"
+      },
+      {
+        "id": "fabric/validation/good/002_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/e19f50f066e6d2d8ec433e06.npz",
+        "sha256": "87a46ccc872be2548125370f515efbc16937e964a95db8184c663d807c31a22d",
+        "bytes": 1071593,
+        "key": "53e49378fa01c0f0ab73bb99416d53886a1da7d582e8a68eb01e499501edecf0"
+      },
+      {
+        "id": "fabric/validation/good/003_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/b089b1bb0abbb5f3d9f854a0.npz",
+        "sha256": "92cb41d52ee29a0bf0e5398aac717d68f071a788b0ddd997ad700455bbcbe6c8",
+        "bytes": 1065337,
+        "key": "4bcbbb1ce6a8dec546882470b4f92a42e54a79a29597f2f20d81986f0d83e327"
+      },
+      {
+        "id": "fabric/validation/good/004_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/e32018a446ef0709eace2903.npz",
+        "sha256": "cbdfe336c6f7c32553c87418e49603527f2975f04d2afd9ac1309fd28d90fba4",
+        "bytes": 1060900,
+        "key": "46fdae60250c97068b433579f266921f52b88ec4665a1bd652f78d98e8b425aa"
+      },
+      {
+        "id": "fabric/validation/good/005_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/8602e76d212959ffa83ded16.npz",
+        "sha256": "d83afb746e3d80f9cb135b9d156d261cb6dc4f94ece0c696a114e0fe857216b0",
+        "bytes": 1065691,
+        "key": "4a6c94720828f2ea5d9799a4e4cdc947ec3b10ca0bb609b5a0a10ff24ae81b73"
+      },
+      {
+        "id": "fabric/validation/good/006_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/0aaf71e1512da01dbfa42adb.npz",
+        "sha256": "81bc6f01850fc99ae7728d4ff29b40905231cc269b6cd5089d5cfcc13777413d",
+        "bytes": 1071564,
+        "key": "8ea12c3346911c4aab7f930fa1078c198e66afdb3d5841bd5cc8e91c0eb98f8e"
+      },
+      {
+        "id": "fabric/validation/good/007_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/3b09a179d8b95d18a0541957.npz",
+        "sha256": "9e09d0e674d98872ca1598c0eab97c1c1a065e0156643d15041b5e629a18b698",
+        "bytes": 1066079,
+        "key": "5f7b96243e489daeb37b88bddeea227bf175d8e427fac2fa6683d0656d502898"
+      },
+      {
+        "id": "fabric/validation/good/008_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/d2e11cd1f7e9a5c1568c4823.npz",
+        "sha256": "9595c0662f858d24c357f50c61c60274235c3a15da0c421f15fc166b5f711f74",
+        "bytes": 1060180,
+        "key": "a6baf6a1c04efd59f5bbd3e2bc3da8dd6439a9a36450be223240cd59c06f430d"
+      },
+      {
+        "id": "fabric/validation/good/009_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/0839311ad03a56efe16cadbd.npz",
+        "sha256": "0038cea72cdb7af43a51065664e5bce6992df35e57ee57f20e3caa899f5f287a",
+        "bytes": 1068881,
+        "key": "4e4af3ecea0a4fab17b136dfc50c282a030f2ad2ab33350c2e1c1c52484f6ba5"
+      },
+      {
+        "id": "fabric/validation/good/010_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/1fc21496a470bf3064327dcd.npz",
+        "sha256": "f026d67d92cf7515a20d01989e4ae1b50ccf5cbff24fa5783606fe4fa1e9192a",
+        "bytes": 1057741,
+        "key": "08a7849a79ccaaff6e35ca7497441af5378cd495c687fdad5e09a2ecc99b7d0c"
+      },
+      {
+        "id": "fabric/validation/good/011_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/6107289e5b28274b0dcd6850.npz",
+        "sha256": "dcc546d8ea3182781825b8644df8271cb5ba99f5166a3f3d026c84f8ed3b00e1",
+        "bytes": 1069764,
+        "key": "37441f66bf6724c6fb32ed3682abcfd74bafa3929d2f7aa705d106e66004a8bb"
+      },
+      {
+        "id": "fabric/validation/good/012_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/f3d7276cb5aa0adfb5f7feac.npz",
+        "sha256": "488453f4e408036340d0d244b4a4adac1e21a42e205ecb5514e30c337436948d",
+        "bytes": 1066322,
+        "key": "9d2ecf52910905caf465993eb574d83b002d2b39d4ba4060246373444dbfa5ef"
+      },
+      {
+        "id": "fabric/validation/good/013_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/bef7c90d5c8ffd43d45de890.npz",
+        "sha256": "1ede33ac6ae31432ce4226ccd515c37423ba0831c55db934b1e19df0f3ccd9f6",
+        "bytes": 1063632,
+        "key": "25fb8e9717341592bfa7a550aa3516807f2bcffd7bda8c135fc3a2bf37947de2"
+      },
+      {
+        "id": "fabric/validation/good/014_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/4c8c6fd373dfa1b03941d314.npz",
+        "sha256": "12b98d17751e787278cbfa7f1080dd4084f630c8c57e6fdc9c2ef116830132ac",
+        "bytes": 1071903,
+        "key": "57d8f8f1f46b2b296cee8d59fb2221a944fe5542d0a6e52ba843c661df20826c"
+      },
+      {
+        "id": "fabric/validation/good/015_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/d7924540d0138aecc2127433.npz",
+        "sha256": "8e6d020832e0f14c1733a29719427431d389630503e3ce0314c19877b39b12d6",
+        "bytes": 1067767,
+        "key": "e3ebfc59680044264221f57d1c0ce4365b0489d45ed11a9e305bdc926cf70750"
+      },
+      {
+        "id": "fabric/validation/good/016_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/4b8dc27d655727783a4af96a.npz",
+        "sha256": "1d1257efbdcc2830977b986a0db89295f02fc98337c9742ac7fead656100be3e",
+        "bytes": 1069162,
+        "key": "ebdf9289104dce56d0e0d3e7add248a85e78f9b4bcb84a53a0e7bfd758e50b41"
+      },
+      {
+        "id": "fabric/validation/good/017_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/22daedfdaa88f620c48d5c16.npz",
+        "sha256": "09c34c917aa76638833dffe1cfe074ae42701bc8a0dd20391bad288dd412f040",
+        "bytes": 1061533,
+        "key": "822e281d4b9f73c1932ad72111527beb806b6d7e0dc8ee830a30999a018d45fe"
+      },
+      {
+        "id": "fabric/validation/good/018_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/647de00db11d06dd3adc06fb.npz",
+        "sha256": "096cb0048c7bd67fcf84660d4d00fd0770fb590f7c2d9c02a0bc85c64bb59d33",
+        "bytes": 1067328,
+        "key": "5ed2482f8de693f85e27edfa9de2d054e370a1dc7ea7f4b92674ad06b4ce7708"
+      },
+      {
+        "id": "fabric/validation/good/019_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/55d723995f5bba2a77ebf1f9.npz",
+        "sha256": "89eab0afbe4a1560e90c0eaf1731ebcd049c52772dcea468500534eddef649dc",
+        "bytes": 1058841,
+        "key": "c64fb7b5420abff4c2ad1721a4fc54ddcd69531112e6436730461ab8c7fd5f53"
+      },
+      {
+        "id": "fabric/validation/good/020_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/0282749a808d4a4a6b058c7e.npz",
+        "sha256": "667ee4e4ee68813e3c36b3e48b6e846572d724bcaf0501ec56378e155c6523d6",
+        "bytes": 1067406,
+        "key": "c1228e767c61ba94c80f4a43934411dfcc7bbb356cd2b9317329e4a147c692de"
+      },
+      {
+        "id": "fabric/validation/good/021_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/3a0c38db9be736f933e23b5d.npz",
+        "sha256": "14dab887311f66910ee56846a4e5095b654bdbbbc50eca429b8f7700b9224524",
+        "bytes": 1067492,
+        "key": "e907f0b6b8560ac965144ff7ce340db585484ecc25b33d89eaef63120f3c3b23"
+      },
+      {
+        "id": "fabric/validation/good/022_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/c554023e43bdcb331c368c64.npz",
+        "sha256": "0b447827b71fd07d6be43016768b1df59fb26d83afda89368add7530585d6fb7",
+        "bytes": 1059761,
+        "key": "77a28825eca0673997ec8c651b6e65eefee72724e657142c27bfcbdcc07d261b"
+      },
+      {
+        "id": "fabric/validation/good/023_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/ec36cdd9f0035e8a81147b5d.npz",
+        "sha256": "c1b09cc2ff2aea3a51fb227efc845ef3618c465eaf57aa65fc8186eff6db4dab",
+        "bytes": 1069006,
+        "key": "b066832cc2a433614366ee364928dfdd0567c0b3c1a65cdb3ed2db9eeab3b232"
+      },
+      {
+        "id": "fabric/validation/good/024_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/0fbe9965963f375648470438.npz",
+        "sha256": "8155c82b967dac05f83790d00c64a154b383c32cfc5281930336e9d0a590b746",
+        "bytes": 1060518,
+        "key": "9f81f53e8877734cfbf11acf84d576356c21bdf8613d61893645408b2171a068"
+      },
+      {
+        "id": "fabric/validation/good/025_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/572dd131d4929fa08829c814.npz",
+        "sha256": "5f83a370defe7ad51116a13fcb693e3ba1b48ba7ff171d5298c1723636035d80",
+        "bytes": 1069153,
+        "key": "2e75f21d43631721226253eb883ab1601970b79050e3c9ded4dc656fac7408c1"
+      },
+      {
+        "id": "fabric/validation/good/026_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/f9c5d8df6aa91fc4934f869c.npz",
+        "sha256": "8e7e94ea7c9ab0c9462ada21b551af41868b85a19034481e558ee31d5ce613fd",
+        "bytes": 1069140,
+        "key": "ba9977b90d01207a127430c1085978835192afda30e539f2dd2135de4f42467b"
+      },
+      {
+        "id": "fabric/validation/good/027_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/0be626a124293165923d13d2.npz",
+        "sha256": "2e48e2deeda669c21717701a3d7e19073798a5f20b9a309a5fa8a8acd7544397",
+        "bytes": 1064760,
+        "key": "682c47b07800b7c6620139ec3795b057b589b4bec8d2c4c5d2ba075f6c82a65f"
+      },
+      {
+        "id": "fabric/validation/good/028_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/c634d57728396ba5ac8deb39.npz",
+        "sha256": "6a4e201dde38c5866d666f4376a6b66407b1ae50053ef5a29b91dac523c579ba",
+        "bytes": 1071754,
+        "key": "24709d1d95c7361e2c440838d285d14b0af565d058b1a22b45c9f439c9231beb"
+      },
+      {
+        "id": "fabric/validation/good/029_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/5ddf8db5732d19d30d0d3376.npz",
+        "sha256": "0237268504247e487c0f8e0dea500946eca10ec5eec5dd3a6f13de60db05a533",
+        "bytes": 1058860,
+        "key": "e245f4d03546dabf758801f35b6ad1cc624e7cbaaf2fbdcae9dd3e74861cf0c4"
+      },
+      {
+        "id": "fabric/validation/good/030_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/56ef291a7c081e6da7b17c03.npz",
+        "sha256": "081d8e4b8f00d13c1f8bc386320fb60ec4127b2a8c64024299d4ebd032694598",
+        "bytes": 1057526,
+        "key": "d511c3222dbf335a3893bbd4d6ca0f745a12fddad189da025025f1a6f74c394c"
+      },
+      {
+        "id": "fabric/validation/good/031_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/1cff8b80b77e6b53321782ba.npz",
+        "sha256": "01600012b0fab95df37f6b7b41432797145e353de7c13e4ca77c307c585789ac",
+        "bytes": 1067466,
+        "key": "945cc5798b31275e459297bebfd3c27ef7710ef801bd49ea3367dadf9e47994d"
+      },
+      {
+        "id": "fabric/validation/good/032_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/4e39493d5ec277d65fdd2741.npz",
+        "sha256": "3d940062bbdef0aca36fa2d8d900c55bc5db04e1accee166b7e6eb31b16390de",
+        "bytes": 1070214,
+        "key": "3860aaeeb6ecb4530784ac83d12f4324ce6fa724c83e64232fcc640f65a969b9"
+      },
+      {
+        "id": "fabric/validation/good/033_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/6742ddfbf7d35c0d34edd060.npz",
+        "sha256": "3328a290491b84d1ca6d36c03593e82d551e8d6f33f52f8b4b6379a52f5f704e",
+        "bytes": 1070034,
+        "key": "412b464b9bce70374f922c53cc76fb20bacd875420d44038d635c78547064b71"
+      },
+      {
+        "id": "fabric/validation/good/034_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/179c6643b7358724cce0fbfc.npz",
+        "sha256": "797413ad0169b561ae8391361d336e6b4c9c987139b0d204cbbaf2e17d86f932",
+        "bytes": 1059266,
+        "key": "5c4f1bbf1569a708bf0430a462bbffd8a3e9b5a2bfb98f3ee96be4646cd360e9"
+      },
+      {
+        "id": "fabric/validation/good/035_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/77bf1c99d917093a8a199a54.npz",
+        "sha256": "e5babbd40d4d3585d4fa4a8d7d634ae957932f37469b7ce1eadaae66d4852a98",
+        "bytes": 1059705,
+        "key": "49800ec44c7fb822096e3cacb12794e53003c77b5e99947a7acea94fb7f47644"
+      },
+      {
+        "id": "fabric/validation/good/036_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/20641731a822f6ee25fe014f.npz",
+        "sha256": "4841f6cb183f6cf8cf3bfa8d80d300d8bb0ef8b616063658a95b104943f1a405",
+        "bytes": 1058162,
+        "key": "c2b1c752294c314ef2e4ee91c1dfa19092356092082c99dbbae0d5b2646f23c0"
+      },
+      {
+        "id": "fabric/validation/good/037_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/d8c3f4d059f43b1480c67adf.npz",
+        "sha256": "605bfe4a7623bc57f433fc373e54a658775f621d331f5d54a624d36f2552efb2",
+        "bytes": 1068161,
+        "key": "9cf12d6d02b1dd489edb76a587946663d306346a872da802f836d175b5a73b39"
+      },
+      {
+        "id": "fabric/validation/good/038_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/f2e6252c172cd2d578ec083d.npz",
+        "sha256": "85d10d2bac71058dc16a9d8524d08d366ac258d8cb1c83db9ec44903bf050e48",
+        "bytes": 1058530,
+        "key": "148dce3bfa50e435c11f000caa9275a0f552491f1dfefcc5930ee6e3c655bd08"
+      },
+      {
+        "id": "fabric/validation/good/039_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/be70549da4c2569ab748e0b5.npz",
+        "sha256": "f635c749f479ee761ea41f76d7e76137259dcdfba1ac356c72d90f8149cdd41d",
+        "bytes": 1064436,
+        "key": "97db03227b47ca25ea15ece84b09943d48e903eb3af2b3e51b9f3bcfd8adcc3e"
+      },
+      {
+        "id": "fabric/validation/good/040_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/be8fe68d54b6c422cc455ffc.npz",
+        "sha256": "7fb18e783e31ad3cbedae7e146da4fbf5d6978640ae2c64e9a18b1399755537b",
+        "bytes": 1069035,
+        "key": "1a62ba94e303a4eb076a7d8f0a0a1752aeca4cae4b33c55ed66e8189f87fe683"
+      },
+      {
+        "id": "fabric/validation/good/041_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/9c88b12db03ad1f4910dd710.npz",
+        "sha256": "b2dea54aab3a4c570db3224f8885824728e2b936d36288266185999e82ba5411",
+        "bytes": 1058485,
+        "key": "df362db9c35f53002cb2555072fbca10d2e372db8e52d7ad82ccb5986bfa937c"
+      },
+      {
+        "id": "fabric/validation/good/042_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/validation/4ed717f8cd0ade12d84dfd70.npz",
+        "sha256": "b1325e4ac2c81eb13f47966bfd522fe738874b197512422c6a89c858b8497c35",
+        "bytes": 1065484,
+        "key": "6626adbf64758defb910f0438e4cc26deb42eb3311738577ed73bfae93f3ab69"
+      }
+    ],
+    "test_public": [
+      {
+        "id": "fabric/test_public/bad/000_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/e29135bb696341d159a53721.npz",
+        "sha256": "599074668717e2dee7b0c2dc9839216f9f6baa0cb61c74696476c5161354b5dd",
+        "bytes": 1063979,
+        "key": "072e6839bd7c15eda056011c06aa4f8290df05c3ca22cfc621a20fa79065022d"
+      },
+      {
+        "id": "fabric/test_public/bad/000_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/ed3e9a008b4e62ac8547f009.npz",
+        "sha256": "17b13bb5b8f6e4760b9179175b7f035410171fd69166160ee9dd5069939dd69d",
+        "bytes": 1064330,
+        "key": "91f73704706fa3c9de294b7834c069c33f9b7cadcb9a5f9eea869ae897bd262d"
+      },
+      {
+        "id": "fabric/test_public/bad/000_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/7d2440fcf8d87706cfdfec17.npz",
+        "sha256": "c224c7f73b4443dd1933bfc829e18d5d1775783d2d2d9fa959744788426c3b44",
+        "bytes": 1060847,
+        "key": "1b137bd58b8fca436bbcc38eea36fc8815412f19fe6749324dadec9f30e596fc"
+      },
+      {
+        "id": "fabric/test_public/bad/000_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/65f8e0f925f8b4311b6bde67.npz",
+        "sha256": "abf1de671b96c8206da18cee941221f277cc8dd33b06ba22c54e8feb68fcf036",
+        "bytes": 1066147,
+        "key": "c60c3ca2528c1d48a2acca3d8379fb92162b9fb7ed957fcdc4b57c2532825932"
+      },
+      {
+        "id": "fabric/test_public/bad/000_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/e33f73e5dd049ff863bfe4dc.npz",
+        "sha256": "ef82d9edc2f8d3f1e6cf4a2a85366ebfa8d2fe8fe1f994c64579a5231d237dde",
+        "bytes": 1065323,
+        "key": "911d7666ac622deed9adf73a573e54f03dc062130f3e80b1f1e6fe748470d67d"
+      },
+      {
+        "id": "fabric/test_public/bad/000_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/2a44777a2b13dcabd6fc7b48.npz",
+        "sha256": "556236be612dfb629420fbdb0740327cf5f481d68d4aad4392773959922b1301",
+        "bytes": 1064441,
+        "key": "2d09964693a5bf59a301da5ef0bfe5cf4f9a8cb178769d5019509047d0864cb3"
+      },
+      {
+        "id": "fabric/test_public/bad/001_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/d37fcd2cddc26fcbb9e6f5a6.npz",
+        "sha256": "d03b8d40e99543a7ea417801a6625cd8cfe843173cdb5ad533ad0272dfcae080",
+        "bytes": 1067371,
+        "key": "5488bee0de8d5cab6800af0b43f94e6ad5a97a4978e11d4e0d7727f27f688965"
+      },
+      {
+        "id": "fabric/test_public/bad/001_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/57a1446c4a53e5a4de3d0b6d.npz",
+        "sha256": "f44c4b07f8b9bf8a6c81ae84f56b0b243cd951b6860bc50bae15b32e4c5885c7",
+        "bytes": 1067880,
+        "key": "0f0c60d0cdcfa6c20c3a944edcf5ae924fdd359be85fa3dd55bd4cb70c3b0035"
+      },
+      {
+        "id": "fabric/test_public/bad/001_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/267a8cbc82983b0ef90ea5e1.npz",
+        "sha256": "bde85c112c8d00cc213b4886b0e923b02165d20d4a5d0f11cc96875b2b4bf0ee",
+        "bytes": 1063652,
+        "key": "95cb86d299d31f81d0c7b305658ca85ba77af3893edd90cc74e7a89c48d8b106"
+      },
+      {
+        "id": "fabric/test_public/bad/001_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/dbfe49b7a2370dc7aa4cab28.npz",
+        "sha256": "d18f895c3774af341ec5f60fbe0b3d3e348ecbe573b8a5d4d85a20ce957ea697",
+        "bytes": 1063388,
+        "key": "3c5360a51c052d490de159255bb3d43715a1686d0a52d93f70e41d7e0252f01f"
+      },
+      {
+        "id": "fabric/test_public/bad/001_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/57c66ad41d4a51dd40b35c3b.npz",
+        "sha256": "e3fa7662b84e96787b476cdca7ffe64f1cef56073bcaf9665984bc576698c14b",
+        "bytes": 1063565,
+        "key": "77537e775a7d7c0a6e45cbfadddc558fcf6cdff067616252c3861691a3193cae"
+      },
+      {
+        "id": "fabric/test_public/bad/001_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/692bf468c7e61f291cff6314.npz",
+        "sha256": "bdd148de519c067616056c09d4afac161aadb65f239e0b04413a1b89d8f6b9d0",
+        "bytes": 1068292,
+        "key": "cc38dec6e686f418db05710240cf119e07799a67c641eaaa638f9f5c1f6d9dd6"
+      },
+      {
+        "id": "fabric/test_public/bad/002_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/c9eb687d65027634a3c4c922.npz",
+        "sha256": "0bb224258f6c4ef61cf0aaa5a530068e1df5c6e418adc40c74c6dc199e58cf37",
+        "bytes": 1057855,
+        "key": "0775ab3c8e7458e38acb7d51fa47a3a1779c99371ed93eb3a49d930ecd598ae8"
+      },
+      {
+        "id": "fabric/test_public/bad/002_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/055f4348f32a9de9619e57da.npz",
+        "sha256": "cf5816d26dd577d6c6326869ce7bae673f48fcba3650147e36b091a6b1265098",
+        "bytes": 1057840,
+        "key": "50dd21be80be9ef04dc204e3af68cc228b3ae175525b808bf4cf8847fb9f60f9"
+      },
+      {
+        "id": "fabric/test_public/bad/002_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/8807a1164c9b841af746f975.npz",
+        "sha256": "d3ceae342be191a21c55b9e6458fe072886e9c565072c50b2c5a7ddded3626bc",
+        "bytes": 1055240,
+        "key": "4ca9dcfbf735960a2634f41735223e4109efc1b40aeb5d9b12adb5d816cc27cb"
+      },
+      {
+        "id": "fabric/test_public/bad/002_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/350c877ee873b6a7da67fd74.npz",
+        "sha256": "21929db754723e21f460b4631ee452259bf5d6d9da9aa86282b7ea0082072682",
+        "bytes": 1058067,
+        "key": "93fad6622d0199c1a1dcefaecd4943a2503b92b29618bd7b1603c4d975cb4573"
+      },
+      {
+        "id": "fabric/test_public/bad/002_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/ab288153158ebae0c848c5a0.npz",
+        "sha256": "3148566d12aad79439f40a3b5f956c97860967de4de525424c6f01080a22e31e",
+        "bytes": 1057405,
+        "key": "585c406c2c5b57ef18b9ea4c5b83d830982548d4b552e762572ea3fab22a6a9e"
+      },
+      {
+        "id": "fabric/test_public/bad/002_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/9726313413d364c3c596bc77.npz",
+        "sha256": "0c79283d7b1d8485b7011d8af11e25e724802d59752231ad90cd4e835e4c186f",
+        "bytes": 1058130,
+        "key": "f57b707a713b5b0e04617b9c87831f9d99d71bd9d6741210f5e30aed32ce8aad"
+      },
+      {
+        "id": "fabric/test_public/bad/003_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/f7153a5168b2d42fe569b153.npz",
+        "sha256": "3dac199f550f8821bfe09e28f6c6be7aa856cc2294a37b055ec60c2675c28b44",
+        "bytes": 1061560,
+        "key": "7be077bf487a40ebd09b7e7b939fb82bef2274651386190d45655f015ed848fa"
+      },
+      {
+        "id": "fabric/test_public/bad/003_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/9eb5db4c5783971f98d48ed4.npz",
+        "sha256": "e66dbee29f5b9bd3af4b594bb9d16e03e215c9f1d340594a42771a7d31fd50d5",
+        "bytes": 1061686,
+        "key": "0a465db7b4c85048494759ac79829dc8cf645af71b05fba9fdd5265d4161a93c"
+      },
+      {
+        "id": "fabric/test_public/bad/003_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/e4cc68486b5b2005d24fc133.npz",
+        "sha256": "a6c5733312a457b10ca153a4e9a64883e423d91c1102bf8c8c76d3ac68aff65f",
+        "bytes": 1058176,
+        "key": "5a582ba6dc47b22d51883ce592980c302faa5eec6392f2a4639d213c1c6bc23b"
+      },
+      {
+        "id": "fabric/test_public/bad/003_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/09eaf9c5143a4764104355b0.npz",
+        "sha256": "3da72af1ea588251d6670bcd3585f48107127c10cd538ca0594e019486583ead",
+        "bytes": 1060643,
+        "key": "b8f6f995a02b77640873294754f9053ad89b2aa401f35a76eec1c566220238b9"
+      },
+      {
+        "id": "fabric/test_public/bad/003_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/2eb5a1ffa3c9a2c950e1a172.npz",
+        "sha256": "9a7351a776ce9e30508743095967bbd8c47218a926c6b1d02a1fd0b0097bc5d6",
+        "bytes": 1060270,
+        "key": "82326ef4426e3542e7a7d5deaeaadb46720dfc045a2f6a29fc387481fe7bbfb7"
+      },
+      {
+        "id": "fabric/test_public/bad/003_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/cf54eb09963c12ea21b189e3.npz",
+        "sha256": "b478587814d1e0f5e5ad96f18d934d269a23ff8c1a5e93ac20b27b3c34b77e47",
+        "bytes": 1061551,
+        "key": "80d2acbb79a9becfc0844dc93acba82f0edf74da428c8d3d89bbe8b3e62ef952"
+      },
+      {
+        "id": "fabric/test_public/bad/004_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/84523828dc0af248116ec3d3.npz",
+        "sha256": "3cb4e66863804b5127d0c4a77519a5979418f1365e144bee38b5ac36e40d6b9f",
+        "bytes": 1068244,
+        "key": "435eec1285cbd419b4e4cce5adea07e29d688bec511de4997789d448d4d996fa"
+      },
+      {
+        "id": "fabric/test_public/bad/004_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/eaee2a59fc8df7a4d5fdd749.npz",
+        "sha256": "fc59350a386d3afe7f1ab0172ce546a7eaf8af69f438f548bea96aea32e7fbcf",
+        "bytes": 1068409,
+        "key": "e95860c5a078a5404e6f83e1c6c2adfa58483ade001dc8cd8605f16a0d9b70af"
+      },
+      {
+        "id": "fabric/test_public/bad/004_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/22fd04dd941ef04d2b3cd2db.npz",
+        "sha256": "a86035e30e734bd61db1df33cc0f7bedf5340eda388acae21f89819eaffc58f7",
+        "bytes": 1062355,
+        "key": "1f0c80dec5662481ba0164dcd53152bfd6d3fddcb9c1823a53760bb6884f8028"
+      },
+      {
+        "id": "fabric/test_public/bad/004_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/f774d373b95827982308b7aa.npz",
+        "sha256": "186c56ddc6bfbe0d225205d8f343872528af5be816bbce90c2399f9ba3ce7767",
+        "bytes": 1062991,
+        "key": "94065b10f3952a60d02f626cb1eee27334b1a08ec2dcdcfd26f96812f3c3a24d"
+      },
+      {
+        "id": "fabric/test_public/bad/004_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/eea93b25be647e6e3651f4d2.npz",
+        "sha256": "7b795f0569808fd2dfa83f71f3216c15833f0d7f29e8dae5d392cb5e7b7c7fb4",
+        "bytes": 1062908,
+        "key": "649273b696b1ea2cff033c85598c9b5c53f771b225a2ab91cec83377c9256b36"
+      },
+      {
+        "id": "fabric/test_public/bad/004_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/ad66d1569e06a2475d855545.npz",
+        "sha256": "7942e35037365a0c0299e47e119b92f8b07a8d4219d39505fe87d0023fd97c30",
+        "bytes": 1068657,
+        "key": "2cf0ad6426dbf679e1cd41b283c44a6845ca7c65b901202ed403c18de4522c24"
+      },
+      {
+        "id": "fabric/test_public/bad/005_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/4e22cb0e9cda7ea83813ef8e.npz",
+        "sha256": "0c92632e5526717693a31b608e961573297cd70ee4fb8a9c6914b62688824a4d",
+        "bytes": 1058732,
+        "key": "ac3bbd702053ea492a5e09c3fc60d606e67f0454591bed1d30233195dcf4bf76"
+      },
+      {
+        "id": "fabric/test_public/bad/005_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/60d438d42b00c748c4efcbd3.npz",
+        "sha256": "3747f6ce35aeeb1a56dedc0edb8d620a90f0fc3d793006247dc8b84d9d641422",
+        "bytes": 1059221,
+        "key": "fa7e7143c3068ab22e72507194b15d89ebd28a9bd22dfde833f804cf140da101"
+      },
+      {
+        "id": "fabric/test_public/bad/005_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/5493cb5044fe55bf11cd730e.npz",
+        "sha256": "0d401fa7812a571ef47edceb463eaab9534acbb94f4d8f5c3c27902ea0b71164",
+        "bytes": 1056728,
+        "key": "8c60e10f0230cf8142a5c634b1a1bb6a4998fcfe0e8dfc7e717aec05df97527f"
+      },
+      {
+        "id": "fabric/test_public/bad/005_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/b9ea2c3b0aafb0988c523183.npz",
+        "sha256": "84cb821a267ec5bf21f2092d3994248680b1bf7a495bb1fecd65831b0cbe8217",
+        "bytes": 1060351,
+        "key": "b679e0834e814d921124ac441b79e37492b60cd2fbc3ca5676076cede414f5f2"
+      },
+      {
+        "id": "fabric/test_public/bad/005_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/cb0d090b9775cd1ec5095178.npz",
+        "sha256": "87df085fd7cafb8d033f8010fccbf035c4bf2ff7db86f9e88117ae8eb74afc33",
+        "bytes": 1059884,
+        "key": "b323fb73c248221534a3eed25019c70ebf2eb372ceb5cd18b621f91357f043f0"
+      },
+      {
+        "id": "fabric/test_public/bad/005_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/49371c6c5da173c144d2c716.npz",
+        "sha256": "dd74f35ec79e01d397e58f13931bcf57fdce54073465d3eec3169709b60e45ff",
+        "bytes": 1059449,
+        "key": "9acc05f0c7a3a50d50adade72d5eb220a866641e7a8048a91727bece332ca62c"
+      },
+      {
+        "id": "fabric/test_public/bad/006_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/54aa985207f45088536a21a0.npz",
+        "sha256": "e50d315602489fd06dcfacf50a3b91f7191f7ec2e3f0e55d7236ec82a77a7f39",
+        "bytes": 1061816,
+        "key": "4f6ea0614fdf6e737d11b6495d647eb86cd0928cc93aa4651d8200752a60669b"
+      },
+      {
+        "id": "fabric/test_public/bad/006_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/7c5336023cb762e01490fffa.npz",
+        "sha256": "4e79ce725111cd58c3431532d849877c830fc8d9a73f9013b5e6303815f92b36",
+        "bytes": 1061871,
+        "key": "1e76ae55c3f83a9f15d2fe1d5399e6432a6f04a6950d0a691d42604cb28366e3"
+      },
+      {
+        "id": "fabric/test_public/bad/006_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/4a90caf857b957909d4c91c2.npz",
+        "sha256": "869c9da7299bb9e2004a178e36c78ca5402605c269c3c77754e6df347cee04ad",
+        "bytes": 1059626,
+        "key": "498f70e5f40715bed81a04b2e381cb80382fa0087cafc79b4eaa473d3b974b16"
+      },
+      {
+        "id": "fabric/test_public/bad/006_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/8471ea46645294cdecbd23e0.npz",
+        "sha256": "a2275eb91eeda6cce284a1989feeabcfa00ed94fb895840679c59f0bb98a42ce",
+        "bytes": 1061635,
+        "key": "609d7b8b16ea23932945f263cf78053eb633a983f9b396c73492f9ea9b51803a"
+      },
+      {
+        "id": "fabric/test_public/bad/006_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/847bb7e40cc63f2180adba03.npz",
+        "sha256": "526e4412b530c943caa520a869e0fbf2f80328e169989f3b983d8442084dccf1",
+        "bytes": 1061524,
+        "key": "29a69a98a3fda73bd9fea1aa01ad6c871c8a75f6038c1c84269f89192274a3cd"
+      },
+      {
+        "id": "fabric/test_public/bad/006_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/d2ee6a957c0f8247f3e04878.npz",
+        "sha256": "edfeeb5ba7e9e1941ed51e217d11a3764fb48066368ed122f4e06db9b660d691",
+        "bytes": 1062198,
+        "key": "23af55b905f274d7d2940fd71bf1a0ca3a75e60c9f7ad0fb9af92ce1e4d774bd"
+      },
+      {
+        "id": "fabric/test_public/bad/007_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/9fc700d499eb0e38541826f7.npz",
+        "sha256": "fe76efba97d8dfba500d96d397de934df73b82995e74bc06e3a367b2af19fc54",
+        "bytes": 1059113,
+        "key": "04887c99b774812dde46f2937bf3e3164eaf12ad0108ca4de286f23126d27e1c"
+      },
+      {
+        "id": "fabric/test_public/bad/007_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/e02ebfacb3e9cf0f2f805ec3.npz",
+        "sha256": "6f6714f243ce51ea33b131f2d11baf33e0f0c3c1f391e6de96127559d6368910",
+        "bytes": 1059206,
+        "key": "eaa2b10d081bd76442ceb073777bb945fe45441cc46d54cedf98ea5576d3f0d0"
+      },
+      {
+        "id": "fabric/test_public/bad/007_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/9e6fe7bfea6f5f6b47e798ab.npz",
+        "sha256": "c9e98546a3a711cbe865c01384cce7f62842cea347b86bd0bc60134b1e049e03",
+        "bytes": 1057037,
+        "key": "8c5abda96ffea8c029139dec27f93502bced5b91f67ff82338e82db1e0ebb58e"
+      },
+      {
+        "id": "fabric/test_public/bad/007_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/97d401b093921dbb82a2ca04.npz",
+        "sha256": "012a9af18a69c6b7a14fde55e55204c59c9b9c2317d8ddcd672808bf95ef2812",
+        "bytes": 1060344,
+        "key": "9c7dc6c61206d18d196232904742975cc5600a525e689e5a2bde114dec62dcd7"
+      },
+      {
+        "id": "fabric/test_public/bad/007_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/c227c41caddabe166b83d9cc.npz",
+        "sha256": "285cece1feacc50932d4bb0efc67d1953d51529fd052f6426370e57278b0b506",
+        "bytes": 1059932,
+        "key": "98b819598b59352598634ef9652c5c10fa6d196a458a86fff7747129c046939c"
+      },
+      {
+        "id": "fabric/test_public/bad/007_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/06c07a4e7887336fe07735df.npz",
+        "sha256": "60969c1fd7e56ca2b0efddb1ccc3685f26ad63c8b9b099dfb79ad40a866dbf65",
+        "bytes": 1059260,
+        "key": "87cfc11cb8af35684d26a307fd64647d1d5ace2bf3120c9e9eb16181e41d6194"
+      },
+      {
+        "id": "fabric/test_public/bad/008_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/80a3031fd967c8e3d607bc44.npz",
+        "sha256": "c1295351408d2277282e4cf52702cdd66ed41810345b1752dd03d4ff78cd25c7",
+        "bytes": 1060979,
+        "key": "cf45efc197b7ef008d064b42bf395696c9217c3703324ca099227671d4473cbe"
+      },
+      {
+        "id": "fabric/test_public/bad/008_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/24b572a5d2fd2ac531de75c1.npz",
+        "sha256": "3e726a45945df829e7554cf106f727071dcd8721cf80cbb2f723c053d73dc184",
+        "bytes": 1061142,
+        "key": "822664d56c262c061130d606af5619e6eac385800f9c045dbbdcedfda9447c68"
+      },
+      {
+        "id": "fabric/test_public/bad/008_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/142f56b1b6f86d7eeb4dfcbb.npz",
+        "sha256": "b710ef83d1d6407e798a8afa429aaf73ef2084d90d4122001f2db7262090cc4e",
+        "bytes": 1059044,
+        "key": "c179fbf74a0b0996d7ae499993eea5c4d2e3169be4d1594d1657e6786f352beb"
+      },
+      {
+        "id": "fabric/test_public/bad/008_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/c640f03790831c7455ff462a.npz",
+        "sha256": "4051f165cdd859233757f092b61c695ff7dfd60381e3f9a82243d1bb8a1986bc",
+        "bytes": 1061910,
+        "key": "452ce53ef8413f2c6a529e7240c702546faa0a6e7792c2dbac3bba93f44c94b9"
+      },
+      {
+        "id": "fabric/test_public/bad/008_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/77eb7bebb0ba7d0d6c8e392f.npz",
+        "sha256": "5a0dc912956ec3cd8219c9bc3734c9a43c38c4be1d0eae99c4d4c15196323909",
+        "bytes": 1061459,
+        "key": "e758ba734d2b350500a559e623258b6e28795c5d4b93e3137236dee0ff65d245"
+      },
+      {
+        "id": "fabric/test_public/bad/008_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/c652ef43cc73ec8b4071bd62.npz",
+        "sha256": "724c1a49ac8a9d2dcc1ea8679db5d3b360dcd052801440bb25c09716190882da",
+        "bytes": 1061356,
+        "key": "7d616e4092629550586cdb2cc9364dceb9c3e0e742d3faa6b6d5d591a07fac9c"
+      },
+      {
+        "id": "fabric/test_public/bad/009_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/3f0eca4e4e7e74fe637fd8f1.npz",
+        "sha256": "9b54eeb1241c36c34eaa45df749e4d6fc5d4b55cd7f8f13d7ce9a9931b74e896",
+        "bytes": 1058662,
+        "key": "ac69c273c9222c33140d4bd1d3ce10a6ae497b468641533f3463c4e5fd2c42f5"
+      },
+      {
+        "id": "fabric/test_public/bad/009_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/c604601393b42680f96048c8.npz",
+        "sha256": "bb562d420b2e65336fe51d97f05926e4c5aaa8268af640f90f53df160624f1ae",
+        "bytes": 1058933,
+        "key": "c5a61eb5b4e1d913270b926f0ada34efbdfdf2605b6314127fd8a770c2cc692e"
+      },
+      {
+        "id": "fabric/test_public/bad/009_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/8ee45879fd95ac1f2c485e81.npz",
+        "sha256": "118469261eb43482469b7367c3978be0369ce700d2f7c02a2467183cc2044fcb",
+        "bytes": 1055851,
+        "key": "72830123bcb3abfb5e51015102f9414f2a5834cf4d08fffc00dfccdf2e90c77e"
+      },
+      {
+        "id": "fabric/test_public/bad/009_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/69fb76f31780f9152c57b1ab.npz",
+        "sha256": "d58149506bd620359f72a02806ae37c9c2a29fd3e0a082b20c8b4c03043acbd4",
+        "bytes": 1058206,
+        "key": "2bc595e673eba54578e293fef2530496434f6d47e0bc80cf5f7c5c559fa71c5a"
+      },
+      {
+        "id": "fabric/test_public/bad/009_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/07175a67283bc67d6eecd56f.npz",
+        "sha256": "e2a034f287189c369798aac1d72ae25247bc137fcb42f1270cc11b91bf1bd9fb",
+        "bytes": 1057827,
+        "key": "810e77182822a4972b9f5ec9e5a33e424c6bf4d390629ee19c43a16fbaf3f646"
+      },
+      {
+        "id": "fabric/test_public/bad/009_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/192a161d3b2e08193b553a96.npz",
+        "sha256": "d9bb755f13fe3392d4e153bc59637b777ac79eee43881d65bda4bc2cf4061a71",
+        "bytes": 1059045,
+        "key": "10cdc22c0e8c4f3397e21ee7676402fd8643aa694a88c02415f6f4f0bb7045fa"
+      },
+      {
+        "id": "fabric/test_public/bad/010_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/0bdfb1770b1af58326f4999b.npz",
+        "sha256": "f1fc46d8a92a3804586e050c094096db0c90e07fd330cdcad514b57d15d77a75",
+        "bytes": 1066530,
+        "key": "c91b0833ef229ebe0476c4f124a3f11e641035db7e1ce2f76b7e2473f1c6d5b1"
+      },
+      {
+        "id": "fabric/test_public/bad/010_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/f8e29de037e6df32fc4fb491.npz",
+        "sha256": "fa59661c8d8bb9ef778285921731fd530444d63e33791d1efa029bc9d9022b44",
+        "bytes": 1066985,
+        "key": "2a4b344b8105bf10ce0f4cac4abff043813a26c5179a67c4043cb9e93a54c6a5"
+      },
+      {
+        "id": "fabric/test_public/bad/010_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/18b1c19ada92fa5b2c33b853.npz",
+        "sha256": "ab18e06b242d44f9abcb28287da2b84c617759c19df4409049fb73d2b9c1e073",
+        "bytes": 1063793,
+        "key": "92e6758169db8817851a73deb50bfbd4f4c5756d4357467a124ef1817dfb842c"
+      },
+      {
+        "id": "fabric/test_public/bad/010_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/00b79e58cefd476deecab237.npz",
+        "sha256": "383c03d63268e2a7e049ecf441eaa5a1a4a75fcbac7e69a0bbf1b2553c32a730",
+        "bytes": 1062261,
+        "key": "884a7228945a49fc468e792260ef71f8a8e9269c280ab73b4d1bb3382371ec17"
+      },
+      {
+        "id": "fabric/test_public/bad/010_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/d271bb23796da20b11831a9f.npz",
+        "sha256": "99ba7e1cd8e347ea7e1046b515acc4a15ebb3fd49f85dddcbee1976d4b732910",
+        "bytes": 1061953,
+        "key": "5198b4b09d24aabbf6cc415580980716dd5dec76eadd9f4fea130cc9cb9a58bb"
+      },
+      {
+        "id": "fabric/test_public/bad/010_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/142caabcd0f5b81f0ed7a1b8.npz",
+        "sha256": "3e84a939aba83739f4a0217e09a7f056db0dc07f830302305b04e1a423180de8",
+        "bytes": 1067653,
+        "key": "8b56061fdeba9226c5c8810428b425d8203355b24ea5aea4ae69ce3f62870c73"
+      },
+      {
+        "id": "fabric/test_public/bad/011_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/25727fd218d1ff7b7d29e3d3.npz",
+        "sha256": "7507bae3ccd471acf459f0f4839ac7237985626e727a9541c8fff391d277bffc",
+        "bytes": 1068387,
+        "key": "c8896a5854b5958d46fd53d86b9faefcef49c81fef74c30efe7948b8317fb28b"
+      },
+      {
+        "id": "fabric/test_public/bad/011_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/958290bbde42f09e6736ba93.npz",
+        "sha256": "298b5a63b3f866369a7b5b1e165a403546028ab50a143bc429d93adfbe654d0f",
+        "bytes": 1068912,
+        "key": "bd14c77284739cf92727d17342a17669569c81da52ede6c1501a4d4219bd28d0"
+      },
+      {
+        "id": "fabric/test_public/bad/011_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/a7ceb3f91e36acf29c285a5a.npz",
+        "sha256": "493f7e5d141e50bd9a704da33c911849e4cc73120f53f69c3b28d6a10f5e2bb4",
+        "bytes": 1064159,
+        "key": "efa609718e75a0a79cc401acf70b0eb4962fc149b56f685599d187a457c797a1"
+      },
+      {
+        "id": "fabric/test_public/bad/011_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/b8c08947afc4286b75f42004.npz",
+        "sha256": "5ec00f193f13527886e44bb580c151507f49890c0393d8bdd88accfae6cff4ec",
+        "bytes": 1066863,
+        "key": "f8cdac56afe6a93d6fd69ff6ba15b2ce29cbe5e849578fe4aea5d1dcd525e260"
+      },
+      {
+        "id": "fabric/test_public/bad/011_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/3c957c8deb8c6eec4a1437a0.npz",
+        "sha256": "cd730cbb06fb62a48240879579cec7e669c4114b979767e9fb8515a7720b7842",
+        "bytes": 1066503,
+        "key": "8d0fcba9d0fa4a853203209be8a6d21b9d3b7dd6dab11b6fef49200d6343e9d9"
+      },
+      {
+        "id": "fabric/test_public/bad/011_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/4de2cacb55239c4ac9f4e26f.npz",
+        "sha256": "44b5315b4248e03f88196b7b1949b95044d6d33a7b9431726ecd72bce318a47c",
+        "bytes": 1069206,
+        "key": "a66c106f1d0e80a7aba6042fdd896bf43bfe7301efc9c96344cbc6028cf2770f"
+      },
+      {
+        "id": "fabric/test_public/bad/012_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/a3d902870087db71cc0bbc31.npz",
+        "sha256": "f419691b487d130a6bbde7320ba856a1ca047a880c4b412a819c22110f01ce77",
+        "bytes": 1061749,
+        "key": "c3cf20d38deba77ff80e372d7439dd55314b3803bf96429c028004bb6ce04fd9"
+      },
+      {
+        "id": "fabric/test_public/bad/012_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/e910b91bc0168a4ebbc96a63.npz",
+        "sha256": "81af44e4ac380f495aa99124c08605f9104816c092a3d405966dc3a88946e202",
+        "bytes": 1062313,
+        "key": "50a9156d91cb38ca72912f0c270a94f40507699e92d851d7d4f3426d4eb6afd5"
+      },
+      {
+        "id": "fabric/test_public/bad/012_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/19522ba97d14d2fc9293d859.npz",
+        "sha256": "210fea157a9940ec2695286fe1f50bbe9a5eb6e6acd4a2a04e1eeca9bc160d85",
+        "bytes": 1058272,
+        "key": "a5eabab6a272c6a5cfb4b2af9d9fcc9dcdcb26eea15aacae79d64e7a7f3dbafe"
+      },
+      {
+        "id": "fabric/test_public/bad/012_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/75a91b9f2f54005e6b037a62.npz",
+        "sha256": "2d6e6e785b0e19d7fce3e240c55429951b1801ded6fa74f507622f18786969a3",
+        "bytes": 1061881,
+        "key": "9a18aade83b5485defbbf96ff595f4920fff395f05b5d2e730e78c1f3e4c6d23"
+      },
+      {
+        "id": "fabric/test_public/bad/012_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/17d743dfa60e677544be2e7f.npz",
+        "sha256": "1ce4a82871fd23b048bed44da8c942c37e1497febd2bd8678a8debea7b7727cb",
+        "bytes": 1060886,
+        "key": "4be22b8e0163d52056d23afda8d6336d21ff2c17a84d94b789266e127a456073"
+      },
+      {
+        "id": "fabric/test_public/bad/012_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/488fddb2b62e4de25db62d70.npz",
+        "sha256": "3ea3ffd0570166e76d9e468df842b552311a05ce41ebf45df2a9a299f1ad5057",
+        "bytes": 1062428,
+        "key": "24815927367cc07ba346729f8e8533a055a142361ff5d1c48678e0549606bcb3"
+      },
+      {
+        "id": "fabric/test_public/bad/013_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/e144cf27c467a025992f93cd.npz",
+        "sha256": "695d215507ccb06486841a24b3eb1a424db2d7d383e2bd317ee3e07f180df48f",
+        "bytes": 1057933,
+        "key": "6d60a614d07954a8532ebe857f03a3c772af1f5c8e7fc900efdfe796f0dc0251"
+      },
+      {
+        "id": "fabric/test_public/bad/013_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/611f22a407ce219fd524097c.npz",
+        "sha256": "6b05c976f6eff57fc2e20d5934057565e662689e6dadfc93df1ebb61f39e4db2",
+        "bytes": 1058037,
+        "key": "efd3be4eb0f58a1f1240748b785524e5a756c8b2e148d545b0cb36022f3bbd7f"
+      },
+      {
+        "id": "fabric/test_public/bad/013_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/7aed0fbc54f6aec64039f23f.npz",
+        "sha256": "99c2bb047e147f13461d9343c3db63d0f010555d671d57c870533a196058abda",
+        "bytes": 1056212,
+        "key": "29c53b3b83133242d7b1d4c6913787820bc21c6f56566328775fa76d41968907"
+      },
+      {
+        "id": "fabric/test_public/bad/013_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/d4d80647e1acb122c91f7b09.npz",
+        "sha256": "b0c7cf36fd22ad83fa19e372e848f001bcd95bfd96329fc063a1bac9ae6b2b01",
+        "bytes": 1057960,
+        "key": "10e562f427fbed9776b68ec4371ce4796962685aa385d350ca735bb8181534b3"
+      },
+      {
+        "id": "fabric/test_public/bad/013_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/36d8ad46303eb552bfcee6d7.npz",
+        "sha256": "f4aa9852c807811df1ef9ec6acb82bbd2ea7a06da316310657322ccac347bbf2",
+        "bytes": 1057897,
+        "key": "9f1f8056377d4c8d8b55f3b4a372d50f8e6d86f8b7d45a5bd056cad77cadf4ad"
+      },
+      {
+        "id": "fabric/test_public/bad/013_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/04bc12f463a8e05fe2d5f0e3.npz",
+        "sha256": "21126e99bd293c79e3fb9154169c2877318549c295adee9bf273e40eda5c6b7d",
+        "bytes": 1058203,
+        "key": "a59bf066e82ba428e7f9bbc5bd98159c17753925149b0b9558943e3d3be0ed52"
+      },
+      {
+        "id": "fabric/test_public/bad/014_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/a732a7191f7457522fe0ef1f.npz",
+        "sha256": "dd56c435e027f5bd725ec97fa51f916c1b08ba09ac59b49ff89414f3c97cd298",
+        "bytes": 1064892,
+        "key": "33751f67cdd984328da3feb44b28361c565437568a05e01470f9cbab658deeb1"
+      },
+      {
+        "id": "fabric/test_public/bad/014_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/8d3dcd587eede9b3c7b597ac.npz",
+        "sha256": "7bac9b51bb017e3b8541564974526380f273b380aaed211d4ccce29cd83ba3ce",
+        "bytes": 1065530,
+        "key": "b71a5bcb3ab55c11e49d45f4f716aa4927a5e500b12c91b8b512b1f264344831"
+      },
+      {
+        "id": "fabric/test_public/bad/014_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/e480b0cad9e6ed0d3dd581e5.npz",
+        "sha256": "86fb34ab7150e5c73ab090435410a9f2368fc2371c4196326a61e14826a4dd79",
+        "bytes": 1060907,
+        "key": "9c9b44234538baed5b12e12f5191bec13555db901b3e1151791759eb94889587"
+      },
+      {
+        "id": "fabric/test_public/bad/014_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/f7af31852c7b36115aeaa24d.npz",
+        "sha256": "c343e1e8e3d1a4c985bf7b029ac09fa84ff62e8e686fc8e8ea529df2c0e1b4d5",
+        "bytes": 1059930,
+        "key": "66e14603dd497559a1121161a71e1590e1607979a16b3af169ee38a76cd2577c"
+      },
+      {
+        "id": "fabric/test_public/bad/014_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/d515f242d029b8e35fde2059.npz",
+        "sha256": "1a778f7eb1c6eae7b43ef8cd7b1150e89babd7e2b24f73fd881a112aa6c1037b",
+        "bytes": 1059910,
+        "key": "c6b828ddf463ca3640df1b5115d4b106b576c600c2bd98310e43882b6e929995"
+      },
+      {
+        "id": "fabric/test_public/bad/014_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "fabric/golden/test_public/c4d03694797387dab8689b09.npz",
+        "sha256": "1676e4b460a178e674025470b9f0a4b4405a903f3a0726a6be6ac11d8be8192f",
+        "bytes": 1065957,
+        "key": "fec7b36300b25cd7f1ed0387933cc6a5f7a28112ed47c38565b8fe645262175b"
+      },
+      {
+        "id": "fabric/test_public/good/000_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/05c1246c41143b5722ddabeb.npz",
+        "sha256": "aa83c669978eb9ca26dd81f11de80f57948a3084559aab8103d3980c0d963c86",
+        "bytes": 1076226,
+        "key": "b365aa590fd7ff4208c0e1473a8cdcfd69f86ae7afffca5fc473380ec739cf42"
+      },
+      {
+        "id": "fabric/test_public/good/000_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/debba55a2e7bbfa0ba895d7f.npz",
+        "sha256": "1584b68a0da5f2592abae891f5fe12893431d55b0a557587d0e939dba18f8964",
+        "bytes": 1077084,
+        "key": "42704f96e78145d723423592877e0141a06d34ce64f9bcc06f1da69bf52e59ad"
+      },
+      {
+        "id": "fabric/test_public/good/000_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/a5d75c23c8f0b3d1a2d1116c.npz",
+        "sha256": "99597ed21ad8a91bdc2c1f33b5dc6dca1fa7e829c1a7119c67b58009f4046378",
+        "bytes": 1071371,
+        "key": "1d8171d31edfbcf705544c9cd69b1c556ddb114ea82bd658777539fef4bb4707"
+      },
+      {
+        "id": "fabric/test_public/good/000_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/2c904b6c299b44ab6d0f868f.npz",
+        "sha256": "d8645fac8b98f9151a523061b506559bc3c019be85b00468632283853721f05b",
+        "bytes": 1070743,
+        "key": "c292e43a8f96818ba374c90a413f5dd4a9e447f5e62f99a5c6557ba7bd9e0e1d"
+      },
+      {
+        "id": "fabric/test_public/good/000_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/8e87a8f93838fcd264fe9e17.npz",
+        "sha256": "91149299b3ba5f1e7cc9755d9d34bf050684e343b8c3d0fd2bb43d8617a5d63c",
+        "bytes": 1069863,
+        "key": "9e0f1be2dc0a9c4e81c359e3a25400f8cf7b62e248c73e84161a5cd1e69a9202"
+      },
+      {
+        "id": "fabric/test_public/good/000_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/2c6b43d45d345ee894a86c5c.npz",
+        "sha256": "4c352b28563466b02a70bf8cf3a46ffe3e81e949054cd8f9c8d0b5694e9dea8a",
+        "bytes": 1077296,
+        "key": "d6bdb4acf3c96c0f7c6da72996511ae6a8dd430a6c4249a819013a6c3d8a6d06"
+      },
+      {
+        "id": "fabric/test_public/good/001_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/76dca9daf43bcb2b6b115304.npz",
+        "sha256": "3bbe584886c78519ce84891473395d598a4f0c72a28bc5763b0c64289a1e94a9",
+        "bytes": 1060027,
+        "key": "cf2a930137774831c0b9b38d6d3488555869d5209ebe52dd53b20797ffc354c7"
+      },
+      {
+        "id": "fabric/test_public/good/001_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/4baddb777e32d3ccda5a75fc.npz",
+        "sha256": "2affa140a1b3894595e796e90193c7290904119b9b6bf78e535a9b25da4bc8f7",
+        "bytes": 1059979,
+        "key": "af137785382f20b1dfb43aaa530901acf98bcdbdcbae05d5230a47833d37b1ec"
+      },
+      {
+        "id": "fabric/test_public/good/001_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/79e94abf36cd79a406e28c44.npz",
+        "sha256": "33fbffd5b3a3c3b5a4e838b22533e574b2a0b5cec84748b5c1129ef60fde0c84",
+        "bytes": 1058195,
+        "key": "75734669667c2ae42e13dfa22019220556d647620445ebe19a338bb28cd7467f"
+      },
+      {
+        "id": "fabric/test_public/good/001_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/6bebe43650fa9aa3d61af358.npz",
+        "sha256": "d17bdea233ae8e101df98c2b6771a3169bd7b53c7e0e0b2137e7fd83d863a819",
+        "bytes": 1060037,
+        "key": "40d95548234c36bcf0dba96868ebc801f3775acf4d138de5e7a15d9acf73d36e"
+      },
+      {
+        "id": "fabric/test_public/good/001_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/2ce34e1710e58978e400e0bc.npz",
+        "sha256": "152f3ed26d5d1e2ead408f92b51ad516d0fd2f2dffcd3ca8af3172924ef5a1d2",
+        "bytes": 1059152,
+        "key": "08fe8d8a91213858e772b92e6021f826b28d28cf334b4ff39c920a04326402cd"
+      },
+      {
+        "id": "fabric/test_public/good/001_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/072d70098256a9b79cc0da53.npz",
+        "sha256": "0d5cd6e59734139b43d8aac557b0dbb0572a43ef0af75bc68a36684cdfee1b34",
+        "bytes": 1060081,
+        "key": "3e16ac4dc306ac583ec6580ab33a8e2e814d82297a1167dd21bc0a6dc3e68ab0"
+      },
+      {
+        "id": "fabric/test_public/good/002_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/2f18c544dfc3f3805092aaf3.npz",
+        "sha256": "b32874af503b1f181eb5d7c4b94935c1ce1281b492513701a784cef875140c7e",
+        "bytes": 1067839,
+        "key": "3869f6c5152f8e0f5fff43cdc6b07d6cefe1b6a473b599f2aed7983d3f0f7293"
+      },
+      {
+        "id": "fabric/test_public/good/002_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/595808e8bfc3c0700ce37ccf.npz",
+        "sha256": "65b6ea204499e7484721079e7113c51786e31242e83cb0f40c2aa17e3bceabed",
+        "bytes": 1068208,
+        "key": "8483d6cca3d8d505efd56159a04ecfe583b0d3349286b292adff0c5eb4a72c8c"
+      },
+      {
+        "id": "fabric/test_public/good/002_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/44838d21f863939aa1b9aab2.npz",
+        "sha256": "6987ce02a454f985cd1c678fff687c93bc07f24d56929a95a79104a53fdce0ab",
+        "bytes": 1065337,
+        "key": "9c43ee0b9e71c596ebe2f8ce42cd6553d2793d6617b080b3546bd03505043a82"
+      },
+      {
+        "id": "fabric/test_public/good/002_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/23ed9eb218d588c370ed334c.npz",
+        "sha256": "5c269b3d06726f3b9d149248cc7eb6ba723ba6cd6b8d271d8a6b673c055e1eb5",
+        "bytes": 1063494,
+        "key": "1b320b165b4daba42a2ec347a4b23298299b2998a4bd3f8c103ade14a4564cbf"
+      },
+      {
+        "id": "fabric/test_public/good/002_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/ba6427b322a154e28aeb25ff.npz",
+        "sha256": "b938e5986b67e319b8d9132a408401a9c317ec757224017d58a9bbbb1c3b587e",
+        "bytes": 1063745,
+        "key": "f74aaa19fe27673d14817d59684d6c9a65b61768361c43e6fcc601a83d47cdac"
+      },
+      {
+        "id": "fabric/test_public/good/002_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/95e4df323d02c4122c706b6f.npz",
+        "sha256": "6568bca0ac32a7c112580a283cf85fbefbfd73fd1b7f82a2f38cec22806c5001",
+        "bytes": 1067977,
+        "key": "a6763ea7d8d897968e08b00da88510bab61963c80dd9c6d7d28716ddab07db07"
+      },
+      {
+        "id": "fabric/test_public/good/003_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/07c2ca654126c41a8bd15042.npz",
+        "sha256": "6f849283deaa49798242d28e248e2bdb88ca6331acc10f542b92919a36f19c90",
+        "bytes": 1071767,
+        "key": "97602d702ca3d144a1b627928ff63ece836e61321ff1bfe6daae176d9855942e"
+      },
+      {
+        "id": "fabric/test_public/good/003_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/00d580c6db131d8cc68aa818.npz",
+        "sha256": "d01a737931e34c6f7087a676725b77f9d3a7a9572777c80d59b080d1685e13c3",
+        "bytes": 1072174,
+        "key": "1ab96357fb6326291c80fba818d95e84dce86480ac10586eee1da10a5e96ef8a"
+      },
+      {
+        "id": "fabric/test_public/good/003_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/fc4a3b646a892d854b2da7f0.npz",
+        "sha256": "3d6ce38ecbc21f78269e018bbba96df36b968f51ec51cdb055f00a06c3ed0df7",
+        "bytes": 1067082,
+        "key": "9473ce4928d460cd4591a4fc9c740d163a146199152f9dcffd72fa01772891a0"
+      },
+      {
+        "id": "fabric/test_public/good/003_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/ef14ed3bcc385fc47e24abb0.npz",
+        "sha256": "82e08a8b27a30a96e5a191d421e00d2116aadcb34f5a135f9d6b001fc1f44a83",
+        "bytes": 1067492,
+        "key": "557cda600de2621ffb84e3e0ac51fcee6b188fac2fa026f0647c944b82f2fcc6"
+      },
+      {
+        "id": "fabric/test_public/good/003_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/75a7d79f2e1ce36f41b86b86.npz",
+        "sha256": "5b3d4626e484ab253406bf199a2b7a8f9728b1c611a6e1f17b7ab297ca0e6255",
+        "bytes": 1067099,
+        "key": "f8c50726cc56980d324964f41116331665c9c37201b4b947de9de0fc3385fcca"
+      },
+      {
+        "id": "fabric/test_public/good/003_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/61e2c6a049e4b135d9c21798.npz",
+        "sha256": "97a9d24efb18acd710a843e703d133e6e1b733143472c59fc2eb86ce820c1354",
+        "bytes": 1072299,
+        "key": "64a33572ecf305a3184def249c4da0dd10bfead95d98658dc0e6afd6002aa61f"
+      },
+      {
+        "id": "fabric/test_public/good/004_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/5493e4a34589883b29d4e27c.npz",
+        "sha256": "f8bc46aab9866077cbc2d8c04ff18dfed8eae5ba7a2fec8cd497198a4ca3710a",
+        "bytes": 1075107,
+        "key": "4d3ecdf326fcc15bcd80582f0022ee65c1215a48a7fcee9e177addb493f3c6be"
+      },
+      {
+        "id": "fabric/test_public/good/004_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/a8d10dd973ab7c00115a8d4a.npz",
+        "sha256": "205acf3a3eafc80089eaf8c5251bfa8b6f66e196e6995c40ddba1a34f3753b55",
+        "bytes": 1075711,
+        "key": "b0e2fff37f3644801033da9d28aca939eddd4c64b19452d4208f62b6873cbedf"
+      },
+      {
+        "id": "fabric/test_public/good/004_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/50e7f56fc03f717f33c8356a.npz",
+        "sha256": "b826bdaaca09b0b3659bb73cb4b917ae6aff2ebb71d666d474b9ddbfbc89fc99",
+        "bytes": 1069991,
+        "key": "f6dbb341a399855e3f7c0de8fa18af3a9c7cd431bfdbad6f7f90aac1f959a858"
+      },
+      {
+        "id": "fabric/test_public/good/004_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/41957c57b215dd0100150a4d.npz",
+        "sha256": "1590096822017024f2850dd455a6d416516875353f77761ffca49adc968ed35d",
+        "bytes": 1069920,
+        "key": "61e0a0511a1312d942e2bbba989b26ea3365b6bb56d85a4446113e34f7e88b17"
+      },
+      {
+        "id": "fabric/test_public/good/004_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/c022665e4f4b447c6a5d4a36.npz",
+        "sha256": "d1e36a776c7ccb9af572baf04fdbb967ea9af4a48ec068cf8d420ef66790a408",
+        "bytes": 1068997,
+        "key": "2faeb5576c40783dd477019b9a58680a2fa75d12e1591fa78dc63d88b4aa3058"
+      },
+      {
+        "id": "fabric/test_public/good/004_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/e17a713a56d721b648d1f235.npz",
+        "sha256": "b4058cbcdf14c0b9cedf137f5d121a2a697790279656873ba2fa75c960ecc338",
+        "bytes": 1075973,
+        "key": "bee538f087993a37ed714552e54d1e48660738339407afb10a62641272bafb66"
+      },
+      {
+        "id": "fabric/test_public/good/005_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/54af87c414316333c101300f.npz",
+        "sha256": "1799daecdbd09791981b1be3376dc467b857849a6335c55a96bb9c73980f9afc",
+        "bytes": 1059256,
+        "key": "30c3ebb5d65826d9690a0d794a35d288931053f626ede60e23c55779b35b886f"
+      },
+      {
+        "id": "fabric/test_public/good/005_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/4b4a62cf7f58e1337fdbc368.npz",
+        "sha256": "9f3af90decd5e36f1505860d4744f9bde7ffac181191a41bf677569fca7d8c42",
+        "bytes": 1059008,
+        "key": "4a6b5bb0499e98ce42f97b0e62e5d4907dcd0e926e01fcbb20e1d683e3673320"
+      },
+      {
+        "id": "fabric/test_public/good/005_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/ce5a8c82151b2ab3875afb6e.npz",
+        "sha256": "c6588a239192091106c9dbcb4fa1e3351fc6afb8c2a2cc05c6822a9451ffd504",
+        "bytes": 1056479,
+        "key": "ea90d0d92da332bbdc21a3bed0665c3d7b9cca77d07ee5a8540d46f5c83e1f7a"
+      },
+      {
+        "id": "fabric/test_public/good/005_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/e60ce9207e52c081f905fc35.npz",
+        "sha256": "ce2c7dc5398cd0fbb80841bcb8db112407dbf2acbfef8507dca753daeab37d05",
+        "bytes": 1058670,
+        "key": "9bcda778ab9a6c4195899d2174157c0ca65dc9b36d2e9a3149b1efe4da90682e"
+      },
+      {
+        "id": "fabric/test_public/good/005_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/0c2f06dc4191b5e3c62f0db7.npz",
+        "sha256": "bb1d1f83913cdb2708c2272ecea7d8d00a6878e14ff7da139712b40f96dffbee",
+        "bytes": 1057811,
+        "key": "7e1243bd4c56d0232d13776df44d9c3bb98d9b0aa60d7fa3c67a2c378bc52d7a"
+      },
+      {
+        "id": "fabric/test_public/good/005_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/ec388ae09f4440f6d4b022e8.npz",
+        "sha256": "43e88e301c1511cc6fe87195ea0981646e1d64c12cb115d2db47fdd515548504",
+        "bytes": 1059165,
+        "key": "a58e8274e76db627df2579e71654e222dac00ec8e007dc7025bf0b4dda8e4f71"
+      },
+      {
+        "id": "fabric/test_public/good/006_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/f24f26f6f3ba2d1d4eb1019c.npz",
+        "sha256": "087ac5032f75d1187622a9ed1562ad637197338881525141829837b9207e5a86",
+        "bytes": 1065362,
+        "key": "942cf59fccd1b61c86820b53e87e30ec0fc951c4bee0d68293fdf3272745312c"
+      },
+      {
+        "id": "fabric/test_public/good/006_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/9c670e475dbe7c0a9472c1c9.npz",
+        "sha256": "3ee94b0c1e9b53bb0b4f7c3f66bb6ff43b7c4bc51f4738c8e456117eabd25b2a",
+        "bytes": 1065836,
+        "key": "e27e1e9f9ab1185a0958dab0e63035fa4f1b4ea94f519b50beb35bd539effd8f"
+      },
+      {
+        "id": "fabric/test_public/good/006_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/3db1b7117f18300da2838237.npz",
+        "sha256": "ec432d2afc45a2ade6a06aac0952312880232e28445ac421070e34c14db4a15b",
+        "bytes": 1062614,
+        "key": "4a61f5ba8be041415b6634e4dec87f61ba3c82aec83b9ae4bc0ced20af1754f6"
+      },
+      {
+        "id": "fabric/test_public/good/006_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/54070e86c3179412e87eda8a.npz",
+        "sha256": "190ff40f9290f4170ac6d3b974a7c5b05726c19b2f7f9b099ea2e7aaf297a9ef",
+        "bytes": 1059335,
+        "key": "fda40afcd514f752980516734112ee352841766b6bbbfcdbe34bce6f3cf62067"
+      },
+      {
+        "id": "fabric/test_public/good/006_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/6c0cfa38acacf8b06d347a50.npz",
+        "sha256": "55ee496529f55b3f47ad2bc6755f3362cc0dba4ce5176aa7dd8a1968c3339026",
+        "bytes": 1059627,
+        "key": "0fe7a0ac8a006da2258aeade81e3268717af44e50e1c2d8f1009f73a76bdf5c4"
+      },
+      {
+        "id": "fabric/test_public/good/006_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/d9706bce96673274230103ff.npz",
+        "sha256": "dda9acb81ac670716fd7175c5ea1c8b21f1c865b205a4efad93e7c1f54746835",
+        "bytes": 1066599,
+        "key": "375738f41a9a5dcce94698de2df477e241c8427b5712d07f250d2f0efbca8933"
+      },
+      {
+        "id": "fabric/test_public/good/007_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/1e5c10a06b5a6bf8dfb9795c.npz",
+        "sha256": "eac61194a6ee8853b922489751414b50a7e9c208e671bb32963a67c3eab69978",
+        "bytes": 1068790,
+        "key": "4ce95315761b6aaa86350cf33ac3f8882d6f097610d627f75b77aaeed07a235c"
+      },
+      {
+        "id": "fabric/test_public/good/007_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/fbe4a28b7a91b3e9e1537f08.npz",
+        "sha256": "e58ce6fba6d52e4412e535277fbcf536b1a5ce42a00435e934a2e604d69ba334",
+        "bytes": 1069123,
+        "key": "b815127663861a43f9b450723cc0bb1fbdd866d3334ed640c35813f6c4c530d4"
+      },
+      {
+        "id": "fabric/test_public/good/007_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/480b1976fec468c2d929ac62.npz",
+        "sha256": "b8a65ebcede7607a8f8951a72dde799952be730516a7447f67774ae942864946",
+        "bytes": 1064879,
+        "key": "d2fea72c3b31eb872bc15a25bd4c2befeb6d3cd79afc1be14cbdb32af7591960"
+      },
+      {
+        "id": "fabric/test_public/good/007_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/52025e6042f6e11ccc45d8ce.npz",
+        "sha256": "cb151624f9c32a3f7ccd69fdf4ab591c13c4b738034e6c44a175599dd21d88ed",
+        "bytes": 1066644,
+        "key": "99fd017fa726d6c8d0bc8ecf79b7706818e53db54922e119677d8349b23615a1"
+      },
+      {
+        "id": "fabric/test_public/good/007_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/fa6af9470cc79dc79571629c.npz",
+        "sha256": "40129af7b53e3312cb5614fdd7675734a9988b9a5d8d745d24592d4459785e48",
+        "bytes": 1066095,
+        "key": "085742593a5145e7957f1a716e6350b4d0b87258d0772b1b5e7c578d9986cca0"
+      },
+      {
+        "id": "fabric/test_public/good/007_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/cf6793c0ec6cad3c6765049b.npz",
+        "sha256": "a06b282023f9eab8d042aeab09a1ae715a4ccf442779d550485cc6ffc0bdd86c",
+        "bytes": 1069468,
+        "key": "796b6b5f3f2ac23cb84693597512665746978058f09dddacfffee5843942b115"
+      },
+      {
+        "id": "fabric/test_public/good/008_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/b1a06921f3bc580d3c27d2fe.npz",
+        "sha256": "3c2e2fbdf006bf790eb6023e14857bea6769a5247ca559682b5d35b925ce2e67",
+        "bytes": 1069226,
+        "key": "b1c921506ee9900378a70176bb4a48983b81c968b6656aa4d84257f4f63a1421"
+      },
+      {
+        "id": "fabric/test_public/good/008_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/20b2a51f9336793c9ba156c3.npz",
+        "sha256": "bb041cb3075963a4990390b409a969a2ab93bb944c611a259e17a210f9c5333a",
+        "bytes": 1069648,
+        "key": "88e12b9599048705f7419b4d81461bdf01c14d124151f672e6b725d17eb609d6"
+      },
+      {
+        "id": "fabric/test_public/good/008_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/8eae57b971a3ea646814894e.npz",
+        "sha256": "5fc65b8ec78e7a0625d63aa3b2bde2d0ff8fe49107a1c49b6d5c0a82b3ebd1d2",
+        "bytes": 1065018,
+        "key": "a66f74b62a8cb0eb7d8c0742df109b5c7e3248e461c9fe3897e1dd8787e6bbf8"
+      },
+      {
+        "id": "fabric/test_public/good/008_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/d94577c3ade826cab11421b9.npz",
+        "sha256": "9899f3157622f42467f9db49bdf7e74a8cc970c664686617ba3e3643433475ba",
+        "bytes": 1063431,
+        "key": "adb36b50876e769d13c29ff04713f43bfccc9be05793c5999c7372f2c6f26706"
+      },
+      {
+        "id": "fabric/test_public/good/008_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/0c80ba2fa4a8e56be0ae556d.npz",
+        "sha256": "f38ed4f88d2568fc0cd2c80a6df3f4c80954cca4fabcf0cbf50908f6776237bd",
+        "bytes": 1063455,
+        "key": "ef2df5402b1de55d23c94bc7b9b8468df25770c490066c295ba98c5a54fbde5d"
+      },
+      {
+        "id": "fabric/test_public/good/008_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/0102bc75139fd414ca13b6d8.npz",
+        "sha256": "6dd41b29007b1183010c1662a820d14389c2b5a42b33085fd8bf20b43270c806",
+        "bytes": 1070062,
+        "key": "cd5aae714dccb4ca228db96374ba57eb8d48a194d359a528544fccb417bb944a"
+      },
+      {
+        "id": "fabric/test_public/good/009_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/a3d8d28292fbbdbfaa7eab0d.npz",
+        "sha256": "865a60e887b6eb21f39e30dde83cc16dd2c30bedda07793d2d84d193db9cff5a",
+        "bytes": 1059697,
+        "key": "e3ce0335d1aaaf703d98b0f7269f812c8453b5f32e75f9f864ee52978f97263a"
+      },
+      {
+        "id": "fabric/test_public/good/009_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/42171c25cccaba10506d5d1b.npz",
+        "sha256": "dae0df2908a269e9cc29dc1af08a02b6dfd8379492d2f025189517023d66a1a9",
+        "bytes": 1059694,
+        "key": "d3b4884d4edc590f9b16a79ddb8b52f983b13c2f29dfd0556492111e15aafd46"
+      },
+      {
+        "id": "fabric/test_public/good/009_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/b0b12fb7474fe9513814ddca.npz",
+        "sha256": "caa785a0f21648da9663a6b056424a804d4efa8237a99c41ef57ab84e3e25b38",
+        "bytes": 1057278,
+        "key": "a613bc877f9db7acb86ec48b8c5f08eb1d82318097ea41db64bc30b4fd64176a"
+      },
+      {
+        "id": "fabric/test_public/good/009_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/d9edfb85f1a939eac2ae9d6f.npz",
+        "sha256": "a76260d867e1a2ae926443edfcc395b4e86dab95b435475dad5e450adc8444f8",
+        "bytes": 1059190,
+        "key": "a90b31870a3c713045b939230cc72e57b261aa20496ae4195d5fc46e8b98ab6c"
+      },
+      {
+        "id": "fabric/test_public/good/009_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/99b55941a4b1a19b64a0935e.npz",
+        "sha256": "5a6407e6a80394680c63bead70a0d03e1eff58307dee6b858fbd7a8e325c9f69",
+        "bytes": 1059103,
+        "key": "65d70103ba72f3e067d944713c64144ae27ef2cbb1036048b4f1764385ea1b2c"
+      },
+      {
+        "id": "fabric/test_public/good/009_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/3c9b583054897adfc255deb7.npz",
+        "sha256": "be71f24f74930e687c94344ec8345cd3f15866c637fa11ba60b2e378c0da0c8b",
+        "bytes": 1059875,
+        "key": "886c1bc30c0f4d47b0e48d02819405d64e1e9504c5d50d877f007a1c54a52b26"
+      },
+      {
+        "id": "fabric/test_public/good/010_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/58875ecabbb97d3d2009689c.npz",
+        "sha256": "4573192501699b7e68012cb9250c3b813e61136e6e8595c471725eb832a65a8d",
+        "bytes": 1067723,
+        "key": "0f3e1e731442d2167231b8d9d196e26a9e010d4679b22a49862b284c1a151ee7"
+      },
+      {
+        "id": "fabric/test_public/good/010_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/3561fb9ddf69888ebf43494c.npz",
+        "sha256": "ad122f35c57f7e583515b09ea0f063dee99fd8ba21667d907193defea52266f7",
+        "bytes": 1068329,
+        "key": "9213069cadadd0ba47a64c96e0fbc0c6a9cda6b946f5d3cb375b2c43acf4851e"
+      },
+      {
+        "id": "fabric/test_public/good/010_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/e12e86945f9c58ac1a58128a.npz",
+        "sha256": "87d43446cae290fbc3b8aabab60a49253464f155a1e9eb45693c6c52d226a20b",
+        "bytes": 1064661,
+        "key": "db3240e1455dd08de58beb3d774c580b211975d5e1602f28e7a5a12c448f5bea"
+      },
+      {
+        "id": "fabric/test_public/good/010_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/3c059dc1f5b3f14bca6a49e7.npz",
+        "sha256": "8a423fddd640e3f204854d7d3fb2b933ab5712f31616486c365c079d19647f86",
+        "bytes": 1064660,
+        "key": "4d82bc8eecbcc2b1968466262083c506b064b37341f3615e231fb15583ff29f0"
+      },
+      {
+        "id": "fabric/test_public/good/010_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/47d6d0e4f16d6fa2ac601a93.npz",
+        "sha256": "2aa8e0730c7f9044dba6e3edc3e59a6fc39545466ecc407cb2286c87c61fdfd5",
+        "bytes": 1064513,
+        "key": "ddeea45fb7481d2882ccfa9663c68d4936861a9d101c5b4d5af13c666a48bc08"
+      },
+      {
+        "id": "fabric/test_public/good/010_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "fabric/golden/test_public/672e49526c812d507327de1d.npz",
+        "sha256": "4e20e1417e4f0ed4c426426b69dbeffe25f8ab9dc7811d5370d43fd79c9a3cf7",
+        "bytes": 1068597,
+        "key": "e3cf8147a87ee94d82eef5b3f60c162686e4f392485af0b492d1589922e112ab"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "fabric/weights.npz",
+      "sha256": "2378fe02d593777fd089fa04559a0ed1e868b0c21fa7f286b467e50b11096dc9",
+      "bytes": 25381188
+    },
+    {
+      "path": "fabric/weights.json",
+      "sha256": "6c6749b5511027a2059244ac703a11bd099f8889e29d40d13685e3ae29031542",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/ccf699ed6b0c1a6cefd99249.npz",
+      "sha256": "7b0499758ae0c3da2d068da7f2b46c64c9a099518053d172f8a5424a982d9cae",
+      "bytes": 1067623
+    },
+    {
+      "path": "fabric/golden/validation/ccf699ed6b0c1a6cefd99249.json",
+      "sha256": "ca3e4f68551a917be62ae33b8848f3decfc3f1258a851cd5e30a79d1e705edcb",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/38a74ba66900550db3b44535.npz",
+      "sha256": "0c9cdaf1a0aec445dbaade7114f1bbdb494a0e7c0b3bebc51ee3454d040d283f",
+      "bytes": 1063559
+    },
+    {
+      "path": "fabric/golden/validation/38a74ba66900550db3b44535.json",
+      "sha256": "aff8da459799856514b0eaa6c6f4c08cf05cfac7e478dbf6202ed2d9795ad7f2",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/e19f50f066e6d2d8ec433e06.npz",
+      "sha256": "87a46ccc872be2548125370f515efbc16937e964a95db8184c663d807c31a22d",
+      "bytes": 1071593
+    },
+    {
+      "path": "fabric/golden/validation/e19f50f066e6d2d8ec433e06.json",
+      "sha256": "677357f9762f773f311435aec67c1655c82f68cea4e7c4e87f3e94f666649402",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/b089b1bb0abbb5f3d9f854a0.npz",
+      "sha256": "92cb41d52ee29a0bf0e5398aac717d68f071a788b0ddd997ad700455bbcbe6c8",
+      "bytes": 1065337
+    },
+    {
+      "path": "fabric/golden/validation/b089b1bb0abbb5f3d9f854a0.json",
+      "sha256": "b1101ce677f80c6aab2b32f478c6ca5c4d0b76261eb7b45dd2c9de9c8a523877",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/e32018a446ef0709eace2903.npz",
+      "sha256": "cbdfe336c6f7c32553c87418e49603527f2975f04d2afd9ac1309fd28d90fba4",
+      "bytes": 1060900
+    },
+    {
+      "path": "fabric/golden/validation/e32018a446ef0709eace2903.json",
+      "sha256": "6f28406c29bfff8540c7de4afd277646edd9157704b753aab22119fd059ac427",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/8602e76d212959ffa83ded16.npz",
+      "sha256": "d83afb746e3d80f9cb135b9d156d261cb6dc4f94ece0c696a114e0fe857216b0",
+      "bytes": 1065691
+    },
+    {
+      "path": "fabric/golden/validation/8602e76d212959ffa83ded16.json",
+      "sha256": "8d305d006dd3e4367ece4ea592c23761c1b7428f313a6fbf8c17fd28e50030d1",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/0aaf71e1512da01dbfa42adb.npz",
+      "sha256": "81bc6f01850fc99ae7728d4ff29b40905231cc269b6cd5089d5cfcc13777413d",
+      "bytes": 1071564
+    },
+    {
+      "path": "fabric/golden/validation/0aaf71e1512da01dbfa42adb.json",
+      "sha256": "d8819755530ec812138c996773a65be876475f73f1091dd991f2f384dc7b3a63",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/3b09a179d8b95d18a0541957.npz",
+      "sha256": "9e09d0e674d98872ca1598c0eab97c1c1a065e0156643d15041b5e629a18b698",
+      "bytes": 1066079
+    },
+    {
+      "path": "fabric/golden/validation/3b09a179d8b95d18a0541957.json",
+      "sha256": "f275efcfff30c7268164da013bba10674c162c2933d0a8d8b9464623845bad2f",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/d2e11cd1f7e9a5c1568c4823.npz",
+      "sha256": "9595c0662f858d24c357f50c61c60274235c3a15da0c421f15fc166b5f711f74",
+      "bytes": 1060180
+    },
+    {
+      "path": "fabric/golden/validation/d2e11cd1f7e9a5c1568c4823.json",
+      "sha256": "d0a52b7e0173d122a0d1e8fb2c63872c0046d15fd8cbb2cf8869165e7d7b1b5f",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/0839311ad03a56efe16cadbd.npz",
+      "sha256": "0038cea72cdb7af43a51065664e5bce6992df35e57ee57f20e3caa899f5f287a",
+      "bytes": 1068881
+    },
+    {
+      "path": "fabric/golden/validation/0839311ad03a56efe16cadbd.json",
+      "sha256": "0d47e6c971386b6ce166eea64f8d85f686b14a930b31e7545b5b3d15105abbb3",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/1fc21496a470bf3064327dcd.npz",
+      "sha256": "f026d67d92cf7515a20d01989e4ae1b50ccf5cbff24fa5783606fe4fa1e9192a",
+      "bytes": 1057741
+    },
+    {
+      "path": "fabric/golden/validation/1fc21496a470bf3064327dcd.json",
+      "sha256": "0d1154691f654bce65a2262db151bc63c02805eca866a6dc2b1d28f4a4978b94",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/6107289e5b28274b0dcd6850.npz",
+      "sha256": "dcc546d8ea3182781825b8644df8271cb5ba99f5166a3f3d026c84f8ed3b00e1",
+      "bytes": 1069764
+    },
+    {
+      "path": "fabric/golden/validation/6107289e5b28274b0dcd6850.json",
+      "sha256": "82c94c68f520e2243736eb8cfc6158f9665deb08ec0771252917286162c52ed4",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/f3d7276cb5aa0adfb5f7feac.npz",
+      "sha256": "488453f4e408036340d0d244b4a4adac1e21a42e205ecb5514e30c337436948d",
+      "bytes": 1066322
+    },
+    {
+      "path": "fabric/golden/validation/f3d7276cb5aa0adfb5f7feac.json",
+      "sha256": "b062372b98aac7a8390ba0d16e42ef86a3b8b34f0fe72f6de20d9e3a0cc23c12",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/bef7c90d5c8ffd43d45de890.npz",
+      "sha256": "1ede33ac6ae31432ce4226ccd515c37423ba0831c55db934b1e19df0f3ccd9f6",
+      "bytes": 1063632
+    },
+    {
+      "path": "fabric/golden/validation/bef7c90d5c8ffd43d45de890.json",
+      "sha256": "3d84c99f4dfff1f46dbfa2c206afcd5c5b2da1435468f44db7082b0ab066e6ee",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/4c8c6fd373dfa1b03941d314.npz",
+      "sha256": "12b98d17751e787278cbfa7f1080dd4084f630c8c57e6fdc9c2ef116830132ac",
+      "bytes": 1071903
+    },
+    {
+      "path": "fabric/golden/validation/4c8c6fd373dfa1b03941d314.json",
+      "sha256": "2d3b566d7b3c12d548f7a96698f5b04e70db4343ed2ddddbf301fb4c4bacc0b3",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/d7924540d0138aecc2127433.npz",
+      "sha256": "8e6d020832e0f14c1733a29719427431d389630503e3ce0314c19877b39b12d6",
+      "bytes": 1067767
+    },
+    {
+      "path": "fabric/golden/validation/d7924540d0138aecc2127433.json",
+      "sha256": "1fbeb26dcbd453062069f9ef64e04a61f20d9dbb89dbbefb3feafc43dff52b69",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/4b8dc27d655727783a4af96a.npz",
+      "sha256": "1d1257efbdcc2830977b986a0db89295f02fc98337c9742ac7fead656100be3e",
+      "bytes": 1069162
+    },
+    {
+      "path": "fabric/golden/validation/4b8dc27d655727783a4af96a.json",
+      "sha256": "73c8ac4d77b05d1cc6264a5b860e17545e11d597351f19adf842b6cdfaebdf7f",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/22daedfdaa88f620c48d5c16.npz",
+      "sha256": "09c34c917aa76638833dffe1cfe074ae42701bc8a0dd20391bad288dd412f040",
+      "bytes": 1061533
+    },
+    {
+      "path": "fabric/golden/validation/22daedfdaa88f620c48d5c16.json",
+      "sha256": "a1ff5f267b3a0393cd05776e43e199a8911d93064668fcd9884b244f81e75d9c",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/647de00db11d06dd3adc06fb.npz",
+      "sha256": "096cb0048c7bd67fcf84660d4d00fd0770fb590f7c2d9c02a0bc85c64bb59d33",
+      "bytes": 1067328
+    },
+    {
+      "path": "fabric/golden/validation/647de00db11d06dd3adc06fb.json",
+      "sha256": "9df40af9a50cb6a42d1f340336281364849ba51d830a5ab9e9e202e725eda895",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/55d723995f5bba2a77ebf1f9.npz",
+      "sha256": "89eab0afbe4a1560e90c0eaf1731ebcd049c52772dcea468500534eddef649dc",
+      "bytes": 1058841
+    },
+    {
+      "path": "fabric/golden/validation/55d723995f5bba2a77ebf1f9.json",
+      "sha256": "a8fd296b113d41823a5d7f51a14ad7965bbb79812ade4b0c7231ff15ed0179fa",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/0282749a808d4a4a6b058c7e.npz",
+      "sha256": "667ee4e4ee68813e3c36b3e48b6e846572d724bcaf0501ec56378e155c6523d6",
+      "bytes": 1067406
+    },
+    {
+      "path": "fabric/golden/validation/0282749a808d4a4a6b058c7e.json",
+      "sha256": "c2331aeea938b63584059ceb997cb501dc16c157856b3780e39b1541aa8359af",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/3a0c38db9be736f933e23b5d.npz",
+      "sha256": "14dab887311f66910ee56846a4e5095b654bdbbbc50eca429b8f7700b9224524",
+      "bytes": 1067492
+    },
+    {
+      "path": "fabric/golden/validation/3a0c38db9be736f933e23b5d.json",
+      "sha256": "8c2f47826d0f2a5026d6913328943f3c90bed9411681ec331bda7befea250344",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/c554023e43bdcb331c368c64.npz",
+      "sha256": "0b447827b71fd07d6be43016768b1df59fb26d83afda89368add7530585d6fb7",
+      "bytes": 1059761
+    },
+    {
+      "path": "fabric/golden/validation/c554023e43bdcb331c368c64.json",
+      "sha256": "93e52c20549fe4fb4be165dad4962ac0edde856ae701dc7c961d4b3ee31cfb19",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/ec36cdd9f0035e8a81147b5d.npz",
+      "sha256": "c1b09cc2ff2aea3a51fb227efc845ef3618c465eaf57aa65fc8186eff6db4dab",
+      "bytes": 1069006
+    },
+    {
+      "path": "fabric/golden/validation/ec36cdd9f0035e8a81147b5d.json",
+      "sha256": "19b82e996756a4d488432cf1079cfdbcbfe1a0d80d8336f9bf87b604830a8faa",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/0fbe9965963f375648470438.npz",
+      "sha256": "8155c82b967dac05f83790d00c64a154b383c32cfc5281930336e9d0a590b746",
+      "bytes": 1060518
+    },
+    {
+      "path": "fabric/golden/validation/0fbe9965963f375648470438.json",
+      "sha256": "8ed38ea3707ccefb64bd2ba1973b39941085695091ea1360561a66e0cd2f6cc0",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/572dd131d4929fa08829c814.npz",
+      "sha256": "5f83a370defe7ad51116a13fcb693e3ba1b48ba7ff171d5298c1723636035d80",
+      "bytes": 1069153
+    },
+    {
+      "path": "fabric/golden/validation/572dd131d4929fa08829c814.json",
+      "sha256": "d66863753a1c4d6d5bd0b77cb6ab56afb6588b4df4b78f363e228a3e4c919ce1",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/f9c5d8df6aa91fc4934f869c.npz",
+      "sha256": "8e7e94ea7c9ab0c9462ada21b551af41868b85a19034481e558ee31d5ce613fd",
+      "bytes": 1069140
+    },
+    {
+      "path": "fabric/golden/validation/f9c5d8df6aa91fc4934f869c.json",
+      "sha256": "25acb3d42f575057dc62584b2ffcf72a2f8fbbfc83927d8f9c004ec0c8617f65",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/0be626a124293165923d13d2.npz",
+      "sha256": "2e48e2deeda669c21717701a3d7e19073798a5f20b9a309a5fa8a8acd7544397",
+      "bytes": 1064760
+    },
+    {
+      "path": "fabric/golden/validation/0be626a124293165923d13d2.json",
+      "sha256": "519610fa740e9fafb9e99b05884c6aca744d61a0a7a1fca9e915ee76dec3ed2f",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/c634d57728396ba5ac8deb39.npz",
+      "sha256": "6a4e201dde38c5866d666f4376a6b66407b1ae50053ef5a29b91dac523c579ba",
+      "bytes": 1071754
+    },
+    {
+      "path": "fabric/golden/validation/c634d57728396ba5ac8deb39.json",
+      "sha256": "ea71a248e635574b035cf4728ab1fb6d19fe9fd043b45da7d7fc2496b4085a45",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/5ddf8db5732d19d30d0d3376.npz",
+      "sha256": "0237268504247e487c0f8e0dea500946eca10ec5eec5dd3a6f13de60db05a533",
+      "bytes": 1058860
+    },
+    {
+      "path": "fabric/golden/validation/5ddf8db5732d19d30d0d3376.json",
+      "sha256": "d6e4f77456a9fe5ea6abbd6f24b664f027d95c3bba4b4857650ec919158172e9",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/56ef291a7c081e6da7b17c03.npz",
+      "sha256": "081d8e4b8f00d13c1f8bc386320fb60ec4127b2a8c64024299d4ebd032694598",
+      "bytes": 1057526
+    },
+    {
+      "path": "fabric/golden/validation/56ef291a7c081e6da7b17c03.json",
+      "sha256": "a8dbc39e73546cb2de6f1e559aa367b118f32eac4f960cd1698265e5448416a3",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/1cff8b80b77e6b53321782ba.npz",
+      "sha256": "01600012b0fab95df37f6b7b41432797145e353de7c13e4ca77c307c585789ac",
+      "bytes": 1067466
+    },
+    {
+      "path": "fabric/golden/validation/1cff8b80b77e6b53321782ba.json",
+      "sha256": "20d08a0bc7ccb0ca66ec0d46a4cb27dffbaa2063172c41800a9c2267c063f54e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/4e39493d5ec277d65fdd2741.npz",
+      "sha256": "3d940062bbdef0aca36fa2d8d900c55bc5db04e1accee166b7e6eb31b16390de",
+      "bytes": 1070214
+    },
+    {
+      "path": "fabric/golden/validation/4e39493d5ec277d65fdd2741.json",
+      "sha256": "a112e4b58d8188288f4408d91f5d25bb258c26ff14005db55baf3313f3f298f3",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/6742ddfbf7d35c0d34edd060.npz",
+      "sha256": "3328a290491b84d1ca6d36c03593e82d551e8d6f33f52f8b4b6379a52f5f704e",
+      "bytes": 1070034
+    },
+    {
+      "path": "fabric/golden/validation/6742ddfbf7d35c0d34edd060.json",
+      "sha256": "e0ff3e2fb48188734edd8e58da81f3828b65a025edd274f8165a1e0865b3d21e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/179c6643b7358724cce0fbfc.npz",
+      "sha256": "797413ad0169b561ae8391361d336e6b4c9c987139b0d204cbbaf2e17d86f932",
+      "bytes": 1059266
+    },
+    {
+      "path": "fabric/golden/validation/179c6643b7358724cce0fbfc.json",
+      "sha256": "9f947b8c94ca7d43232daa92b8113987d895e4ec249929f2207fa5b069712060",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/77bf1c99d917093a8a199a54.npz",
+      "sha256": "e5babbd40d4d3585d4fa4a8d7d634ae957932f37469b7ce1eadaae66d4852a98",
+      "bytes": 1059705
+    },
+    {
+      "path": "fabric/golden/validation/77bf1c99d917093a8a199a54.json",
+      "sha256": "6e971e87a96a96c780f953c115fc4688d9cb9363f0d9292c62cc050b55d639ff",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/20641731a822f6ee25fe014f.npz",
+      "sha256": "4841f6cb183f6cf8cf3bfa8d80d300d8bb0ef8b616063658a95b104943f1a405",
+      "bytes": 1058162
+    },
+    {
+      "path": "fabric/golden/validation/20641731a822f6ee25fe014f.json",
+      "sha256": "5e1cf9c1091e4ea0f2a94160ddbc958046ab36e283f1af18c9f63e0329704f6b",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/d8c3f4d059f43b1480c67adf.npz",
+      "sha256": "605bfe4a7623bc57f433fc373e54a658775f621d331f5d54a624d36f2552efb2",
+      "bytes": 1068161
+    },
+    {
+      "path": "fabric/golden/validation/d8c3f4d059f43b1480c67adf.json",
+      "sha256": "be8ec26123ad665169d76dc6753856edbe88d378137fa14d6788fe3fab572904",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/f2e6252c172cd2d578ec083d.npz",
+      "sha256": "85d10d2bac71058dc16a9d8524d08d366ac258d8cb1c83db9ec44903bf050e48",
+      "bytes": 1058530
+    },
+    {
+      "path": "fabric/golden/validation/f2e6252c172cd2d578ec083d.json",
+      "sha256": "8c9d6b0a6909f870c36bdbbb0f78569d34a08d194fa16a66d802d048602d5d08",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/be70549da4c2569ab748e0b5.npz",
+      "sha256": "f635c749f479ee761ea41f76d7e76137259dcdfba1ac356c72d90f8149cdd41d",
+      "bytes": 1064436
+    },
+    {
+      "path": "fabric/golden/validation/be70549da4c2569ab748e0b5.json",
+      "sha256": "c105f14d61df04b493d77d7c1ef9087c497b713a8795e3ae0e2de863cca3a3d5",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/be8fe68d54b6c422cc455ffc.npz",
+      "sha256": "7fb18e783e31ad3cbedae7e146da4fbf5d6978640ae2c64e9a18b1399755537b",
+      "bytes": 1069035
+    },
+    {
+      "path": "fabric/golden/validation/be8fe68d54b6c422cc455ffc.json",
+      "sha256": "17201cc63047948445b3e54ff06228f4072b5dec97c4b15f979dbb218d5d2f87",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/9c88b12db03ad1f4910dd710.npz",
+      "sha256": "b2dea54aab3a4c570db3224f8885824728e2b936d36288266185999e82ba5411",
+      "bytes": 1058485
+    },
+    {
+      "path": "fabric/golden/validation/9c88b12db03ad1f4910dd710.json",
+      "sha256": "55afddfaf6d23cd6ef9b7e958cc0da924c9265951f3a0bf892cef467ee59897e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/validation/4ed717f8cd0ade12d84dfd70.npz",
+      "sha256": "b1325e4ac2c81eb13f47966bfd522fe738874b197512422c6a89c858b8497c35",
+      "bytes": 1065484
+    },
+    {
+      "path": "fabric/golden/validation/4ed717f8cd0ade12d84dfd70.json",
+      "sha256": "8652fa6beae8096d7f5a7de85800b8a34e19c52bcc69f6ace40094db3e13982d",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e29135bb696341d159a53721.npz",
+      "sha256": "599074668717e2dee7b0c2dc9839216f9f6baa0cb61c74696476c5161354b5dd",
+      "bytes": 1063979
+    },
+    {
+      "path": "fabric/golden/test_public/e29135bb696341d159a53721.json",
+      "sha256": "a44f12f396488b2dfd7085aa88e84fb6fbc70f5acd8fabe9cad3fcb04ccc3a04",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/ed3e9a008b4e62ac8547f009.npz",
+      "sha256": "17b13bb5b8f6e4760b9179175b7f035410171fd69166160ee9dd5069939dd69d",
+      "bytes": 1064330
+    },
+    {
+      "path": "fabric/golden/test_public/ed3e9a008b4e62ac8547f009.json",
+      "sha256": "f7468029b71ea8d7c958f7641a90cbb34f22636e05c8cc70cccc450751393563",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/7d2440fcf8d87706cfdfec17.npz",
+      "sha256": "c224c7f73b4443dd1933bfc829e18d5d1775783d2d2d9fa959744788426c3b44",
+      "bytes": 1060847
+    },
+    {
+      "path": "fabric/golden/test_public/7d2440fcf8d87706cfdfec17.json",
+      "sha256": "7a578c528ae9b1a83a713f9ca16b3aacbc22914ba56fc2b70052179d5b90ad39",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/65f8e0f925f8b4311b6bde67.npz",
+      "sha256": "abf1de671b96c8206da18cee941221f277cc8dd33b06ba22c54e8feb68fcf036",
+      "bytes": 1066147
+    },
+    {
+      "path": "fabric/golden/test_public/65f8e0f925f8b4311b6bde67.json",
+      "sha256": "1d2a9805bf2c330f93ab6b1d606cce60ad10beb88b36126c2a2a6da9e13ebfd0",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e33f73e5dd049ff863bfe4dc.npz",
+      "sha256": "ef82d9edc2f8d3f1e6cf4a2a85366ebfa8d2fe8fe1f994c64579a5231d237dde",
+      "bytes": 1065323
+    },
+    {
+      "path": "fabric/golden/test_public/e33f73e5dd049ff863bfe4dc.json",
+      "sha256": "c18deffbedc1bbabc94f204007480b82bc213d263951506eb9507d2624950a84",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/2a44777a2b13dcabd6fc7b48.npz",
+      "sha256": "556236be612dfb629420fbdb0740327cf5f481d68d4aad4392773959922b1301",
+      "bytes": 1064441
+    },
+    {
+      "path": "fabric/golden/test_public/2a44777a2b13dcabd6fc7b48.json",
+      "sha256": "39bd174298342fd573a5df3ea3a49f5fe64952d9c5c644339145b39fc8cb0ffb",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/d37fcd2cddc26fcbb9e6f5a6.npz",
+      "sha256": "d03b8d40e99543a7ea417801a6625cd8cfe843173cdb5ad533ad0272dfcae080",
+      "bytes": 1067371
+    },
+    {
+      "path": "fabric/golden/test_public/d37fcd2cddc26fcbb9e6f5a6.json",
+      "sha256": "1f7e543f3f23a81397c317d05f093fbad75cc4b5bed04aa466a5da30ead59b52",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/57a1446c4a53e5a4de3d0b6d.npz",
+      "sha256": "f44c4b07f8b9bf8a6c81ae84f56b0b243cd951b6860bc50bae15b32e4c5885c7",
+      "bytes": 1067880
+    },
+    {
+      "path": "fabric/golden/test_public/57a1446c4a53e5a4de3d0b6d.json",
+      "sha256": "b2e7e8baa4994e20ec25a5324690228fd8f3720ad025572142bd393541117fd1",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/267a8cbc82983b0ef90ea5e1.npz",
+      "sha256": "bde85c112c8d00cc213b4886b0e923b02165d20d4a5d0f11cc96875b2b4bf0ee",
+      "bytes": 1063652
+    },
+    {
+      "path": "fabric/golden/test_public/267a8cbc82983b0ef90ea5e1.json",
+      "sha256": "c0faf84090a48dcaa82282fa7da8ef1b132cda04e7552ec5f3ad20e0e863db8e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/dbfe49b7a2370dc7aa4cab28.npz",
+      "sha256": "d18f895c3774af341ec5f60fbe0b3d3e348ecbe573b8a5d4d85a20ce957ea697",
+      "bytes": 1063388
+    },
+    {
+      "path": "fabric/golden/test_public/dbfe49b7a2370dc7aa4cab28.json",
+      "sha256": "b4d684bac54db175403494bc3b0f18f6b2db7bdc76def500932d5617c89963f7",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/57c66ad41d4a51dd40b35c3b.npz",
+      "sha256": "e3fa7662b84e96787b476cdca7ffe64f1cef56073bcaf9665984bc576698c14b",
+      "bytes": 1063565
+    },
+    {
+      "path": "fabric/golden/test_public/57c66ad41d4a51dd40b35c3b.json",
+      "sha256": "08df062fc8d8b36d51d66e0ecd313efc9b2ba6eb95fe24320e6c24816e904a88",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/692bf468c7e61f291cff6314.npz",
+      "sha256": "bdd148de519c067616056c09d4afac161aadb65f239e0b04413a1b89d8f6b9d0",
+      "bytes": 1068292
+    },
+    {
+      "path": "fabric/golden/test_public/692bf468c7e61f291cff6314.json",
+      "sha256": "acb91918969a5387dbe791ad12eeb5361af1c0e98b69b3414f9073ca21da4054",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/c9eb687d65027634a3c4c922.npz",
+      "sha256": "0bb224258f6c4ef61cf0aaa5a530068e1df5c6e418adc40c74c6dc199e58cf37",
+      "bytes": 1057855
+    },
+    {
+      "path": "fabric/golden/test_public/c9eb687d65027634a3c4c922.json",
+      "sha256": "5740b716f2a80539483918e762552daa1eb52cc880956a3be71ba6561670f6b8",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/055f4348f32a9de9619e57da.npz",
+      "sha256": "cf5816d26dd577d6c6326869ce7bae673f48fcba3650147e36b091a6b1265098",
+      "bytes": 1057840
+    },
+    {
+      "path": "fabric/golden/test_public/055f4348f32a9de9619e57da.json",
+      "sha256": "ef03713a9a4fa764d0d432dd8e4a39760f527c1a7ab7d941a6ceec0b5696c88e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/8807a1164c9b841af746f975.npz",
+      "sha256": "d3ceae342be191a21c55b9e6458fe072886e9c565072c50b2c5a7ddded3626bc",
+      "bytes": 1055240
+    },
+    {
+      "path": "fabric/golden/test_public/8807a1164c9b841af746f975.json",
+      "sha256": "a2947c13488924a7e738377e358fdc1c764d1bb0b85ff85e5a42268e67622398",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/350c877ee873b6a7da67fd74.npz",
+      "sha256": "21929db754723e21f460b4631ee452259bf5d6d9da9aa86282b7ea0082072682",
+      "bytes": 1058067
+    },
+    {
+      "path": "fabric/golden/test_public/350c877ee873b6a7da67fd74.json",
+      "sha256": "0aa8aff6aeb21c36a3af498b73477ec5b0613d159663c2786a74bddc2ee338c8",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/ab288153158ebae0c848c5a0.npz",
+      "sha256": "3148566d12aad79439f40a3b5f956c97860967de4de525424c6f01080a22e31e",
+      "bytes": 1057405
+    },
+    {
+      "path": "fabric/golden/test_public/ab288153158ebae0c848c5a0.json",
+      "sha256": "95d2107df361e03fbf6292723921b5a16306c22a2343cfd809c8224e252b62cb",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/9726313413d364c3c596bc77.npz",
+      "sha256": "0c79283d7b1d8485b7011d8af11e25e724802d59752231ad90cd4e835e4c186f",
+      "bytes": 1058130
+    },
+    {
+      "path": "fabric/golden/test_public/9726313413d364c3c596bc77.json",
+      "sha256": "06338c3da2bc4fcde0d1ea8b0ce452282f70130576f494e18096a87d4354ac45",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/f7153a5168b2d42fe569b153.npz",
+      "sha256": "3dac199f550f8821bfe09e28f6c6be7aa856cc2294a37b055ec60c2675c28b44",
+      "bytes": 1061560
+    },
+    {
+      "path": "fabric/golden/test_public/f7153a5168b2d42fe569b153.json",
+      "sha256": "96a1d2356070829b5d1a101de66756c0a86eca2863d69419dcae3dabc9a848d6",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/9eb5db4c5783971f98d48ed4.npz",
+      "sha256": "e66dbee29f5b9bd3af4b594bb9d16e03e215c9f1d340594a42771a7d31fd50d5",
+      "bytes": 1061686
+    },
+    {
+      "path": "fabric/golden/test_public/9eb5db4c5783971f98d48ed4.json",
+      "sha256": "a9703afdc4c6348178d0ea1ef7199cbeddd6cc88329354f42b29694908df7365",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e4cc68486b5b2005d24fc133.npz",
+      "sha256": "a6c5733312a457b10ca153a4e9a64883e423d91c1102bf8c8c76d3ac68aff65f",
+      "bytes": 1058176
+    },
+    {
+      "path": "fabric/golden/test_public/e4cc68486b5b2005d24fc133.json",
+      "sha256": "a37abe1c9190314165651d755bf8d4dc2db6697568fbcc36d04cf1df277f037d",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/09eaf9c5143a4764104355b0.npz",
+      "sha256": "3da72af1ea588251d6670bcd3585f48107127c10cd538ca0594e019486583ead",
+      "bytes": 1060643
+    },
+    {
+      "path": "fabric/golden/test_public/09eaf9c5143a4764104355b0.json",
+      "sha256": "a654342e7dd6fed0195dd86367b32262683be2ccf6eb25f32a657c86ffa691a1",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/2eb5a1ffa3c9a2c950e1a172.npz",
+      "sha256": "9a7351a776ce9e30508743095967bbd8c47218a926c6b1d02a1fd0b0097bc5d6",
+      "bytes": 1060270
+    },
+    {
+      "path": "fabric/golden/test_public/2eb5a1ffa3c9a2c950e1a172.json",
+      "sha256": "6453748d8166c584b3cfdf10c9d6d8686e75a2ec4f5437d48e4e01489b432343",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/cf54eb09963c12ea21b189e3.npz",
+      "sha256": "b478587814d1e0f5e5ad96f18d934d269a23ff8c1a5e93ac20b27b3c34b77e47",
+      "bytes": 1061551
+    },
+    {
+      "path": "fabric/golden/test_public/cf54eb09963c12ea21b189e3.json",
+      "sha256": "49c6b0f143eaa68205511862c787050b382a031873b8d8598d7378fb3c593351",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/84523828dc0af248116ec3d3.npz",
+      "sha256": "3cb4e66863804b5127d0c4a77519a5979418f1365e144bee38b5ac36e40d6b9f",
+      "bytes": 1068244
+    },
+    {
+      "path": "fabric/golden/test_public/84523828dc0af248116ec3d3.json",
+      "sha256": "a5110036a35d164f548ff7c18f5dc91c596a2ca6fa78b8d673e1928c6f05ecc2",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/eaee2a59fc8df7a4d5fdd749.npz",
+      "sha256": "fc59350a386d3afe7f1ab0172ce546a7eaf8af69f438f548bea96aea32e7fbcf",
+      "bytes": 1068409
+    },
+    {
+      "path": "fabric/golden/test_public/eaee2a59fc8df7a4d5fdd749.json",
+      "sha256": "6b1f7098aa8612fc7716b8851e319b26f996d56b6b4178385847780b503e3c1a",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/22fd04dd941ef04d2b3cd2db.npz",
+      "sha256": "a86035e30e734bd61db1df33cc0f7bedf5340eda388acae21f89819eaffc58f7",
+      "bytes": 1062355
+    },
+    {
+      "path": "fabric/golden/test_public/22fd04dd941ef04d2b3cd2db.json",
+      "sha256": "427134a092b1e620dae84a2154614ff339f7190e10b72a0632072bfb9ff4ddb4",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/f774d373b95827982308b7aa.npz",
+      "sha256": "186c56ddc6bfbe0d225205d8f343872528af5be816bbce90c2399f9ba3ce7767",
+      "bytes": 1062991
+    },
+    {
+      "path": "fabric/golden/test_public/f774d373b95827982308b7aa.json",
+      "sha256": "8b101278e66650e685af853d2402bca9ac8337a99046457cdb59e1178b6cb4fa",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/eea93b25be647e6e3651f4d2.npz",
+      "sha256": "7b795f0569808fd2dfa83f71f3216c15833f0d7f29e8dae5d392cb5e7b7c7fb4",
+      "bytes": 1062908
+    },
+    {
+      "path": "fabric/golden/test_public/eea93b25be647e6e3651f4d2.json",
+      "sha256": "3766429c4aadacd9681b8663bcc7da3ca623e7ca40bbefa5c1a5cd3af0948d0b",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/ad66d1569e06a2475d855545.npz",
+      "sha256": "7942e35037365a0c0299e47e119b92f8b07a8d4219d39505fe87d0023fd97c30",
+      "bytes": 1068657
+    },
+    {
+      "path": "fabric/golden/test_public/ad66d1569e06a2475d855545.json",
+      "sha256": "b8078f33925ef5fcdcb0f0e0789785aa82cc45ccccdfd17a1a9ce13d8e25197b",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/4e22cb0e9cda7ea83813ef8e.npz",
+      "sha256": "0c92632e5526717693a31b608e961573297cd70ee4fb8a9c6914b62688824a4d",
+      "bytes": 1058732
+    },
+    {
+      "path": "fabric/golden/test_public/4e22cb0e9cda7ea83813ef8e.json",
+      "sha256": "1ee4055ae8471b3be1899a15e070f496e6eeb95090a8ff2e474e559436fd6dc7",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/60d438d42b00c748c4efcbd3.npz",
+      "sha256": "3747f6ce35aeeb1a56dedc0edb8d620a90f0fc3d793006247dc8b84d9d641422",
+      "bytes": 1059221
+    },
+    {
+      "path": "fabric/golden/test_public/60d438d42b00c748c4efcbd3.json",
+      "sha256": "41146d85b6b606c34501736d11bb98ba7cda1fd286a699a7f2f187590f1145ce",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/5493cb5044fe55bf11cd730e.npz",
+      "sha256": "0d401fa7812a571ef47edceb463eaab9534acbb94f4d8f5c3c27902ea0b71164",
+      "bytes": 1056728
+    },
+    {
+      "path": "fabric/golden/test_public/5493cb5044fe55bf11cd730e.json",
+      "sha256": "72fb2c6d347be5f18e556a025c2044c46bdf96c2cafb2142c5a0d1d191027d1a",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/b9ea2c3b0aafb0988c523183.npz",
+      "sha256": "84cb821a267ec5bf21f2092d3994248680b1bf7a495bb1fecd65831b0cbe8217",
+      "bytes": 1060351
+    },
+    {
+      "path": "fabric/golden/test_public/b9ea2c3b0aafb0988c523183.json",
+      "sha256": "397783e3f39c0b5cd6aaee45626462ae210e5000b135fad29f0bdce5a809b197",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/cb0d090b9775cd1ec5095178.npz",
+      "sha256": "87df085fd7cafb8d033f8010fccbf035c4bf2ff7db86f9e88117ae8eb74afc33",
+      "bytes": 1059884
+    },
+    {
+      "path": "fabric/golden/test_public/cb0d090b9775cd1ec5095178.json",
+      "sha256": "8d52a91539bdf25c4c57666fc42cf6e946ee5557bfc28a6a6a1d205485ffc180",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/49371c6c5da173c144d2c716.npz",
+      "sha256": "dd74f35ec79e01d397e58f13931bcf57fdce54073465d3eec3169709b60e45ff",
+      "bytes": 1059449
+    },
+    {
+      "path": "fabric/golden/test_public/49371c6c5da173c144d2c716.json",
+      "sha256": "986f84cb418715143fb1900438fc13a80b9a1731cb841e0f87b1d2ccda5e120e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/54aa985207f45088536a21a0.npz",
+      "sha256": "e50d315602489fd06dcfacf50a3b91f7191f7ec2e3f0e55d7236ec82a77a7f39",
+      "bytes": 1061816
+    },
+    {
+      "path": "fabric/golden/test_public/54aa985207f45088536a21a0.json",
+      "sha256": "311bc6389e2815ab2aa8cea2c7139741b213850538f83aebff000d32fe9a9612",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/7c5336023cb762e01490fffa.npz",
+      "sha256": "4e79ce725111cd58c3431532d849877c830fc8d9a73f9013b5e6303815f92b36",
+      "bytes": 1061871
+    },
+    {
+      "path": "fabric/golden/test_public/7c5336023cb762e01490fffa.json",
+      "sha256": "09f2f26cb85018d4e79fee2720c2d7f38539e17888060a3d1d163d403a133dca",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/4a90caf857b957909d4c91c2.npz",
+      "sha256": "869c9da7299bb9e2004a178e36c78ca5402605c269c3c77754e6df347cee04ad",
+      "bytes": 1059626
+    },
+    {
+      "path": "fabric/golden/test_public/4a90caf857b957909d4c91c2.json",
+      "sha256": "1c7ead5fb49b2763d291aa83bc59dcf08fea5fa2588725eadc0124f34d351cca",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/8471ea46645294cdecbd23e0.npz",
+      "sha256": "a2275eb91eeda6cce284a1989feeabcfa00ed94fb895840679c59f0bb98a42ce",
+      "bytes": 1061635
+    },
+    {
+      "path": "fabric/golden/test_public/8471ea46645294cdecbd23e0.json",
+      "sha256": "0eb111323f06de1a0648ad0247d878230e48f1036d1df260fe5fcf27f30ef682",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/847bb7e40cc63f2180adba03.npz",
+      "sha256": "526e4412b530c943caa520a869e0fbf2f80328e169989f3b983d8442084dccf1",
+      "bytes": 1061524
+    },
+    {
+      "path": "fabric/golden/test_public/847bb7e40cc63f2180adba03.json",
+      "sha256": "71cbeda4820716a1e69c73957f35db6f3a0d86934641b1e8901aba8b1e6d9c9c",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/d2ee6a957c0f8247f3e04878.npz",
+      "sha256": "edfeeb5ba7e9e1941ed51e217d11a3764fb48066368ed122f4e06db9b660d691",
+      "bytes": 1062198
+    },
+    {
+      "path": "fabric/golden/test_public/d2ee6a957c0f8247f3e04878.json",
+      "sha256": "a093c39821f4c892276d89c2b26fd7b4cc8c5de08f0e82a9f782d31910753f19",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/9fc700d499eb0e38541826f7.npz",
+      "sha256": "fe76efba97d8dfba500d96d397de934df73b82995e74bc06e3a367b2af19fc54",
+      "bytes": 1059113
+    },
+    {
+      "path": "fabric/golden/test_public/9fc700d499eb0e38541826f7.json",
+      "sha256": "e168b3637b09e6d24f35a682306b7c09be8679a4c8ffc003e3cf9607d54bccbc",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e02ebfacb3e9cf0f2f805ec3.npz",
+      "sha256": "6f6714f243ce51ea33b131f2d11baf33e0f0c3c1f391e6de96127559d6368910",
+      "bytes": 1059206
+    },
+    {
+      "path": "fabric/golden/test_public/e02ebfacb3e9cf0f2f805ec3.json",
+      "sha256": "a9a0853f0d599db77eaf231ab8cd9bf2da1cc0a2c0d7f57e70428a340ab628ba",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/9e6fe7bfea6f5f6b47e798ab.npz",
+      "sha256": "c9e98546a3a711cbe865c01384cce7f62842cea347b86bd0bc60134b1e049e03",
+      "bytes": 1057037
+    },
+    {
+      "path": "fabric/golden/test_public/9e6fe7bfea6f5f6b47e798ab.json",
+      "sha256": "f79a46e58183bd6e403e0d82f1010345b8863b397f86502dd61cecabef7cabc2",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/97d401b093921dbb82a2ca04.npz",
+      "sha256": "012a9af18a69c6b7a14fde55e55204c59c9b9c2317d8ddcd672808bf95ef2812",
+      "bytes": 1060344
+    },
+    {
+      "path": "fabric/golden/test_public/97d401b093921dbb82a2ca04.json",
+      "sha256": "670dfde9822208dad24c4e3a8dadccf3a40a36ec382b3103eef9fb6123f8f5f3",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/c227c41caddabe166b83d9cc.npz",
+      "sha256": "285cece1feacc50932d4bb0efc67d1953d51529fd052f6426370e57278b0b506",
+      "bytes": 1059932
+    },
+    {
+      "path": "fabric/golden/test_public/c227c41caddabe166b83d9cc.json",
+      "sha256": "61817b7be624f305d050ae74d58df654ef6c98735ae3aa083a633c909753b052",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/06c07a4e7887336fe07735df.npz",
+      "sha256": "60969c1fd7e56ca2b0efddb1ccc3685f26ad63c8b9b099dfb79ad40a866dbf65",
+      "bytes": 1059260
+    },
+    {
+      "path": "fabric/golden/test_public/06c07a4e7887336fe07735df.json",
+      "sha256": "9e2ad4611de4c16b84611180f8104f781e8fec853901f6403076b47ef6d354b8",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/80a3031fd967c8e3d607bc44.npz",
+      "sha256": "c1295351408d2277282e4cf52702cdd66ed41810345b1752dd03d4ff78cd25c7",
+      "bytes": 1060979
+    },
+    {
+      "path": "fabric/golden/test_public/80a3031fd967c8e3d607bc44.json",
+      "sha256": "b3d939f13a206c4b43d4a7bbef19619fc20e1be3d870f4ac822966856625be50",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/24b572a5d2fd2ac531de75c1.npz",
+      "sha256": "3e726a45945df829e7554cf106f727071dcd8721cf80cbb2f723c053d73dc184",
+      "bytes": 1061142
+    },
+    {
+      "path": "fabric/golden/test_public/24b572a5d2fd2ac531de75c1.json",
+      "sha256": "202400776dd56b6299e5dc634b862ba30f96e2fd641442ee209fe846f653dda8",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/142f56b1b6f86d7eeb4dfcbb.npz",
+      "sha256": "b710ef83d1d6407e798a8afa429aaf73ef2084d90d4122001f2db7262090cc4e",
+      "bytes": 1059044
+    },
+    {
+      "path": "fabric/golden/test_public/142f56b1b6f86d7eeb4dfcbb.json",
+      "sha256": "8ca54deb0b68b05c40f84156d7406b4bcfcd743fefaa9de2861e814bacd90ce5",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/c640f03790831c7455ff462a.npz",
+      "sha256": "4051f165cdd859233757f092b61c695ff7dfd60381e3f9a82243d1bb8a1986bc",
+      "bytes": 1061910
+    },
+    {
+      "path": "fabric/golden/test_public/c640f03790831c7455ff462a.json",
+      "sha256": "3931808f70b0ac250b8994bc48a456d99802b1902938504eec4dd6aa59bed17b",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/77eb7bebb0ba7d0d6c8e392f.npz",
+      "sha256": "5a0dc912956ec3cd8219c9bc3734c9a43c38c4be1d0eae99c4d4c15196323909",
+      "bytes": 1061459
+    },
+    {
+      "path": "fabric/golden/test_public/77eb7bebb0ba7d0d6c8e392f.json",
+      "sha256": "9d8569113b997f389919753a4a3bf38a57197910dc007a4ffa50d1daf19bac56",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/c652ef43cc73ec8b4071bd62.npz",
+      "sha256": "724c1a49ac8a9d2dcc1ea8679db5d3b360dcd052801440bb25c09716190882da",
+      "bytes": 1061356
+    },
+    {
+      "path": "fabric/golden/test_public/c652ef43cc73ec8b4071bd62.json",
+      "sha256": "190dc964cb176cd798d36864a0c5c07e2edae42a47c7f4e6b2d924e827b52eb0",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/3f0eca4e4e7e74fe637fd8f1.npz",
+      "sha256": "9b54eeb1241c36c34eaa45df749e4d6fc5d4b55cd7f8f13d7ce9a9931b74e896",
+      "bytes": 1058662
+    },
+    {
+      "path": "fabric/golden/test_public/3f0eca4e4e7e74fe637fd8f1.json",
+      "sha256": "6390eb0265435b933918560c06f0cf96e6e68d848b6831f6e2c5bc5061408dd5",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/c604601393b42680f96048c8.npz",
+      "sha256": "bb562d420b2e65336fe51d97f05926e4c5aaa8268af640f90f53df160624f1ae",
+      "bytes": 1058933
+    },
+    {
+      "path": "fabric/golden/test_public/c604601393b42680f96048c8.json",
+      "sha256": "6b32e5e192cc63dd1d04a40946e5547aa3d4b38a4f34157b87216a02db91833b",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/8ee45879fd95ac1f2c485e81.npz",
+      "sha256": "118469261eb43482469b7367c3978be0369ce700d2f7c02a2467183cc2044fcb",
+      "bytes": 1055851
+    },
+    {
+      "path": "fabric/golden/test_public/8ee45879fd95ac1f2c485e81.json",
+      "sha256": "459d41f5feacb34329bb29cbdfa379ddac37e92a6bc15050251dc883e85d1e2a",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/69fb76f31780f9152c57b1ab.npz",
+      "sha256": "d58149506bd620359f72a02806ae37c9c2a29fd3e0a082b20c8b4c03043acbd4",
+      "bytes": 1058206
+    },
+    {
+      "path": "fabric/golden/test_public/69fb76f31780f9152c57b1ab.json",
+      "sha256": "af28f816e946245ed1ac26386a8f8ac41a3b1de78957fa40984c7424e108769c",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/07175a67283bc67d6eecd56f.npz",
+      "sha256": "e2a034f287189c369798aac1d72ae25247bc137fcb42f1270cc11b91bf1bd9fb",
+      "bytes": 1057827
+    },
+    {
+      "path": "fabric/golden/test_public/07175a67283bc67d6eecd56f.json",
+      "sha256": "0d601860957a9093c1599173b43406e465be19aec2c18894d4cad4a90dc21aa4",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/192a161d3b2e08193b553a96.npz",
+      "sha256": "d9bb755f13fe3392d4e153bc59637b777ac79eee43881d65bda4bc2cf4061a71",
+      "bytes": 1059045
+    },
+    {
+      "path": "fabric/golden/test_public/192a161d3b2e08193b553a96.json",
+      "sha256": "5a0f26c78cd4cc391190bda9f1164a884729d540b73c5aa4ea3291671d23e535",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/0bdfb1770b1af58326f4999b.npz",
+      "sha256": "f1fc46d8a92a3804586e050c094096db0c90e07fd330cdcad514b57d15d77a75",
+      "bytes": 1066530
+    },
+    {
+      "path": "fabric/golden/test_public/0bdfb1770b1af58326f4999b.json",
+      "sha256": "774b338746c96cbe1e648bd60cb0db94008a1c4ebec7ef01e1b716ca9c6a1be0",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/f8e29de037e6df32fc4fb491.npz",
+      "sha256": "fa59661c8d8bb9ef778285921731fd530444d63e33791d1efa029bc9d9022b44",
+      "bytes": 1066985
+    },
+    {
+      "path": "fabric/golden/test_public/f8e29de037e6df32fc4fb491.json",
+      "sha256": "761f8f90cf8e5db50d78bdb765cdfc88def135c5ed085f801bd0d92d7fd018e5",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/18b1c19ada92fa5b2c33b853.npz",
+      "sha256": "ab18e06b242d44f9abcb28287da2b84c617759c19df4409049fb73d2b9c1e073",
+      "bytes": 1063793
+    },
+    {
+      "path": "fabric/golden/test_public/18b1c19ada92fa5b2c33b853.json",
+      "sha256": "30f5fdf702425a4b5190fa83539f96f61c74a0181e8ff5b3012b90b07d8d23c2",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/00b79e58cefd476deecab237.npz",
+      "sha256": "383c03d63268e2a7e049ecf441eaa5a1a4a75fcbac7e69a0bbf1b2553c32a730",
+      "bytes": 1062261
+    },
+    {
+      "path": "fabric/golden/test_public/00b79e58cefd476deecab237.json",
+      "sha256": "1ea48978e5c74d2bb03cd14b73f268c3daae2407a1b3ffc164a5b8b668290b54",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/d271bb23796da20b11831a9f.npz",
+      "sha256": "99ba7e1cd8e347ea7e1046b515acc4a15ebb3fd49f85dddcbee1976d4b732910",
+      "bytes": 1061953
+    },
+    {
+      "path": "fabric/golden/test_public/d271bb23796da20b11831a9f.json",
+      "sha256": "bca05921fb49f33be5f2f75bae2d3ad7a3ca646ada0e395e9fd1817e530029eb",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/142caabcd0f5b81f0ed7a1b8.npz",
+      "sha256": "3e84a939aba83739f4a0217e09a7f056db0dc07f830302305b04e1a423180de8",
+      "bytes": 1067653
+    },
+    {
+      "path": "fabric/golden/test_public/142caabcd0f5b81f0ed7a1b8.json",
+      "sha256": "fafa8367b63042c5a20ba566d3663d1d685106b41fc45c26b66c6bda5b61b0bf",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/25727fd218d1ff7b7d29e3d3.npz",
+      "sha256": "7507bae3ccd471acf459f0f4839ac7237985626e727a9541c8fff391d277bffc",
+      "bytes": 1068387
+    },
+    {
+      "path": "fabric/golden/test_public/25727fd218d1ff7b7d29e3d3.json",
+      "sha256": "1870c3f63d428123ce16f9caab65db4f57000ecc50f91036634cfe83076f4c59",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/958290bbde42f09e6736ba93.npz",
+      "sha256": "298b5a63b3f866369a7b5b1e165a403546028ab50a143bc429d93adfbe654d0f",
+      "bytes": 1068912
+    },
+    {
+      "path": "fabric/golden/test_public/958290bbde42f09e6736ba93.json",
+      "sha256": "09b632bfcdf69dfea083c5a5fbc09ec4648f11848ed65498104242cd06776c7c",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/a7ceb3f91e36acf29c285a5a.npz",
+      "sha256": "493f7e5d141e50bd9a704da33c911849e4cc73120f53f69c3b28d6a10f5e2bb4",
+      "bytes": 1064159
+    },
+    {
+      "path": "fabric/golden/test_public/a7ceb3f91e36acf29c285a5a.json",
+      "sha256": "8cd08a46f24604fc2941b51dcf037ef18911b90211674eabb55ee0f7d6909941",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/b8c08947afc4286b75f42004.npz",
+      "sha256": "5ec00f193f13527886e44bb580c151507f49890c0393d8bdd88accfae6cff4ec",
+      "bytes": 1066863
+    },
+    {
+      "path": "fabric/golden/test_public/b8c08947afc4286b75f42004.json",
+      "sha256": "0c17f4666931d87449869e86ad79a913a360a1927dec207123ad42c4cc2704fd",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/3c957c8deb8c6eec4a1437a0.npz",
+      "sha256": "cd730cbb06fb62a48240879579cec7e669c4114b979767e9fb8515a7720b7842",
+      "bytes": 1066503
+    },
+    {
+      "path": "fabric/golden/test_public/3c957c8deb8c6eec4a1437a0.json",
+      "sha256": "f1761d498a95e43b00fc6d135ab28f7d8bc70fb072595af831918b03057030b2",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/4de2cacb55239c4ac9f4e26f.npz",
+      "sha256": "44b5315b4248e03f88196b7b1949b95044d6d33a7b9431726ecd72bce318a47c",
+      "bytes": 1069206
+    },
+    {
+      "path": "fabric/golden/test_public/4de2cacb55239c4ac9f4e26f.json",
+      "sha256": "0df4a52e5e443a75d4c7866e3bf23015d6a7d95d58e636c52bc011724f5e3945",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/a3d902870087db71cc0bbc31.npz",
+      "sha256": "f419691b487d130a6bbde7320ba856a1ca047a880c4b412a819c22110f01ce77",
+      "bytes": 1061749
+    },
+    {
+      "path": "fabric/golden/test_public/a3d902870087db71cc0bbc31.json",
+      "sha256": "4c5084fabaf4f578ebce729865fe11ee52d9a8f12de57ee82015eb3c79052c9d",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e910b91bc0168a4ebbc96a63.npz",
+      "sha256": "81af44e4ac380f495aa99124c08605f9104816c092a3d405966dc3a88946e202",
+      "bytes": 1062313
+    },
+    {
+      "path": "fabric/golden/test_public/e910b91bc0168a4ebbc96a63.json",
+      "sha256": "8965b93fc598525caf1104a58b526e4c27c397a19634ada836f5ff3e3f538250",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/19522ba97d14d2fc9293d859.npz",
+      "sha256": "210fea157a9940ec2695286fe1f50bbe9a5eb6e6acd4a2a04e1eeca9bc160d85",
+      "bytes": 1058272
+    },
+    {
+      "path": "fabric/golden/test_public/19522ba97d14d2fc9293d859.json",
+      "sha256": "183b296f79e7def553ef464a75761ff0862a33038e8f0aba2a25cb2412d5a60d",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/75a91b9f2f54005e6b037a62.npz",
+      "sha256": "2d6e6e785b0e19d7fce3e240c55429951b1801ded6fa74f507622f18786969a3",
+      "bytes": 1061881
+    },
+    {
+      "path": "fabric/golden/test_public/75a91b9f2f54005e6b037a62.json",
+      "sha256": "823897e156c61ed023f7bd7dc7fed07d09da04b45b8f785b3569c62de069c66e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/17d743dfa60e677544be2e7f.npz",
+      "sha256": "1ce4a82871fd23b048bed44da8c942c37e1497febd2bd8678a8debea7b7727cb",
+      "bytes": 1060886
+    },
+    {
+      "path": "fabric/golden/test_public/17d743dfa60e677544be2e7f.json",
+      "sha256": "d5b1cd91c8cbb4e9b1f9f16f37b1b61b627848bb5c92384253bf0f1ebccea41b",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/488fddb2b62e4de25db62d70.npz",
+      "sha256": "3ea3ffd0570166e76d9e468df842b552311a05ce41ebf45df2a9a299f1ad5057",
+      "bytes": 1062428
+    },
+    {
+      "path": "fabric/golden/test_public/488fddb2b62e4de25db62d70.json",
+      "sha256": "1d4e711dc7ad34199e34ac77bf9b251f22e290ba1153f97e138ed38844ba5084",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e144cf27c467a025992f93cd.npz",
+      "sha256": "695d215507ccb06486841a24b3eb1a424db2d7d383e2bd317ee3e07f180df48f",
+      "bytes": 1057933
+    },
+    {
+      "path": "fabric/golden/test_public/e144cf27c467a025992f93cd.json",
+      "sha256": "36853f1563ef49fa178448a3d8df9c38d5ac1c2a638653cd0bd4dd26eb6fc9a8",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/611f22a407ce219fd524097c.npz",
+      "sha256": "6b05c976f6eff57fc2e20d5934057565e662689e6dadfc93df1ebb61f39e4db2",
+      "bytes": 1058037
+    },
+    {
+      "path": "fabric/golden/test_public/611f22a407ce219fd524097c.json",
+      "sha256": "cd0abda275e12bc8f53d2e15f8a6a9cfde98798224721c505b280d025d51e09c",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/7aed0fbc54f6aec64039f23f.npz",
+      "sha256": "99c2bb047e147f13461d9343c3db63d0f010555d671d57c870533a196058abda",
+      "bytes": 1056212
+    },
+    {
+      "path": "fabric/golden/test_public/7aed0fbc54f6aec64039f23f.json",
+      "sha256": "66cb036872a1856f355970bb3e2853bd75d73ca48d5f6681a39fc08914d35095",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/d4d80647e1acb122c91f7b09.npz",
+      "sha256": "b0c7cf36fd22ad83fa19e372e848f001bcd95bfd96329fc063a1bac9ae6b2b01",
+      "bytes": 1057960
+    },
+    {
+      "path": "fabric/golden/test_public/d4d80647e1acb122c91f7b09.json",
+      "sha256": "48812cf752b2851c11fc98c8e1bb5affdf4daf5f88e9ce782c1ed71ac57a28d7",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/36d8ad46303eb552bfcee6d7.npz",
+      "sha256": "f4aa9852c807811df1ef9ec6acb82bbd2ea7a06da316310657322ccac347bbf2",
+      "bytes": 1057897
+    },
+    {
+      "path": "fabric/golden/test_public/36d8ad46303eb552bfcee6d7.json",
+      "sha256": "981baf6ce7937de91c97d6e7632a1a9465aa6ab6295bdb767b8208921d2ca624",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/04bc12f463a8e05fe2d5f0e3.npz",
+      "sha256": "21126e99bd293c79e3fb9154169c2877318549c295adee9bf273e40eda5c6b7d",
+      "bytes": 1058203
+    },
+    {
+      "path": "fabric/golden/test_public/04bc12f463a8e05fe2d5f0e3.json",
+      "sha256": "db1a9e9a3202b8f113f09a0da7e860d18d2ab8d422e1349ea7db5b4bafa48461",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/a732a7191f7457522fe0ef1f.npz",
+      "sha256": "dd56c435e027f5bd725ec97fa51f916c1b08ba09ac59b49ff89414f3c97cd298",
+      "bytes": 1064892
+    },
+    {
+      "path": "fabric/golden/test_public/a732a7191f7457522fe0ef1f.json",
+      "sha256": "27ace56d492b092e91b6adf34f5893a1a6e1b9c5971326b5374ee19f7c446ada",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/8d3dcd587eede9b3c7b597ac.npz",
+      "sha256": "7bac9b51bb017e3b8541564974526380f273b380aaed211d4ccce29cd83ba3ce",
+      "bytes": 1065530
+    },
+    {
+      "path": "fabric/golden/test_public/8d3dcd587eede9b3c7b597ac.json",
+      "sha256": "5a9bcbe61aa04c35e07f0560044f78cd22069a8f4c13f70094eaa2f281042bf3",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e480b0cad9e6ed0d3dd581e5.npz",
+      "sha256": "86fb34ab7150e5c73ab090435410a9f2368fc2371c4196326a61e14826a4dd79",
+      "bytes": 1060907
+    },
+    {
+      "path": "fabric/golden/test_public/e480b0cad9e6ed0d3dd581e5.json",
+      "sha256": "0e33beb5ed81ac42d91c0a4cdc40eb1fbe0bdd2826ae48348a343e27ea1f4590",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/f7af31852c7b36115aeaa24d.npz",
+      "sha256": "c343e1e8e3d1a4c985bf7b029ac09fa84ff62e8e686fc8e8ea529df2c0e1b4d5",
+      "bytes": 1059930
+    },
+    {
+      "path": "fabric/golden/test_public/f7af31852c7b36115aeaa24d.json",
+      "sha256": "06c5333bbd7923871463219c39062f1dcf816190fa0405c317bce7c6418ebe78",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/d515f242d029b8e35fde2059.npz",
+      "sha256": "1a778f7eb1c6eae7b43ef8cd7b1150e89babd7e2b24f73fd881a112aa6c1037b",
+      "bytes": 1059910
+    },
+    {
+      "path": "fabric/golden/test_public/d515f242d029b8e35fde2059.json",
+      "sha256": "44a8d54053793ebf8286b0571ee4db91f17e5a21bec5683f700e49014efd42cd",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/c4d03694797387dab8689b09.npz",
+      "sha256": "1676e4b460a178e674025470b9f0a4b4405a903f3a0726a6be6ac11d8be8192f",
+      "bytes": 1065957
+    },
+    {
+      "path": "fabric/golden/test_public/c4d03694797387dab8689b09.json",
+      "sha256": "04ba458db21e09ca22b898e17b72c65056aff62be63fcdca3d2d4e03c1539ae2",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/05c1246c41143b5722ddabeb.npz",
+      "sha256": "aa83c669978eb9ca26dd81f11de80f57948a3084559aab8103d3980c0d963c86",
+      "bytes": 1076226
+    },
+    {
+      "path": "fabric/golden/test_public/05c1246c41143b5722ddabeb.json",
+      "sha256": "8d0b7d8a6b6e7a0937049eb29cd3164403e948a68f4cd753aaed26f1b9c4efb5",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/debba55a2e7bbfa0ba895d7f.npz",
+      "sha256": "1584b68a0da5f2592abae891f5fe12893431d55b0a557587d0e939dba18f8964",
+      "bytes": 1077084
+    },
+    {
+      "path": "fabric/golden/test_public/debba55a2e7bbfa0ba895d7f.json",
+      "sha256": "4698545306dd9607da10eb4084c83698bec604b3454a05d859138904fbd66766",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/a5d75c23c8f0b3d1a2d1116c.npz",
+      "sha256": "99597ed21ad8a91bdc2c1f33b5dc6dca1fa7e829c1a7119c67b58009f4046378",
+      "bytes": 1071371
+    },
+    {
+      "path": "fabric/golden/test_public/a5d75c23c8f0b3d1a2d1116c.json",
+      "sha256": "84f780bdb90b34ca56a70d8c771b47b0eadb0f67fd292b1ae7c68d5408c4026a",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/2c904b6c299b44ab6d0f868f.npz",
+      "sha256": "d8645fac8b98f9151a523061b506559bc3c019be85b00468632283853721f05b",
+      "bytes": 1070743
+    },
+    {
+      "path": "fabric/golden/test_public/2c904b6c299b44ab6d0f868f.json",
+      "sha256": "1a65989c289127e978b1762ef8763a8d48a5a448ebdb49e1c26c4067c9e5fcf2",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/8e87a8f93838fcd264fe9e17.npz",
+      "sha256": "91149299b3ba5f1e7cc9755d9d34bf050684e343b8c3d0fd2bb43d8617a5d63c",
+      "bytes": 1069863
+    },
+    {
+      "path": "fabric/golden/test_public/8e87a8f93838fcd264fe9e17.json",
+      "sha256": "2e7cc2a224706a5630ee09b15c1b393186a43e174922bdc5936c129947aab227",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/2c6b43d45d345ee894a86c5c.npz",
+      "sha256": "4c352b28563466b02a70bf8cf3a46ffe3e81e949054cd8f9c8d0b5694e9dea8a",
+      "bytes": 1077296
+    },
+    {
+      "path": "fabric/golden/test_public/2c6b43d45d345ee894a86c5c.json",
+      "sha256": "86a4074cd4f0c53984c76508915d6a3c6a26dfc95ed217e04135fe273622fd35",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/76dca9daf43bcb2b6b115304.npz",
+      "sha256": "3bbe584886c78519ce84891473395d598a4f0c72a28bc5763b0c64289a1e94a9",
+      "bytes": 1060027
+    },
+    {
+      "path": "fabric/golden/test_public/76dca9daf43bcb2b6b115304.json",
+      "sha256": "2213ec038e24703d4f72b16118acc0dfc2312d8aaa934680788c423d0f759efc",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/4baddb777e32d3ccda5a75fc.npz",
+      "sha256": "2affa140a1b3894595e796e90193c7290904119b9b6bf78e535a9b25da4bc8f7",
+      "bytes": 1059979
+    },
+    {
+      "path": "fabric/golden/test_public/4baddb777e32d3ccda5a75fc.json",
+      "sha256": "88eb2286081e386e17e0c814c280898f4553dca54073a4744724b3f8e5be9fcb",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/79e94abf36cd79a406e28c44.npz",
+      "sha256": "33fbffd5b3a3c3b5a4e838b22533e574b2a0b5cec84748b5c1129ef60fde0c84",
+      "bytes": 1058195
+    },
+    {
+      "path": "fabric/golden/test_public/79e94abf36cd79a406e28c44.json",
+      "sha256": "c74c144e982977e3f9beb755d3fc0375cb282e48429be1145c43f26364194609",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/6bebe43650fa9aa3d61af358.npz",
+      "sha256": "d17bdea233ae8e101df98c2b6771a3169bd7b53c7e0e0b2137e7fd83d863a819",
+      "bytes": 1060037
+    },
+    {
+      "path": "fabric/golden/test_public/6bebe43650fa9aa3d61af358.json",
+      "sha256": "4d1a87615dbcb3ad00adf7b35ee3a2e52fa40311b48b3537c438b4d908fe06a5",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/2ce34e1710e58978e400e0bc.npz",
+      "sha256": "152f3ed26d5d1e2ead408f92b51ad516d0fd2f2dffcd3ca8af3172924ef5a1d2",
+      "bytes": 1059152
+    },
+    {
+      "path": "fabric/golden/test_public/2ce34e1710e58978e400e0bc.json",
+      "sha256": "96c2486bdc7e62f65ed16a6e00205d61a6e3826ec0baa45004e54f2deec8288b",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/072d70098256a9b79cc0da53.npz",
+      "sha256": "0d5cd6e59734139b43d8aac557b0dbb0572a43ef0af75bc68a36684cdfee1b34",
+      "bytes": 1060081
+    },
+    {
+      "path": "fabric/golden/test_public/072d70098256a9b79cc0da53.json",
+      "sha256": "97ac7a38d6f22294a6a5fdb61ac84c26a87aa495dd7c3ddb0ac65e1fba3e0ef4",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/2f18c544dfc3f3805092aaf3.npz",
+      "sha256": "b32874af503b1f181eb5d7c4b94935c1ce1281b492513701a784cef875140c7e",
+      "bytes": 1067839
+    },
+    {
+      "path": "fabric/golden/test_public/2f18c544dfc3f3805092aaf3.json",
+      "sha256": "a61c47ac4c72655d0e189b9db7426c438d9eb6c0ef21390675135d570acb318c",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/595808e8bfc3c0700ce37ccf.npz",
+      "sha256": "65b6ea204499e7484721079e7113c51786e31242e83cb0f40c2aa17e3bceabed",
+      "bytes": 1068208
+    },
+    {
+      "path": "fabric/golden/test_public/595808e8bfc3c0700ce37ccf.json",
+      "sha256": "61a60dd7b80b73e5deaa359341f2116acfb22c5617ac1f14216939d6758f95bb",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/44838d21f863939aa1b9aab2.npz",
+      "sha256": "6987ce02a454f985cd1c678fff687c93bc07f24d56929a95a79104a53fdce0ab",
+      "bytes": 1065337
+    },
+    {
+      "path": "fabric/golden/test_public/44838d21f863939aa1b9aab2.json",
+      "sha256": "86dd8646e516f85c3a57827677e1de5ee605f5332c37aae13193b27d129ee46c",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/23ed9eb218d588c370ed334c.npz",
+      "sha256": "5c269b3d06726f3b9d149248cc7eb6ba723ba6cd6b8d271d8a6b673c055e1eb5",
+      "bytes": 1063494
+    },
+    {
+      "path": "fabric/golden/test_public/23ed9eb218d588c370ed334c.json",
+      "sha256": "e1d4705c01700ff8a7a7c2cab36c48f943e691e3c425379b36170c201e6f52f0",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/ba6427b322a154e28aeb25ff.npz",
+      "sha256": "b938e5986b67e319b8d9132a408401a9c317ec757224017d58a9bbbb1c3b587e",
+      "bytes": 1063745
+    },
+    {
+      "path": "fabric/golden/test_public/ba6427b322a154e28aeb25ff.json",
+      "sha256": "53b0c67edf2d9daf5ab592c4fe60ba342f7156fe14880163bf3c08de147d71de",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/95e4df323d02c4122c706b6f.npz",
+      "sha256": "6568bca0ac32a7c112580a283cf85fbefbfd73fd1b7f82a2f38cec22806c5001",
+      "bytes": 1067977
+    },
+    {
+      "path": "fabric/golden/test_public/95e4df323d02c4122c706b6f.json",
+      "sha256": "a6884841ea8faaef41fdcecc62535daac6fac4c1457d8f4cd4daba6a87020202",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/07c2ca654126c41a8bd15042.npz",
+      "sha256": "6f849283deaa49798242d28e248e2bdb88ca6331acc10f542b92919a36f19c90",
+      "bytes": 1071767
+    },
+    {
+      "path": "fabric/golden/test_public/07c2ca654126c41a8bd15042.json",
+      "sha256": "a0ec8b193b1ba1429124c0f0566dd5bbddc7567c335b8b43dbcf23f0bca63f56",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/00d580c6db131d8cc68aa818.npz",
+      "sha256": "d01a737931e34c6f7087a676725b77f9d3a7a9572777c80d59b080d1685e13c3",
+      "bytes": 1072174
+    },
+    {
+      "path": "fabric/golden/test_public/00d580c6db131d8cc68aa818.json",
+      "sha256": "4539501efc1880203b346de6a44e7f656cf8eafc3ff02984034af187cc2e3376",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/fc4a3b646a892d854b2da7f0.npz",
+      "sha256": "3d6ce38ecbc21f78269e018bbba96df36b968f51ec51cdb055f00a06c3ed0df7",
+      "bytes": 1067082
+    },
+    {
+      "path": "fabric/golden/test_public/fc4a3b646a892d854b2da7f0.json",
+      "sha256": "dbeb9969e6156a0008ef5eab14668d1ca1057fba88d63d1b60bf83c7f021708d",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/ef14ed3bcc385fc47e24abb0.npz",
+      "sha256": "82e08a8b27a30a96e5a191d421e00d2116aadcb34f5a135f9d6b001fc1f44a83",
+      "bytes": 1067492
+    },
+    {
+      "path": "fabric/golden/test_public/ef14ed3bcc385fc47e24abb0.json",
+      "sha256": "ac3420d94506f892afc5195db02d66e16dc63b6bb79485e09e442fa725a5838d",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/75a7d79f2e1ce36f41b86b86.npz",
+      "sha256": "5b3d4626e484ab253406bf199a2b7a8f9728b1c611a6e1f17b7ab297ca0e6255",
+      "bytes": 1067099
+    },
+    {
+      "path": "fabric/golden/test_public/75a7d79f2e1ce36f41b86b86.json",
+      "sha256": "27971c30ccbe96891e54027cf646528977cb414b2286d074187253eaa8539735",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/61e2c6a049e4b135d9c21798.npz",
+      "sha256": "97a9d24efb18acd710a843e703d133e6e1b733143472c59fc2eb86ce820c1354",
+      "bytes": 1072299
+    },
+    {
+      "path": "fabric/golden/test_public/61e2c6a049e4b135d9c21798.json",
+      "sha256": "b987f97fc32ab84567248cb1a6380c533a3d2fa7feac9d956f61aab4632ad2aa",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/5493e4a34589883b29d4e27c.npz",
+      "sha256": "f8bc46aab9866077cbc2d8c04ff18dfed8eae5ba7a2fec8cd497198a4ca3710a",
+      "bytes": 1075107
+    },
+    {
+      "path": "fabric/golden/test_public/5493e4a34589883b29d4e27c.json",
+      "sha256": "b5f35a0a305f14cc9dc183774439ee381489ecdc30153ce7db5a4a83e4476d40",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/a8d10dd973ab7c00115a8d4a.npz",
+      "sha256": "205acf3a3eafc80089eaf8c5251bfa8b6f66e196e6995c40ddba1a34f3753b55",
+      "bytes": 1075711
+    },
+    {
+      "path": "fabric/golden/test_public/a8d10dd973ab7c00115a8d4a.json",
+      "sha256": "c5bbbf442ae9052a762d20616d24c92bb8f43e5e7f6a7832340035d9a5faca3f",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/50e7f56fc03f717f33c8356a.npz",
+      "sha256": "b826bdaaca09b0b3659bb73cb4b917ae6aff2ebb71d666d474b9ddbfbc89fc99",
+      "bytes": 1069991
+    },
+    {
+      "path": "fabric/golden/test_public/50e7f56fc03f717f33c8356a.json",
+      "sha256": "95d1bf469e359334df3ab8e4e3bd211039558daaf3652eb643285049d954e4db",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/41957c57b215dd0100150a4d.npz",
+      "sha256": "1590096822017024f2850dd455a6d416516875353f77761ffca49adc968ed35d",
+      "bytes": 1069920
+    },
+    {
+      "path": "fabric/golden/test_public/41957c57b215dd0100150a4d.json",
+      "sha256": "13cc09274c792d73e36da112a08e17ea351d045329c1b1d85cb4a533b1be7d7f",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/c022665e4f4b447c6a5d4a36.npz",
+      "sha256": "d1e36a776c7ccb9af572baf04fdbb967ea9af4a48ec068cf8d420ef66790a408",
+      "bytes": 1068997
+    },
+    {
+      "path": "fabric/golden/test_public/c022665e4f4b447c6a5d4a36.json",
+      "sha256": "dc1b241398c16a63628327783d19bce019ecb938894502843802d87d5da8b12a",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e17a713a56d721b648d1f235.npz",
+      "sha256": "b4058cbcdf14c0b9cedf137f5d121a2a697790279656873ba2fa75c960ecc338",
+      "bytes": 1075973
+    },
+    {
+      "path": "fabric/golden/test_public/e17a713a56d721b648d1f235.json",
+      "sha256": "5adcbc7920b5bc3e9454ac09edd190b30e9e7896c0885c1c0c03f983e6b94dd3",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/54af87c414316333c101300f.npz",
+      "sha256": "1799daecdbd09791981b1be3376dc467b857849a6335c55a96bb9c73980f9afc",
+      "bytes": 1059256
+    },
+    {
+      "path": "fabric/golden/test_public/54af87c414316333c101300f.json",
+      "sha256": "61db92749b48a8ec2ba789bc5a150fcc610193fb4a9623ff1c7adc5a8f31ae20",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/4b4a62cf7f58e1337fdbc368.npz",
+      "sha256": "9f3af90decd5e36f1505860d4744f9bde7ffac181191a41bf677569fca7d8c42",
+      "bytes": 1059008
+    },
+    {
+      "path": "fabric/golden/test_public/4b4a62cf7f58e1337fdbc368.json",
+      "sha256": "2f6c043aa4eab28c83d666fd0c5c6a8dbbb90b33a1c599f4f045ff5633259457",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/ce5a8c82151b2ab3875afb6e.npz",
+      "sha256": "c6588a239192091106c9dbcb4fa1e3351fc6afb8c2a2cc05c6822a9451ffd504",
+      "bytes": 1056479
+    },
+    {
+      "path": "fabric/golden/test_public/ce5a8c82151b2ab3875afb6e.json",
+      "sha256": "6a98b2072cacf9b67e09bc18eb8ec887b372460bfb3cb6ea652db5728d89ed87",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e60ce9207e52c081f905fc35.npz",
+      "sha256": "ce2c7dc5398cd0fbb80841bcb8db112407dbf2acbfef8507dca753daeab37d05",
+      "bytes": 1058670
+    },
+    {
+      "path": "fabric/golden/test_public/e60ce9207e52c081f905fc35.json",
+      "sha256": "af74cbbd81a980d008203f623b731b93f93e28e00c43cc70284b73c8e196467e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/0c2f06dc4191b5e3c62f0db7.npz",
+      "sha256": "bb1d1f83913cdb2708c2272ecea7d8d00a6878e14ff7da139712b40f96dffbee",
+      "bytes": 1057811
+    },
+    {
+      "path": "fabric/golden/test_public/0c2f06dc4191b5e3c62f0db7.json",
+      "sha256": "6e2eb611c959af5688ea8634999498160bcedfa76f7f703cfc8497fd825793c0",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/ec388ae09f4440f6d4b022e8.npz",
+      "sha256": "43e88e301c1511cc6fe87195ea0981646e1d64c12cb115d2db47fdd515548504",
+      "bytes": 1059165
+    },
+    {
+      "path": "fabric/golden/test_public/ec388ae09f4440f6d4b022e8.json",
+      "sha256": "ddce518a3f1f4d3d63b732cb852a537c8dffa670e33386d39e43bc8b79988953",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/f24f26f6f3ba2d1d4eb1019c.npz",
+      "sha256": "087ac5032f75d1187622a9ed1562ad637197338881525141829837b9207e5a86",
+      "bytes": 1065362
+    },
+    {
+      "path": "fabric/golden/test_public/f24f26f6f3ba2d1d4eb1019c.json",
+      "sha256": "d144381e13e569291b17ca37d1202883e0597e6ecf54e4415de7b4ec705670f8",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/9c670e475dbe7c0a9472c1c9.npz",
+      "sha256": "3ee94b0c1e9b53bb0b4f7c3f66bb6ff43b7c4bc51f4738c8e456117eabd25b2a",
+      "bytes": 1065836
+    },
+    {
+      "path": "fabric/golden/test_public/9c670e475dbe7c0a9472c1c9.json",
+      "sha256": "741a791d57f80146dcbacab82da64c07fcf051ae1d34cc722612f689e6223e7a",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/3db1b7117f18300da2838237.npz",
+      "sha256": "ec432d2afc45a2ade6a06aac0952312880232e28445ac421070e34c14db4a15b",
+      "bytes": 1062614
+    },
+    {
+      "path": "fabric/golden/test_public/3db1b7117f18300da2838237.json",
+      "sha256": "a7167b165553e5fed4ac2e98e8008774b021df1823a380817c0254cc4f55609e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/54070e86c3179412e87eda8a.npz",
+      "sha256": "190ff40f9290f4170ac6d3b974a7c5b05726c19b2f7f9b099ea2e7aaf297a9ef",
+      "bytes": 1059335
+    },
+    {
+      "path": "fabric/golden/test_public/54070e86c3179412e87eda8a.json",
+      "sha256": "1c8a4303e878e7f9f26e8b2742c66a4b2393ce9bf9273c80073f7a069e81d1b0",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/6c0cfa38acacf8b06d347a50.npz",
+      "sha256": "55ee496529f55b3f47ad2bc6755f3362cc0dba4ce5176aa7dd8a1968c3339026",
+      "bytes": 1059627
+    },
+    {
+      "path": "fabric/golden/test_public/6c0cfa38acacf8b06d347a50.json",
+      "sha256": "029408fabac4a698e7f238b8bdd79a4b5ee0b9dbd0c0ba54160995450436ffd4",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/d9706bce96673274230103ff.npz",
+      "sha256": "dda9acb81ac670716fd7175c5ea1c8b21f1c865b205a4efad93e7c1f54746835",
+      "bytes": 1066599
+    },
+    {
+      "path": "fabric/golden/test_public/d9706bce96673274230103ff.json",
+      "sha256": "f4ee18210fb8d010badd972d112f3459c94391e465479f4a80765e08b25c2b14",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/1e5c10a06b5a6bf8dfb9795c.npz",
+      "sha256": "eac61194a6ee8853b922489751414b50a7e9c208e671bb32963a67c3eab69978",
+      "bytes": 1068790
+    },
+    {
+      "path": "fabric/golden/test_public/1e5c10a06b5a6bf8dfb9795c.json",
+      "sha256": "4b83b82e965d30243ea746f77bf9da2171a6ce5b6d4c94926e3083058c0b0fb3",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/fbe4a28b7a91b3e9e1537f08.npz",
+      "sha256": "e58ce6fba6d52e4412e535277fbcf536b1a5ce42a00435e934a2e604d69ba334",
+      "bytes": 1069123
+    },
+    {
+      "path": "fabric/golden/test_public/fbe4a28b7a91b3e9e1537f08.json",
+      "sha256": "b3616cccb40bd970508aaca9b2e9f3de98f537ee7a73b1adaf58ad75349381a7",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/480b1976fec468c2d929ac62.npz",
+      "sha256": "b8a65ebcede7607a8f8951a72dde799952be730516a7447f67774ae942864946",
+      "bytes": 1064879
+    },
+    {
+      "path": "fabric/golden/test_public/480b1976fec468c2d929ac62.json",
+      "sha256": "a19eef5bd369bcf33e885ec532655c84617db3c61d866c35546fc64234cde637",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/52025e6042f6e11ccc45d8ce.npz",
+      "sha256": "cb151624f9c32a3f7ccd69fdf4ab591c13c4b738034e6c44a175599dd21d88ed",
+      "bytes": 1066644
+    },
+    {
+      "path": "fabric/golden/test_public/52025e6042f6e11ccc45d8ce.json",
+      "sha256": "f4f7b22e029a16c72a061733026647b343b1746019a4a572feec1ddd82dfb84a",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/fa6af9470cc79dc79571629c.npz",
+      "sha256": "40129af7b53e3312cb5614fdd7675734a9988b9a5d8d745d24592d4459785e48",
+      "bytes": 1066095
+    },
+    {
+      "path": "fabric/golden/test_public/fa6af9470cc79dc79571629c.json",
+      "sha256": "04ba2883f675ad9e3562fc799b88ad25f40751e1905679b657c1dcba3e2abfcf",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/cf6793c0ec6cad3c6765049b.npz",
+      "sha256": "a06b282023f9eab8d042aeab09a1ae715a4ccf442779d550485cc6ffc0bdd86c",
+      "bytes": 1069468
+    },
+    {
+      "path": "fabric/golden/test_public/cf6793c0ec6cad3c6765049b.json",
+      "sha256": "6be5c4281ef0ffa364dcba0d905469e2954ec61cbbfe5919a62584e7c7983d54",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/b1a06921f3bc580d3c27d2fe.npz",
+      "sha256": "3c2e2fbdf006bf790eb6023e14857bea6769a5247ca559682b5d35b925ce2e67",
+      "bytes": 1069226
+    },
+    {
+      "path": "fabric/golden/test_public/b1a06921f3bc580d3c27d2fe.json",
+      "sha256": "f6a93bd2bf448ee02082c9221f14dc073dc66c445ab1993c0ee7034439fce287",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/20b2a51f9336793c9ba156c3.npz",
+      "sha256": "bb041cb3075963a4990390b409a969a2ab93bb944c611a259e17a210f9c5333a",
+      "bytes": 1069648
+    },
+    {
+      "path": "fabric/golden/test_public/20b2a51f9336793c9ba156c3.json",
+      "sha256": "66fb95f0082903810e5badca99437a671b841c033be3567353261c238d4c8a76",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/8eae57b971a3ea646814894e.npz",
+      "sha256": "5fc65b8ec78e7a0625d63aa3b2bde2d0ff8fe49107a1c49b6d5c0a82b3ebd1d2",
+      "bytes": 1065018
+    },
+    {
+      "path": "fabric/golden/test_public/8eae57b971a3ea646814894e.json",
+      "sha256": "96836b7293f185b7f8f33afeddef84072bbe5a6a79301c6dc1df58f1508e0dbf",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/d94577c3ade826cab11421b9.npz",
+      "sha256": "9899f3157622f42467f9db49bdf7e74a8cc970c664686617ba3e3643433475ba",
+      "bytes": 1063431
+    },
+    {
+      "path": "fabric/golden/test_public/d94577c3ade826cab11421b9.json",
+      "sha256": "31b30117e0fba4ef28ebd3dbe14d381091e9bb0643da62cac3f974934a38b4eb",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/0c80ba2fa4a8e56be0ae556d.npz",
+      "sha256": "f38ed4f88d2568fc0cd2c80a6df3f4c80954cca4fabcf0cbf50908f6776237bd",
+      "bytes": 1063455
+    },
+    {
+      "path": "fabric/golden/test_public/0c80ba2fa4a8e56be0ae556d.json",
+      "sha256": "269637b23fb09eee4abd9ebd3292d6ea03b49b71e5c0c8ee0342538314e38b1f",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/0102bc75139fd414ca13b6d8.npz",
+      "sha256": "6dd41b29007b1183010c1662a820d14389c2b5a42b33085fd8bf20b43270c806",
+      "bytes": 1070062
+    },
+    {
+      "path": "fabric/golden/test_public/0102bc75139fd414ca13b6d8.json",
+      "sha256": "3e2ef730f73b1a02dd5cd8e6b82ed3f7d4a41e7a5241195aa623da32aaf708ce",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/a3d8d28292fbbdbfaa7eab0d.npz",
+      "sha256": "865a60e887b6eb21f39e30dde83cc16dd2c30bedda07793d2d84d193db9cff5a",
+      "bytes": 1059697
+    },
+    {
+      "path": "fabric/golden/test_public/a3d8d28292fbbdbfaa7eab0d.json",
+      "sha256": "0d5e7d201ff79703fc5d9b32f5db97f29c3472be27c0255903c705acea346007",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/42171c25cccaba10506d5d1b.npz",
+      "sha256": "dae0df2908a269e9cc29dc1af08a02b6dfd8379492d2f025189517023d66a1a9",
+      "bytes": 1059694
+    },
+    {
+      "path": "fabric/golden/test_public/42171c25cccaba10506d5d1b.json",
+      "sha256": "5c10cd38031507267cafb99c4c5a1f121c331d21952c8c845361f28432a6d5b6",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/b0b12fb7474fe9513814ddca.npz",
+      "sha256": "caa785a0f21648da9663a6b056424a804d4efa8237a99c41ef57ab84e3e25b38",
+      "bytes": 1057278
+    },
+    {
+      "path": "fabric/golden/test_public/b0b12fb7474fe9513814ddca.json",
+      "sha256": "62ec841ad4386f1901db7b5843bbd9919cfa5efb1b424660eb5308f93d5cf018",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/d9edfb85f1a939eac2ae9d6f.npz",
+      "sha256": "a76260d867e1a2ae926443edfcc395b4e86dab95b435475dad5e450adc8444f8",
+      "bytes": 1059190
+    },
+    {
+      "path": "fabric/golden/test_public/d9edfb85f1a939eac2ae9d6f.json",
+      "sha256": "97dfc0f0903112fd876207a87f2920786722b899ef88f061ef2af43f14099d38",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/99b55941a4b1a19b64a0935e.npz",
+      "sha256": "5a6407e6a80394680c63bead70a0d03e1eff58307dee6b858fbd7a8e325c9f69",
+      "bytes": 1059103
+    },
+    {
+      "path": "fabric/golden/test_public/99b55941a4b1a19b64a0935e.json",
+      "sha256": "1416d0be10594c92c4a05011aace7fd37ad4271c2e11d17a0f9c8998c529ed73",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/3c9b583054897adfc255deb7.npz",
+      "sha256": "be71f24f74930e687c94344ec8345cd3f15866c637fa11ba60b2e378c0da0c8b",
+      "bytes": 1059875
+    },
+    {
+      "path": "fabric/golden/test_public/3c9b583054897adfc255deb7.json",
+      "sha256": "7da6da39580b58ef09bdde98fba65541622c1a77d31ce4ed9890620a4486916e",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/58875ecabbb97d3d2009689c.npz",
+      "sha256": "4573192501699b7e68012cb9250c3b813e61136e6e8595c471725eb832a65a8d",
+      "bytes": 1067723
+    },
+    {
+      "path": "fabric/golden/test_public/58875ecabbb97d3d2009689c.json",
+      "sha256": "bad257339f0f9f897de915d032ab906c38cbfaf3c4b54b6a6b148bab1b745d73",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/3561fb9ddf69888ebf43494c.npz",
+      "sha256": "ad122f35c57f7e583515b09ea0f063dee99fd8ba21667d907193defea52266f7",
+      "bytes": 1068329
+    },
+    {
+      "path": "fabric/golden/test_public/3561fb9ddf69888ebf43494c.json",
+      "sha256": "d72de5cfa36890441d7a35acf233ae7e78556e1d5a706402f72e987db4bd4326",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/e12e86945f9c58ac1a58128a.npz",
+      "sha256": "87d43446cae290fbc3b8aabab60a49253464f155a1e9eb45693c6c52d226a20b",
+      "bytes": 1064661
+    },
+    {
+      "path": "fabric/golden/test_public/e12e86945f9c58ac1a58128a.json",
+      "sha256": "b479814f798a79cffce68f5c01d78271f3e750f8409aee96889e7214ef2bc945",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/3c059dc1f5b3f14bca6a49e7.npz",
+      "sha256": "8a423fddd640e3f204854d7d3fb2b933ab5712f31616486c365c079d19647f86",
+      "bytes": 1064660
+    },
+    {
+      "path": "fabric/golden/test_public/3c059dc1f5b3f14bca6a49e7.json",
+      "sha256": "cf75d8e6581062355850393c713456254e85cffaceda5630da2e277afa4edc9d",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/47d6d0e4f16d6fa2ac601a93.npz",
+      "sha256": "2aa8e0730c7f9044dba6e3edc3e59a6fc39545466ecc407cb2286c87c61fdfd5",
+      "bytes": 1064513
+    },
+    {
+      "path": "fabric/golden/test_public/47d6d0e4f16d6fa2ac601a93.json",
+      "sha256": "98263321926f5d0ccfc16b6c8dde5c615c33ff8c38463122658a9b03e5601fb3",
+      "bytes": 159
+    },
+    {
+      "path": "fabric/golden/test_public/672e49526c812d507327de1d.npz",
+      "sha256": "4e20e1417e4f0ed4c426426b69dbeffe25f8ab9dc7811d5370d43fd79c9a3cf7",
+      "bytes": 1068597
+    },
+    {
+      "path": "fabric/golden/test_public/672e49526c812d507327de1d.json",
+      "sha256": "594cc604a2a4088443f0906b3526af74dc379602effc703f6cf2e6bef8b27188",
+      "bytes": 159
+    }
+  ]
+}

@@ -1,0 +1,2728 @@
+{
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "roles": {
+    "fit": [
+      "fruit_jelly/train/good/225_regular.png",
+      "fruit_jelly/train/good/144_regular.png",
+      "fruit_jelly/train/good/150_regular.png",
+      "fruit_jelly/train/good/158_regular.png",
+      "fruit_jelly/train/good/086_regular.png",
+      "fruit_jelly/train/good/081_regular.png",
+      "fruit_jelly/train/good/255_regular.png",
+      "fruit_jelly/train/good/058_regular.png",
+      "fruit_jelly/train/good/185_regular.png",
+      "fruit_jelly/train/good/201_regular.png",
+      "fruit_jelly/train/good/215_regular.png",
+      "fruit_jelly/train/good/044_regular.png",
+      "fruit_jelly/train/good/027_regular.png",
+      "fruit_jelly/train/good/068_regular.png",
+      "fruit_jelly/train/good/137_regular.png",
+      "fruit_jelly/train/good/187_regular.png",
+      "fruit_jelly/train/good/013_regular.png",
+      "fruit_jelly/train/good/163_regular.png",
+      "fruit_jelly/train/good/155_regular.png",
+      "fruit_jelly/train/good/200_regular.png",
+      "fruit_jelly/train/good/090_regular.png",
+      "fruit_jelly/train/good/024_regular.png",
+      "fruit_jelly/train/good/088_regular.png",
+      "fruit_jelly/train/good/111_regular.png",
+      "fruit_jelly/train/good/004_regular.png",
+      "fruit_jelly/train/good/227_regular.png",
+      "fruit_jelly/train/good/123_regular.png",
+      "fruit_jelly/train/good/197_regular.png",
+      "fruit_jelly/train/good/182_regular.png",
+      "fruit_jelly/train/good/056_regular.png",
+      "fruit_jelly/train/good/051_regular.png",
+      "fruit_jelly/train/good/168_regular.png",
+      "fruit_jelly/train/good/139_regular.png",
+      "fruit_jelly/train/good/172_regular.png",
+      "fruit_jelly/train/good/031_regular.png",
+      "fruit_jelly/train/good/169_regular.png",
+      "fruit_jelly/train/good/219_regular.png",
+      "fruit_jelly/train/good/043_regular.png",
+      "fruit_jelly/train/good/062_regular.png",
+      "fruit_jelly/train/good/067_regular.png",
+      "fruit_jelly/train/good/005_regular.png",
+      "fruit_jelly/train/good/091_regular.png",
+      "fruit_jelly/train/good/028_regular.png",
+      "fruit_jelly/train/good/122_regular.png",
+      "fruit_jelly/train/good/011_regular.png",
+      "fruit_jelly/train/good/181_regular.png",
+      "fruit_jelly/train/good/119_regular.png",
+      "fruit_jelly/train/good/177_regular.png"
+    ],
+    "selection": [
+      "fruit_jelly/train/good/075_regular.png",
+      "fruit_jelly/train/good/246_regular.png",
+      "fruit_jelly/train/good/149_regular.png",
+      "fruit_jelly/train/good/260_regular.png",
+      "fruit_jelly/train/good/252_regular.png",
+      "fruit_jelly/train/good/102_regular.png",
+      "fruit_jelly/train/good/152_regular.png",
+      "fruit_jelly/train/good/101_regular.png"
+    ],
+    "audit": [
+      "fruit_jelly/train/good/100_regular.png",
+      "fruit_jelly/train/good/041_regular.png",
+      "fruit_jelly/train/good/084_regular.png",
+      "fruit_jelly/train/good/148_regular.png",
+      "fruit_jelly/train/good/073_regular.png",
+      "fruit_jelly/train/good/167_regular.png",
+      "fruit_jelly/train/good/248_regular.png",
+      "fruit_jelly/train/good/228_regular.png"
+    ]
+  },
+  "key": "c75d9045310a9a8462c2e99765ffea543d198326458f1a333ca13fe1f0675e48",
+  "sha256": "a79fb7cbd3029a8358a7e96f82a325fd13b377018efb7d52213217a566e252bf",
+  "initial_selection_loss": {
+    "mean_std_s1": 1.0008721202611923,
+    "mean_hm_s1": 1.0008721202611923,
+    "mean_std_s2": 0.9937912970781326,
+    "mean_hm_s2": 0.9937912970781326
+  },
+  "selected_loss": {
+    "mean_std_s1": 0.0812121070921421,
+    "mean_hm_s1": 0.08923547342419624,
+    "mean_std_s2": 0.08104294911026955,
+    "mean_hm_s2": 0.0898209922015667
+  },
+  "selected_step": {
+    "mean_std_s1": 500,
+    "mean_hm_s1": 500,
+    "mean_std_s2": 500,
+    "mean_hm_s2": 500
+  },
+  "history": [
+    {
+      "step": 100,
+      "lr": 0.000189152637608584,
+      "train_loss": {
+        "mean_std_s1": 0.14994072914123535,
+        "mean_hm_s1": 0.16553524136543274,
+        "mean_std_s2": 0.1488078236579895,
+        "mean_hm_s2": 0.16665536165237427
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.15172240510582924,
+        "mean_hm_s1": 0.1668756939470768,
+        "mean_std_s2": 0.15244876593351364,
+        "mean_hm_s2": 0.16934781894087791
+      }
+    },
+    {
+      "step": 200,
+      "lr": 0.00014615258821876727,
+      "train_loss": {
+        "mean_std_s1": 0.10605847835540771,
+        "mean_hm_s1": 0.11539614200592041,
+        "mean_std_s2": 0.10701841115951538,
+        "mean_hm_s2": 0.11983686685562134
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.10643336921930313,
+        "mean_hm_s1": 0.11564011871814728,
+        "mean_std_s2": 0.10612433031201363,
+        "mean_hm_s2": 0.1165752150118351
+      }
+    },
+    {
+      "step": 300,
+      "lr": 8.79063061573281e-05,
+      "train_loss": {
+        "mean_std_s1": 0.0870092511177063,
+        "mean_hm_s1": 0.09718114137649536,
+        "mean_std_s2": 0.09557986259460449,
+        "mean_hm_s2": 0.10469481348991394
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.09041406959295273,
+        "mean_hm_s1": 0.09899673610925674,
+        "mean_std_s2": 0.09079116955399513,
+        "mean_hm_s2": 0.09973827749490738
+      }
+    },
+    {
+      "step": 400,
+      "lr": 3.897735415432459e-05,
+      "train_loss": {
+        "mean_std_s1": 0.08464106917381287,
+        "mean_hm_s1": 0.09196233749389648,
+        "mean_std_s2": 0.08380049467086792,
+        "mean_hm_s2": 0.09537023305892944
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.083781398832798,
+        "mean_hm_s1": 0.09217387437820435,
+        "mean_std_s2": 0.08407064527273178,
+        "mean_hm_s2": 0.09303068742156029
+      }
+    },
+    {
+      "step": 500,
+      "lr": 2e-05,
+      "train_loss": {
+        "mean_std_s1": 0.0774596631526947,
+        "mean_hm_s1": 0.08670952916145325,
+        "mean_std_s2": 0.08224934339523315,
+        "mean_hm_s2": 0.0898672342300415
+      },
+      "selection_loss": {
+        "mean_std_s1": 0.0812121070921421,
+        "mean_hm_s1": 0.08923547342419624,
+        "mean_std_s2": 0.08104294911026955,
+        "mean_hm_s2": 0.0898209922015667
+      }
+    }
+  ],
+  "audit": {
+    "mean_std_s1": {
+      "losses": [
+        0.08464515209197998,
+        0.08540433645248413,
+        0.0803336501121521,
+        0.07388487458229065,
+        0.08232161402702332,
+        0.0745970606803894,
+        0.07750964164733887,
+        0.08609941601753235
+      ],
+      "std_ratios": [
+        [
+          0.8334094285964966,
+          0.8540924787521362
+        ],
+        [
+          0.8550266623497009,
+          0.8483179211616516
+        ],
+        [
+          0.8436866402626038,
+          0.8555169701576233
+        ],
+        [
+          0.8623369336128235,
+          0.8663674592971802
+        ],
+        [
+          0.8427708148956299,
+          0.8572818040847778
+        ],
+        [
+          0.8575552701950073,
+          0.8622728586196899
+        ],
+        [
+          0.8418046832084656,
+          0.8649921417236328
+        ],
+        [
+          0.8414744138717651,
+          0.8462933301925659
+        ]
+      ]
+    },
+    "mean_hm_s1": {
+      "losses": [
+        0.09195339679718018,
+        0.0938383936882019,
+        0.08880460262298584,
+        0.08370175957679749,
+        0.09023997187614441,
+        0.08448931574821472,
+        0.08570316433906555,
+        0.09387370944023132
+      ],
+      "std_ratios": [
+        [
+          0.8941523432731628,
+          0.8269989490509033
+        ],
+        [
+          0.903745174407959,
+          0.815254807472229
+        ],
+        [
+          0.9067843556404114,
+          0.8251681327819824
+        ],
+        [
+          0.9232428073883057,
+          0.8316230773925781
+        ],
+        [
+          0.9014866352081299,
+          0.8270719051361084
+        ],
+        [
+          0.9169526100158691,
+          0.829154372215271
+        ],
+        [
+          0.9050087332725525,
+          0.835395097732544
+        ],
+        [
+          0.9000140428543091,
+          0.8167015910148621
+        ]
+      ]
+    },
+    "mean_std_s2": {
+      "losses": [
+        0.08455219864845276,
+        0.08501318097114563,
+        0.08062776923179626,
+        0.07386505603790283,
+        0.08201929926872253,
+        0.0745980441570282,
+        0.07726657390594482,
+        0.08646625280380249
+      ],
+      "std_ratios": [
+        [
+          0.8421462774276733,
+          0.8614929914474487
+        ],
+        [
+          0.8680176734924316,
+          0.8562380075454712
+        ],
+        [
+          0.8481111526489258,
+          0.8618504405021667
+        ],
+        [
+          0.8674276471138,
+          0.8738178610801697
+        ],
+        [
+          0.8506363034248352,
+          0.8628582954406738
+        ],
+        [
+          0.8628981113433838,
+          0.8702564835548401
+        ],
+        [
+          0.847855806350708,
+          0.8725512623786926
+        ],
+        [
+          0.8440457582473755,
+          0.8509460091590881
+        ]
+      ]
+    },
+    "mean_hm_s2": {
+      "losses": [
+        0.09248805046081543,
+        0.09426790475845337,
+        0.09000888466835022,
+        0.08441117405891418,
+        0.09055042266845703,
+        0.0852312445640564,
+        0.08650293946266174,
+        0.09514233469963074
+      ],
+      "std_ratios": [
+        [
+          0.9073160290718079,
+          0.8373535871505737
+        ],
+        [
+          0.9208215475082397,
+          0.8256129622459412
+        ],
+        [
+          0.9184706211090088,
+          0.8335820436477661
+        ],
+        [
+          0.9365150332450867,
+          0.8389043807983398
+        ],
+        [
+          0.9143854975700378,
+          0.8343088030815125
+        ],
+        [
+          0.928300678730011,
+          0.8359201550483704
+        ],
+        [
+          0.9184529781341553,
+          0.8438727855682373
+        ],
+        [
+          0.9116365909576416,
+          0.8244757056236267
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "mean_std_s1": {
+      "selected_initial_loss_ratio": 0.08114134208369059,
+      "mean_audit_loss": 0.08059946820139885,
+      "minimum_group_audit_spatial_std_ratio": 0.8472581058740616,
+      "passed": true
+    },
+    "mean_hm_s1": {
+      "selected_initial_loss_ratio": 0.08915771717260836,
+      "mean_audit_loss": 0.08907553926110268,
+      "minimum_group_audit_spatial_std_ratio": 0.8259209915995598,
+      "passed": true
+    },
+    "mean_std_s2": {
+      "selected_initial_loss_ratio": 0.08154926426559146,
+      "mean_audit_loss": 0.08055104687809944,
+      "minimum_group_audit_spatial_std_ratio": 0.8538923412561417,
+      "passed": true
+    },
+    "mean_hm_s2": {
+      "selected_initial_loss_ratio": 0.0903821481086133,
+      "mean_audit_loss": 0.08982536941766739,
+      "minimum_group_audit_spatial_std_ratio": 0.834253802895546,
+      "passed": true
+    }
+  },
+  "cache": {
+    "records": [
+      {
+        "id": "fruit_jelly/train/good/225_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "338bc1ac7d3b95dbc95153b1e22e9ec6779035299539878d932ef550bcf60237",
+          "c0c6ea6bb41e088c1707c4f6bb2c6a7402dcf657e857052a2adc3c0f0b18d4ac"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/144_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "512e87410a196fb96e46916031528581409c7317285816553e6fc3475365d9be",
+          "4eb6cbb3c65f8797e6cbafdf0cc7ff943542e834ee353cea1568caeea07f6597"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/150_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "56b8365de0c851fc4e8f3c8c76d2748f3951717f8af484503867104287946c03",
+          "5e50345af484e4fdcd68cd1c6fddb7064a907bc5be4f192a195ab9e6afa1355d"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/158_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b49faff9eeb5f29396bcee9272728d431d65012784ea2e494a05653a8d4f0543",
+          "41668a74b2e1375beeee9b7d223688400ced98da46c01aacdb616299c2af51d7"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/086_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "870bcfb6cfb17d89198122b7b8c1a8dea2b0bbf530362b21d0308a9dee516aa5",
+          "937d248b839e25a856d05bc3091a05af324bde6997b4ca5c21c816d1b1f33c18"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/081_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "120fd7e5e087f626613c557d7e918c09a4997dd2ddbf2ebf2a2b12e3095f677a",
+          "65872ad1d45c188e6f6dd21c0f42ea88b46950d77342019237fca92010e06c4f"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/255_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "3dd194e3db14c4dd4241d1b14482c309afa965f72b6479ce64dd9b681b52f943",
+          "681f9a994a8d3e7c1400338fe1874951a86ebd98891bc812a501ed21e9014f50"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/058_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "908ddcce438cd9fbaec8982427c6c3b41c6613332e2d97651424beb3124b8059",
+          "2b49576c876148fce7597b01514551829c400f459d276518e3b2331b2bf73e69"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/185_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "17cb40fcbf48f6e0bae70646f6cf230b8234c570a87657abfd863556e410f904",
+          "4dd891b1c7fe8bf67bdce6b41e5a2cead32baf802df7b57e40f1ac617c2d5b7a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/201_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "90fd4fa2d43e4e632d63a05e7da6331da24ea03dc50eb717ed9f9c1d5148a87e",
+          "7c407dcd4154cea069102a302aa2b35100ebdfe099a4d4704ecceb79255b58fa"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/215_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5c8998efab874accd35f0e2b700864795fcb759ca910e473c65ba57c6c358193",
+          "d298918ba2eca69a9bf46416a56604e7360f2135af40903f533aafbfe82d27c5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/044_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "bb8a1940448ff3a2f061318d3f211accb6ea59e8a1753da9cc8514f820cfd9eb",
+          "dc6d22213e8217e66ea53c8826a0c008a825febd1e633c7a19541d5c49c656c8"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/027_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "bebcdf9bb8d18069e2b24268f9d7af36a74e22f98b65352c4df8c7517ab58d88",
+          "d31a5c2b7898853ea9c0184975bf48c1e8984b44749d55596170fae93c26e3fb"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/068_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "eedf75606e1c0e6641aae0190de3cde3cbb83261853bf19746cca4ad6c1b8b76",
+          "680d13d3ec136a4df1905a1729d4151ad2261278647f2dc9f27ada692abb0806"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/137_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "adbb26add4ee359bb701c81cacf0ba800830949b3db317de0cb0b67e0f4eba89",
+          "2b7a2f1562c081073f24df2d92af99e02297ec00c26a42760e7e204964b97d0a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/187_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "70f25c52c2381234985e5cbd78b2addf666a3fec34e691f6d91f7a54157483e1",
+          "035a5b00cb37a91d4998203d7a429d0ace4b0161d79c06e7ff68d19a8232f1ec"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/013_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b20f2b96bb9324e19c4eb36ff9e1fe01c3fe24d2962e2458465307683e956af9",
+          "ce98c09a1fecde85bc2df074dda0f837202ce29799fddcf12af6ea65147f13b1"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/163_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "4af850f3f9cd51db1c0178a9fbedd37aae5a30425e19d100881497bb981ea021",
+          "6d8b1b1bef32e19a4453c1ea501697b7d3e15dd0de42c6a684204cf4f1cb21e5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/155_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "bdbecd085db64adb6af0dc784011ebc2ba46848cd55db3840e39b0f2383c393d",
+          "0999462848f6d84c03c669cf813e77ddcc28873c5c00b77de841943094188387"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/200_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "998bc9535385ac426db7591df8f4f9147bee3488ddb26edfb3df343cc5e1ae40",
+          "0418a4cc4e936708f49f76ab5b5a37f6cd973f469618b8ab9d871e4fbe922d84"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/090_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "e6d7aa1b6b1beebb874361c58a7e2871365402dbb5242f38dd34e55ad0993452",
+          "feaa44fb9ca3aaafc0680fef42096bccea37090c7bd2d10364582ad0f1fa7eda"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/024_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "c4e5134ce8f679a3af60441ba0c0afcfa1cec73b28c607876be330e579f5c5f2",
+          "d87a2889cd5b08dc635691107523c37116b9e14ba2d7706a21ceac64098607d5"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/088_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "179ad9327298609f01e140d3717b85a6ece6a487ca29c0e1a352dc3f979a7e6b",
+          "8ea013655ab6e1cc841feec9d59e99214e4d808ac3d2b03e1973f8c3a00de269"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/111_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "59756d2319d07b950eca208d95b39d4f8d2e45d56ce82741aa32befc7a3949d4",
+          "dca685be81d3edeaece8747abff7fff1d89330b664269138e2ebaa1bf8d70f5c"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/004_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "0cde3591d9dccf840c39362887fa2ef7c2fdf0f32a407bcbea4f2940cbd14660",
+          "8d412ade6d76b6e938f0d85e9178444491a22dd0a8aea4ba9f1e09c8e62f2791"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/227_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5b1e2b98e08722fb53f7bce3421a6d4f3450c2fcb39b3b1e2178f8d4b35f8ce2",
+          "ade6e335b8d1eecd7cfc4bdbd825c47d0166e93bfc30a223a2325f541336fc0a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/123_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "0d9a2a7b7035312807dfb388d2ded2aab2a68549351e609199e9bf39a335da95",
+          "d2a2309b53dc89ed86e51f414bcada858bc7dbb32444b86fab117b50481b2d7b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/197_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "63da618362119ad1c2e5e364d3fc798528ae297ead01ca628321d75c2811ada4",
+          "e725b63bd27a17c3ee9234214892c1904c518749cde592795468fffd52bc45fc"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/182_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "4c76065069fad882a46189dbd8368e073953406a6d79a62bfe1da592119711b3",
+          "f2ebcf4160656fe1ed64cda47c1a525b8ddd4cb12bf93cec282a45bdc5615208"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/056_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "b84666aadcc016ea442f38496380482e5d527274b49a80e82107949697258c68",
+          "182fafc9ec2fe29d05f9d185d56bbfbe28ad1dd0672d512be4b9bea1a9b34851"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/051_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "fdf97d215d716062a2122651075ee1909d2cb753b4719da18570b7462ca2e464",
+          "80fd738ee090a1404058eaaf4568f8550e5c14bdece8ee15fb92b0ab115f69a7"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/168_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "d81d7af45c08364ad578864e4b12c22a358b78569611a598baa04aa78cb400f8",
+          "a0f7c89fd1bb9c7d36705f8084c93df8dede1bd5c869a3b0428509646f3e8ce1"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/139_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "3c80cf05c3d42f612f6296e0ea287e0e380602a136393a5227b4a28b31faac5a",
+          "bf6767f40b080a1018ae4c26b727c7c15e37f39df7e8700466386e6d7c9380a8"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/172_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "690d85eba269d5cbebc56c606467210110ba1f7bed4c907068a76e16907b505c",
+          "e9919e067b14033ef6880f349291e8aec4f7aab2caa3d106d6835a5b1d8c338b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/031_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ddc3d9a16f4b4008baf117efda8097d6788b7cf2bf9753ddeaef1c3f1d87a95a",
+          "296eacebd2a5cd92c2ec392a28d4ba90d6e964100ff645c035f71675837c9b1d"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/169_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f5dbc89bee5764dac811599d6a7e95896f0783a0ebc6528063e92bc0df51ff30",
+          "f945520f7e2539d34037eed98982c263d2ac70a99f071de21ae89de821ddbfe4"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/219_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ca1712f64e286338e7302044276e3e598606ffc6ceb3ea95f5fc0b446b517bb3",
+          "b2ab453668efeff30e057f1bd43942732a35f50b2041c1699d6fde99a6005893"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/043_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ee49fd587f6f6e838984bab5521ff419d872258ade6e7dd0c5473980013cf6df",
+          "efffaa32e2ca1c6aec789684e8fef71fa891ae9974703077a4ff80b576d4d624"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/062_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "ec96beb4afd42cbd1d5e2ef2725ebb55f7cb50b1a80fbcd1b2b46258a372b48f",
+          "c077f1ceed78bdf18ead2fda937e7f89a6973d0adb787b473130cc70230ae2f4"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/067_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "6dadd3508a748c6288591441273100c8ac19c4673f0b8a619b195cf37bba1110",
+          "ff1a32a502c5b91439f6629536cb4b175794bce78e3b0b462ac4f5015986406d"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/005_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "7f1b8aa2a560cfd984e91b45afe966d1b78d375bcf1373e7ff52b21da076d2d2",
+          "5edafc30b3ed249ad567836783432b4caca309c0234d0fb65a8f16b4d35c0d27"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/091_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "7717902441c4997866aad8d702350087d4c3faeaf3dfd91a9f8d6357a81fbd35",
+          "0ea853ab6de90a7d5fe918c1c793c0ffb015bcf3ced50d05cbe75d4e65fcdbf6"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/028_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "0a57e8eef2cb724a449e3fc60464351f30469c58d17ebe4c0c5ecd6c85f28141",
+          "f53ebfc99723c162a8462f941d46978e3a2a2351612089b0011400a6163ae8b7"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/122_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "53e20bb1f98de0da35c2bc65b9e599105dde67758cd064e064f7e975f179ce95",
+          "eeefadd98804f7cfeebbd9352850a49b1e681d1fd4d8c7137d26b924119c4ee9"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/011_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "c36bd9021c26dfce8c6ea90de372de1b632b0781c48e64025cbdb0d7ccd65765",
+          "7fb38e4450a740f4aa5ce90acef043a862f577aa0a27301e6e604c6e606d2f99"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/181_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "05cc19c6149390d3b1d329d9e87ed3d4d559991ded76abf3b014c3ef318a9d65",
+          "fa4b190fdad26fc093138094cf6bf322b9cf845d4fa58a7811611aa5d6415987"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/119_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "5af75eba66ae7893485eb6eb282e97470f6b058e3f06ad7737c8e27c24a676f3",
+          "00d05eaa3798dfbd2e0750a633a8cd11fb39b6cd9f0515f3199bf36d764d0c67"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/177_regular.png",
+        "role": "fit",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "e1d31f85e1944444f56e6e04f310aa9eab389d1915e21c7ee69c9d5a78729291",
+          "801a243c155ae04341277f8e3b7b012b67bdfe975751db442bd28b66b7274c07"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/075_regular.png",
+        "role": "selection",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "2d339a7c90674c18aa717d26a4f4f0e3f4970a76506e0e746c46344c268d639c",
+          "ea5118b5f43b17d5e724e552fed308974939c5f437bf0c48cfced63fa227087b"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/246_regular.png",
+        "role": "selection",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "f6cbbca9d74317ef0b868b8da5741c8e27628f93b75b3d04238a276ba371d515",
+          "a38b8c507d50e527b3cf5a24f692f54fcbfab43f60db72175e350fdf719b2726"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/149_regular.png",
+        "role": "selection",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "3dea6fdac5a42346c3ba4bee4cd46ff4fb412fbc33c5aa0b4a903d2c21ce0d99",
+          "10fd7c9400501dfb28ed077998d9f7065e2ad452c73f4e16a3ee8808e380b1a4"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/260_regular.png",
+        "role": "selection",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "4bc5af3cd57a98693a5f9159aabb5bc8a3a930e66e53b2e4f456e10d532f0700",
+          "bf78baf946f98efe7703b57729c6bacfe98b2d3e90dd9d661266b99ac8d0892a"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/252_regular.png",
+        "role": "selection",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "a6aeca7d1f4e0a93aa9cba4a19c45cba28749e971f9f6514c1b47bb12210fa3a",
+          "af9c68e39061cbe21da06fe666b4575b53cdc89c9177bd88104c43f939a732be"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/102_regular.png",
+        "role": "selection",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "a23dcc62779a93d822a7194916252fe89314eb3784c0481e405b726e26139244",
+          "017492271f76cee536719843528fa3d9deb26dc330eda2272d838e3f277c23ab"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/152_regular.png",
+        "role": "selection",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "9e01a6636f785acf903a44603a1a42671920b188cff5cc680e91e88242632951",
+          "e63655cf59f6647e9ecf149194c9ed69708519d9f7a70b1d250f7392e310caa2"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      },
+      {
+        "id": "fruit_jelly/train/good/101_regular.png",
+        "role": "selection",
+        "grid": [
+          132,
+          95
+        ],
+        "shape": [
+          [
+            1,
+            12540,
+            4096
+          ],
+          [
+            1,
+            12540,
+            4096
+          ]
+        ],
+        "strides": [
+          [
+            12540,
+            1,
+            12540
+          ],
+          [
+            12540,
+            1,
+            12540
+          ]
+        ],
+        "sha256_physical_dense_f32": [
+          "70e8c8a0297bca620ed147418ad6907a544987304ce3147e81e10f59f023275b",
+          "f11738bb3d9fcb4443769dc839122494213c1b4e88dfd61934b850ff31d75288"
+        ],
+        "roundtrip_bit_equal_and_strides_equal": true,
+        "bytes": 410910720
+      }
+    ],
+    "bytes": 23011000320,
+    "fill_seconds": 76.74801340799999,
+    "teacher_seconds_including_RGB_verification": [
+      1.511449423000002,
+      0.9403623169999982,
+      0.9286490309999991,
+      1.1922378370000004,
+      1.0173025839999994,
+      0.9497790879999997,
+      0.9147885829999964,
+      0.9289576010000005,
+      0.9755362829999967,
+      1.2026377660000023,
+      1.0677931780000023,
+      0.9130057049999962,
+      1.1522183229999996,
+      0.8998018670000008,
+      0.9186455289999955,
+      0.9101235620000026,
+      1.140892205,
+      0.9321502260000045,
+      1.027769365999994,
+      0.9111912320000002,
+      0.9743196659999995,
+      0.9130246450000001,
+      0.947568700000005,
+      0.9180265439999999,
+      0.9037909950000014,
+      0.9744918410000025,
+      0.9199302679999946,
+      0.9760649260000065,
+      0.907861920000002,
+      0.898703826000002,
+      0.9274757720000082,
+      0.9194104080000045,
+      0.9141798589999865,
+      0.9188534660000016,
+      0.9412906999999961,
+      0.8986470100000048,
+      0.8976581060000086,
+      0.9571705409999964,
+      0.9327872639999981,
+      1.194010715999994,
+      0.9259679820000031,
+      0.9512866389999886,
+      1.3869309979999969,
+      0.9679659899999962,
+      0.9104852789999995,
+      0.9057321589999958,
+      0.9483830389999923,
+      1.3803255020000051,
+      0.9284394269999865,
+      0.9188555380000025,
+      0.9520463190000044,
+      1.00929026499999,
+      1.4056408269999991,
+      0.9564546370000073,
+      0.9470065390000002,
+      1.123212885000001
+    ],
+    "maximum_observed_rss_gib": 26.977996826171875,
+    "audit_rgb_opened": 0,
+    "validation_rgb_opened": 0,
+    "public_rgb_opened": 0,
+    "pinned_memory": false
+  },
+  "cache_matches_fresh_profile_all56": true,
+  "paired_initialization_equal": true,
+  "paired_draw_sha256": {
+    "1": "b160a1436aa0b7158c0cf9cdf6ee1bffe77e1e3a6f7ffac1ad93429c3e634856",
+    "2": "7c49ca1725a69846106736790ff334c5f83f93a3cc888cdf3f0b29b92f1aaf20"
+  },
+  "exposure_counts": {
+    "1": {
+      "fruit_jelly/train/good/225_regular.png": 10,
+      "fruit_jelly/train/good/144_regular.png": 11,
+      "fruit_jelly/train/good/150_regular.png": 11,
+      "fruit_jelly/train/good/158_regular.png": 11,
+      "fruit_jelly/train/good/086_regular.png": 11,
+      "fruit_jelly/train/good/081_regular.png": 11,
+      "fruit_jelly/train/good/255_regular.png": 11,
+      "fruit_jelly/train/good/058_regular.png": 10,
+      "fruit_jelly/train/good/185_regular.png": 11,
+      "fruit_jelly/train/good/201_regular.png": 10,
+      "fruit_jelly/train/good/215_regular.png": 11,
+      "fruit_jelly/train/good/044_regular.png": 10,
+      "fruit_jelly/train/good/027_regular.png": 10,
+      "fruit_jelly/train/good/068_regular.png": 10,
+      "fruit_jelly/train/good/137_regular.png": 10,
+      "fruit_jelly/train/good/187_regular.png": 10,
+      "fruit_jelly/train/good/013_regular.png": 10,
+      "fruit_jelly/train/good/163_regular.png": 10,
+      "fruit_jelly/train/good/155_regular.png": 11,
+      "fruit_jelly/train/good/200_regular.png": 10,
+      "fruit_jelly/train/good/090_regular.png": 11,
+      "fruit_jelly/train/good/024_regular.png": 10,
+      "fruit_jelly/train/good/088_regular.png": 11,
+      "fruit_jelly/train/good/111_regular.png": 10,
+      "fruit_jelly/train/good/004_regular.png": 11,
+      "fruit_jelly/train/good/227_regular.png": 11,
+      "fruit_jelly/train/good/123_regular.png": 10,
+      "fruit_jelly/train/good/197_regular.png": 10,
+      "fruit_jelly/train/good/182_regular.png": 10,
+      "fruit_jelly/train/good/056_regular.png": 10,
+      "fruit_jelly/train/good/051_regular.png": 11,
+      "fruit_jelly/train/good/168_regular.png": 10,
+      "fruit_jelly/train/good/139_regular.png": 10,
+      "fruit_jelly/train/good/172_regular.png": 10,
+      "fruit_jelly/train/good/031_regular.png": 10,
+      "fruit_jelly/train/good/169_regular.png": 10,
+      "fruit_jelly/train/good/219_regular.png": 10,
+      "fruit_jelly/train/good/043_regular.png": 11,
+      "fruit_jelly/train/good/062_regular.png": 11,
+      "fruit_jelly/train/good/067_regular.png": 11,
+      "fruit_jelly/train/good/005_regular.png": 10,
+      "fruit_jelly/train/good/091_regular.png": 11,
+      "fruit_jelly/train/good/028_regular.png": 10,
+      "fruit_jelly/train/good/122_regular.png": 10,
+      "fruit_jelly/train/good/011_regular.png": 10,
+      "fruit_jelly/train/good/181_regular.png": 11,
+      "fruit_jelly/train/good/119_regular.png": 10,
+      "fruit_jelly/train/good/177_regular.png": 11
+    },
+    "2": {
+      "fruit_jelly/train/good/225_regular.png": 10,
+      "fruit_jelly/train/good/144_regular.png": 10,
+      "fruit_jelly/train/good/150_regular.png": 10,
+      "fruit_jelly/train/good/158_regular.png": 11,
+      "fruit_jelly/train/good/086_regular.png": 10,
+      "fruit_jelly/train/good/081_regular.png": 10,
+      "fruit_jelly/train/good/255_regular.png": 10,
+      "fruit_jelly/train/good/058_regular.png": 11,
+      "fruit_jelly/train/good/185_regular.png": 10,
+      "fruit_jelly/train/good/201_regular.png": 10,
+      "fruit_jelly/train/good/215_regular.png": 11,
+      "fruit_jelly/train/good/044_regular.png": 11,
+      "fruit_jelly/train/good/027_regular.png": 10,
+      "fruit_jelly/train/good/068_regular.png": 10,
+      "fruit_jelly/train/good/137_regular.png": 11,
+      "fruit_jelly/train/good/187_regular.png": 11,
+      "fruit_jelly/train/good/013_regular.png": 11,
+      "fruit_jelly/train/good/163_regular.png": 10,
+      "fruit_jelly/train/good/155_regular.png": 10,
+      "fruit_jelly/train/good/200_regular.png": 11,
+      "fruit_jelly/train/good/090_regular.png": 10,
+      "fruit_jelly/train/good/024_regular.png": 10,
+      "fruit_jelly/train/good/088_regular.png": 11,
+      "fruit_jelly/train/good/111_regular.png": 10,
+      "fruit_jelly/train/good/004_regular.png": 11,
+      "fruit_jelly/train/good/227_regular.png": 10,
+      "fruit_jelly/train/good/123_regular.png": 10,
+      "fruit_jelly/train/good/197_regular.png": 11,
+      "fruit_jelly/train/good/182_regular.png": 10,
+      "fruit_jelly/train/good/056_regular.png": 11,
+      "fruit_jelly/train/good/051_regular.png": 10,
+      "fruit_jelly/train/good/168_regular.png": 11,
+      "fruit_jelly/train/good/139_regular.png": 10,
+      "fruit_jelly/train/good/172_regular.png": 10,
+      "fruit_jelly/train/good/031_regular.png": 10,
+      "fruit_jelly/train/good/169_regular.png": 10,
+      "fruit_jelly/train/good/219_regular.png": 10,
+      "fruit_jelly/train/good/043_regular.png": 11,
+      "fruit_jelly/train/good/062_regular.png": 11,
+      "fruit_jelly/train/good/067_regular.png": 10,
+      "fruit_jelly/train/good/005_regular.png": 11,
+      "fruit_jelly/train/good/091_regular.png": 10,
+      "fruit_jelly/train/good/028_regular.png": 10,
+      "fruit_jelly/train/good/122_regular.png": 11,
+      "fruit_jelly/train/good/011_regular.png": 11,
+      "fruit_jelly/train/good/181_regular.png": 11,
+      "fruit_jelly/train/good/119_regular.png": 10,
+      "fruit_jelly/train/good/177_regular.png": 11
+    }
+  },
+  "optimizer_steps_per_head": 500,
+  "audit_opened_after_weight_lock": true,
+  "parameter_counts": {
+    "mean_std_s1": 6838784,
+    "mean_hm_s1": 6838784,
+    "mean_std_s2": 6838784,
+    "mean_hm_s2": 6838784
+  },
+  "maximum_observed_host_rss_gib": 27.46772003173828,
+  "peak_vram_gib": 16.052876472473145,
+  "public_rgb_opened": 0,
+  "validation_rgb_opened": 0
+}

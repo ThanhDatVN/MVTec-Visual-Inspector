@@ -1,0 +1,4436 @@
+{
+  "category": "walnuts",
+  "deployment_seed": 0,
+  "source_weights_sha256": "ac2f4a932f7410d341bd27ff9956e7edd6e03f194ba78a72ce92487c2373e39c",
+  "weights": {
+    "path": "walnuts/weights.npz",
+    "sha256": "e014f3024e5f7ad112c3a2bd155bdfb27a46e5a40128319cb4e39b7dd5028f6d",
+    "bytes": 25381867,
+    "key": "c8c72dba0a82b7f4087ad49958003cfe60775a6086b1673b309f2a08406ec1b8"
+  },
+  "decoder": {
+    "width": 256,
+    "heads": 8,
+    "blocks": 4,
+    "mlp_ratio": 4,
+    "dropout": 0.2,
+    "attention_eps": 1e-08
+  },
+  "teacher_layers": [
+    9,
+    17,
+    25,
+    33
+  ],
+  "p95": 0.1436307329539659,
+  "tail": {
+    "q95": 1.000000022298991,
+    "q99": 1.152465884265439,
+    "width": 0.15246586196644785,
+    "range": [
+      0.2304580807685852,
+      2.9627530574798584
+    ],
+    "bins": 65536,
+    "native_pixels": 240648192,
+    "originals": 48,
+    "source_split": "validation",
+    "image_fpr_claim": false
+  },
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "records": {
+    "validation": [
+      {
+        "id": "walnuts/validation/good/000_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/cfa78759c3910710ad2312f6.npz",
+        "sha256": "788512ea5462e02dee5c06df3dc897637d9e1798fd57b22c6100f3ba6077f11c",
+        "bytes": 1086439,
+        "key": "81c06ceff02f15191873836fd69c861ead829c77e7110a1a485cb9be14cadc84"
+      },
+      {
+        "id": "walnuts/validation/good/001_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/d843071e52cb765a955cd25c.npz",
+        "sha256": "b0b64955ccb753f738add445d56519eb2523d2bec0091d13eec11fbb74ba3a96",
+        "bytes": 1098347,
+        "key": "48281d0e539b1bacf7ac2c03dddff69606a9d0150bbc3fde2ca810ad6602c12b"
+      },
+      {
+        "id": "walnuts/validation/good/002_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/0d4bb9bf11b5e2f59559f424.npz",
+        "sha256": "7dc7c03864c1cddb5cfd7dab3b88e3704167a90a3cdda463dc636c8cbba07abf",
+        "bytes": 1073915,
+        "key": "df196899404223921c4540b53555c423713d460805560dc17eca5f9adaad0d43"
+      },
+      {
+        "id": "walnuts/validation/good/003_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/a7112c9fbed8473e79abd43e.npz",
+        "sha256": "ab159d514d809ee2ed034724ed9c17d9ed3183a6520f25ee4b5ee721ef337198",
+        "bytes": 1096067,
+        "key": "b3d81e07d1e509b8764ae152ee7d07c53bc50989c218bf3f594f44edc7a39118"
+      },
+      {
+        "id": "walnuts/validation/good/004_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/d4e6cac1dc46b6d3422502d1.npz",
+        "sha256": "b0a2d45529e252ffcd02df1caa52b3e326c7a11234e6376e6c31b0ccb1bdea3c",
+        "bytes": 1089386,
+        "key": "507aa086823b02767786acf9a6ceb85aea71f0f2485331f74605f65889e48038"
+      },
+      {
+        "id": "walnuts/validation/good/005_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/08fe29c6dafe3f1fd5f92ca1.npz",
+        "sha256": "540ca8b7a12e99032b91a371f628d6babfa7e04804400e32d60044e7f075c301",
+        "bytes": 1071699,
+        "key": "774848ff1d5a227b8b19288952df81f711ba8294497cbb867ac4713b0838abb2"
+      },
+      {
+        "id": "walnuts/validation/good/006_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/0b27a8ad788184a01a9659eb.npz",
+        "sha256": "35e9a59c150a0c9fd2d3d3384fb888be2a86a9d315870d2cbca63ccb005492cf",
+        "bytes": 1079672,
+        "key": "7733f69a3d61571f166bb755656734532d8a6a806b34439a0094f93e13cb0ea3"
+      },
+      {
+        "id": "walnuts/validation/good/007_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/4301b0e0443d7a414c37003e.npz",
+        "sha256": "2e0d806f0d0a82ca9fa5dd6e986018e3a54c24039907989fe7f237276e622d3c",
+        "bytes": 1088318,
+        "key": "db595534166b13dd98f3f8d60d741cf5584689dfb17071e60426fec7f3cda72e"
+      },
+      {
+        "id": "walnuts/validation/good/008_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/e0e68f82c45b1c5022de59c8.npz",
+        "sha256": "ab56cd17192db86cd9c5b2080aef41ec417d5adfe8023fa2053d7256db7590b3",
+        "bytes": 1083998,
+        "key": "8ecfcc58f3bbaf2b8fa1f514f373e0c3e3c9a985db90b515c5ee81665578a5f9"
+      },
+      {
+        "id": "walnuts/validation/good/009_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/85fe56520350da3753f24435.npz",
+        "sha256": "ebacc1f88c3a1793541cc851b872f92841da9dc02754f906a5e0334eb6280571",
+        "bytes": 1090391,
+        "key": "50afb1e5616d6e516b07921cd4d2ac4a614abfde40995e2939c4f1239ceb0e5c"
+      },
+      {
+        "id": "walnuts/validation/good/010_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/199c816071fb9aad566ee218.npz",
+        "sha256": "cf2e4655ee635af9539967b260964897ef35c19a34d5f57dc57ebf856175e39d",
+        "bytes": 1080027,
+        "key": "30e2e2d73ad2d07b7583f8e87f00a264b17700d3314c959f713588a02c86327b"
+      },
+      {
+        "id": "walnuts/validation/good/011_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/501accf6982593f8719da95b.npz",
+        "sha256": "9a7435c3ee4ad03c54f9ca69b1203fac221a8ff59d353665745c513658304777",
+        "bytes": 1090153,
+        "key": "240976fabf186068915a8126af111aaed16d195db77f711ee07eb1b3655d26a3"
+      },
+      {
+        "id": "walnuts/validation/good/012_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/b9e42e59e8faf954f3412eef.npz",
+        "sha256": "9d9da5dc25559a161997ffa88c8ef36a8a3e834a06bf2fc5e48bf3c1cc6ebdf2",
+        "bytes": 1086825,
+        "key": "ff447264358c03e01f2124674a831f14b1559173d4e33a8ecefe9538a7f02e1e"
+      },
+      {
+        "id": "walnuts/validation/good/013_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/41c06c461332908129a1147e.npz",
+        "sha256": "13d635cdceb404ec64a9fa86d4749df770fa674b95b238651d6ae03f162b3266",
+        "bytes": 1061492,
+        "key": "d96dca5eaf2cdbe04e8f251a79d09a3557ed185d025a7e28a3277beaff884b16"
+      },
+      {
+        "id": "walnuts/validation/good/014_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/f49ea628920434830c65f4d7.npz",
+        "sha256": "d9f9094943e355e4eba55185355e6563921425395e562c5136d71a801488948b",
+        "bytes": 1074410,
+        "key": "a36117a0bbfdcf81030904d68bd349138e4588bf6126c8790261da1e599ad7cd"
+      },
+      {
+        "id": "walnuts/validation/good/015_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/5a58dbbff2d0412b659dc091.npz",
+        "sha256": "44ad3cf6a567d446e57bf1bf43a2a6429a8cabf2831ae2be15efc549415c6259",
+        "bytes": 1086285,
+        "key": "8cfd367b3f7a8bfdc0f45ac292735fb497494175eca6a41fbd52bb0258a6686f"
+      },
+      {
+        "id": "walnuts/validation/good/016_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/324e3b05b4ad6494b78be294.npz",
+        "sha256": "f029e4860d6abece504c23d551e29f34d7e58defb68cd918625aadc6112f83cf",
+        "bytes": 1097013,
+        "key": "4d3dd58f6c3073a6c80954d2cc1854852a5174feaef9bb3b2132e4db77b5d814"
+      },
+      {
+        "id": "walnuts/validation/good/017_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/e6f5b86580e528b813d4d807.npz",
+        "sha256": "02145fc7ffbd6723c5707577877cd68d729e20c264c37f6ebb6e5475f43136fd",
+        "bytes": 1067052,
+        "key": "b5af7d64e429cb2d83f9ae511c5a2084ea1419ac4c08eb6ac837d20b5b5d39d3"
+      },
+      {
+        "id": "walnuts/validation/good/018_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/b936bfb2788a491e9a46cd5f.npz",
+        "sha256": "d829c41cfce922872820c25617a2e30f6c8fca0aa5a5e49cc749b89bd063fe9e",
+        "bytes": 1096997,
+        "key": "72b71a771b91aef868c3407c4900d191d7282c7c6937f5d061bd1a4a6d2fd56a"
+      },
+      {
+        "id": "walnuts/validation/good/019_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/c0eaab973acc196234c02122.npz",
+        "sha256": "46a456161020805515ce831fc3a5c3c2add370e82e68e51df29a3f7530dcfd2a",
+        "bytes": 1097070,
+        "key": "6c3a0e103aa3b3578506844de6a467278c69450d1796c8ec2d49ec823405a20b"
+      },
+      {
+        "id": "walnuts/validation/good/020_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/7594fdcbc983c8aa99120ed3.npz",
+        "sha256": "96b0e8e828a409c91b734da36cd49da389646cfb074d73e72aa71faeb42af460",
+        "bytes": 1076117,
+        "key": "4cec98a4a9e1a6b5aaed2a041cd5cafcc337260f69f484969a57cb207a689b47"
+      },
+      {
+        "id": "walnuts/validation/good/021_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/a149f271cb281118c472e841.npz",
+        "sha256": "d9c438097931a133ff8a4db8f73ddc57928ee6642e12e78e156f9ee4729de398",
+        "bytes": 1081608,
+        "key": "54595d0282b1f8e843c67cdaa5ae6e9a5b158805ef4aa50241f90aea22bc50b8"
+      },
+      {
+        "id": "walnuts/validation/good/022_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/290340ac4dfaa5d10e8aae01.npz",
+        "sha256": "02a27071ad7300935ed668fb29ff8afbb4dcf437a97b057d311347afbb0631b8",
+        "bytes": 1090877,
+        "key": "50b3dbb2f1611122c412329b6ef09778be418dac18fb58fadd0cb3cc96e29aec"
+      },
+      {
+        "id": "walnuts/validation/good/023_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/9a55963001c947e1ae779813.npz",
+        "sha256": "1cf3eedb0ea5b76ef85c96a044b215b120c63017e5df36caf1b253b1788808d6",
+        "bytes": 1071655,
+        "key": "a14783f818cf39c532ddc0b2a6c264d4278933216973e51f5f062f531d9a1ec3"
+      },
+      {
+        "id": "walnuts/validation/good/024_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/bc57fdd40012f85096d44d3e.npz",
+        "sha256": "53dafea6cec21efab145f70c92026ab2aa3827c106c9c7ca1a90c78435749c48",
+        "bytes": 1071332,
+        "key": "afae711069d67a7bb415cc95bd2be33646fa84bc686ff4352c56f0572eebb056"
+      },
+      {
+        "id": "walnuts/validation/good/025_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/5f8b428048d56262b4ce5153.npz",
+        "sha256": "2069e2a2acbb895854cd4fa89143698bdf0fdb7d078f2dffcf7663e7ca295eb4",
+        "bytes": 1094109,
+        "key": "34c150a6ab4ee09de65a59da10313ab0ee429bd78ba12de5f2a9d70a6199b2ad"
+      },
+      {
+        "id": "walnuts/validation/good/026_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/20bcbbf1e0f568179ea5089b.npz",
+        "sha256": "c02685bc1a4b0369d7286639ef341b448c36eb93d8310cd3b6784ff2caf962e3",
+        "bytes": 1094556,
+        "key": "41898334be81a367b3de571677d92576ffb4f52ad29df9eb43aef62f425f5ed8"
+      },
+      {
+        "id": "walnuts/validation/good/027_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/b82c04206d753883fe3b9b10.npz",
+        "sha256": "6424632a929570b156d2fe335b8e41ccfed203d3d33e78aa5ccc0cacd52d52ba",
+        "bytes": 1089389,
+        "key": "3bda99f38bfbff8993a8189b2e4c1e4bb47871b62529231e3b074fe34bebb0cc"
+      },
+      {
+        "id": "walnuts/validation/good/028_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/95c62d72818b86b11e65cc7a.npz",
+        "sha256": "3b352e46211b166492619fafb232278dc07ceae0def3e2886e9812516f72c007",
+        "bytes": 1093049,
+        "key": "a80bc2576cb4a408220a48481679560814b11c534e2891e90f5df2eb2ea110a0"
+      },
+      {
+        "id": "walnuts/validation/good/029_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/f5f6e5fd40011995fdc93feb.npz",
+        "sha256": "927116c79ee0e18a275578021f9bde05e21db58396d787c01f2c0eac974dca57",
+        "bytes": 1076188,
+        "key": "8ad8f0b8ad605de5d80038ab1ee128afb47ac2ceea94fc76747f03772c39a6c8"
+      },
+      {
+        "id": "walnuts/validation/good/030_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/d014ac949ff1e97a4db72587.npz",
+        "sha256": "93e68484beb1bb82852ff551fac1f6bb785ba923a1cf326213b10f6a129bde73",
+        "bytes": 1079722,
+        "key": "6c7d8cb8a1c2755f69b4c1fcfaa0c2391c5b00e40b1346830f5b5a78f84c880a"
+      },
+      {
+        "id": "walnuts/validation/good/031_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/3a5fdcf368fe1a02401f06f9.npz",
+        "sha256": "27f4b241e8ec3e77af41b33304d9a27f20eb91e282b0011309ba2e3a665abbcd",
+        "bytes": 1086441,
+        "key": "4b31a9cf636f8a13a2068c773f35f64391345a10a4ff874fc7bdf01c37d0fac3"
+      },
+      {
+        "id": "walnuts/validation/good/032_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/c37d82cf9d888bfacddf701c.npz",
+        "sha256": "732aa6981ca030326e49eea9c31c402177d2a881d2028aa986b5701265517b42",
+        "bytes": 1090538,
+        "key": "b0f9508854bf380d62b86388062cdabfc1303e8e3a798f7ce3aa1386d62afc7a"
+      },
+      {
+        "id": "walnuts/validation/good/033_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/72c41d29cfe3a021502b96e2.npz",
+        "sha256": "61ac3080e8d7934d0e98bdae8a1755acc19f7d820455cc1aea603af759ca19b3",
+        "bytes": 1075999,
+        "key": "efffd4e968a790033945bc0e76e0e4a0d8b1dc7da2d68bdf876368ab5251fb42"
+      },
+      {
+        "id": "walnuts/validation/good/034_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/181ee1b9cbcf0ae992666f8a.npz",
+        "sha256": "f0d52b181ccd59835f9d637c74ab5f535e825c89e378c2f738ed7c1faa640186",
+        "bytes": 1086298,
+        "key": "d089df3e03401b2614a97be016102e9ac2cb07382f7e63d32074b361338af98a"
+      },
+      {
+        "id": "walnuts/validation/good/035_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/09cdabffdf2e69ca63bbe370.npz",
+        "sha256": "496bf2163622dba582c8ab32da19b85c843a80a795aa3129392391b98d66880b",
+        "bytes": 1091467,
+        "key": "9f40a9343fd6cdb01e73d1ad1a083704c8617af06d9172a8423af887b5d77e67"
+      },
+      {
+        "id": "walnuts/validation/good/036_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/62d2098f449e5b7dde22b65c.npz",
+        "sha256": "6e61a7acd979f49d44bda9c7c055d3b19ae881049ce1ab455cd84e9b55929837",
+        "bytes": 1096858,
+        "key": "8cb72d9f59ede751e71e39522d9ccf48cb346e58f01a217872b46a5c03362216"
+      },
+      {
+        "id": "walnuts/validation/good/037_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/fbe82ee97464953c98692490.npz",
+        "sha256": "9111bff2380d6f2507f9540a4a1b5aaf8aab57630032cf4145c87b9fe7600d20",
+        "bytes": 1082709,
+        "key": "2193a3cc3d85ff9af79b2b7717df6602e090219c85b5d1073dc16b189e657441"
+      },
+      {
+        "id": "walnuts/validation/good/038_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/d9a56e5b363d5054c95c86a7.npz",
+        "sha256": "f8eb9815c24374b3fa2549b9c9250d59032d4c05fb606c1ec31a4859d65bf476",
+        "bytes": 1063019,
+        "key": "c8eeea394553185b90264ef63a84093249722601e143c64863c762c686be1721"
+      },
+      {
+        "id": "walnuts/validation/good/039_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/83451acc18df614cb3cb18fa.npz",
+        "sha256": "2ebb2c83b259c445147294295770b0901e91f474be8b73160431694c2f083dbb",
+        "bytes": 1075146,
+        "key": "5220b34d55ad818f61bae73d20ea9b3647232bfc398ee5f00b00917560250120"
+      },
+      {
+        "id": "walnuts/validation/good/040_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/6a0e94100de8227cfbeda1b8.npz",
+        "sha256": "f2c3417c248472da8d93bb8b04704d382eef13554d34e8802e22bb0ed95dee78",
+        "bytes": 1083698,
+        "key": "8f6ac838d9859b5221e90c620072a3bbcf44ced9459e173b1e66cf919db4cacc"
+      },
+      {
+        "id": "walnuts/validation/good/041_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/099379fdb9ed86c3142bb09f.npz",
+        "sha256": "21362a671428f35d3c1e1f4a5c79f640d9e6a5a9a6ee118716f8ffbcf18a17ba",
+        "bytes": 1090257,
+        "key": "11c4e0ddc66c4261efaabe49b83ef147f37a6d90d6b4edb1e8ff6409a04165f2"
+      },
+      {
+        "id": "walnuts/validation/good/042_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/e322a354a7bc4bcad8a8fa64.npz",
+        "sha256": "ef7ed0cb6d4fd902d87514acf2d8145238b787b8aae67f9fcde5c4c27af1171f",
+        "bytes": 1098612,
+        "key": "94d2b70b8397935b91b1585e1677e98fcc99b0e6b530a576397a3e2e2f98b545"
+      },
+      {
+        "id": "walnuts/validation/good/043_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/d3190350f6152ce534ee98d3.npz",
+        "sha256": "965d840cce66a07105a0a7f7c143d66d7947645c0ebe0d95a84e7683c8749247",
+        "bytes": 1084897,
+        "key": "315b7834a7f519d925d8324794a90b62bbe5df78149ba1c4d4b9f6571ca5ce96"
+      },
+      {
+        "id": "walnuts/validation/good/044_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/ed6a09ddd5e93d8aa0e7e30c.npz",
+        "sha256": "e13172e3d4f3fe26450dc03c968e9b07be9e731f49579526ba5c5a8a5a13e3b2",
+        "bytes": 1085179,
+        "key": "9f8a3bde977ea392769f68e3e5959839d362e91c172a5eaff03bf094767cc9b0"
+      },
+      {
+        "id": "walnuts/validation/good/045_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/60266cc5f916a91bd567d488.npz",
+        "sha256": "dcf6a31528e4675a4fd3c6f92b14cc92e1b04c2b9da6453b8b4316efc747a772",
+        "bytes": 1093084,
+        "key": "89e9b27430c7315f1f9eb23dc1571559db9f0bc68aa0e1265548e8fc1670dee7"
+      },
+      {
+        "id": "walnuts/validation/good/046_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/36546ec2059652f2ac957b79.npz",
+        "sha256": "c19a37d63afc56ff3b86f3f75aeafc180ee26a52e84923aedfdba55e0b001842",
+        "bytes": 1087261,
+        "key": "1ac2519a35802a7888e31efb08c53bc382398a028d6423201154800e34f7dbbc"
+      },
+      {
+        "id": "walnuts/validation/good/047_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/validation/871ca88b222c90b2d2b832fa.npz",
+        "sha256": "4f1954f056a840099d9f7f163125663c53642a133ca9ab07db60426f389e0d55",
+        "bytes": 1081484,
+        "key": "68fa0b82fb3de48de86db3864e3eff1dc17a1ee10eeaba398f708a28d16b935e"
+      }
+    ],
+    "test_public": [
+      {
+        "id": "walnuts/test_public/bad/000_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/677b3d9fafd3845ca1beb385.npz",
+        "sha256": "d0b51b9f59b83574f6a36bbbcfb5f3f83043b07b499865d5b7028f4a51a977c5",
+        "bytes": 1073243,
+        "key": "57611554712b14fc18533391751b48c3f926f52018ff60470170aed98aa2f093"
+      },
+      {
+        "id": "walnuts/test_public/bad/000_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/215ea70475450e5d223dd0e0.npz",
+        "sha256": "8ee3068d0616facaa7df68b396ac4726a71eb43734277dfef66ea56f39656a8c",
+        "bytes": 1072900,
+        "key": "afbf2b2657dab7184ec44f5b5bb38e27f61015e29f5d1234f8fb6415c583e57c"
+      },
+      {
+        "id": "walnuts/test_public/bad/000_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/0fd6c7014f27683acf598c2a.npz",
+        "sha256": "452d54e4260c35e5aa338204ed9e59c5205fd0b760aae4edf18d22c196115c4a",
+        "bytes": 1070577,
+        "key": "94f84d864bee15203c6693962f3fdb93f705d5d14958ef9ad840670a14efe99f"
+      },
+      {
+        "id": "walnuts/test_public/bad/000_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/cecfc3e84ed32a6720faebb5.npz",
+        "sha256": "e3952d9446328c2c1860d4c3fcc9c6fd402e143da96f7cbb4992a9cd1958bb64",
+        "bytes": 1072673,
+        "key": "c10d508d22d9d79defeeb201af722733548554106afb70ed0995920f260cdc89"
+      },
+      {
+        "id": "walnuts/test_public/bad/000_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/bd8a9bfdc2429f1585169292.npz",
+        "sha256": "ff0adfc38788c08f6970d01c80370bfa216aab161f35079be352d9a10d547acc",
+        "bytes": 1070501,
+        "key": "1fa1d4526d1185d7817c361871fd02006546811293e315e948f62716d73f339e"
+      },
+      {
+        "id": "walnuts/test_public/bad/000_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/b3cb332db23756036daea8ad.npz",
+        "sha256": "17f47e3d97dfa5766bb447cca41499e7822a0cf4ae1dc0462d6debbcb90cec1e",
+        "bytes": 1073167,
+        "key": "4c013cae35500467439df77a2c5ebf2e4e4d863d97d5e9c6c9b39571bcc59685"
+      },
+      {
+        "id": "walnuts/test_public/bad/001_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/735577a1586fc42f3e31fee8.npz",
+        "sha256": "5a059e9776d49cfd0c714053f1cad7aee0b6b20251189c85b90f7165e76aaed1",
+        "bytes": 1069646,
+        "key": "2b002c870b4aa1fde29a50d36a8d278b319613d0ef94847d9c5b40e6b21576e6"
+      },
+      {
+        "id": "walnuts/test_public/bad/001_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/a2aa5940dfa46fe2971447bb.npz",
+        "sha256": "50c5f8a47adb35d06a57cceafa25402555105991730c2d84b1d2589d619c205b",
+        "bytes": 1069685,
+        "key": "cc0421a4976368a07286ef662d3edd106c62283bcb09a798d402ceb14a6f9fcb"
+      },
+      {
+        "id": "walnuts/test_public/bad/001_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/19e3d629a075d6629653c37b.npz",
+        "sha256": "7536007f82f7937aea59dd2c09e652367f7bba73434430a68aeca8a6caab18cd",
+        "bytes": 1066919,
+        "key": "d0bdcb4cbd5527dab23d13091304cc596443b90bf0668371753504df394fa166"
+      },
+      {
+        "id": "walnuts/test_public/bad/001_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/3efaece2c47bee473e208c77.npz",
+        "sha256": "51910a84daa83c9fc08586d945ec0a0d7c6f5b2d08ea6b12841236be05868bcb",
+        "bytes": 1068396,
+        "key": "309aee1cb50c688af42c87c94da5124391868f59d3a1f664ac37231e87705d9c"
+      },
+      {
+        "id": "walnuts/test_public/bad/001_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/0cb8a31d8757d9036790d790.npz",
+        "sha256": "1c2a2f2c3d9d9fd0735add59ebe9f68823cbf8ca03ee5b1c82d41b520257bf4c",
+        "bytes": 1067119,
+        "key": "e69897ea60aff696cde229b7d5e390ba62af12e48a59a76488ba495696a7165a"
+      },
+      {
+        "id": "walnuts/test_public/bad/001_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/609b911923b4bf58eb5f859e.npz",
+        "sha256": "e782374684d650d11ece2e1d412292cd12da9b8f322ce5fd6220499d0d2c0914",
+        "bytes": 1069704,
+        "key": "019fb480a73a42476e6da2056a0db39c7eda5b49fff248d74d0cfc45355911e1"
+      },
+      {
+        "id": "walnuts/test_public/bad/002_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/82a7589eabdf761229a90b10.npz",
+        "sha256": "1e2166d92617caafcdaa75170150e606c7d24ab5c2f5f58958cf7aa7ab6f70e7",
+        "bytes": 1066158,
+        "key": "054602b0a5ca1fc773c50fc2c141100988ec3e0a81e24443420296bf3c637d1e"
+      },
+      {
+        "id": "walnuts/test_public/bad/002_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/6ce04a4e0033e8f1940bb553.npz",
+        "sha256": "96f0b0f0f0f15a0a3b1ad6fd67080a81f965577fa33a27dfd41a71a8dd16d0cb",
+        "bytes": 1066245,
+        "key": "68f03f39dacdd45f33f2f8341f9bb16918ad120adf31bceba3d7d1812173aba2"
+      },
+      {
+        "id": "walnuts/test_public/bad/002_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/d3408ce695ad0f65e552f7df.npz",
+        "sha256": "f8f159990b820c9e98078192f717b652e61db3e8da39305444b840f4ff224ac3",
+        "bytes": 1066458,
+        "key": "d1e75f980a26a4a67c288106887e66a701b8f10df8390a520b6289d3193b9fef"
+      },
+      {
+        "id": "walnuts/test_public/bad/002_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/5499ce8fc3bffe976c516215.npz",
+        "sha256": "3fc9f18681ced802d78130e9e1f8e02506086b681550d782ca88b957eef8d53a",
+        "bytes": 1065505,
+        "key": "c228c28f12c64b4a7b8f0f37c219153127c0b2b4eda651e5aa3689b4c4bb1c2f"
+      },
+      {
+        "id": "walnuts/test_public/bad/002_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/c5406ca89b9e2bd0c83fde95.npz",
+        "sha256": "af503ef380d6bb48f44f736f5328cc13efcf1e4a979a6ab7eb082ae9d7b443d5",
+        "bytes": 1066249,
+        "key": "5f6d4887a615fecdff6aea2420fd33b1b19aecc3678def328a2e3d7933bcf958"
+      },
+      {
+        "id": "walnuts/test_public/bad/002_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/9ceb825e1db7591c146bd298.npz",
+        "sha256": "1c07965b380ad70b1e122f5bdb9b468ad4a7b4d755a9c14df719ba820b9674ce",
+        "bytes": 1066457,
+        "key": "536deeae30985c3ddda0c2dcee3b03f257ab0ed1ef45af7370dfe26e6eb69801"
+      },
+      {
+        "id": "walnuts/test_public/bad/003_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/61438003d4500e32682111a1.npz",
+        "sha256": "89cee7e652ef92dee07035f176c1363cabe49bfaf6929d43b6787bb519fdeb10",
+        "bytes": 1079911,
+        "key": "81782d989004c6e98faf2aedbcd3a10949b1c0bd9e5fd9456200d4ca61970588"
+      },
+      {
+        "id": "walnuts/test_public/bad/003_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/19cbc69ec53ec5939591772a.npz",
+        "sha256": "8f08225853587b5644610a3628b259b3664932fdec1dff913b8209da834c7c15",
+        "bytes": 1080416,
+        "key": "6cb41c5a52fd7a86c614a6a03aa06274ca3434c9eafe38c5a03296656cd5b4d4"
+      },
+      {
+        "id": "walnuts/test_public/bad/003_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/e9e9d316e87f176c146a48a6.npz",
+        "sha256": "24968d91a35bf4a7dd9762617e1e36d550c7b18fad02f48463220bcfe21e77c0",
+        "bytes": 1076055,
+        "key": "912375bc350d826cbbf389dc7598e1686e8a4c430dd006cbe00cf820efaf0741"
+      },
+      {
+        "id": "walnuts/test_public/bad/003_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/889f4c624f749b52aa888264.npz",
+        "sha256": "b4ba5a934aed494e4a9cd25e240249e7670d1c2f94453e5f775f0756fa2ef69a",
+        "bytes": 1077823,
+        "key": "7c7b51a7cda29580e3c60816167d837597df0dc39e979ef3060032d469dc876f"
+      },
+      {
+        "id": "walnuts/test_public/bad/003_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/1af4b36af6943a8238b8863b.npz",
+        "sha256": "93b55f3b1c979908e7769cac23a2ba6040b2d37f9ca04873dde7fa861f54d661",
+        "bytes": 1075430,
+        "key": "7f9ffad9d3392044d43583d3efb239b86d9a06d1b458164a391475fdf44ea912"
+      },
+      {
+        "id": "walnuts/test_public/bad/003_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/6d967ab90961d12c9e69d717.npz",
+        "sha256": "773d8c0e91253ba46c14fc29759ed1b337e182c228cad739ca2318935ab2bff9",
+        "bytes": 1080342,
+        "key": "18f359dd697dd1ce8258baba45f3523338c130dea09df438546154539f883724"
+      },
+      {
+        "id": "walnuts/test_public/bad/004_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/9a40fa4384a12eb96e776606.npz",
+        "sha256": "50ccc13a81e1eb11d5106bc03243584c273081d2be6fb76eecd460abd7dcd1b3",
+        "bytes": 1088137,
+        "key": "0aaa4edfbb5222f0796ec88d8b8d3d4783b35c5d7f0dd9af6343fbce3b67e7e6"
+      },
+      {
+        "id": "walnuts/test_public/bad/004_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/2fe80ca3e9f21b9c181938f5.npz",
+        "sha256": "6ddb4e2763e4cccd3a5733b9270506cf1a6790e7454bc4dedf07a19b237163a9",
+        "bytes": 1088424,
+        "key": "83a32d6d8c7719a79d53c56f61b84740c27a375006afd03bc5e38dc06bd14876"
+      },
+      {
+        "id": "walnuts/test_public/bad/004_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/0f3d2f04c97344aed767142b.npz",
+        "sha256": "ff6a67e20fa45e90d17c4e5b43a17d46d6003d528f38db335847c2a698e8f8cb",
+        "bytes": 1079827,
+        "key": "cd351d2c82372cf0dabc58e7d97beabe7f92aa6d0f5f60b16ecd77e26319f180"
+      },
+      {
+        "id": "walnuts/test_public/bad/004_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/105ebc390008bdaf9404b3a3.npz",
+        "sha256": "010646a9372e66ceaafb1d4f1ea2e13e740851dbfcef24108b862d3760e48c5b",
+        "bytes": 1085877,
+        "key": "aedcd5764ef883fbb381e19e7fcdd01bae2b6d9d44ca438e14f53b231c22b7d6"
+      },
+      {
+        "id": "walnuts/test_public/bad/004_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/20c506f479c0667e959e7db9.npz",
+        "sha256": "c384407e3baa2f65453e70eb8862ad5da657f9b3b1a66d04a5a4765e24d4d849",
+        "bytes": 1078705,
+        "key": "468e9d1d3af51e278ab7f9b54ba3eb682ca4ad1b936ee2918557911dedacdb56"
+      },
+      {
+        "id": "walnuts/test_public/bad/004_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/9512299a674dfc520a115c3d.npz",
+        "sha256": "266e86846175d40a1e693cd43a49ab611e9f8e0e52c11178fd7297a95cbed976",
+        "bytes": 1088937,
+        "key": "dd90f7399afa616bcd6c65d1178b910203d33ef2ed616cecf4f2a8e7f4af7d03"
+      },
+      {
+        "id": "walnuts/test_public/bad/005_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/a96dff702235975b5b23df7f.npz",
+        "sha256": "fa0dead2efc8afe36a1ac83c8f895bdf50cbc5f6eb7f780701b20384ee9098e2",
+        "bytes": 1092128,
+        "key": "bd9359a64f6ade6dcb54f3a30b390cc084231a9c50ac51ab71331f348b0ce546"
+      },
+      {
+        "id": "walnuts/test_public/bad/005_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/32769175dfb9af40e31c50d2.npz",
+        "sha256": "08f162944f72090eb8db1fa7a8e425733ea23a7d4820f87e82d51712342e9f8e",
+        "bytes": 1091914,
+        "key": "54eee7c9cea9d59c6e98c2477376792d1d34b99a1452bc286ab992d2f4381470"
+      },
+      {
+        "id": "walnuts/test_public/bad/005_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/dc779b5b8e38267afd003e81.npz",
+        "sha256": "90d6a21d580ed14fc42d0f25048151a8b655047b6323591597af546315186e3c",
+        "bytes": 1082425,
+        "key": "59b4dcc5b18dca02bc18b74a24f2a91d11d1e2625d524c496996e31e5b126608"
+      },
+      {
+        "id": "walnuts/test_public/bad/005_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/c75b79c2b36cc3d30acc85dc.npz",
+        "sha256": "8c3f79f5e8b8c797bf6942504d83959e4f7c02d00b616a72c239407a868a475b",
+        "bytes": 1089588,
+        "key": "b50e42710111a938c618e573616e8c8e8008994d2fdcac23c09fd0510f1e550e"
+      },
+      {
+        "id": "walnuts/test_public/bad/005_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/cb7d3f0825707c4f688db354.npz",
+        "sha256": "9f661a5ce69f10473756a3026b86b6097c65c08a91d2b3afd34adba523c5fe00",
+        "bytes": 1081534,
+        "key": "ea729d1b619b7c403f1763ef9ec3e8ad1d1cf4ef2c82493f565901fcc7f55526"
+      },
+      {
+        "id": "walnuts/test_public/bad/005_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/ea090c73933af114e2f31bdd.npz",
+        "sha256": "df2ac93b68cc17592ee7be70aa2081a269dcf2a54b81d18b459fc01ace5d40ed",
+        "bytes": 1091787,
+        "key": "7e61eea9b5f5f9d4a71b7a9f0215d8084c5e42fcf32c190430d76829d5b65e4e"
+      },
+      {
+        "id": "walnuts/test_public/bad/006_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/2d3525268ecc20be18ff2c44.npz",
+        "sha256": "9b69c990cbaad676f01cbf75d0c9e53bb09fd314ebb227c1c7facc9575eb1e19",
+        "bytes": 1087787,
+        "key": "7b3edde919597ba4dc5d0e1d8529c8228df6cb05547ea3c100e6b2dd66d6cbd4"
+      },
+      {
+        "id": "walnuts/test_public/bad/006_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/d7f00d695253c5afbe0d89fb.npz",
+        "sha256": "28de4fe5164fb6e457bfe089e7d62ed8b73be72d566dabb8dde36fc20d8d879a",
+        "bytes": 1087648,
+        "key": "a572a88be525272042dbf97f1ba60792cb6f6fd553dc57c065f6886260ea52e1"
+      },
+      {
+        "id": "walnuts/test_public/bad/006_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/b886d2a70634aa673cc91473.npz",
+        "sha256": "30f9d146e2048db12fffad62bbe42a6b890902f8992136fe49e3c9ca4cc8e792",
+        "bytes": 1086464,
+        "key": "d50117037bb26583f9273662936fa3e2113edf6bf7f0a9289f0a4a280ff8ec6b"
+      },
+      {
+        "id": "walnuts/test_public/bad/006_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/235b9f2713758a1b14f2b142.npz",
+        "sha256": "a6177e5f8dec1b636f7e7753005e51123ef61f85ebd7ba588e66d679474d267a",
+        "bytes": 1086744,
+        "key": "f465a9814c6aa8ca07bab5c66206bba13696f9249bb6691262219e199338b677"
+      },
+      {
+        "id": "walnuts/test_public/bad/006_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/6feae47ea50f1c46345a5433.npz",
+        "sha256": "47906bf4d91e7bcc015143e00bfb7003052e065bf9554cb65fe3a2e65c6f9002",
+        "bytes": 1085175,
+        "key": "ae7d5f6b267364d821578f78f45f5ace247aadfcf6e2f988d2ee1c73aafced52"
+      },
+      {
+        "id": "walnuts/test_public/bad/006_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/1abbdcfc3e1343ebba6cb91e.npz",
+        "sha256": "7508a380dede3684df9cd6fecebac5e8777c05a3ad5f4ff39ebc816f084798a8",
+        "bytes": 1087017,
+        "key": "f680a31c02c3cad413aa4e5955d93c7353ac08ca7371ba1a0768e8dd1e6e43bf"
+      },
+      {
+        "id": "walnuts/test_public/bad/007_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/02ff1c7a963ce6549684c5e4.npz",
+        "sha256": "55bc06cc24edcba7b4195b854f35d52daa8357c4b3e8e4e3f41501874a49c8e9",
+        "bytes": 1085617,
+        "key": "57d1abdc61da9c990bcd535bf54b857ac7e266b761773a232bfdc0764f96b49d"
+      },
+      {
+        "id": "walnuts/test_public/bad/007_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/7234056ee26b5edd92f2615c.npz",
+        "sha256": "ada4a564f9356a98586def8ec830e5b0eabf862c05d83875d10855b81b6e89f4",
+        "bytes": 1085333,
+        "key": "c3aa0ae98f852dc3e736ae03dd1bd948c6498bed83749a6f179ea1ecda8907ac"
+      },
+      {
+        "id": "walnuts/test_public/bad/007_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/74d018c7b2427672f87766ac.npz",
+        "sha256": "90051a15fcddc17d2ec3f5271f26a24d16c2899ec022cdf4df9b5d5548eec400",
+        "bytes": 1076690,
+        "key": "6777673bd9cadf46b133700ac4b4936fe12d99288db0152eedf099dd06260a27"
+      },
+      {
+        "id": "walnuts/test_public/bad/007_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/abc2fdaa72808b56621daad1.npz",
+        "sha256": "4618aa505025e696009efb751d049d92cfee4a68bfe440c3b05315d3b5d7d08a",
+        "bytes": 1083732,
+        "key": "93a430c7ee1c7cf223a20089187b599b2cf32d92e92d68a1d8b2fd1cb2cf6a91"
+      },
+      {
+        "id": "walnuts/test_public/bad/007_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/bfc21e7ea6b82096d36b3bb5.npz",
+        "sha256": "a2d09248892405ed20ab0bfe621019bf401bc3f443a84ee6225d46495c0e0238",
+        "bytes": 1077312,
+        "key": "e4b3b52502e48b6736e404d536804a5573a7aa5d35c64a5f842d8f3b2cde76fd"
+      },
+      {
+        "id": "walnuts/test_public/bad/007_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/29c72d28ff0309327fd7aae6.npz",
+        "sha256": "dd4d850977a83b6e66b49446777cc0bcfeb49c5a0bf3ef7fdbf418944e93ce26",
+        "bytes": 1085250,
+        "key": "364dd7a3ba5238cdc6d369283dd0e2a336fb0c0264347a0fa547e9996b5a444d"
+      },
+      {
+        "id": "walnuts/test_public/bad/008_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/ae3d4a2ee8e033ce8d948b5f.npz",
+        "sha256": "3e3bf4d44eb92d04003c6e791b613b26671ccdb302e5f46e4af720bb0e83ba7e",
+        "bytes": 1076040,
+        "key": "00c13560619d1d23e222692fe8e25dde4ab7f863ed1767cc8d9584256945a7d6"
+      },
+      {
+        "id": "walnuts/test_public/bad/008_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/74f103a9e51d4cc69f0f988e.npz",
+        "sha256": "e8a329bc56dc2120900ae5c673fb337b75f3760ead64141a1dc5649cd23c28a0",
+        "bytes": 1076349,
+        "key": "98ef5964cbc433e85151460ab8f05ee0dd8cba9c54b170598d169b545d31124d"
+      },
+      {
+        "id": "walnuts/test_public/bad/008_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/8ce8a7abb77ae33460e3353c.npz",
+        "sha256": "36f46c125d104e711baa9d71298b9392ba682961be58b2ab78d38c91c093ccc5",
+        "bytes": 1073286,
+        "key": "2ee1dd7c8cecb8568cbbfcf494c21012ee88f792f517445b27ecb5b65c589584"
+      },
+      {
+        "id": "walnuts/test_public/bad/008_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/8bc00b3f2bb486e8d4bb76b2.npz",
+        "sha256": "71c0f91089498e3efaa4e2203d29d69b00c1aebd57672bc32abb5057bafcd8e6",
+        "bytes": 1075301,
+        "key": "fcda9808b6002979e3e96a58dc84e64b2d4ab2bb9eb7bc0270e939849316d2a0"
+      },
+      {
+        "id": "walnuts/test_public/bad/008_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/0f8eff69bb5a72f5841c9e13.npz",
+        "sha256": "65fab100291aa52f20a09cf8a382eff1dbcf198e49583d1b37787595d4e7fedb",
+        "bytes": 1073059,
+        "key": "5c79777eb2eb39370e54eee8036916dd61e86ee33cb893a627a40f83762020c5"
+      },
+      {
+        "id": "walnuts/test_public/bad/008_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/688ec4eafcc5b1f0206b1361.npz",
+        "sha256": "36a092be9e618d26a9694c9fab46db6d03d3ff50e09a4f55382e3c402e29a15a",
+        "bytes": 1076762,
+        "key": "717c9c0a440121ecaad8b231bb5aee017e5be2287de816032ae51c5d5e0c0664"
+      },
+      {
+        "id": "walnuts/test_public/bad/009_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/311676c339e9484d76677c2a.npz",
+        "sha256": "6bfc7ada9a76e5eb9e5eb3c047075cef1bf2ea61a98c403b60b22d4e3a756832",
+        "bytes": 1070168,
+        "key": "02ed9ca4d16bad2c5dc2b52cd33db06556563f87e91fd716ecdc07958c8058d8"
+      },
+      {
+        "id": "walnuts/test_public/bad/009_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/8f0986f3501e68d2087e5a72.npz",
+        "sha256": "40cf264dfc002b60bfdfe00bd7dad269d6fdf593b35db6fdb4a8581c3b5b702e",
+        "bytes": 1070048,
+        "key": "ffdd21c5580fc06d3ca944b3887da89bf280b0d3b7f3ab664ceee5e379bbdeb6"
+      },
+      {
+        "id": "walnuts/test_public/bad/009_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/46ceb5acc6825c4d4328f76b.npz",
+        "sha256": "6858d61b5cba2269fa9dc8aecc84790a5af984e1c97a0452e7173b7a5ec8d10c",
+        "bytes": 1066900,
+        "key": "8e6ae89c615727610a2720e39b4ef0a6bb8b009fedfe7d9dca391a71de9f3c1c"
+      },
+      {
+        "id": "walnuts/test_public/bad/009_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/c7bd2371166550c4793fec34.npz",
+        "sha256": "ad6ae4eb33268ba53363970721a402f33580631f4550e2b32fc04d6b4d22b453",
+        "bytes": 1069238,
+        "key": "5734944f213689f11618480140665a9046e3ff4e64a7eaba392154b2a194135c"
+      },
+      {
+        "id": "walnuts/test_public/bad/009_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/8d2289eac2fbe656b98ad065.npz",
+        "sha256": "f2ffca79b5080ed8693645cd7e93543acfe49c6f6879c58f6f675781444a83a8",
+        "bytes": 1066581,
+        "key": "10cc95283d83ab33a032c2005e7f2e9d51a3c8ac04c14375ac34bab90ae46460"
+      },
+      {
+        "id": "walnuts/test_public/bad/009_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/5e91603376b6667d78bf4fbc.npz",
+        "sha256": "9fbff15b52d585974d18f3290326f707d5055200284add6c04bd0b46843a0bb1",
+        "bytes": 1070133,
+        "key": "927feedfabe1b5111732729deb121104b7e42ae37937830ff433c078c30dbb38"
+      },
+      {
+        "id": "walnuts/test_public/bad/010_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/697ec91dcd1dc295fe6593aa.npz",
+        "sha256": "936cb685decec2fd02cde4a5558574d6c7d5e830cd7c871a45933d396ce22995",
+        "bytes": 1089263,
+        "key": "fbda85643245f8d7c52840dc0726756a6c1adc06848d1f11bafaac93e2cf2ed7"
+      },
+      {
+        "id": "walnuts/test_public/bad/010_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/714bec7aa73813b828058c24.npz",
+        "sha256": "bc6b6a2c95be23f02b568ce7395df4008b44bbc9e6a5ef7de349f39daa4195d2",
+        "bytes": 1089074,
+        "key": "e05ec844c7abab85a6cc3d19b261eab5587ef59d97efa59bbb756b167b20ef72"
+      },
+      {
+        "id": "walnuts/test_public/bad/010_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/92e68738777ee410459cabfc.npz",
+        "sha256": "3ee451aba0cc78b8848608a120721a1508879c3bc9ee2cc5b05117976a3ad935",
+        "bytes": 1078311,
+        "key": "1ad3d1c39334cd3a7e162503da848cbf0af8548985dd983e74adee311dc206c7"
+      },
+      {
+        "id": "walnuts/test_public/bad/010_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/540bef7cdd774de4821b4191.npz",
+        "sha256": "8917c31615da5aa6b02972d9313ca8c2c9b8662a973f29873087b1629360216c",
+        "bytes": 1086661,
+        "key": "062c15908b5719bb7300cc5e83938eb483ab515384a763fcb02223d1f6cfa364"
+      },
+      {
+        "id": "walnuts/test_public/bad/010_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/d389e87d59b493646f7c365c.npz",
+        "sha256": "c09c7d87a898122947f32c30c7083034803950f3a160ca3577f377c18c7a0e68",
+        "bytes": 1078889,
+        "key": "18f833299b29df679aa802f3f4ffdce2b825885ee68ef5685b40d995d7fd828d"
+      },
+      {
+        "id": "walnuts/test_public/bad/010_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/ba00f816ad3934c74b9505d6.npz",
+        "sha256": "270f408ec3b670105ffddecb8c8041b739c4be7f0c86edc06094d8039c30a337",
+        "bytes": 1088330,
+        "key": "3daccc3db8b780a4fac4733957cbd9a05510df1706beae6e60d4572add354830"
+      },
+      {
+        "id": "walnuts/test_public/bad/011_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/c55864488b0e7d2486e634a9.npz",
+        "sha256": "f029adb22f75489a7e1c3c31d63cf436f5079dba5701c33ab3c3f3edf6e80102",
+        "bytes": 1080736,
+        "key": "5057fca001ae6bd2c49695051d9c80cb70c494a44f96e4d1026db14f0f0abea7"
+      },
+      {
+        "id": "walnuts/test_public/bad/011_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/a7b9178b3f211c8032abb524.npz",
+        "sha256": "5d4c3fd44a826419cfa04ba90288e67cd1ffd52297dde9296d5f52ed87aa4184",
+        "bytes": 1080952,
+        "key": "1b3e1c1b17d127202e0415457930d69f1920a4abd1a4ca8250bd6796d7460d95"
+      },
+      {
+        "id": "walnuts/test_public/bad/011_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/c168c3891dde05e942daf3c7.npz",
+        "sha256": "e09da2b58a4bc96bb1a71c2da0388d8b1c464004b1dcbc3b760134b888f48246",
+        "bytes": 1075876,
+        "key": "2d2f0f2022764e161bd0746c523fe4c3ea55ab1c981bc3ae6ecf596091d03320"
+      },
+      {
+        "id": "walnuts/test_public/bad/011_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/741c2d5da5b63ad78fd8b69c.npz",
+        "sha256": "bd6afb2c0aa50abd9c047262696879955e7fb3896996c056cb8dce89f82e59d5",
+        "bytes": 1079294,
+        "key": "60f791fd84ed3dbe3986cf371968e992b660b19ec5698c1373dd411cbc21ba21"
+      },
+      {
+        "id": "walnuts/test_public/bad/011_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/b5e62e9702f97f28e2a70451.npz",
+        "sha256": "9993873f60bbdd282baf6313f1e04e3b0862f52a3db2791ff8904b5cd53e54c9",
+        "bytes": 1074938,
+        "key": "878c67a5c3d40e60acf5caffdd5e8d71b5bd95bfebee1e491be731e5f458d8da"
+      },
+      {
+        "id": "walnuts/test_public/bad/011_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/9b4db1072f56e4c0b66bb8f4.npz",
+        "sha256": "29696f59ec9023cd4d96c89536c539c9b7d195054e64a418eef605094b0a7a78",
+        "bytes": 1081415,
+        "key": "377da736e0de3a144593cf4ce81109f0395f60441cfc667375db2bc64456d256"
+      },
+      {
+        "id": "walnuts/test_public/bad/012_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/ef0ac6bbc9f8a7166b8bc8e1.npz",
+        "sha256": "64a3c99780efec50234ca735a81daccde288460cdd23d89b5a742257eb9ae132",
+        "bytes": 1092683,
+        "key": "80dfe8b029265144672788fb232bc34ebb409850f2d4e4b015c9293324dbf5f7"
+      },
+      {
+        "id": "walnuts/test_public/bad/012_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/e149506ae9f13dd094980950.npz",
+        "sha256": "85fa498fdfd43b6c8940cf9269f258d9d7aec9790caa440b8bd9d3998ea54668",
+        "bytes": 1092384,
+        "key": "3effd472335d6a55649e755893bf9c8507d5eb7a76ead5f1dce09029f4434498"
+      },
+      {
+        "id": "walnuts/test_public/bad/012_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/f5c7d9fa373c965dc755923b.npz",
+        "sha256": "2d103ac81aec3f405b114a9d47ca585f8326328c497cb13eb055e2805e170cc6",
+        "bytes": 1084347,
+        "key": "7ed95e364634e5d6c118ddabfd8e082571694097c6e302c8ae755d3d3650193b"
+      },
+      {
+        "id": "walnuts/test_public/bad/012_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/d26efde304fd17c98f839251.npz",
+        "sha256": "d0cd5a41678fc4a7b1663b63a5c88000edbdcd536e8f31c05c4a9462cf53470c",
+        "bytes": 1092036,
+        "key": "e25ef78a856bf4b9ab0515a063634992af97a84bf31827758fbb6ece42a8e376"
+      },
+      {
+        "id": "walnuts/test_public/bad/012_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/84e95c99cd8c19e6c452e54e.npz",
+        "sha256": "033353df8b79a09e0efc65c5c944d9f8fb3d60abb9fa741312ac8d322e6fe113",
+        "bytes": 1084420,
+        "key": "c1b23e3664ffb56bf2f3726219c94651f5ad44a3f649a1045946ecad3e61328d"
+      },
+      {
+        "id": "walnuts/test_public/bad/012_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/912f8f76b06e91cfb6caeb28.npz",
+        "sha256": "7c329ca82219bdd7353c2927a6ce2bce059f12b5bc4dbaee29b17ec261a86d0c",
+        "bytes": 1091679,
+        "key": "b0937e430820effd22f1d4b233e8561721c38b55daf4cd1cd508ce873e63e9ec"
+      },
+      {
+        "id": "walnuts/test_public/bad/013_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/9262dbaf1bf58572a51da8ab.npz",
+        "sha256": "5cb4ea7c2ad68bf03777cc2dcc2d60bb73c7ac91d5758297b233db6482aebffd",
+        "bytes": 1086592,
+        "key": "7ea310e8a6f925e83c16de84e2057bef2567e5e157e112a8ccaa379c613a7e9e"
+      },
+      {
+        "id": "walnuts/test_public/bad/013_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/33de81338e0d5f336587ad6e.npz",
+        "sha256": "85b4d946f1ca3efb7c1493876402b35a51832d379055c642a40d2732a32c7ff4",
+        "bytes": 1086876,
+        "key": "9cc6d0e5dd90e80e4e59b6788213955e23acc2e86ee9e283e6c82706db7379dc"
+      },
+      {
+        "id": "walnuts/test_public/bad/013_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/9246598716dbebd5b0837c4b.npz",
+        "sha256": "783d0114b45a97053516c978fa54b9bcddd65a886b95ae58dbef95aa98061efd",
+        "bytes": 1083406,
+        "key": "0619c132a14f38d7f6e9317340b97108e3fdbd67ba6823ae84b3fcad1c4a8b1b"
+      },
+      {
+        "id": "walnuts/test_public/bad/013_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/ee5156e6be69ee1c8e31c802.npz",
+        "sha256": "c75fb14eb967c456443008d3472457083bfa3a5690adf5b2e4a63651b6f6a9fb",
+        "bytes": 1083514,
+        "key": "90e0c9f4ac98569c44a459eefddfdd34d94510acde787301d9040d2b8a80ca6f"
+      },
+      {
+        "id": "walnuts/test_public/bad/013_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/ae893042d21ee5d26435318d.npz",
+        "sha256": "fc43142df8ebec09f5a21de439207c4c0077356b8a08d4fa15df888b9b0b9b93",
+        "bytes": 1081328,
+        "key": "097299017bb0dc52f9ba10ccfeffea071c26da5d17cabc37ca7f528ea9d27325"
+      },
+      {
+        "id": "walnuts/test_public/bad/013_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/2b64e3105818bba21f652524.npz",
+        "sha256": "1aebc7037691e6a40cbeb882ac1f161378b8e0b5a2b05ec85bb94017c3fda550",
+        "bytes": 1086630,
+        "key": "9947152f847a5951fef04d558753da543287b64be69c10cb64afd1caea6d8f83"
+      },
+      {
+        "id": "walnuts/test_public/bad/014_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/c6a4b612963e07ca6bef50c7.npz",
+        "sha256": "212f41512252b31cabe1006b1affe88cdd4247d39f84cce0c3f806cc41690abf",
+        "bytes": 1081884,
+        "key": "bc5263d4f56f9ac387f02a4821910fbbfd27dd2441b982313b4b354367fcaaf2"
+      },
+      {
+        "id": "walnuts/test_public/bad/014_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/37c1a08412e2d504c23ecf7e.npz",
+        "sha256": "e6ac1679f0668806a57fd58b10e62edcdd36e44c149922b7620c151bda567bde",
+        "bytes": 1081716,
+        "key": "51e6fb5e483380e9dc6eba301eef314b203825ac0de742062f17416bec71d661"
+      },
+      {
+        "id": "walnuts/test_public/bad/014_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/41bda14680424f206e125593.npz",
+        "sha256": "de5950ae7bd28098fb7fd93c060173639a3490e40b98037e0ce2f1b978dc22f3",
+        "bytes": 1077540,
+        "key": "60e720b91841c192911385d7e5871dc0e70f4129b17194c519fe54a60524693e"
+      },
+      {
+        "id": "walnuts/test_public/bad/014_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/949fdd7a8968cbcdf27de740.npz",
+        "sha256": "1bfa2958b189aad11bb4ef0dbe28845bd6f9e52caaae3c04f4475516901abb5d",
+        "bytes": 1080532,
+        "key": "44cfa092e36d96e6f0873f60e989d2b774ab73f059cd977995db1db17ef4bf8a"
+      },
+      {
+        "id": "walnuts/test_public/bad/014_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/4b0b505bd311471cbc2a341c.npz",
+        "sha256": "a866295fcc2e5b038ba4e73d5c41874e418c71a029bc296295c4d881921ae100",
+        "bytes": 1076836,
+        "key": "47e3c77d8cf233bacfd831f3ac01136452b4cf53d29ac32b3df3528ea2e3d910"
+      },
+      {
+        "id": "walnuts/test_public/bad/014_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "walnuts/golden/test_public/770f8027a22c0b9159b525b2.npz",
+        "sha256": "0dff95a992e5866666b879632166b042c9514e0ce3d018906f6d73815c907d72",
+        "bytes": 1081928,
+        "key": "95ac24777640a5e49e927e632d9c24dc2ae8d506e1c72cf560f7524ff443ba9f"
+      },
+      {
+        "id": "walnuts/test_public/good/000_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/c8df863aebe76c685f5ed35a.npz",
+        "sha256": "fa4f8278f203c9671454d9c34e55ac1093a9d7907504475bf81764df0d76b3f9",
+        "bytes": 1086825,
+        "key": "c2ee7acf91e81fbd40dc9a624a6c60da0d5cded6de83bbdb6ef2bc3d5324d596"
+      },
+      {
+        "id": "walnuts/test_public/good/000_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/9bd7abab9754d5a38d77e805.npz",
+        "sha256": "c7ea748785ec5b73082f2b0f0ef5896a2b4bbd7bf8041769fd7bf81fa8ce4014",
+        "bytes": 1086963,
+        "key": "bee371840db984a15c65443e5ce6d61f9a951032ff64001baf96a02e391e8a8a"
+      },
+      {
+        "id": "walnuts/test_public/good/000_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/b7392547a027d0609b21ebba.npz",
+        "sha256": "d3e30a66c7b28f29d3b644f2b386204230ccf7cbdfa1347d7043674663258032",
+        "bytes": 1080781,
+        "key": "bd1c7a2f8dfac38cd6121d77ad8834003567b5e0e4ef4dcec9eb6f99dbe61e13"
+      },
+      {
+        "id": "walnuts/test_public/good/000_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/c60d6ad9ea8512ef58bfd248.npz",
+        "sha256": "743791f9318db06d94ba0b0ed42013e7333b9b14c897eb6b85740173dbe9ff2b",
+        "bytes": 1085139,
+        "key": "eff7ac69e54a1cf8da78c67e2c13804218dfb3809a0c91a97029c93ec50a33cd"
+      },
+      {
+        "id": "walnuts/test_public/good/000_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/e8d15aea02a6b391c8b8f00b.npz",
+        "sha256": "a08a388448a5e87b36667c45456fa90f47f5d3b5770e7208ff749522af8efb32",
+        "bytes": 1080387,
+        "key": "18d5bcd2bd6a317d3187cdafcf5bf773d5c338849696b68998f1eeb902352f92"
+      },
+      {
+        "id": "walnuts/test_public/good/000_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/3128fa9155f92a5bad8e2c98.npz",
+        "sha256": "4ffbf577ae013418b148a07f67b25eb7109f3763477fe5e574f232ddd1f6005d",
+        "bytes": 1086556,
+        "key": "29fb48e327a60045e69a7e1d6fc9ff3ff790ae5c0a163724ec1f967968b511d1"
+      },
+      {
+        "id": "walnuts/test_public/good/001_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/6c75a0e4ed32dad2078acbd1.npz",
+        "sha256": "e886072b94816b683aaeaf10a11016b1aad6f24daa82b3b838ffc80864937a36",
+        "bytes": 1096197,
+        "key": "8bfc8b9a93b6a0d8afaea6a76606c643077e2accb581305043bb8e60bdb24cf1"
+      },
+      {
+        "id": "walnuts/test_public/good/001_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/fbed7182fc0dda706f0740d5.npz",
+        "sha256": "d6309fbf165dad398d1deddb21f3e6d62582aff75ba045f7f5e733e3620b02f5",
+        "bytes": 1096279,
+        "key": "c26958aff948729796d419ccfccce0b1a4ccefbe243cdac2e1c767da35a7a0eb"
+      },
+      {
+        "id": "walnuts/test_public/good/001_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/023d7bf10ec19bc5313eb117.npz",
+        "sha256": "bf53395e2f2392b219566e9e5ce912c4a811a56ee703843122746a968e60aa33",
+        "bytes": 1095687,
+        "key": "8105f94aacf9d115babc1efcaac724eccea0a1f01581b31fe49e287393e66c33"
+      },
+      {
+        "id": "walnuts/test_public/good/001_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/6d26256aef7058cf02d60a45.npz",
+        "sha256": "a222af9fc9fc9f211945403aa37a5a4e5a9f19a4f40a1e9184bd0311cdcb6c50",
+        "bytes": 1094683,
+        "key": "7b70627a66baed07f08f35795003e2196c73a48493b77b969c83afa292a4574e"
+      },
+      {
+        "id": "walnuts/test_public/good/001_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/2ad11c6d1d9f7b20f4f9a15a.npz",
+        "sha256": "27f3b88f5541c5d48f336ef4f87d5444c6e950fa28a1bdc61741628788754ffb",
+        "bytes": 1094761,
+        "key": "d99ddbe64abc16aaaea9103602ad834c0923066a4952a256eaef891933d7f506"
+      },
+      {
+        "id": "walnuts/test_public/good/001_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/b14cc218c7889d5dad22ee92.npz",
+        "sha256": "7566bbf2449250d8feb23d7addfc5de14192a27d2ad004acefc118c567a09afd",
+        "bytes": 1095667,
+        "key": "5dbf465c5bde7759570dd971eb4df62d93b24d43da93b182c58f72059b8874da"
+      },
+      {
+        "id": "walnuts/test_public/good/002_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/32178131e2c078d8543c440d.npz",
+        "sha256": "fea14602c2db8dce9d503fbf86589bb834dda391c37e0a54580627e05e32cd6a",
+        "bytes": 1083793,
+        "key": "b1dbeb1fa76cbd4eba4634c247c66a0afcb82f7e71eac994d8e456c076018d16"
+      },
+      {
+        "id": "walnuts/test_public/good/002_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/1b8d75a65df512298749a582.npz",
+        "sha256": "6cef5c464d8cf5c67e1aa7a87def1c5dc8f9806ad1f81fced7fe4ba1f280daf1",
+        "bytes": 1083826,
+        "key": "fbd5b9589af4677f8adc6e24eb9dc23fa1cc1408fb5ac197d8ee3a67394fe540"
+      },
+      {
+        "id": "walnuts/test_public/good/002_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/11905c86527ec2f706b078dd.npz",
+        "sha256": "766bed9896becee10eb223bc179333195ffe56060647a0ad7294dea88433dfa0",
+        "bytes": 1079952,
+        "key": "fbbb552f7b2fe47fd37f0e5f89df135a5c507899800402bba2b3e1e82ea0ec0b"
+      },
+      {
+        "id": "walnuts/test_public/good/002_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/694e527aef907fe2b044e3cb.npz",
+        "sha256": "516e3616a7d0d004534c38142a892a4bc3177d56fcd881225d0f30068151e5b3",
+        "bytes": 1081507,
+        "key": "40ccdea511b9fa4fc4ac177bf607a1a6b3701b8f32fb0f22658b34b1c9e0495d"
+      },
+      {
+        "id": "walnuts/test_public/good/002_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/8cb5f49c9d9609af88406cd1.npz",
+        "sha256": "e8fc299dbbba593d206fcf30d6984f6f6b63346eba2a68919106b7a1bc7a649b",
+        "bytes": 1078287,
+        "key": "1861a7796033a448d5bb6bde15c5d430ddded4901bd7d307780e762c8da9936d"
+      },
+      {
+        "id": "walnuts/test_public/good/002_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/ba932fe939f1882c377b2766.npz",
+        "sha256": "5c3a4b6f223752fbc78410013ee82c29a393f8b98e7163ec4d48a1c6008e6d61",
+        "bytes": 1084050,
+        "key": "7f86ea99bb0231a6af84e0b16cacb2abd21aae9f4c13e5e7e5ccc02a4af23417"
+      },
+      {
+        "id": "walnuts/test_public/good/003_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/64c567bc430dbfaa1655e9b0.npz",
+        "sha256": "6e805b8cc6aee725da9402465798b78b98135799e5d51495fd170466ee72c0cc",
+        "bytes": 1094334,
+        "key": "03b4c1876f4577fd7bed6bef1ad92e73b00586cb41bec6b6d3c57a4944c92cec"
+      },
+      {
+        "id": "walnuts/test_public/good/003_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/b29579145a28c64b3e90c219.npz",
+        "sha256": "ddeaa846bc2a5d2ef2d945bf96d6e072c25d550b445493dafdc4875e63e872fd",
+        "bytes": 1094144,
+        "key": "ed327c3d157154e0cc470e7d4a0314f062f2ec9d81a6a114bc54a18eaffebe54"
+      },
+      {
+        "id": "walnuts/test_public/good/003_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/d27b4acb75a04e6b86ad061a.npz",
+        "sha256": "039c1bc5224d5f79d99531839fba58281091f11597aa6eda532bf421bc9bed4f",
+        "bytes": 1087730,
+        "key": "233441c2648a6527f9c6592221544c63c18c5b7713569997865f7dcb49992567"
+      },
+      {
+        "id": "walnuts/test_public/good/003_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/c7ed7d531c38dcbaf5cfd1d2.npz",
+        "sha256": "82f04a7abb14c95a6a0c7a7c90d94048647cc0a7138dd4d187d15a674dbf53fd",
+        "bytes": 1092093,
+        "key": "3b786b6326e043bf2822bfaa8b17515b3bb77f24a5ca9f62040f10f1be8ddd17"
+      },
+      {
+        "id": "walnuts/test_public/good/003_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/e892a05f7c320e5790fb2a1c.npz",
+        "sha256": "0d2f712ae8f6fea57dd1f7f9e381cb4b9e12904457f9a759ed4e2740be58fced",
+        "bytes": 1085907,
+        "key": "da07ed2c9d4c208dedfe5ffcda99ba734deb9d62cafc557d8d064c1ba01ce86a"
+      },
+      {
+        "id": "walnuts/test_public/good/003_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/6dd8509b03b6e91800deba74.npz",
+        "sha256": "b8d9ddf396bc0ab4b34b3a828e578e67c7815b609bad3ad348e1c8051f1478e6",
+        "bytes": 1092850,
+        "key": "81acb58247f1093b0091f00e315fb5fee3025e093b9f35307f58e1766f48cbba"
+      },
+      {
+        "id": "walnuts/test_public/good/004_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/88a0841c68f62e70e773040f.npz",
+        "sha256": "5d9b150871c778911273ced7b5102205c200a1731e805f68d417d92a9ead3183",
+        "bytes": 1088881,
+        "key": "f3a2a65efa197d6887afee25d61805f2c19460ffe7c14f25ec8962b7b95e2d82"
+      },
+      {
+        "id": "walnuts/test_public/good/004_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/515fdc45906ffcff632ae49e.npz",
+        "sha256": "86f3c2de26367948ce4bf769e0eb807a6bf07694229839a9049dbc17b53eb77b",
+        "bytes": 1089077,
+        "key": "f293672b3f90b312366f14de6eff19090b557e4bab77d3261127b8099462e2a6"
+      },
+      {
+        "id": "walnuts/test_public/good/004_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/76d525a3e3fb9a45fe1b9dab.npz",
+        "sha256": "9b1cde503cc25f2b2b0b0c22b12f190427aae2a3c485d6d0aa15d783ec6645a3",
+        "bytes": 1085136,
+        "key": "63d532088e4e8389de02e55a43826425a0473d6a206c7d5ded7767991c9988fc"
+      },
+      {
+        "id": "walnuts/test_public/good/004_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/e188182b75f0985e00a7dc4b.npz",
+        "sha256": "582a19515c1e3eb2a13314fd1727044cb70d728bcf8a54d700312d0a01f0f171",
+        "bytes": 1088334,
+        "key": "b01948136d3567cda92faf8251652f4835926d60ceef2a81dc3e893c1ffa27f6"
+      },
+      {
+        "id": "walnuts/test_public/good/004_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/c920443f01a8073c23c6dee7.npz",
+        "sha256": "e8d724f98720ce8799253d1b04f225c067af87ceba53e4865bdbcca313455a5f",
+        "bytes": 1084957,
+        "key": "ce72de5b6a57b3792a5e4d88bb869ad48fa44e4a4ae4040114b9c00c0df8e417"
+      },
+      {
+        "id": "walnuts/test_public/good/004_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/a9f197536274c2525c4665fc.npz",
+        "sha256": "0c4df6b97438162e304e1f62ede61a3186a677061027d66d8d894696cdf7d569",
+        "bytes": 1088685,
+        "key": "3b187ee74b82960044e6b9b851c982d0f427f5cfdfe43a0330f1c30a314a21a3"
+      },
+      {
+        "id": "walnuts/test_public/good/005_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/a7f9725cd6b1e4219ff0c232.npz",
+        "sha256": "f79570d60c2fc9b7f7b894b118d4b991e716e8ad76963aed929b16d189791d51",
+        "bytes": 1078050,
+        "key": "44770b51189b29092e68b02c28586931bf6577f45255fa54939888fa08b746b9"
+      },
+      {
+        "id": "walnuts/test_public/good/005_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/3dc0c50f2a4fe6dd4bb6a76f.npz",
+        "sha256": "8bfd1f5bd38c678ce3f70b5cc36a07828c1203178b90e974af4aaadaed896b99",
+        "bytes": 1077772,
+        "key": "b5a30af185588c112ae6209d8901e706807cb38753ab26e8b9ee869e5e6349be"
+      },
+      {
+        "id": "walnuts/test_public/good/005_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/ae94d46e235bbec35c546c56.npz",
+        "sha256": "0f0850ed188c2d174e8b6b68975594cf0e90e80277fca01136013d76219237bf",
+        "bytes": 1072358,
+        "key": "98aa24680cd77a7cc1580c26565f20495cfa2d8cabf71d93884d52acc1515ef4"
+      },
+      {
+        "id": "walnuts/test_public/good/005_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/30d220d222bda6c9b9f039eb.npz",
+        "sha256": "05b87f7914e16aed995b93c8ff14a92e35f3e8a706d2f4c981366f6592700c0d",
+        "bytes": 1077088,
+        "key": "5f1e3cfe95cb85000a321558b716fd93f39d84cdfaea2eeca3f646182b91ce6e"
+      },
+      {
+        "id": "walnuts/test_public/good/005_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/87b2ff68ffbfa0e497d71777.npz",
+        "sha256": "5e9e71f2ad3becabaf7f1492296a5ef39701ffff2fbbac9ce3effcc59d9352ac",
+        "bytes": 1072704,
+        "key": "23a9a59bb9e5c58b768635f7f832cee7965760b3528bdb87cd88cddcda567a5e"
+      },
+      {
+        "id": "walnuts/test_public/good/005_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/24c2011f36a1561ec93ab97f.npz",
+        "sha256": "415ecd27e1720a699536584ad601e7a27714ffcf877842238bfeeb53b0565013",
+        "bytes": 1078084,
+        "key": "e1213259bba15241041c5274379733a35e36d15d38d36f7fc0b005bed62357d4"
+      },
+      {
+        "id": "walnuts/test_public/good/006_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/1396399d5795304f93d0b9dc.npz",
+        "sha256": "a25024138e2ddb5e0db9fa4a7b3f73ceb12ddc005e3a5e6ab40eec310d43cf98",
+        "bytes": 1088094,
+        "key": "b7cac352e0ce5cc88dff89046f1c56709038c1158ba037bb10a4f8830afd7d02"
+      },
+      {
+        "id": "walnuts/test_public/good/006_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/dee9146736298e03cfc2a441.npz",
+        "sha256": "759578cbb7301a733343c1c8e598f399f5aeeb99a805398e6e4ca63e3c411f9c",
+        "bytes": 1088391,
+        "key": "c2b944edc085b06efbcca06a2f2afb12b5519781c18f754eef07f3b75dcc4a63"
+      },
+      {
+        "id": "walnuts/test_public/good/006_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/e0379f93c60b73cbb0fca5ab.npz",
+        "sha256": "a2d774598e1a7f9146bcb4735aa76eb4122452cd0eb46f640f7ddae41d11e4aa",
+        "bytes": 1080575,
+        "key": "54c09e3a91f05e66fb55f3858a0a1997fe2b95330c001588279b0aa3a6c6f79e"
+      },
+      {
+        "id": "walnuts/test_public/good/006_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/9dda8e563d174462baffb984.npz",
+        "sha256": "3045db508f27be07a2e17a7e2d96963d58d4d2f3ef05da681c30a0a731c43f4f",
+        "bytes": 1085767,
+        "key": "ef814d194a4963003942f3340e63db7599432b787bedc0febf3a0ae333e1d73e"
+      },
+      {
+        "id": "walnuts/test_public/good/006_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/b3239cea9287d4add0706699.npz",
+        "sha256": "afa74b2172aafd6eb433761c00f4aaf7ab13d580d8b70bfe3313754cf8f1f2a3",
+        "bytes": 1080589,
+        "key": "b0c3e92fea1031ce65b06e17e9c4248740b389d8258b154e85b3733d15d70b6b"
+      },
+      {
+        "id": "walnuts/test_public/good/006_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/c564a8d0f5cbdf6b7904bf40.npz",
+        "sha256": "d6855db14734df0b3a5974baee72420882bb2d7d68546f64acaca31c94f2e9b5",
+        "bytes": 1087258,
+        "key": "33b0e41d672ad70edea21f9d492470d03f8d6220c6348bb84bf0966e665dbb70"
+      },
+      {
+        "id": "walnuts/test_public/good/007_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/d95785d72cc000fdce86545a.npz",
+        "sha256": "9ca279088ac826b8363eefd063a482520e7391fed3f4d2c4fb77de93bd631c67",
+        "bytes": 1097436,
+        "key": "fb5a961fee883685f659a5466a125a0a7da2b4cf9119fa0133427ac0e085c6b8"
+      },
+      {
+        "id": "walnuts/test_public/good/007_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/b88a4a2a04332fdf2a3485cf.npz",
+        "sha256": "55999edf4e5094d55ea855bb1c9e62849f47982e64a3a4a70f49bd0443d73235",
+        "bytes": 1097218,
+        "key": "d8177c4c17581c6035dc6eda2e699061899512a9c14a87ee04517c3dd9e4a8d9"
+      },
+      {
+        "id": "walnuts/test_public/good/007_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/9e5ef2456da6cffb9126fee3.npz",
+        "sha256": "669a1987ceec79ff00068457db414cdaa9d88f41ca9d0ce53bbde73a1d24fdf8",
+        "bytes": 1090029,
+        "key": "a660f303a28aa276d6d5a6283087addfc7778f6e85cdccde9d08d7ec6b1d0442"
+      },
+      {
+        "id": "walnuts/test_public/good/007_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/a732d17992ff6683563097ba.npz",
+        "sha256": "3820d73297a413fc1f1b72dfecb19ef01b063d8d1315e6ae1c80e4f5c686dcc2",
+        "bytes": 1095841,
+        "key": "3c6deb5cefaeb56dfbbb24fc073e3ad4bd274706327c94978c479efabcd9fec2"
+      },
+      {
+        "id": "walnuts/test_public/good/007_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/1bf1d5aad79bcc23a58b2f18.npz",
+        "sha256": "a311569d00ffcbf5a4772796b4f63506b7619f3563dbce2a7e554ce414e40492",
+        "bytes": 1089733,
+        "key": "ae11655735496f17f11c51dc1c62a8c06317f33ae64c7cfbeb6b55690142b11c"
+      },
+      {
+        "id": "walnuts/test_public/good/007_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/d5f24c86ae37e55366ef0b60.npz",
+        "sha256": "e38da35069d174aff62c0ce73d73fe54f2fb69bd1c98b8b3439754dbb1243de6",
+        "bytes": 1096288,
+        "key": "cc386b75105aece620137179f9746f7ff12297d266bcfc6b3ae13f3899a3dc76"
+      },
+      {
+        "id": "walnuts/test_public/good/008_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/00b7fb5425c19cd71d7a363e.npz",
+        "sha256": "6834c5c6267b860df4d748e48cb6d457e290aec78c2476ba5a38e4000ddec19a",
+        "bytes": 1098439,
+        "key": "d37c8ff3aaab10c787360288cd67d7ad4d1a47d002e6f9e5fd73a177f93a9144"
+      },
+      {
+        "id": "walnuts/test_public/good/008_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/7689f4f4ab7179e5c14293c5.npz",
+        "sha256": "9517939a2a2154ea80bd4c1b58625ddcd99d721b55ce93dd51ebb391b8a56744",
+        "bytes": 1098233,
+        "key": "543281878b819339f45371bb0fb535bf5306fed61bb8c45910c31a9bcbca8bce"
+      },
+      {
+        "id": "walnuts/test_public/good/008_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/d4ec50416af3db0a5cc87662.npz",
+        "sha256": "8864eef7aa40f6d542db1f01e9707d7b8724e8b8787ffe9ced1cdd8a5ecd01ae",
+        "bytes": 1094397,
+        "key": "48f15688f46ad626402a7de352710b20dc8e3e98e2a088119b35783f3e4b28c1"
+      },
+      {
+        "id": "walnuts/test_public/good/008_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/63a8175ae30a3c06c63242f0.npz",
+        "sha256": "da59ec18e7e4abdea50cc9303e5b93dd40862881e6882d28e7ad0a778cc31085",
+        "bytes": 1097426,
+        "key": "5ad515176dfe9bebfd14c7d2160b200cabcf4ee8e0f616233277ac1786f6c249"
+      },
+      {
+        "id": "walnuts/test_public/good/008_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/74fccfd9052b9479a3b92c4e.npz",
+        "sha256": "64a9819adddc53262920f9a576e8ed423420db5d6fd904d9b8d4d4ddf35546cb",
+        "bytes": 1093126,
+        "key": "e972608ae06228eb28cac76b2505d65d83ebbff87c397a293bb247206b92baea"
+      },
+      {
+        "id": "walnuts/test_public/good/008_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/c4ae396eef4c7642dfa6e3f7.npz",
+        "sha256": "d3915fb6bbe98d4104e94379362ce2a477d63b4ee94d6d07bbbd66c08640c7a9",
+        "bytes": 1097627,
+        "key": "ab83201428c4313b2ca6aec46514fe87f25fc7f1612fb60c4a83bef5d1886479"
+      },
+      {
+        "id": "walnuts/test_public/good/009_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/2ff20f557bcf7cd92c3fce48.npz",
+        "sha256": "eb7cf5bfd6b4fb997856c27885096baca17f08d009098a10652a1e8bfaff6c75",
+        "bytes": 1101281,
+        "key": "1ec2c4b727d92ebd25c5dd918ba842b890ee4b70a3bf1c1662e6fafb75adc8ae"
+      },
+      {
+        "id": "walnuts/test_public/good/009_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/28c6504ce2f209d3b4640a73.npz",
+        "sha256": "5fb2553e6943f9b600f0bc21a5a56f1a6fc388503eecdcd361c4c767e931ab67",
+        "bytes": 1100998,
+        "key": "8e56b3aadf6dc53dddc6d0f7051ac49c1886390c856b42c6a2b4999ed84e888e"
+      },
+      {
+        "id": "walnuts/test_public/good/009_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/4bb8b20da818465c5868ece6.npz",
+        "sha256": "70411dddcd016150e42ee409da6a9c8be78e2b3378ca3ea2f74574863b5248d5",
+        "bytes": 1096034,
+        "key": "39f7af6cd7ee239a1d0607f4df4c60ddd1671a68a1f13d74c2b54f25dfaa8452"
+      },
+      {
+        "id": "walnuts/test_public/good/009_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/1d957254e494098196a74d34.npz",
+        "sha256": "4ce9512e979ecf4b67e8eaafbbc557927bf9465458b5b5b9ccedddd6a367de3d",
+        "bytes": 1099414,
+        "key": "8cc140d962e1cd4c4dd942774bdad1e992141c8ba482cc9878c6416b712c0c44"
+      },
+      {
+        "id": "walnuts/test_public/good/009_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/04770eb768116415fbe8cf96.npz",
+        "sha256": "bbfdaaa234fc9c1aca551439953c69206871ff0df5c0f3dc932ad01509a880ed",
+        "bytes": 1095600,
+        "key": "8f681147bf85ad2e1cd88c37cddd7363cbb67a77445bacdfb0473ccd8d73b59b"
+      },
+      {
+        "id": "walnuts/test_public/good/009_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "walnuts/golden/test_public/ca593acb789ce191eb468a6c.npz",
+        "sha256": "dbc9219d1fe4c722231f8b16cfcb89f686e3ff95c48392c1c32759796257fd8f",
+        "bytes": 1100168,
+        "key": "3fd250cb0569a792e5069897d24a7cdd57fdbf60a19e48affc83e3d75b0b3a9a"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "walnuts/weights.npz",
+      "sha256": "e014f3024e5f7ad112c3a2bd155bdfb27a46e5a40128319cb4e39b7dd5028f6d",
+      "bytes": 25381867
+    },
+    {
+      "path": "walnuts/weights.json",
+      "sha256": "cc68df692fa4167f18b0eabc8aa82231db725921079c3d7bc1b7a63a76eb46b6",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/cfa78759c3910710ad2312f6.npz",
+      "sha256": "788512ea5462e02dee5c06df3dc897637d9e1798fd57b22c6100f3ba6077f11c",
+      "bytes": 1086439
+    },
+    {
+      "path": "walnuts/golden/validation/cfa78759c3910710ad2312f6.json",
+      "sha256": "6b52e4b76191630cda2ac3cdde344f8649b6dbf31b51019de68e80e4c7addd16",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/d843071e52cb765a955cd25c.npz",
+      "sha256": "b0b64955ccb753f738add445d56519eb2523d2bec0091d13eec11fbb74ba3a96",
+      "bytes": 1098347
+    },
+    {
+      "path": "walnuts/golden/validation/d843071e52cb765a955cd25c.json",
+      "sha256": "10963a6c6103976349f9b2d4c0fede2238971041f14b6bbdb2382b0fdcd6711d",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/0d4bb9bf11b5e2f59559f424.npz",
+      "sha256": "7dc7c03864c1cddb5cfd7dab3b88e3704167a90a3cdda463dc636c8cbba07abf",
+      "bytes": 1073915
+    },
+    {
+      "path": "walnuts/golden/validation/0d4bb9bf11b5e2f59559f424.json",
+      "sha256": "639f9ac7a893ca057be435c401a94294fc2338436db9548b360adab6f1ec8130",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/a7112c9fbed8473e79abd43e.npz",
+      "sha256": "ab159d514d809ee2ed034724ed9c17d9ed3183a6520f25ee4b5ee721ef337198",
+      "bytes": 1096067
+    },
+    {
+      "path": "walnuts/golden/validation/a7112c9fbed8473e79abd43e.json",
+      "sha256": "d1c0efde39af62f77eedd63f9dd6f57d495864cecbc630b8eb4267356370ba9b",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/d4e6cac1dc46b6d3422502d1.npz",
+      "sha256": "b0a2d45529e252ffcd02df1caa52b3e326c7a11234e6376e6c31b0ccb1bdea3c",
+      "bytes": 1089386
+    },
+    {
+      "path": "walnuts/golden/validation/d4e6cac1dc46b6d3422502d1.json",
+      "sha256": "119d91516cc0de51b404635afe80781bbd5c946ef74c81e83073ca3d52045761",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/08fe29c6dafe3f1fd5f92ca1.npz",
+      "sha256": "540ca8b7a12e99032b91a371f628d6babfa7e04804400e32d60044e7f075c301",
+      "bytes": 1071699
+    },
+    {
+      "path": "walnuts/golden/validation/08fe29c6dafe3f1fd5f92ca1.json",
+      "sha256": "4b8feda4a602ed2093b474675e9888e242ae077a27a21e9ef08c6d005509d1f8",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/0b27a8ad788184a01a9659eb.npz",
+      "sha256": "35e9a59c150a0c9fd2d3d3384fb888be2a86a9d315870d2cbca63ccb005492cf",
+      "bytes": 1079672
+    },
+    {
+      "path": "walnuts/golden/validation/0b27a8ad788184a01a9659eb.json",
+      "sha256": "f19d045a46ca77a3e6cd19a1dce6e358563abc706ed50a3a2b59df043b7a9e20",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/4301b0e0443d7a414c37003e.npz",
+      "sha256": "2e0d806f0d0a82ca9fa5dd6e986018e3a54c24039907989fe7f237276e622d3c",
+      "bytes": 1088318
+    },
+    {
+      "path": "walnuts/golden/validation/4301b0e0443d7a414c37003e.json",
+      "sha256": "f6fb8dc101438925d2d8dc2a6bbc6990cf32827f77468818644bb69f5664f41b",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/e0e68f82c45b1c5022de59c8.npz",
+      "sha256": "ab56cd17192db86cd9c5b2080aef41ec417d5adfe8023fa2053d7256db7590b3",
+      "bytes": 1083998
+    },
+    {
+      "path": "walnuts/golden/validation/e0e68f82c45b1c5022de59c8.json",
+      "sha256": "88fe15f575581c85840c109cdb89c6a35f2bc7333b974c893eb26486a5ad8cda",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/85fe56520350da3753f24435.npz",
+      "sha256": "ebacc1f88c3a1793541cc851b872f92841da9dc02754f906a5e0334eb6280571",
+      "bytes": 1090391
+    },
+    {
+      "path": "walnuts/golden/validation/85fe56520350da3753f24435.json",
+      "sha256": "95531abf44c8a8d148a15e65d95ec4d7eb3c04724dbae39b0dc3c0d33a85f188",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/199c816071fb9aad566ee218.npz",
+      "sha256": "cf2e4655ee635af9539967b260964897ef35c19a34d5f57dc57ebf856175e39d",
+      "bytes": 1080027
+    },
+    {
+      "path": "walnuts/golden/validation/199c816071fb9aad566ee218.json",
+      "sha256": "e33a8fc6ac2dd305bce907cdba0dd088535dcaa0f6d7f0f512fc1e448a1d5a30",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/501accf6982593f8719da95b.npz",
+      "sha256": "9a7435c3ee4ad03c54f9ca69b1203fac221a8ff59d353665745c513658304777",
+      "bytes": 1090153
+    },
+    {
+      "path": "walnuts/golden/validation/501accf6982593f8719da95b.json",
+      "sha256": "3d9c1279a6503f8cb7a9caa299428074236c77294c98f57e3ff7f9d4ff323c67",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/b9e42e59e8faf954f3412eef.npz",
+      "sha256": "9d9da5dc25559a161997ffa88c8ef36a8a3e834a06bf2fc5e48bf3c1cc6ebdf2",
+      "bytes": 1086825
+    },
+    {
+      "path": "walnuts/golden/validation/b9e42e59e8faf954f3412eef.json",
+      "sha256": "535455932a854fb6c2d62b20e2675d9c7be4e19e696d2a6be5f2e2a03bab299d",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/41c06c461332908129a1147e.npz",
+      "sha256": "13d635cdceb404ec64a9fa86d4749df770fa674b95b238651d6ae03f162b3266",
+      "bytes": 1061492
+    },
+    {
+      "path": "walnuts/golden/validation/41c06c461332908129a1147e.json",
+      "sha256": "58f743a5240deb9ebb2deffb5045136085e270f4e0c1a0e06eb36be033760cb2",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/f49ea628920434830c65f4d7.npz",
+      "sha256": "d9f9094943e355e4eba55185355e6563921425395e562c5136d71a801488948b",
+      "bytes": 1074410
+    },
+    {
+      "path": "walnuts/golden/validation/f49ea628920434830c65f4d7.json",
+      "sha256": "52cc60c8e0405898a1d5fa11e99f196e8718f4e4757fc8e2c20b50b3d13d1be1",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/5a58dbbff2d0412b659dc091.npz",
+      "sha256": "44ad3cf6a567d446e57bf1bf43a2a6429a8cabf2831ae2be15efc549415c6259",
+      "bytes": 1086285
+    },
+    {
+      "path": "walnuts/golden/validation/5a58dbbff2d0412b659dc091.json",
+      "sha256": "f8a7c4da327c7d86e1d96303b0fec616df2f95e0d47998be50652dd34fa8cfd8",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/324e3b05b4ad6494b78be294.npz",
+      "sha256": "f029e4860d6abece504c23d551e29f34d7e58defb68cd918625aadc6112f83cf",
+      "bytes": 1097013
+    },
+    {
+      "path": "walnuts/golden/validation/324e3b05b4ad6494b78be294.json",
+      "sha256": "cf187d56376c8725389309f6e897f3422fdc2f1ca0c6176ea362ee94e5362ad5",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/e6f5b86580e528b813d4d807.npz",
+      "sha256": "02145fc7ffbd6723c5707577877cd68d729e20c264c37f6ebb6e5475f43136fd",
+      "bytes": 1067052
+    },
+    {
+      "path": "walnuts/golden/validation/e6f5b86580e528b813d4d807.json",
+      "sha256": "544f31b477506cdfbd2991940823818229ba4b0eed15e6feea1278a3114022f6",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/b936bfb2788a491e9a46cd5f.npz",
+      "sha256": "d829c41cfce922872820c25617a2e30f6c8fca0aa5a5e49cc749b89bd063fe9e",
+      "bytes": 1096997
+    },
+    {
+      "path": "walnuts/golden/validation/b936bfb2788a491e9a46cd5f.json",
+      "sha256": "3574005530e1d1d48b594aa1931334b60b25ee2d9b5c441318cdf7ec85b9e636",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/c0eaab973acc196234c02122.npz",
+      "sha256": "46a456161020805515ce831fc3a5c3c2add370e82e68e51df29a3f7530dcfd2a",
+      "bytes": 1097070
+    },
+    {
+      "path": "walnuts/golden/validation/c0eaab973acc196234c02122.json",
+      "sha256": "a5e51e43668b8ea00f0d2261e9691565b34fde6b551de283dc31f610afc47f76",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/7594fdcbc983c8aa99120ed3.npz",
+      "sha256": "96b0e8e828a409c91b734da36cd49da389646cfb074d73e72aa71faeb42af460",
+      "bytes": 1076117
+    },
+    {
+      "path": "walnuts/golden/validation/7594fdcbc983c8aa99120ed3.json",
+      "sha256": "c638ec9075a34d656d57460465a0162a46fb7c13c687d70c9db3a9ab10bbc9f4",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/a149f271cb281118c472e841.npz",
+      "sha256": "d9c438097931a133ff8a4db8f73ddc57928ee6642e12e78e156f9ee4729de398",
+      "bytes": 1081608
+    },
+    {
+      "path": "walnuts/golden/validation/a149f271cb281118c472e841.json",
+      "sha256": "6ceb75abbe268928150faa0d8a9b00bace1fb2a5c00536862cd7e88f7bc9c589",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/290340ac4dfaa5d10e8aae01.npz",
+      "sha256": "02a27071ad7300935ed668fb29ff8afbb4dcf437a97b057d311347afbb0631b8",
+      "bytes": 1090877
+    },
+    {
+      "path": "walnuts/golden/validation/290340ac4dfaa5d10e8aae01.json",
+      "sha256": "85fdb68ad26e6b679b56fa0c66a2cfc2f590651dc5566d6c7655782703dabbb6",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/9a55963001c947e1ae779813.npz",
+      "sha256": "1cf3eedb0ea5b76ef85c96a044b215b120c63017e5df36caf1b253b1788808d6",
+      "bytes": 1071655
+    },
+    {
+      "path": "walnuts/golden/validation/9a55963001c947e1ae779813.json",
+      "sha256": "3ec1fdadfdc6d37e14b6c6f46cb0edb80c86f1934e91f7f71a859493035c2bfa",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/bc57fdd40012f85096d44d3e.npz",
+      "sha256": "53dafea6cec21efab145f70c92026ab2aa3827c106c9c7ca1a90c78435749c48",
+      "bytes": 1071332
+    },
+    {
+      "path": "walnuts/golden/validation/bc57fdd40012f85096d44d3e.json",
+      "sha256": "56ba006602a2bf798fb3364c49699c7d9003a779a8e0bb903b4925d3f7ca32cd",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/5f8b428048d56262b4ce5153.npz",
+      "sha256": "2069e2a2acbb895854cd4fa89143698bdf0fdb7d078f2dffcf7663e7ca295eb4",
+      "bytes": 1094109
+    },
+    {
+      "path": "walnuts/golden/validation/5f8b428048d56262b4ce5153.json",
+      "sha256": "74029bf1eac5bdc3efd05a02b124dfd95f95802ac107a4dbdea9dd7df4d8c6db",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/20bcbbf1e0f568179ea5089b.npz",
+      "sha256": "c02685bc1a4b0369d7286639ef341b448c36eb93d8310cd3b6784ff2caf962e3",
+      "bytes": 1094556
+    },
+    {
+      "path": "walnuts/golden/validation/20bcbbf1e0f568179ea5089b.json",
+      "sha256": "e728a1363cc2937d4c6aa0e400b1cc9c2780c690e0e671b17252c920231e6747",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/b82c04206d753883fe3b9b10.npz",
+      "sha256": "6424632a929570b156d2fe335b8e41ccfed203d3d33e78aa5ccc0cacd52d52ba",
+      "bytes": 1089389
+    },
+    {
+      "path": "walnuts/golden/validation/b82c04206d753883fe3b9b10.json",
+      "sha256": "e29edd29335ffd7553b9ea838f8e405eedec081191750e8b65195e2c70bf98e7",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/95c62d72818b86b11e65cc7a.npz",
+      "sha256": "3b352e46211b166492619fafb232278dc07ceae0def3e2886e9812516f72c007",
+      "bytes": 1093049
+    },
+    {
+      "path": "walnuts/golden/validation/95c62d72818b86b11e65cc7a.json",
+      "sha256": "a3013be996797acd7a3d40ef1e4f292cc5d3d26a41d754f8f2698b33d2433e03",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/f5f6e5fd40011995fdc93feb.npz",
+      "sha256": "927116c79ee0e18a275578021f9bde05e21db58396d787c01f2c0eac974dca57",
+      "bytes": 1076188
+    },
+    {
+      "path": "walnuts/golden/validation/f5f6e5fd40011995fdc93feb.json",
+      "sha256": "40aedfaa21bce3f7422b2cddfe421ffd0ddd17a7584ccff0b02a0b10fa040f7f",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/d014ac949ff1e97a4db72587.npz",
+      "sha256": "93e68484beb1bb82852ff551fac1f6bb785ba923a1cf326213b10f6a129bde73",
+      "bytes": 1079722
+    },
+    {
+      "path": "walnuts/golden/validation/d014ac949ff1e97a4db72587.json",
+      "sha256": "a44040f02aa96d12a1a4fd5e8c7dd02be2d723e93c8a27eb92c6d31442ac7706",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/3a5fdcf368fe1a02401f06f9.npz",
+      "sha256": "27f4b241e8ec3e77af41b33304d9a27f20eb91e282b0011309ba2e3a665abbcd",
+      "bytes": 1086441
+    },
+    {
+      "path": "walnuts/golden/validation/3a5fdcf368fe1a02401f06f9.json",
+      "sha256": "4925901e940dde5be11b62a29cf246532a68bfe99cb24ccecdd190ec927b27d6",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/c37d82cf9d888bfacddf701c.npz",
+      "sha256": "732aa6981ca030326e49eea9c31c402177d2a881d2028aa986b5701265517b42",
+      "bytes": 1090538
+    },
+    {
+      "path": "walnuts/golden/validation/c37d82cf9d888bfacddf701c.json",
+      "sha256": "866400e3e6bcf89eea9bf8192d6552a516af3cb623e7f23e0fdaf596bb297b88",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/72c41d29cfe3a021502b96e2.npz",
+      "sha256": "61ac3080e8d7934d0e98bdae8a1755acc19f7d820455cc1aea603af759ca19b3",
+      "bytes": 1075999
+    },
+    {
+      "path": "walnuts/golden/validation/72c41d29cfe3a021502b96e2.json",
+      "sha256": "f4988126290e71bfa7e469ba3c10b00865d7e04ae1c8037ac8f202bc18e75fff",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/181ee1b9cbcf0ae992666f8a.npz",
+      "sha256": "f0d52b181ccd59835f9d637c74ab5f535e825c89e378c2f738ed7c1faa640186",
+      "bytes": 1086298
+    },
+    {
+      "path": "walnuts/golden/validation/181ee1b9cbcf0ae992666f8a.json",
+      "sha256": "6011304ae2ae993bf8cd252de601115fea8139e41d3d48ab327968628eca009f",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/09cdabffdf2e69ca63bbe370.npz",
+      "sha256": "496bf2163622dba582c8ab32da19b85c843a80a795aa3129392391b98d66880b",
+      "bytes": 1091467
+    },
+    {
+      "path": "walnuts/golden/validation/09cdabffdf2e69ca63bbe370.json",
+      "sha256": "875a1e2df05c17363f2af9879ab8762996d380ebc8b50c937440c35cc5ca2995",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/62d2098f449e5b7dde22b65c.npz",
+      "sha256": "6e61a7acd979f49d44bda9c7c055d3b19ae881049ce1ab455cd84e9b55929837",
+      "bytes": 1096858
+    },
+    {
+      "path": "walnuts/golden/validation/62d2098f449e5b7dde22b65c.json",
+      "sha256": "41fa48e13700e09b8b10b2239fb1034985c78ad1f65d00c824ea799b7536c2d1",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/fbe82ee97464953c98692490.npz",
+      "sha256": "9111bff2380d6f2507f9540a4a1b5aaf8aab57630032cf4145c87b9fe7600d20",
+      "bytes": 1082709
+    },
+    {
+      "path": "walnuts/golden/validation/fbe82ee97464953c98692490.json",
+      "sha256": "8dc8aab8b2b8052b880666e21ca6e6b1a76fb66b1dc90c1ac90c9595d713125d",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/d9a56e5b363d5054c95c86a7.npz",
+      "sha256": "f8eb9815c24374b3fa2549b9c9250d59032d4c05fb606c1ec31a4859d65bf476",
+      "bytes": 1063019
+    },
+    {
+      "path": "walnuts/golden/validation/d9a56e5b363d5054c95c86a7.json",
+      "sha256": "1837da1ce43fd87c16dd5e44c5cee499390c5c4ca197be120027a70381794941",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/83451acc18df614cb3cb18fa.npz",
+      "sha256": "2ebb2c83b259c445147294295770b0901e91f474be8b73160431694c2f083dbb",
+      "bytes": 1075146
+    },
+    {
+      "path": "walnuts/golden/validation/83451acc18df614cb3cb18fa.json",
+      "sha256": "442bf0e6c3cdd2c92b10ef2c64e80cfaa9e9c2b88f96d4c6eeb8b63de193a469",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/6a0e94100de8227cfbeda1b8.npz",
+      "sha256": "f2c3417c248472da8d93bb8b04704d382eef13554d34e8802e22bb0ed95dee78",
+      "bytes": 1083698
+    },
+    {
+      "path": "walnuts/golden/validation/6a0e94100de8227cfbeda1b8.json",
+      "sha256": "5e9dbaf995ad929b677db0357c09ce8134a6414d202dc354cb0542892052b515",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/099379fdb9ed86c3142bb09f.npz",
+      "sha256": "21362a671428f35d3c1e1f4a5c79f640d9e6a5a9a6ee118716f8ffbcf18a17ba",
+      "bytes": 1090257
+    },
+    {
+      "path": "walnuts/golden/validation/099379fdb9ed86c3142bb09f.json",
+      "sha256": "c5100975903c1a813f2eeca27a433912ff06f5d996b867c781a12fe7a6373cb4",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/e322a354a7bc4bcad8a8fa64.npz",
+      "sha256": "ef7ed0cb6d4fd902d87514acf2d8145238b787b8aae67f9fcde5c4c27af1171f",
+      "bytes": 1098612
+    },
+    {
+      "path": "walnuts/golden/validation/e322a354a7bc4bcad8a8fa64.json",
+      "sha256": "e33a78c8aa7c4c8c67bc767dc93380ec6d21a0c066223d6f3eb97c9a8ace4c81",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/d3190350f6152ce534ee98d3.npz",
+      "sha256": "965d840cce66a07105a0a7f7c143d66d7947645c0ebe0d95a84e7683c8749247",
+      "bytes": 1084897
+    },
+    {
+      "path": "walnuts/golden/validation/d3190350f6152ce534ee98d3.json",
+      "sha256": "feb67c48cad8857c37f0dec2c5529c387f3df6a6f834560dc03e226799f1542b",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/ed6a09ddd5e93d8aa0e7e30c.npz",
+      "sha256": "e13172e3d4f3fe26450dc03c968e9b07be9e731f49579526ba5c5a8a5a13e3b2",
+      "bytes": 1085179
+    },
+    {
+      "path": "walnuts/golden/validation/ed6a09ddd5e93d8aa0e7e30c.json",
+      "sha256": "4b108e7956477b610ee2137666070d2420ea094895255afcf0fe8dee709dd764",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/60266cc5f916a91bd567d488.npz",
+      "sha256": "dcf6a31528e4675a4fd3c6f92b14cc92e1b04c2b9da6453b8b4316efc747a772",
+      "bytes": 1093084
+    },
+    {
+      "path": "walnuts/golden/validation/60266cc5f916a91bd567d488.json",
+      "sha256": "8bccd5a23da54680b966d40dc85cbdcc124410e295c1322e5b099f3fdef0e5f3",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/36546ec2059652f2ac957b79.npz",
+      "sha256": "c19a37d63afc56ff3b86f3f75aeafc180ee26a52e84923aedfdba55e0b001842",
+      "bytes": 1087261
+    },
+    {
+      "path": "walnuts/golden/validation/36546ec2059652f2ac957b79.json",
+      "sha256": "44aeac09995efbac13b79def5672d3dff26a942fd3733a52f3c117abc80f5852",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/validation/871ca88b222c90b2d2b832fa.npz",
+      "sha256": "4f1954f056a840099d9f7f163125663c53642a133ca9ab07db60426f389e0d55",
+      "bytes": 1081484
+    },
+    {
+      "path": "walnuts/golden/validation/871ca88b222c90b2d2b832fa.json",
+      "sha256": "b3b827c112b404e4a69cb65e95a1258c6a34b6c6a59ce9620a4e909821b35ca2",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/677b3d9fafd3845ca1beb385.npz",
+      "sha256": "d0b51b9f59b83574f6a36bbbcfb5f3f83043b07b499865d5b7028f4a51a977c5",
+      "bytes": 1073243
+    },
+    {
+      "path": "walnuts/golden/test_public/677b3d9fafd3845ca1beb385.json",
+      "sha256": "263cd93be54dfc1f55d2314e5f9c1efcc9022e936ab150bab34d897e24ef7c9b",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/215ea70475450e5d223dd0e0.npz",
+      "sha256": "8ee3068d0616facaa7df68b396ac4726a71eb43734277dfef66ea56f39656a8c",
+      "bytes": 1072900
+    },
+    {
+      "path": "walnuts/golden/test_public/215ea70475450e5d223dd0e0.json",
+      "sha256": "0fef71ea3b4e06896cd9a8be30b4fdbb9e6a6e221b365b1962008102bcb301e4",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/0fd6c7014f27683acf598c2a.npz",
+      "sha256": "452d54e4260c35e5aa338204ed9e59c5205fd0b760aae4edf18d22c196115c4a",
+      "bytes": 1070577
+    },
+    {
+      "path": "walnuts/golden/test_public/0fd6c7014f27683acf598c2a.json",
+      "sha256": "748d8b75c922f784775f4ba9df154528356ac7987505037da53cf629503d3dd8",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/cecfc3e84ed32a6720faebb5.npz",
+      "sha256": "e3952d9446328c2c1860d4c3fcc9c6fd402e143da96f7cbb4992a9cd1958bb64",
+      "bytes": 1072673
+    },
+    {
+      "path": "walnuts/golden/test_public/cecfc3e84ed32a6720faebb5.json",
+      "sha256": "d1ea69c2619e5fa699ca42def8bc661a0a37f5bcd40c3b7a2d0d025e7ce640cb",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/bd8a9bfdc2429f1585169292.npz",
+      "sha256": "ff0adfc38788c08f6970d01c80370bfa216aab161f35079be352d9a10d547acc",
+      "bytes": 1070501
+    },
+    {
+      "path": "walnuts/golden/test_public/bd8a9bfdc2429f1585169292.json",
+      "sha256": "dbb257dd04936575cc7f9945d04561ea7c55f7c491046e81e0025d8852835c5e",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/b3cb332db23756036daea8ad.npz",
+      "sha256": "17f47e3d97dfa5766bb447cca41499e7822a0cf4ae1dc0462d6debbcb90cec1e",
+      "bytes": 1073167
+    },
+    {
+      "path": "walnuts/golden/test_public/b3cb332db23756036daea8ad.json",
+      "sha256": "80d63714013b1e2cdb2dd555d244b07c531681d7add27c0693ddd3c0c8310f86",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/735577a1586fc42f3e31fee8.npz",
+      "sha256": "5a059e9776d49cfd0c714053f1cad7aee0b6b20251189c85b90f7165e76aaed1",
+      "bytes": 1069646
+    },
+    {
+      "path": "walnuts/golden/test_public/735577a1586fc42f3e31fee8.json",
+      "sha256": "998ba926fd4c086626333c548c419903ca9faf17492f9cf2c52cd45ba8d3c924",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/a2aa5940dfa46fe2971447bb.npz",
+      "sha256": "50c5f8a47adb35d06a57cceafa25402555105991730c2d84b1d2589d619c205b",
+      "bytes": 1069685
+    },
+    {
+      "path": "walnuts/golden/test_public/a2aa5940dfa46fe2971447bb.json",
+      "sha256": "f559888866fb50f8952b832799110b7939461e0efe4497542c64bb70746f4989",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/19e3d629a075d6629653c37b.npz",
+      "sha256": "7536007f82f7937aea59dd2c09e652367f7bba73434430a68aeca8a6caab18cd",
+      "bytes": 1066919
+    },
+    {
+      "path": "walnuts/golden/test_public/19e3d629a075d6629653c37b.json",
+      "sha256": "1dab598f069673a5d1a669efac8183d8e8624e5e229e6f2df93ef2a65aae7389",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/3efaece2c47bee473e208c77.npz",
+      "sha256": "51910a84daa83c9fc08586d945ec0a0d7c6f5b2d08ea6b12841236be05868bcb",
+      "bytes": 1068396
+    },
+    {
+      "path": "walnuts/golden/test_public/3efaece2c47bee473e208c77.json",
+      "sha256": "578939204c16730a917aaf1bb8c32ca2c7a8599f6aae6ded5d4d653bfbd5c009",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/0cb8a31d8757d9036790d790.npz",
+      "sha256": "1c2a2f2c3d9d9fd0735add59ebe9f68823cbf8ca03ee5b1c82d41b520257bf4c",
+      "bytes": 1067119
+    },
+    {
+      "path": "walnuts/golden/test_public/0cb8a31d8757d9036790d790.json",
+      "sha256": "8db5f223d48708f846f2544212558715866b36b139115bca8a7ef55c95a4ddaa",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/609b911923b4bf58eb5f859e.npz",
+      "sha256": "e782374684d650d11ece2e1d412292cd12da9b8f322ce5fd6220499d0d2c0914",
+      "bytes": 1069704
+    },
+    {
+      "path": "walnuts/golden/test_public/609b911923b4bf58eb5f859e.json",
+      "sha256": "7cf27114e557a77eef26e97f17a7109c8d0ab31ef5205df0ee1cf34bcc0e0bc7",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/82a7589eabdf761229a90b10.npz",
+      "sha256": "1e2166d92617caafcdaa75170150e606c7d24ab5c2f5f58958cf7aa7ab6f70e7",
+      "bytes": 1066158
+    },
+    {
+      "path": "walnuts/golden/test_public/82a7589eabdf761229a90b10.json",
+      "sha256": "9666ceb2a5f4f5a4f169b71a8321d54a2bd308ac39be9d4e149ab9f8e18743b1",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/6ce04a4e0033e8f1940bb553.npz",
+      "sha256": "96f0b0f0f0f15a0a3b1ad6fd67080a81f965577fa33a27dfd41a71a8dd16d0cb",
+      "bytes": 1066245
+    },
+    {
+      "path": "walnuts/golden/test_public/6ce04a4e0033e8f1940bb553.json",
+      "sha256": "65a2a90754a5905d77f5a71486439ff493841b728f182c007a204026d062555a",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/d3408ce695ad0f65e552f7df.npz",
+      "sha256": "f8f159990b820c9e98078192f717b652e61db3e8da39305444b840f4ff224ac3",
+      "bytes": 1066458
+    },
+    {
+      "path": "walnuts/golden/test_public/d3408ce695ad0f65e552f7df.json",
+      "sha256": "35b3df401289209e024be59ebffc5ea5d57e7d53dc60a6f4024e39ae012d2408",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/5499ce8fc3bffe976c516215.npz",
+      "sha256": "3fc9f18681ced802d78130e9e1f8e02506086b681550d782ca88b957eef8d53a",
+      "bytes": 1065505
+    },
+    {
+      "path": "walnuts/golden/test_public/5499ce8fc3bffe976c516215.json",
+      "sha256": "cff2a2692d4f76a7cbd303971877176fb1e31acaf43e708dd684c378dec5c2d2",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c5406ca89b9e2bd0c83fde95.npz",
+      "sha256": "af503ef380d6bb48f44f736f5328cc13efcf1e4a979a6ab7eb082ae9d7b443d5",
+      "bytes": 1066249
+    },
+    {
+      "path": "walnuts/golden/test_public/c5406ca89b9e2bd0c83fde95.json",
+      "sha256": "8dcf4331fd2bae47a27db10abbb2b0a9c994db9e1cbd291e4f56ae651e5b0fb1",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/9ceb825e1db7591c146bd298.npz",
+      "sha256": "1c07965b380ad70b1e122f5bdb9b468ad4a7b4d755a9c14df719ba820b9674ce",
+      "bytes": 1066457
+    },
+    {
+      "path": "walnuts/golden/test_public/9ceb825e1db7591c146bd298.json",
+      "sha256": "23b54a76e6bef67526ef1380b2dfa273c94dd3e810e47af57b293dc22f793706",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/61438003d4500e32682111a1.npz",
+      "sha256": "89cee7e652ef92dee07035f176c1363cabe49bfaf6929d43b6787bb519fdeb10",
+      "bytes": 1079911
+    },
+    {
+      "path": "walnuts/golden/test_public/61438003d4500e32682111a1.json",
+      "sha256": "a06b73f0d4875f2c2a4d0d04c1de0f9c2f3c802a15cd0cdd0ca8e5cb3adb0bc2",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/19cbc69ec53ec5939591772a.npz",
+      "sha256": "8f08225853587b5644610a3628b259b3664932fdec1dff913b8209da834c7c15",
+      "bytes": 1080416
+    },
+    {
+      "path": "walnuts/golden/test_public/19cbc69ec53ec5939591772a.json",
+      "sha256": "a375410b0ac4d83d9cefcdbbc193d617508c5cb98f50b48afe41f8cef54d1a76",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/e9e9d316e87f176c146a48a6.npz",
+      "sha256": "24968d91a35bf4a7dd9762617e1e36d550c7b18fad02f48463220bcfe21e77c0",
+      "bytes": 1076055
+    },
+    {
+      "path": "walnuts/golden/test_public/e9e9d316e87f176c146a48a6.json",
+      "sha256": "9fa0028e642a9da5bdfb99a8e8fdd0abf1e959787180eebde12368a35ce0acae",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/889f4c624f749b52aa888264.npz",
+      "sha256": "b4ba5a934aed494e4a9cd25e240249e7670d1c2f94453e5f775f0756fa2ef69a",
+      "bytes": 1077823
+    },
+    {
+      "path": "walnuts/golden/test_public/889f4c624f749b52aa888264.json",
+      "sha256": "709af2c813dd68bcc183c80a90fcecf0dc12c44addd822be1425ecca42fdd98e",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/1af4b36af6943a8238b8863b.npz",
+      "sha256": "93b55f3b1c979908e7769cac23a2ba6040b2d37f9ca04873dde7fa861f54d661",
+      "bytes": 1075430
+    },
+    {
+      "path": "walnuts/golden/test_public/1af4b36af6943a8238b8863b.json",
+      "sha256": "2abdcd953edf5b0bc8abf8b2cc956312cb64584cf90ac7d258ddc68dbad57bad",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/6d967ab90961d12c9e69d717.npz",
+      "sha256": "773d8c0e91253ba46c14fc29759ed1b337e182c228cad739ca2318935ab2bff9",
+      "bytes": 1080342
+    },
+    {
+      "path": "walnuts/golden/test_public/6d967ab90961d12c9e69d717.json",
+      "sha256": "779a9ade3d170d626e571581a7b3eb5be30ad5625ae5e007ba66308f7c514f39",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/9a40fa4384a12eb96e776606.npz",
+      "sha256": "50ccc13a81e1eb11d5106bc03243584c273081d2be6fb76eecd460abd7dcd1b3",
+      "bytes": 1088137
+    },
+    {
+      "path": "walnuts/golden/test_public/9a40fa4384a12eb96e776606.json",
+      "sha256": "2d1e2696749d911ee2dce1b01dce9527cf99b718f3662ab76f5e8d3abe5a3411",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/2fe80ca3e9f21b9c181938f5.npz",
+      "sha256": "6ddb4e2763e4cccd3a5733b9270506cf1a6790e7454bc4dedf07a19b237163a9",
+      "bytes": 1088424
+    },
+    {
+      "path": "walnuts/golden/test_public/2fe80ca3e9f21b9c181938f5.json",
+      "sha256": "ff82994175ca1da4006a510a2c055ba60f407e766e7fb38a7b2907580c7fb357",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/0f3d2f04c97344aed767142b.npz",
+      "sha256": "ff6a67e20fa45e90d17c4e5b43a17d46d6003d528f38db335847c2a698e8f8cb",
+      "bytes": 1079827
+    },
+    {
+      "path": "walnuts/golden/test_public/0f3d2f04c97344aed767142b.json",
+      "sha256": "9e9acc450b0cff63b097adbbdd7bb2af8a7b018928eaf90282c7ed399e5b3099",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/105ebc390008bdaf9404b3a3.npz",
+      "sha256": "010646a9372e66ceaafb1d4f1ea2e13e740851dbfcef24108b862d3760e48c5b",
+      "bytes": 1085877
+    },
+    {
+      "path": "walnuts/golden/test_public/105ebc390008bdaf9404b3a3.json",
+      "sha256": "447bf12aef9778e78fe6c501fac443c0301acb35d05420735638e9524c1e4671",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/20c506f479c0667e959e7db9.npz",
+      "sha256": "c384407e3baa2f65453e70eb8862ad5da657f9b3b1a66d04a5a4765e24d4d849",
+      "bytes": 1078705
+    },
+    {
+      "path": "walnuts/golden/test_public/20c506f479c0667e959e7db9.json",
+      "sha256": "73c8758880b590c8b4ae52847cccd6b50b42a16a18fba60b86be848e6e830df9",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/9512299a674dfc520a115c3d.npz",
+      "sha256": "266e86846175d40a1e693cd43a49ab611e9f8e0e52c11178fd7297a95cbed976",
+      "bytes": 1088937
+    },
+    {
+      "path": "walnuts/golden/test_public/9512299a674dfc520a115c3d.json",
+      "sha256": "2f7ea8f4caa0148d943fa2d42ee5c1a39177005cc90ea839ca73f5beb7606f4c",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/a96dff702235975b5b23df7f.npz",
+      "sha256": "fa0dead2efc8afe36a1ac83c8f895bdf50cbc5f6eb7f780701b20384ee9098e2",
+      "bytes": 1092128
+    },
+    {
+      "path": "walnuts/golden/test_public/a96dff702235975b5b23df7f.json",
+      "sha256": "95a6fd8367ae74c0257d5f80f4d56c2716219e9458294e5bc1e2ae8b06a96a32",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/32769175dfb9af40e31c50d2.npz",
+      "sha256": "08f162944f72090eb8db1fa7a8e425733ea23a7d4820f87e82d51712342e9f8e",
+      "bytes": 1091914
+    },
+    {
+      "path": "walnuts/golden/test_public/32769175dfb9af40e31c50d2.json",
+      "sha256": "45164dc5cd653806b7a22f6c953a28d7452148b38975b81ae0d0fbcc7ae0cfc3",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/dc779b5b8e38267afd003e81.npz",
+      "sha256": "90d6a21d580ed14fc42d0f25048151a8b655047b6323591597af546315186e3c",
+      "bytes": 1082425
+    },
+    {
+      "path": "walnuts/golden/test_public/dc779b5b8e38267afd003e81.json",
+      "sha256": "10024cd620eb0c74364a421fedfeaacc68c0c1b551547e02427f5b34d642a496",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c75b79c2b36cc3d30acc85dc.npz",
+      "sha256": "8c3f79f5e8b8c797bf6942504d83959e4f7c02d00b616a72c239407a868a475b",
+      "bytes": 1089588
+    },
+    {
+      "path": "walnuts/golden/test_public/c75b79c2b36cc3d30acc85dc.json",
+      "sha256": "cade2bd8cd60e7404e9b99f72fb11e48c0cc74ae4d8c2c82a772f7df69ecab4b",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/cb7d3f0825707c4f688db354.npz",
+      "sha256": "9f661a5ce69f10473756a3026b86b6097c65c08a91d2b3afd34adba523c5fe00",
+      "bytes": 1081534
+    },
+    {
+      "path": "walnuts/golden/test_public/cb7d3f0825707c4f688db354.json",
+      "sha256": "0201934275cd9c394958efd7512594c95aa6e39c783eb749b9d3f4f0a5c0e309",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/ea090c73933af114e2f31bdd.npz",
+      "sha256": "df2ac93b68cc17592ee7be70aa2081a269dcf2a54b81d18b459fc01ace5d40ed",
+      "bytes": 1091787
+    },
+    {
+      "path": "walnuts/golden/test_public/ea090c73933af114e2f31bdd.json",
+      "sha256": "7250faebb65bd8045e96c19e8f43208ff332bb4f56fb97d8821162e1bd2b7b2e",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/2d3525268ecc20be18ff2c44.npz",
+      "sha256": "9b69c990cbaad676f01cbf75d0c9e53bb09fd314ebb227c1c7facc9575eb1e19",
+      "bytes": 1087787
+    },
+    {
+      "path": "walnuts/golden/test_public/2d3525268ecc20be18ff2c44.json",
+      "sha256": "7f56c129761082523a00f6e3360574bd9ee213eade3c019195842ab75c8855de",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/d7f00d695253c5afbe0d89fb.npz",
+      "sha256": "28de4fe5164fb6e457bfe089e7d62ed8b73be72d566dabb8dde36fc20d8d879a",
+      "bytes": 1087648
+    },
+    {
+      "path": "walnuts/golden/test_public/d7f00d695253c5afbe0d89fb.json",
+      "sha256": "73f3f04db2ccbb34f0db45fbb41d90b2f347b1d932581097aa696d06d85abf4f",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/b886d2a70634aa673cc91473.npz",
+      "sha256": "30f9d146e2048db12fffad62bbe42a6b890902f8992136fe49e3c9ca4cc8e792",
+      "bytes": 1086464
+    },
+    {
+      "path": "walnuts/golden/test_public/b886d2a70634aa673cc91473.json",
+      "sha256": "8f31832c3fbbc9fd78b6f6659e49606533dd9007e0312c083ff0152c626564f0",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/235b9f2713758a1b14f2b142.npz",
+      "sha256": "a6177e5f8dec1b636f7e7753005e51123ef61f85ebd7ba588e66d679474d267a",
+      "bytes": 1086744
+    },
+    {
+      "path": "walnuts/golden/test_public/235b9f2713758a1b14f2b142.json",
+      "sha256": "d2537d52d18d35f2773b4a44f2904d7d3e0483c5728645b7c5f7e09a0f47cf59",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/6feae47ea50f1c46345a5433.npz",
+      "sha256": "47906bf4d91e7bcc015143e00bfb7003052e065bf9554cb65fe3a2e65c6f9002",
+      "bytes": 1085175
+    },
+    {
+      "path": "walnuts/golden/test_public/6feae47ea50f1c46345a5433.json",
+      "sha256": "4a72904109418ef08e8637f7230f9ab789e743b2320de9e1eab02b930b09d495",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/1abbdcfc3e1343ebba6cb91e.npz",
+      "sha256": "7508a380dede3684df9cd6fecebac5e8777c05a3ad5f4ff39ebc816f084798a8",
+      "bytes": 1087017
+    },
+    {
+      "path": "walnuts/golden/test_public/1abbdcfc3e1343ebba6cb91e.json",
+      "sha256": "004eaaad7bc4568e519b94540cd1a883e751c75affdea72825c2a2517a9276c2",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/02ff1c7a963ce6549684c5e4.npz",
+      "sha256": "55bc06cc24edcba7b4195b854f35d52daa8357c4b3e8e4e3f41501874a49c8e9",
+      "bytes": 1085617
+    },
+    {
+      "path": "walnuts/golden/test_public/02ff1c7a963ce6549684c5e4.json",
+      "sha256": "acb505dc3cf0ecdcb9306af9a4733a3ec5eeda16a43d8be30ed6f03186c7b093",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/7234056ee26b5edd92f2615c.npz",
+      "sha256": "ada4a564f9356a98586def8ec830e5b0eabf862c05d83875d10855b81b6e89f4",
+      "bytes": 1085333
+    },
+    {
+      "path": "walnuts/golden/test_public/7234056ee26b5edd92f2615c.json",
+      "sha256": "8df3eff11d4ea429bd027c40e482b171f8430c1eca13dae2da07d9feb32c9114",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/74d018c7b2427672f87766ac.npz",
+      "sha256": "90051a15fcddc17d2ec3f5271f26a24d16c2899ec022cdf4df9b5d5548eec400",
+      "bytes": 1076690
+    },
+    {
+      "path": "walnuts/golden/test_public/74d018c7b2427672f87766ac.json",
+      "sha256": "c229236c3c21403de3d7cbae220a4f9a168c32b91776c4f419255321d461c42c",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/abc2fdaa72808b56621daad1.npz",
+      "sha256": "4618aa505025e696009efb751d049d92cfee4a68bfe440c3b05315d3b5d7d08a",
+      "bytes": 1083732
+    },
+    {
+      "path": "walnuts/golden/test_public/abc2fdaa72808b56621daad1.json",
+      "sha256": "7b2036dc053595afc20d64797994a440169b1ea25b01fb033096943135296b55",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/bfc21e7ea6b82096d36b3bb5.npz",
+      "sha256": "a2d09248892405ed20ab0bfe621019bf401bc3f443a84ee6225d46495c0e0238",
+      "bytes": 1077312
+    },
+    {
+      "path": "walnuts/golden/test_public/bfc21e7ea6b82096d36b3bb5.json",
+      "sha256": "ca8c28a268e370f5bb63d8e351b8f12550f8f91aa47837de60b66b6cfeac6894",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/29c72d28ff0309327fd7aae6.npz",
+      "sha256": "dd4d850977a83b6e66b49446777cc0bcfeb49c5a0bf3ef7fdbf418944e93ce26",
+      "bytes": 1085250
+    },
+    {
+      "path": "walnuts/golden/test_public/29c72d28ff0309327fd7aae6.json",
+      "sha256": "45d30857d879f84aba82969d73e2206d03da1f7cdf3e865d9b1ddc4aa52dc770",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/ae3d4a2ee8e033ce8d948b5f.npz",
+      "sha256": "3e3bf4d44eb92d04003c6e791b613b26671ccdb302e5f46e4af720bb0e83ba7e",
+      "bytes": 1076040
+    },
+    {
+      "path": "walnuts/golden/test_public/ae3d4a2ee8e033ce8d948b5f.json",
+      "sha256": "df8e48667ed5bd009c497ebd417b83287b864e26278d1631fc8126a56f8718ed",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/74f103a9e51d4cc69f0f988e.npz",
+      "sha256": "e8a329bc56dc2120900ae5c673fb337b75f3760ead64141a1dc5649cd23c28a0",
+      "bytes": 1076349
+    },
+    {
+      "path": "walnuts/golden/test_public/74f103a9e51d4cc69f0f988e.json",
+      "sha256": "f31039bf1f4dc484eab070d677cfaade164aba89526426bc147471e81342c411",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/8ce8a7abb77ae33460e3353c.npz",
+      "sha256": "36f46c125d104e711baa9d71298b9392ba682961be58b2ab78d38c91c093ccc5",
+      "bytes": 1073286
+    },
+    {
+      "path": "walnuts/golden/test_public/8ce8a7abb77ae33460e3353c.json",
+      "sha256": "98e32eea5f933758a4ed7f037e5533d0c5b3935149432f21a90aa5855047870c",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/8bc00b3f2bb486e8d4bb76b2.npz",
+      "sha256": "71c0f91089498e3efaa4e2203d29d69b00c1aebd57672bc32abb5057bafcd8e6",
+      "bytes": 1075301
+    },
+    {
+      "path": "walnuts/golden/test_public/8bc00b3f2bb486e8d4bb76b2.json",
+      "sha256": "cdb117edf39347b712da8a123ed7bddb43efcb085707717ec43f43a90c5901cd",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/0f8eff69bb5a72f5841c9e13.npz",
+      "sha256": "65fab100291aa52f20a09cf8a382eff1dbcf198e49583d1b37787595d4e7fedb",
+      "bytes": 1073059
+    },
+    {
+      "path": "walnuts/golden/test_public/0f8eff69bb5a72f5841c9e13.json",
+      "sha256": "68b6b4ba5217ff77459c430251813154ed1836b24ca4994b91f44842d861040f",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/688ec4eafcc5b1f0206b1361.npz",
+      "sha256": "36a092be9e618d26a9694c9fab46db6d03d3ff50e09a4f55382e3c402e29a15a",
+      "bytes": 1076762
+    },
+    {
+      "path": "walnuts/golden/test_public/688ec4eafcc5b1f0206b1361.json",
+      "sha256": "177fadadf8d91ea3ba2cc8d18f8d61cfd19e2fb70ee6795c1d82fea2859b5f05",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/311676c339e9484d76677c2a.npz",
+      "sha256": "6bfc7ada9a76e5eb9e5eb3c047075cef1bf2ea61a98c403b60b22d4e3a756832",
+      "bytes": 1070168
+    },
+    {
+      "path": "walnuts/golden/test_public/311676c339e9484d76677c2a.json",
+      "sha256": "ed2609af900e7e60aeb6d74f370942cebd195199b1e0392a54ba1e25abd59663",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/8f0986f3501e68d2087e5a72.npz",
+      "sha256": "40cf264dfc002b60bfdfe00bd7dad269d6fdf593b35db6fdb4a8581c3b5b702e",
+      "bytes": 1070048
+    },
+    {
+      "path": "walnuts/golden/test_public/8f0986f3501e68d2087e5a72.json",
+      "sha256": "f58988edf45222b0c2817261662f2b84398624c34ba1d641ca2bcaa45f30b008",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/46ceb5acc6825c4d4328f76b.npz",
+      "sha256": "6858d61b5cba2269fa9dc8aecc84790a5af984e1c97a0452e7173b7a5ec8d10c",
+      "bytes": 1066900
+    },
+    {
+      "path": "walnuts/golden/test_public/46ceb5acc6825c4d4328f76b.json",
+      "sha256": "19a05e4841a2bef18decfc8cc9d76e2329db9ea6b2f9f935c5def67b7e5b3932",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c7bd2371166550c4793fec34.npz",
+      "sha256": "ad6ae4eb33268ba53363970721a402f33580631f4550e2b32fc04d6b4d22b453",
+      "bytes": 1069238
+    },
+    {
+      "path": "walnuts/golden/test_public/c7bd2371166550c4793fec34.json",
+      "sha256": "adb2a8ead2d1618e77bf05acfff45fb91c6a3ed3bd56cb3f856f24f5bf961e84",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/8d2289eac2fbe656b98ad065.npz",
+      "sha256": "f2ffca79b5080ed8693645cd7e93543acfe49c6f6879c58f6f675781444a83a8",
+      "bytes": 1066581
+    },
+    {
+      "path": "walnuts/golden/test_public/8d2289eac2fbe656b98ad065.json",
+      "sha256": "8d87b7f956cc1c5af6c79852e551a4de8e28c08f089cdf85228ea5a732ea0acc",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/5e91603376b6667d78bf4fbc.npz",
+      "sha256": "9fbff15b52d585974d18f3290326f707d5055200284add6c04bd0b46843a0bb1",
+      "bytes": 1070133
+    },
+    {
+      "path": "walnuts/golden/test_public/5e91603376b6667d78bf4fbc.json",
+      "sha256": "df5ea7ab0b1711de4fddba5fe931cf438d8d46b54f967f9fe5ff016537c573f1",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/697ec91dcd1dc295fe6593aa.npz",
+      "sha256": "936cb685decec2fd02cde4a5558574d6c7d5e830cd7c871a45933d396ce22995",
+      "bytes": 1089263
+    },
+    {
+      "path": "walnuts/golden/test_public/697ec91dcd1dc295fe6593aa.json",
+      "sha256": "416db8f4ee346039c759c4f05f8e19b6f63324442641b93141ca8cff1fa58919",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/714bec7aa73813b828058c24.npz",
+      "sha256": "bc6b6a2c95be23f02b568ce7395df4008b44bbc9e6a5ef7de349f39daa4195d2",
+      "bytes": 1089074
+    },
+    {
+      "path": "walnuts/golden/test_public/714bec7aa73813b828058c24.json",
+      "sha256": "07b2e2e03dd953efa6f8bc2f17da48592e54ab824bd970e336ab8c295771de2d",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/92e68738777ee410459cabfc.npz",
+      "sha256": "3ee451aba0cc78b8848608a120721a1508879c3bc9ee2cc5b05117976a3ad935",
+      "bytes": 1078311
+    },
+    {
+      "path": "walnuts/golden/test_public/92e68738777ee410459cabfc.json",
+      "sha256": "f51e61388e814031482aed57e20fd73c3f4e05054e7b00ae1694906e7948ed21",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/540bef7cdd774de4821b4191.npz",
+      "sha256": "8917c31615da5aa6b02972d9313ca8c2c9b8662a973f29873087b1629360216c",
+      "bytes": 1086661
+    },
+    {
+      "path": "walnuts/golden/test_public/540bef7cdd774de4821b4191.json",
+      "sha256": "7a193b1133e0a34b9b11ed6a0f5ec51734886ed40a83e69f4cdbde47bde6beb6",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/d389e87d59b493646f7c365c.npz",
+      "sha256": "c09c7d87a898122947f32c30c7083034803950f3a160ca3577f377c18c7a0e68",
+      "bytes": 1078889
+    },
+    {
+      "path": "walnuts/golden/test_public/d389e87d59b493646f7c365c.json",
+      "sha256": "ade15a38aa8be843dda004803910720b90cd0ae451d23a78c80caaa54dd4ce41",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/ba00f816ad3934c74b9505d6.npz",
+      "sha256": "270f408ec3b670105ffddecb8c8041b739c4be7f0c86edc06094d8039c30a337",
+      "bytes": 1088330
+    },
+    {
+      "path": "walnuts/golden/test_public/ba00f816ad3934c74b9505d6.json",
+      "sha256": "0f5ffb2e5e160296a06a8813099fad241e88621072e7c264886ba3f36d9b17a9",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c55864488b0e7d2486e634a9.npz",
+      "sha256": "f029adb22f75489a7e1c3c31d63cf436f5079dba5701c33ab3c3f3edf6e80102",
+      "bytes": 1080736
+    },
+    {
+      "path": "walnuts/golden/test_public/c55864488b0e7d2486e634a9.json",
+      "sha256": "c8e38f4155b1e49b48e454bd41f20193fddb475ed8fa18e74fefe68943fa133c",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/a7b9178b3f211c8032abb524.npz",
+      "sha256": "5d4c3fd44a826419cfa04ba90288e67cd1ffd52297dde9296d5f52ed87aa4184",
+      "bytes": 1080952
+    },
+    {
+      "path": "walnuts/golden/test_public/a7b9178b3f211c8032abb524.json",
+      "sha256": "0477a7c323f481d367dbf63ae611726d9f4b749273ae0e6e1431094c3785bd5b",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c168c3891dde05e942daf3c7.npz",
+      "sha256": "e09da2b58a4bc96bb1a71c2da0388d8b1c464004b1dcbc3b760134b888f48246",
+      "bytes": 1075876
+    },
+    {
+      "path": "walnuts/golden/test_public/c168c3891dde05e942daf3c7.json",
+      "sha256": "7d634b08117b72e2d5fe0adfea66f30658ea89b6a105150c8e69648137b08d9e",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/741c2d5da5b63ad78fd8b69c.npz",
+      "sha256": "bd6afb2c0aa50abd9c047262696879955e7fb3896996c056cb8dce89f82e59d5",
+      "bytes": 1079294
+    },
+    {
+      "path": "walnuts/golden/test_public/741c2d5da5b63ad78fd8b69c.json",
+      "sha256": "8adeb849eb4d5a56dac07a450473d0889b61787e730587bc206f35e9468c280d",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/b5e62e9702f97f28e2a70451.npz",
+      "sha256": "9993873f60bbdd282baf6313f1e04e3b0862f52a3db2791ff8904b5cd53e54c9",
+      "bytes": 1074938
+    },
+    {
+      "path": "walnuts/golden/test_public/b5e62e9702f97f28e2a70451.json",
+      "sha256": "e2cf28be7bbae8a2b31fdb58a1ad48bc1502c949878a3a8a944d180490b3a7ed",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/9b4db1072f56e4c0b66bb8f4.npz",
+      "sha256": "29696f59ec9023cd4d96c89536c539c9b7d195054e64a418eef605094b0a7a78",
+      "bytes": 1081415
+    },
+    {
+      "path": "walnuts/golden/test_public/9b4db1072f56e4c0b66bb8f4.json",
+      "sha256": "42fb4239b9f538ca715b66ef19ff27ac5b1d3f790f95d7d4b7d1b68f010f81f1",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/ef0ac6bbc9f8a7166b8bc8e1.npz",
+      "sha256": "64a3c99780efec50234ca735a81daccde288460cdd23d89b5a742257eb9ae132",
+      "bytes": 1092683
+    },
+    {
+      "path": "walnuts/golden/test_public/ef0ac6bbc9f8a7166b8bc8e1.json",
+      "sha256": "1fa21409a367065c30bee1b633f9c63a66014bee4a4f39047d0749fbeb6222aa",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/e149506ae9f13dd094980950.npz",
+      "sha256": "85fa498fdfd43b6c8940cf9269f258d9d7aec9790caa440b8bd9d3998ea54668",
+      "bytes": 1092384
+    },
+    {
+      "path": "walnuts/golden/test_public/e149506ae9f13dd094980950.json",
+      "sha256": "8333fb8264439e99d6f5090a1a4b60bfac0d04893ef6718fc1ba09c45c0f7bf2",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/f5c7d9fa373c965dc755923b.npz",
+      "sha256": "2d103ac81aec3f405b114a9d47ca585f8326328c497cb13eb055e2805e170cc6",
+      "bytes": 1084347
+    },
+    {
+      "path": "walnuts/golden/test_public/f5c7d9fa373c965dc755923b.json",
+      "sha256": "33cc7bea17d2e09657b58d9860fe45df420eb122caed1c0d02c494a5a4d66700",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/d26efde304fd17c98f839251.npz",
+      "sha256": "d0cd5a41678fc4a7b1663b63a5c88000edbdcd536e8f31c05c4a9462cf53470c",
+      "bytes": 1092036
+    },
+    {
+      "path": "walnuts/golden/test_public/d26efde304fd17c98f839251.json",
+      "sha256": "41cdab6bba4c986ddc52dc42ca1af39718fef7dfea3ff7d6450ad64dd7375524",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/84e95c99cd8c19e6c452e54e.npz",
+      "sha256": "033353df8b79a09e0efc65c5c944d9f8fb3d60abb9fa741312ac8d322e6fe113",
+      "bytes": 1084420
+    },
+    {
+      "path": "walnuts/golden/test_public/84e95c99cd8c19e6c452e54e.json",
+      "sha256": "dbe234cf92688e97cedaea65939028cacf9e6afbb150bb79baefca15399bf6fc",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/912f8f76b06e91cfb6caeb28.npz",
+      "sha256": "7c329ca82219bdd7353c2927a6ce2bce059f12b5bc4dbaee29b17ec261a86d0c",
+      "bytes": 1091679
+    },
+    {
+      "path": "walnuts/golden/test_public/912f8f76b06e91cfb6caeb28.json",
+      "sha256": "eb669d4e75de816fa6b00eaccbe5ef0cdced1ad9e7a1478dbdc389da90842529",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/9262dbaf1bf58572a51da8ab.npz",
+      "sha256": "5cb4ea7c2ad68bf03777cc2dcc2d60bb73c7ac91d5758297b233db6482aebffd",
+      "bytes": 1086592
+    },
+    {
+      "path": "walnuts/golden/test_public/9262dbaf1bf58572a51da8ab.json",
+      "sha256": "84cb1c051de77e0645b8f4870191ed5c8d9d2167f4e190acb87200995f449d31",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/33de81338e0d5f336587ad6e.npz",
+      "sha256": "85b4d946f1ca3efb7c1493876402b35a51832d379055c642a40d2732a32c7ff4",
+      "bytes": 1086876
+    },
+    {
+      "path": "walnuts/golden/test_public/33de81338e0d5f336587ad6e.json",
+      "sha256": "530fd573fa0f1b520e2f23c35c785c1803c0ff52f7993e560c18cda4b9b5e732",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/9246598716dbebd5b0837c4b.npz",
+      "sha256": "783d0114b45a97053516c978fa54b9bcddd65a886b95ae58dbef95aa98061efd",
+      "bytes": 1083406
+    },
+    {
+      "path": "walnuts/golden/test_public/9246598716dbebd5b0837c4b.json",
+      "sha256": "3d020dc33328fdf492744445467abc42100d17779a1b96bfe85f04182320d564",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/ee5156e6be69ee1c8e31c802.npz",
+      "sha256": "c75fb14eb967c456443008d3472457083bfa3a5690adf5b2e4a63651b6f6a9fb",
+      "bytes": 1083514
+    },
+    {
+      "path": "walnuts/golden/test_public/ee5156e6be69ee1c8e31c802.json",
+      "sha256": "3a17e00ad5d637f7b0a2164229b709e38abdf9016213cf527f5c60db31ff3edc",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/ae893042d21ee5d26435318d.npz",
+      "sha256": "fc43142df8ebec09f5a21de439207c4c0077356b8a08d4fa15df888b9b0b9b93",
+      "bytes": 1081328
+    },
+    {
+      "path": "walnuts/golden/test_public/ae893042d21ee5d26435318d.json",
+      "sha256": "111af4a392f64095b3f915a5e463b83de8f248e7c167b909feaf582351bed5da",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/2b64e3105818bba21f652524.npz",
+      "sha256": "1aebc7037691e6a40cbeb882ac1f161378b8e0b5a2b05ec85bb94017c3fda550",
+      "bytes": 1086630
+    },
+    {
+      "path": "walnuts/golden/test_public/2b64e3105818bba21f652524.json",
+      "sha256": "d78e459de25f979a8577111931b4c10c55b358f26a1696b94dd39562bf497550",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c6a4b612963e07ca6bef50c7.npz",
+      "sha256": "212f41512252b31cabe1006b1affe88cdd4247d39f84cce0c3f806cc41690abf",
+      "bytes": 1081884
+    },
+    {
+      "path": "walnuts/golden/test_public/c6a4b612963e07ca6bef50c7.json",
+      "sha256": "54e030b874fd8395d1445cf1a9211904b97536d39f8d665907b51314d727b96c",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/37c1a08412e2d504c23ecf7e.npz",
+      "sha256": "e6ac1679f0668806a57fd58b10e62edcdd36e44c149922b7620c151bda567bde",
+      "bytes": 1081716
+    },
+    {
+      "path": "walnuts/golden/test_public/37c1a08412e2d504c23ecf7e.json",
+      "sha256": "e0b426a159582f27f990d5bc815210d1a0d83b03fe28ebbffd8676bafcbe3b4b",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/41bda14680424f206e125593.npz",
+      "sha256": "de5950ae7bd28098fb7fd93c060173639a3490e40b98037e0ce2f1b978dc22f3",
+      "bytes": 1077540
+    },
+    {
+      "path": "walnuts/golden/test_public/41bda14680424f206e125593.json",
+      "sha256": "bb3f32b2425c956f3594c5d01a27cc2a5ec91964bdccd10fd36f5d17be1f351f",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/949fdd7a8968cbcdf27de740.npz",
+      "sha256": "1bfa2958b189aad11bb4ef0dbe28845bd6f9e52caaae3c04f4475516901abb5d",
+      "bytes": 1080532
+    },
+    {
+      "path": "walnuts/golden/test_public/949fdd7a8968cbcdf27de740.json",
+      "sha256": "6c672e371d474fe19d402a1fecc512d6006d990c7bb8d9b211f3667e58c7eef7",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/4b0b505bd311471cbc2a341c.npz",
+      "sha256": "a866295fcc2e5b038ba4e73d5c41874e418c71a029bc296295c4d881921ae100",
+      "bytes": 1076836
+    },
+    {
+      "path": "walnuts/golden/test_public/4b0b505bd311471cbc2a341c.json",
+      "sha256": "999c3846c108bb50d6ce33e14838c3786cc55a6fc6a3580538bb94defa44017e",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/770f8027a22c0b9159b525b2.npz",
+      "sha256": "0dff95a992e5866666b879632166b042c9514e0ce3d018906f6d73815c907d72",
+      "bytes": 1081928
+    },
+    {
+      "path": "walnuts/golden/test_public/770f8027a22c0b9159b525b2.json",
+      "sha256": "2f834ad2e7e707e63199998b5d3a3e73bda257ef1c973637bc19fdae658fd4a8",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c8df863aebe76c685f5ed35a.npz",
+      "sha256": "fa4f8278f203c9671454d9c34e55ac1093a9d7907504475bf81764df0d76b3f9",
+      "bytes": 1086825
+    },
+    {
+      "path": "walnuts/golden/test_public/c8df863aebe76c685f5ed35a.json",
+      "sha256": "2a552540abbdadb579efe34682eef31e5fe77f178a46290eedd8f8add8428796",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/9bd7abab9754d5a38d77e805.npz",
+      "sha256": "c7ea748785ec5b73082f2b0f0ef5896a2b4bbd7bf8041769fd7bf81fa8ce4014",
+      "bytes": 1086963
+    },
+    {
+      "path": "walnuts/golden/test_public/9bd7abab9754d5a38d77e805.json",
+      "sha256": "86bb4226d8f36d262d6bc2935546cf56063177cbd5fbf118810d8d4d3e724ee8",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/b7392547a027d0609b21ebba.npz",
+      "sha256": "d3e30a66c7b28f29d3b644f2b386204230ccf7cbdfa1347d7043674663258032",
+      "bytes": 1080781
+    },
+    {
+      "path": "walnuts/golden/test_public/b7392547a027d0609b21ebba.json",
+      "sha256": "0557e6bdbbbd2d852ef260f744a08e5cda0404dc26f05378138735e45e5b4677",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c60d6ad9ea8512ef58bfd248.npz",
+      "sha256": "743791f9318db06d94ba0b0ed42013e7333b9b14c897eb6b85740173dbe9ff2b",
+      "bytes": 1085139
+    },
+    {
+      "path": "walnuts/golden/test_public/c60d6ad9ea8512ef58bfd248.json",
+      "sha256": "fc8eb2eeac328d2d5549d11c775f488a911b33a56f0e207744a69cab8d479444",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/e8d15aea02a6b391c8b8f00b.npz",
+      "sha256": "a08a388448a5e87b36667c45456fa90f47f5d3b5770e7208ff749522af8efb32",
+      "bytes": 1080387
+    },
+    {
+      "path": "walnuts/golden/test_public/e8d15aea02a6b391c8b8f00b.json",
+      "sha256": "9263b31f052260202dd9220e48380e0c1dbd69625895117acf9c492d69fbe38b",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/3128fa9155f92a5bad8e2c98.npz",
+      "sha256": "4ffbf577ae013418b148a07f67b25eb7109f3763477fe5e574f232ddd1f6005d",
+      "bytes": 1086556
+    },
+    {
+      "path": "walnuts/golden/test_public/3128fa9155f92a5bad8e2c98.json",
+      "sha256": "b8f575b876e7eca9287318ec5c236fe8c6294efbe13639652ba1fe938cb7879f",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/6c75a0e4ed32dad2078acbd1.npz",
+      "sha256": "e886072b94816b683aaeaf10a11016b1aad6f24daa82b3b838ffc80864937a36",
+      "bytes": 1096197
+    },
+    {
+      "path": "walnuts/golden/test_public/6c75a0e4ed32dad2078acbd1.json",
+      "sha256": "1c5759154d844b6bb3b2a221bff9ce86b8c64b894004bd7a7fabae47d10c590d",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/fbed7182fc0dda706f0740d5.npz",
+      "sha256": "d6309fbf165dad398d1deddb21f3e6d62582aff75ba045f7f5e733e3620b02f5",
+      "bytes": 1096279
+    },
+    {
+      "path": "walnuts/golden/test_public/fbed7182fc0dda706f0740d5.json",
+      "sha256": "713afe9f27f0845f53939c94234574c369874e964ddc963715bf901ed498039e",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/023d7bf10ec19bc5313eb117.npz",
+      "sha256": "bf53395e2f2392b219566e9e5ce912c4a811a56ee703843122746a968e60aa33",
+      "bytes": 1095687
+    },
+    {
+      "path": "walnuts/golden/test_public/023d7bf10ec19bc5313eb117.json",
+      "sha256": "2aedfa148c0f592167079b8e168afd939c43102cbedffcc0367cb6f78f911d8f",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/6d26256aef7058cf02d60a45.npz",
+      "sha256": "a222af9fc9fc9f211945403aa37a5a4e5a9f19a4f40a1e9184bd0311cdcb6c50",
+      "bytes": 1094683
+    },
+    {
+      "path": "walnuts/golden/test_public/6d26256aef7058cf02d60a45.json",
+      "sha256": "66092667c30f8f5f6c4601a8405493ead413af531161d5a46456171ef71bba45",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/2ad11c6d1d9f7b20f4f9a15a.npz",
+      "sha256": "27f3b88f5541c5d48f336ef4f87d5444c6e950fa28a1bdc61741628788754ffb",
+      "bytes": 1094761
+    },
+    {
+      "path": "walnuts/golden/test_public/2ad11c6d1d9f7b20f4f9a15a.json",
+      "sha256": "7d283737bb509b4393998387ef145c19f25c34763aeddba0230b2281a27eae43",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/b14cc218c7889d5dad22ee92.npz",
+      "sha256": "7566bbf2449250d8feb23d7addfc5de14192a27d2ad004acefc118c567a09afd",
+      "bytes": 1095667
+    },
+    {
+      "path": "walnuts/golden/test_public/b14cc218c7889d5dad22ee92.json",
+      "sha256": "6efe7fc31c5c4ca9c08047026ea2dce1d8ed8efee2a950fa9d421aca9701583c",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/32178131e2c078d8543c440d.npz",
+      "sha256": "fea14602c2db8dce9d503fbf86589bb834dda391c37e0a54580627e05e32cd6a",
+      "bytes": 1083793
+    },
+    {
+      "path": "walnuts/golden/test_public/32178131e2c078d8543c440d.json",
+      "sha256": "4bf5a3a49e291ce0883d7810098d83f0cd3766fb812340cefa5e6da54b9012a3",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/1b8d75a65df512298749a582.npz",
+      "sha256": "6cef5c464d8cf5c67e1aa7a87def1c5dc8f9806ad1f81fced7fe4ba1f280daf1",
+      "bytes": 1083826
+    },
+    {
+      "path": "walnuts/golden/test_public/1b8d75a65df512298749a582.json",
+      "sha256": "b72f60822642e686cecbfa0ce51ae1fc5a7a798fb9334bfaf1ea48f78858aa8e",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/11905c86527ec2f706b078dd.npz",
+      "sha256": "766bed9896becee10eb223bc179333195ffe56060647a0ad7294dea88433dfa0",
+      "bytes": 1079952
+    },
+    {
+      "path": "walnuts/golden/test_public/11905c86527ec2f706b078dd.json",
+      "sha256": "fda32674e92ab7d849d4af5826c901126560d4685fa592bed2bf797e6b0f3014",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/694e527aef907fe2b044e3cb.npz",
+      "sha256": "516e3616a7d0d004534c38142a892a4bc3177d56fcd881225d0f30068151e5b3",
+      "bytes": 1081507
+    },
+    {
+      "path": "walnuts/golden/test_public/694e527aef907fe2b044e3cb.json",
+      "sha256": "d32480267bf69144a2a1cf4e28a82ab3dd7cffae2b5b0ecf2a6889bc330b4b64",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/8cb5f49c9d9609af88406cd1.npz",
+      "sha256": "e8fc299dbbba593d206fcf30d6984f6f6b63346eba2a68919106b7a1bc7a649b",
+      "bytes": 1078287
+    },
+    {
+      "path": "walnuts/golden/test_public/8cb5f49c9d9609af88406cd1.json",
+      "sha256": "7b028a1daaccc73449e99f8319a25a35600b7811c97a60ab84dc0c1c642d93a0",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/ba932fe939f1882c377b2766.npz",
+      "sha256": "5c3a4b6f223752fbc78410013ee82c29a393f8b98e7163ec4d48a1c6008e6d61",
+      "bytes": 1084050
+    },
+    {
+      "path": "walnuts/golden/test_public/ba932fe939f1882c377b2766.json",
+      "sha256": "d9fe207be4dc897403c7ed035f64d456c59e25c2d8c242d81601b1b9712b6911",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/64c567bc430dbfaa1655e9b0.npz",
+      "sha256": "6e805b8cc6aee725da9402465798b78b98135799e5d51495fd170466ee72c0cc",
+      "bytes": 1094334
+    },
+    {
+      "path": "walnuts/golden/test_public/64c567bc430dbfaa1655e9b0.json",
+      "sha256": "ac4a191b77135c061065a7ff26906f259e91ada561bb3188f25c06eec86a993a",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/b29579145a28c64b3e90c219.npz",
+      "sha256": "ddeaa846bc2a5d2ef2d945bf96d6e072c25d550b445493dafdc4875e63e872fd",
+      "bytes": 1094144
+    },
+    {
+      "path": "walnuts/golden/test_public/b29579145a28c64b3e90c219.json",
+      "sha256": "8b01a719399f3c961e8ae9e295c37238b7938a91aff86b767cc8c82a7f4b5766",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/d27b4acb75a04e6b86ad061a.npz",
+      "sha256": "039c1bc5224d5f79d99531839fba58281091f11597aa6eda532bf421bc9bed4f",
+      "bytes": 1087730
+    },
+    {
+      "path": "walnuts/golden/test_public/d27b4acb75a04e6b86ad061a.json",
+      "sha256": "22e0442e30ec09c92aeab96c51f3cc2efe7482dfb837384d170d1028edbff754",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c7ed7d531c38dcbaf5cfd1d2.npz",
+      "sha256": "82f04a7abb14c95a6a0c7a7c90d94048647cc0a7138dd4d187d15a674dbf53fd",
+      "bytes": 1092093
+    },
+    {
+      "path": "walnuts/golden/test_public/c7ed7d531c38dcbaf5cfd1d2.json",
+      "sha256": "9a49fbee67c3b6b7d7a454e5155c70c7019cd312306d82976594199d3f4668e5",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/e892a05f7c320e5790fb2a1c.npz",
+      "sha256": "0d2f712ae8f6fea57dd1f7f9e381cb4b9e12904457f9a759ed4e2740be58fced",
+      "bytes": 1085907
+    },
+    {
+      "path": "walnuts/golden/test_public/e892a05f7c320e5790fb2a1c.json",
+      "sha256": "fcfd4658a987c3c07709096ccc2e64029420f48296d7d927e90f5a7c2fe06050",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/6dd8509b03b6e91800deba74.npz",
+      "sha256": "b8d9ddf396bc0ab4b34b3a828e578e67c7815b609bad3ad348e1c8051f1478e6",
+      "bytes": 1092850
+    },
+    {
+      "path": "walnuts/golden/test_public/6dd8509b03b6e91800deba74.json",
+      "sha256": "f324e177b5d0a4f7a25c5e0b99665c573eae7c2659d8eed3b9130604b11f2eba",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/88a0841c68f62e70e773040f.npz",
+      "sha256": "5d9b150871c778911273ced7b5102205c200a1731e805f68d417d92a9ead3183",
+      "bytes": 1088881
+    },
+    {
+      "path": "walnuts/golden/test_public/88a0841c68f62e70e773040f.json",
+      "sha256": "71ec868a4d035f4bfb25849e62bf6c6d41dc52a4d59b217e4750e500b536b464",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/515fdc45906ffcff632ae49e.npz",
+      "sha256": "86f3c2de26367948ce4bf769e0eb807a6bf07694229839a9049dbc17b53eb77b",
+      "bytes": 1089077
+    },
+    {
+      "path": "walnuts/golden/test_public/515fdc45906ffcff632ae49e.json",
+      "sha256": "6788eed9ff4a1a50911914af077492021fccadf9dc1480d949cfcdb01a422e32",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/76d525a3e3fb9a45fe1b9dab.npz",
+      "sha256": "9b1cde503cc25f2b2b0b0c22b12f190427aae2a3c485d6d0aa15d783ec6645a3",
+      "bytes": 1085136
+    },
+    {
+      "path": "walnuts/golden/test_public/76d525a3e3fb9a45fe1b9dab.json",
+      "sha256": "8e49b13b1c8dedba137b4b5dc0eee194439e58051e602f59add651689e41baea",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/e188182b75f0985e00a7dc4b.npz",
+      "sha256": "582a19515c1e3eb2a13314fd1727044cb70d728bcf8a54d700312d0a01f0f171",
+      "bytes": 1088334
+    },
+    {
+      "path": "walnuts/golden/test_public/e188182b75f0985e00a7dc4b.json",
+      "sha256": "551876d27eeab7aba21c2a1d5156da6e4096fb9e2f94248697ef52bc501be3f7",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c920443f01a8073c23c6dee7.npz",
+      "sha256": "e8d724f98720ce8799253d1b04f225c067af87ceba53e4865bdbcca313455a5f",
+      "bytes": 1084957
+    },
+    {
+      "path": "walnuts/golden/test_public/c920443f01a8073c23c6dee7.json",
+      "sha256": "a789c4c09c81c6eb67d8031794e7f235e2e25f4ebb7d9598df72bcbe8739aad1",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/a9f197536274c2525c4665fc.npz",
+      "sha256": "0c4df6b97438162e304e1f62ede61a3186a677061027d66d8d894696cdf7d569",
+      "bytes": 1088685
+    },
+    {
+      "path": "walnuts/golden/test_public/a9f197536274c2525c4665fc.json",
+      "sha256": "d733fbb742f89189519de2e658c148da8888118f9d6cabbdb39c054207cee8d8",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/a7f9725cd6b1e4219ff0c232.npz",
+      "sha256": "f79570d60c2fc9b7f7b894b118d4b991e716e8ad76963aed929b16d189791d51",
+      "bytes": 1078050
+    },
+    {
+      "path": "walnuts/golden/test_public/a7f9725cd6b1e4219ff0c232.json",
+      "sha256": "8f7bf4f81a602d86936d5317d4c788993b4f0fe86dd17828da9f59cadddbdeab",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/3dc0c50f2a4fe6dd4bb6a76f.npz",
+      "sha256": "8bfd1f5bd38c678ce3f70b5cc36a07828c1203178b90e974af4aaadaed896b99",
+      "bytes": 1077772
+    },
+    {
+      "path": "walnuts/golden/test_public/3dc0c50f2a4fe6dd4bb6a76f.json",
+      "sha256": "ea945860e763693dde3b0c2e99565935fdc89f8db7fa3644ed82fefb6aa789f0",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/ae94d46e235bbec35c546c56.npz",
+      "sha256": "0f0850ed188c2d174e8b6b68975594cf0e90e80277fca01136013d76219237bf",
+      "bytes": 1072358
+    },
+    {
+      "path": "walnuts/golden/test_public/ae94d46e235bbec35c546c56.json",
+      "sha256": "fc27fff790b0149449a2537c626f4a1aba4fbb2d31092fc0a5f4800440cf2b12",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/30d220d222bda6c9b9f039eb.npz",
+      "sha256": "05b87f7914e16aed995b93c8ff14a92e35f3e8a706d2f4c981366f6592700c0d",
+      "bytes": 1077088
+    },
+    {
+      "path": "walnuts/golden/test_public/30d220d222bda6c9b9f039eb.json",
+      "sha256": "d0e27b91bb9414b3cb00826ef936c702d67cbbfb6d561f131c56bb8f778b4990",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/87b2ff68ffbfa0e497d71777.npz",
+      "sha256": "5e9e71f2ad3becabaf7f1492296a5ef39701ffff2fbbac9ce3effcc59d9352ac",
+      "bytes": 1072704
+    },
+    {
+      "path": "walnuts/golden/test_public/87b2ff68ffbfa0e497d71777.json",
+      "sha256": "2ecc536a38430deedac856f65e333b73590c1fc9628bbc63e9b55b445a078088",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/24c2011f36a1561ec93ab97f.npz",
+      "sha256": "415ecd27e1720a699536584ad601e7a27714ffcf877842238bfeeb53b0565013",
+      "bytes": 1078084
+    },
+    {
+      "path": "walnuts/golden/test_public/24c2011f36a1561ec93ab97f.json",
+      "sha256": "8004f85160cbdfa1949bf03e8c84666f704fd6277c1bbce5deeeb9b8d29eceed",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/1396399d5795304f93d0b9dc.npz",
+      "sha256": "a25024138e2ddb5e0db9fa4a7b3f73ceb12ddc005e3a5e6ab40eec310d43cf98",
+      "bytes": 1088094
+    },
+    {
+      "path": "walnuts/golden/test_public/1396399d5795304f93d0b9dc.json",
+      "sha256": "85c57f21c054cb3e31b95e745a51b7d2262151d2ac2080b0e3d82b3d15d30034",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/dee9146736298e03cfc2a441.npz",
+      "sha256": "759578cbb7301a733343c1c8e598f399f5aeeb99a805398e6e4ca63e3c411f9c",
+      "bytes": 1088391
+    },
+    {
+      "path": "walnuts/golden/test_public/dee9146736298e03cfc2a441.json",
+      "sha256": "789fd509991ed369cf70050f81698ec4aac4875d1db2a92f2a054122c3450cd0",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/e0379f93c60b73cbb0fca5ab.npz",
+      "sha256": "a2d774598e1a7f9146bcb4735aa76eb4122452cd0eb46f640f7ddae41d11e4aa",
+      "bytes": 1080575
+    },
+    {
+      "path": "walnuts/golden/test_public/e0379f93c60b73cbb0fca5ab.json",
+      "sha256": "4cd63931b241b2c1948fe07ebdd4d102bcd9ec27a16bb2ae061fdb088457b8de",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/9dda8e563d174462baffb984.npz",
+      "sha256": "3045db508f27be07a2e17a7e2d96963d58d4d2f3ef05da681c30a0a731c43f4f",
+      "bytes": 1085767
+    },
+    {
+      "path": "walnuts/golden/test_public/9dda8e563d174462baffb984.json",
+      "sha256": "17c4b30537f228027eb8dd349c145ba4b29e596b44753ed4ebaebb583891bc43",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/b3239cea9287d4add0706699.npz",
+      "sha256": "afa74b2172aafd6eb433761c00f4aaf7ab13d580d8b70bfe3313754cf8f1f2a3",
+      "bytes": 1080589
+    },
+    {
+      "path": "walnuts/golden/test_public/b3239cea9287d4add0706699.json",
+      "sha256": "2a425c823a7ab722372e4e39038f7763b1c5c8672beec8d4b585a970e591eb29",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c564a8d0f5cbdf6b7904bf40.npz",
+      "sha256": "d6855db14734df0b3a5974baee72420882bb2d7d68546f64acaca31c94f2e9b5",
+      "bytes": 1087258
+    },
+    {
+      "path": "walnuts/golden/test_public/c564a8d0f5cbdf6b7904bf40.json",
+      "sha256": "acef80f715427cf467fd8b10865b1deda2677a88c6ef2004faf82482709a6771",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/d95785d72cc000fdce86545a.npz",
+      "sha256": "9ca279088ac826b8363eefd063a482520e7391fed3f4d2c4fb77de93bd631c67",
+      "bytes": 1097436
+    },
+    {
+      "path": "walnuts/golden/test_public/d95785d72cc000fdce86545a.json",
+      "sha256": "2d62a2057e0c0cd44d5aabd497f7fb4da075bff855816199b903b3e218c59936",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/b88a4a2a04332fdf2a3485cf.npz",
+      "sha256": "55999edf4e5094d55ea855bb1c9e62849f47982e64a3a4a70f49bd0443d73235",
+      "bytes": 1097218
+    },
+    {
+      "path": "walnuts/golden/test_public/b88a4a2a04332fdf2a3485cf.json",
+      "sha256": "282cdb1a19102b5e5413b61ac524eda2674d48542b8dbc9b331f20240cfb9ccd",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/9e5ef2456da6cffb9126fee3.npz",
+      "sha256": "669a1987ceec79ff00068457db414cdaa9d88f41ca9d0ce53bbde73a1d24fdf8",
+      "bytes": 1090029
+    },
+    {
+      "path": "walnuts/golden/test_public/9e5ef2456da6cffb9126fee3.json",
+      "sha256": "1c0a2108d34dabf8f83ae36c8a90053b9562caab88b73c2aed98713316840da7",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/a732d17992ff6683563097ba.npz",
+      "sha256": "3820d73297a413fc1f1b72dfecb19ef01b063d8d1315e6ae1c80e4f5c686dcc2",
+      "bytes": 1095841
+    },
+    {
+      "path": "walnuts/golden/test_public/a732d17992ff6683563097ba.json",
+      "sha256": "40496f9e19163097873ecdddc33d5856b48a4230958e580b0cb12ac697526c90",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/1bf1d5aad79bcc23a58b2f18.npz",
+      "sha256": "a311569d00ffcbf5a4772796b4f63506b7619f3563dbce2a7e554ce414e40492",
+      "bytes": 1089733
+    },
+    {
+      "path": "walnuts/golden/test_public/1bf1d5aad79bcc23a58b2f18.json",
+      "sha256": "8ae99415f9730aa886eb04508c39d3e79568a3b165df74dc01c8289b714482e4",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/d5f24c86ae37e55366ef0b60.npz",
+      "sha256": "e38da35069d174aff62c0ce73d73fe54f2fb69bd1c98b8b3439754dbb1243de6",
+      "bytes": 1096288
+    },
+    {
+      "path": "walnuts/golden/test_public/d5f24c86ae37e55366ef0b60.json",
+      "sha256": "1c1600fbd5963cafd9c9ee7b682f334d6e657391962aa0129d57a093eae376ef",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/00b7fb5425c19cd71d7a363e.npz",
+      "sha256": "6834c5c6267b860df4d748e48cb6d457e290aec78c2476ba5a38e4000ddec19a",
+      "bytes": 1098439
+    },
+    {
+      "path": "walnuts/golden/test_public/00b7fb5425c19cd71d7a363e.json",
+      "sha256": "9e9b9188dfba2aa492b35cf730275ce423c0b7cb4f33e63463531759e96ef7ef",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/7689f4f4ab7179e5c14293c5.npz",
+      "sha256": "9517939a2a2154ea80bd4c1b58625ddcd99d721b55ce93dd51ebb391b8a56744",
+      "bytes": 1098233
+    },
+    {
+      "path": "walnuts/golden/test_public/7689f4f4ab7179e5c14293c5.json",
+      "sha256": "718e59baa29a506f761031800a0154e895a1c203dec6b042d5d5eb2721c3254b",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/d4ec50416af3db0a5cc87662.npz",
+      "sha256": "8864eef7aa40f6d542db1f01e9707d7b8724e8b8787ffe9ced1cdd8a5ecd01ae",
+      "bytes": 1094397
+    },
+    {
+      "path": "walnuts/golden/test_public/d4ec50416af3db0a5cc87662.json",
+      "sha256": "c3500e4e6994e7a7637c4382c9345f9a7ae4681aebfc3c3e2db6b34e260d4fb3",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/63a8175ae30a3c06c63242f0.npz",
+      "sha256": "da59ec18e7e4abdea50cc9303e5b93dd40862881e6882d28e7ad0a778cc31085",
+      "bytes": 1097426
+    },
+    {
+      "path": "walnuts/golden/test_public/63a8175ae30a3c06c63242f0.json",
+      "sha256": "b77efe0413120214fab1db3486fae221156bd6be01d00ee17f72774e9b8acb6c",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/74fccfd9052b9479a3b92c4e.npz",
+      "sha256": "64a9819adddc53262920f9a576e8ed423420db5d6fd904d9b8d4d4ddf35546cb",
+      "bytes": 1093126
+    },
+    {
+      "path": "walnuts/golden/test_public/74fccfd9052b9479a3b92c4e.json",
+      "sha256": "a7d546e51810869a4f22dd54c07457aa448bddc34bffac1eb0f101fb22a5de51",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/c4ae396eef4c7642dfa6e3f7.npz",
+      "sha256": "d3915fb6bbe98d4104e94379362ce2a477d63b4ee94d6d07bbbd66c08640c7a9",
+      "bytes": 1097627
+    },
+    {
+      "path": "walnuts/golden/test_public/c4ae396eef4c7642dfa6e3f7.json",
+      "sha256": "9fa3cef34c0bd8417d4733370c54ab664e7f643c7ed7e84e6e348dbd5954d597",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/2ff20f557bcf7cd92c3fce48.npz",
+      "sha256": "eb7cf5bfd6b4fb997856c27885096baca17f08d009098a10652a1e8bfaff6c75",
+      "bytes": 1101281
+    },
+    {
+      "path": "walnuts/golden/test_public/2ff20f557bcf7cd92c3fce48.json",
+      "sha256": "7c045b55b65bfa42932ad803114c878072b8245ee24def1e17149ae866dfa43d",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/28c6504ce2f209d3b4640a73.npz",
+      "sha256": "5fb2553e6943f9b600f0bc21a5a56f1a6fc388503eecdcd361c4c767e931ab67",
+      "bytes": 1100998
+    },
+    {
+      "path": "walnuts/golden/test_public/28c6504ce2f209d3b4640a73.json",
+      "sha256": "f0c5e27ca88e43772508f27594ea7136154f47ace02b18a4ef9face03b1f476e",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/4bb8b20da818465c5868ece6.npz",
+      "sha256": "70411dddcd016150e42ee409da6a9c8be78e2b3378ca3ea2f74574863b5248d5",
+      "bytes": 1096034
+    },
+    {
+      "path": "walnuts/golden/test_public/4bb8b20da818465c5868ece6.json",
+      "sha256": "410c5c5320c1d0f768d48b3fc7ded098f95ec9a9cfeddb94d7459ddd4f2c58bf",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/1d957254e494098196a74d34.npz",
+      "sha256": "4ce9512e979ecf4b67e8eaafbbc557927bf9465458b5b5b9ccedddd6a367de3d",
+      "bytes": 1099414
+    },
+    {
+      "path": "walnuts/golden/test_public/1d957254e494098196a74d34.json",
+      "sha256": "f11e062c5939b946e5f33daf178cac6a502b3cc5ab8e606068d5124ff139d81d",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/04770eb768116415fbe8cf96.npz",
+      "sha256": "bbfdaaa234fc9c1aca551439953c69206871ff0df5c0f3dc932ad01509a880ed",
+      "bytes": 1095600
+    },
+    {
+      "path": "walnuts/golden/test_public/04770eb768116415fbe8cf96.json",
+      "sha256": "844e619abe3cd5d6bb2578ead2df1b3be89c2b64634086ceeb698a53a0e59c30",
+      "bytes": 159
+    },
+    {
+      "path": "walnuts/golden/test_public/ca593acb789ce191eb468a6c.npz",
+      "sha256": "dbc9219d1fe4c722231f8b16cfcb89f686e3ff95c48392c1c32759796257fd8f",
+      "bytes": 1100168
+    },
+    {
+      "path": "walnuts/golden/test_public/ca593acb789ce191eb468a6c.json",
+      "sha256": "a3fc1a917c4556bb4be45a97ea7699e7e86a14a5ca4d15043a3cac6a4b95067e",
+      "bytes": 159
+    }
+  ]
+}

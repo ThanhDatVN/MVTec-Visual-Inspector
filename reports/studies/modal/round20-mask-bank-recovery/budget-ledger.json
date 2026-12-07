@@ -1,0 +1,69 @@
+{
+  "cap_usd": 3.0,
+  "held_reservations_usd": 2.985987604166667,
+  "attempts": [
+    {
+      "stage": "can-rebuild",
+      "status": "completed",
+      "seconds": 296.753454687,
+      "hourly_usd": 1.4352,
+      "error": null
+    },
+    {
+      "stage": "fabric-rebuild",
+      "status": "completed",
+      "seconds": 475.59272718,
+      "hourly_usd": 1.4352,
+      "error": null
+    }
+  ],
+  "reservations_without_attempt_receipt": [
+    {
+      "account": 1,
+      "action": "fruit_jelly-rebuild",
+      "hourly_usd": 1.4352,
+      "reserved_usd": 0.37076000000000003,
+      "started_utc": 1796636564.993453
+    },
+    {
+      "account": 1,
+      "action": "rice-rebuild",
+      "hourly_usd": 1.4352,
+      "reserved_usd": 0.37076000000000003,
+      "started_utc": 1796636564.9937646
+    },
+    {
+      "account": 1,
+      "action": "sheet_metal-rebuild",
+      "hourly_usd": 1.4352,
+      "reserved_usd": 0.37076000000000003,
+      "started_utc": 1796636564.9941478
+    },
+    {
+      "account": 1,
+      "action": "vial-rebuild",
+      "hourly_usd": 1.4352,
+      "reserved_usd": 0.37076000000000003,
+      "started_utc": 1796636564.994477
+    },
+    {
+      "account": 1,
+      "action": "wallplugs-rebuild",
+      "hourly_usd": 1.4352,
+      "reserved_usd": 0.37076000000000003,
+      "started_utc": 1796636564.994788
+    },
+    {
+      "account": 1,
+      "action": "walnuts-rebuild",
+      "hourly_usd": 1.4352,
+      "reserved_usd": 0.37076000000000003,
+      "started_utc": 1796636564.9951563
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 0.307908677837644,
+    "failed": 0
+  },
+  "scope": "Every slot retained. Worker estimates exclude controller, startup, storage and egress."
+}
