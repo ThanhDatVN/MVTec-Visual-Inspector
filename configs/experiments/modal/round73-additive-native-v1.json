@@ -1,0 +1,19 @@
+{
+  "stage": "One conditional additive utility test from the finite R66 family, CPU local only",
+  "parent": "round71-public-completion",
+  "registration": "Before opening R71 candidate metrics; no new fit, GPU inference or private input",
+  "conditional_selection": "Require parent replay/legacy gate, component-vs-global_raw gate, every additional matched component contrast and quantization gate. Choose exactly one qualifying supplier by highest component native-F16 macro, ties by the original fixed preference. Do not select by additive utility, category, subset or private score. No qualifying supplier means no additive candidate is scored.",
+  "tie_preference": ["self", "global_debiased_fixed", "raw_expanded", "global_debiased_ev99", "directed", "local_raw", "local_debiased"],
+  "utility_formula": "Frozen incumbent ungated B+0.1*(clip(PCA-1,0,3)+clip((HM-q95)/width,0,10)) plus0.1*clip(new_supplier-1,0,3), composed on the same quarter grid before native interpolation",
+  "supplier_weight": 0.1,
+  "supplier_clip": 3,
+  "primary_decision": {"macro_aupro_delta_min": 0.003, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0},
+  "preserved_pca_decision": {"macro_aupro_delta_min": 0.003, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0},
+  "quantization_metric_tolerance": 0.003,
+  "incumbent_replay_metric_tolerance": 1e-10,
+  "promotion": "Both utility gates and quantization must pass. A pilot pass only opens separately costed full-eight/paired supplier-seed/native confirmation. No category switching and no private eligibility from this pilot.",
+  "private_eligible": false,
+  "private_gt_opened": 0,
+  "new_gpu_inference": false,
+  "web_submitted": false
+}
