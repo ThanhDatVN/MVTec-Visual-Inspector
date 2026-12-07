@@ -5,8 +5,6 @@ import json
 import os
 import subprocess
 import sys
-from pathlib import Path
-
 import modal
 import modal_baseline as baseline
 from modal_head_common import fingerprint
