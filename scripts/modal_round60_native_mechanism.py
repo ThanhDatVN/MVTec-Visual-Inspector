@@ -18,7 +18,7 @@ from modal_round14_common import read, sha, source_gate
 
 STUDY = "round60-native-mechanism"
 ROOT = baseline.REPO / "reports/studies/modal"
-app = modal.App("mvi-" + STUDY, image=baseline.image.env({"CUBLAS_WORKSPACE_CONFIG": ":4096:8"}))
+app = modal.App("mvi-" + STUDY, image=baseline.image)
 
 
 def compute(p, directory):
@@ -150,6 +150,7 @@ def compute(p, directory):
 @app.function(gpu="H100", cpu=4, memory=65536, timeout=600, volumes=baseline.mounts,
               min_containers=0, max_containers=1, scaledown_window=2, retries=0)
 def run(p, directory, hourly):
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     source_gate(p)
     reserve(p, directory, [("normal-synthetic-probe", 600, hourly)])
     baseline.write_json(Path(directory) / "calls.json", {})
