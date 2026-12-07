@@ -66,6 +66,7 @@ def main():
         ("round65-normal-recovery", "failed_parent", {"launch_sha256": "round62-normal-mechanisms/launch.json", "final_sha256": "round62-normal-mechanisms/final-billing-and-apps.json"}),
         ("round69-ungated-recovery", "failed_parent", {"launch_sha256": "round64-ungated-export/launch.json", "final_sha256": "round64-ungated-export/final-billing-and-apps.json"}),
         ("round69-ungated-recovery", "failed_driver", {"launch_sha256": "round67-ungated-chunks/launch.json", "final_sha256": "round67-ungated-chunks/final-billing-and-apps.json"}),
+        ("round72-ungated-finish", "recovery_parent", {"launch_sha256": "round69-ungated-recovery/launch.json", "final_sha256": "round69-ungated-recovery/final-billing-and-apps.json"}),
     ):
         path = ROOT / "reports/studies/modal" / study / "launch.json"
         if path.exists():
@@ -74,6 +75,11 @@ def main():
     path = ROOT / "reports/studies/modal/round68-matched-recovery/launch.json"
     if path.exists():
         references.append(("reports/studies/modal/round66-matched-native/launch.json", json.loads(path.read_text())["payload"]["failed_parent_launch_sha256"]))
+    # A checkout must retain the same frozen source bytes as the latest payloads.
+    for study in ("round69-ungated-recovery", "round70-scorer-bridge", "round71-public-completion", "round72-ungated-finish"):
+        path = ROOT / "reports/studies/modal" / study / "launch.json"
+        if path.exists():
+            references += [("scripts/" + name, digest) for name, digest in json.loads(path.read_text())["payload"]["sources"].items()]
     for name, digest in references:
         current = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
         versioned = hashlib.sha256(git("show", "HEAD:" + name)).hexdigest()
