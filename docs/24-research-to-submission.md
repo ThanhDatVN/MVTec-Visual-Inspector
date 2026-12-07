@@ -336,6 +336,15 @@ readback passes locally. The actual 8180-file official check, final archive
 readback and archive SHA remain mandatory; no ready submission is claimed
 before those complete.
 
+PCA private v2 overlaps its unchanged USD16.47 worker/controller with the
+remaining classic public queries. Before launch, collect current durable
+public receipts and hold every uncompleted public slot in addition to the
+live meter, private cap, USD0.40 future CPU, USD0.60 egress and USD2 reserve.
+Only already terminal public slots release their reservation. This is an
+operational scheduling amendment under the earlier component-cache sequencing
+rule; original A100 model code, timeouts, source identity, seed0 and all
+normalization are unchanged. The unlaunched v1 config remains in history.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
