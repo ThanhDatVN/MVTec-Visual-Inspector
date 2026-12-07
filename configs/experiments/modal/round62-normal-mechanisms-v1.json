@@ -1,0 +1,18 @@
+{
+  "stage": "Normal-only matched covariance/debias and directed reduced-rank profile",
+  "account": 3, "budget_usd": 1.0,
+  "categories": ["sheet_metal", "wallplugs"],
+  "gpu": "H100", "seconds": 600, "retries": 0, "max_containers": 1,
+  "teacher_layers": [17, 33, 38, 39],
+  "normal_fit": "Same frozen R3 train64 for late PCA; exact existing48 fit originals for paired directed/self maps. Three first validation/good per category are outside every training fit.",
+  "positional_basis": {"geometries_wh": [[1400,1900],[2100,1520],[2232,1024],[2448,2048],[4224,1056]], "recipe": "Repeat R60 flat/noise/blur, seed0 fit and seed1 blurred heldout,128 centered tokens per image, pooled q144/niter2, rank32; F64 QR orthonormalize", "heldout_fraction_replay_tolerance": 0.0001},
+  "pca_controls": "Same64 all-native tokens, centered F64 moments, raw and P-projected covariance, EV0.99, same residual estimator. This normal profile covers global covariance only; a future locality claim requires raw/debiased global/local matched four-arm evaluation.",
+  "directed": {"source_layer": 33, "target_layer": 17, "rank": 256, "ridge_trace_fraction": 0.001, "fit": "F64 reduced-rank ridge regression from paired moments", "control": "Same reduced-rank ridge estimator17->17, rank256, trace-relative ridge0.001, same two4096x256 factors and means; use equivalent ridge-shrunk PCA closed form", "limitation": "A linear mapping probe, not the previous nonlinear mining decoder and not a matched gradient-mining experiment"},
+  "numerical_gates": {"moment_covariance_tolerance": 1e-8, "basis_orthogonality_tolerance": 1e-8, "float32_score_relative_rms_max": 0.0001, "repeat_max_absolute_error": 0},
+  "profile": {"sizes_pixels": [2,4,8], "position_fraction_xy": [0.25,0.25], "lighting_multiplier": 1.05, "validation_originals_per_category": 3},
+  "forward_upper_bound": 180,
+  "future_followup_hold_usd": 4.0, "overhead_reserve_usd": 2.0,
+  "private_images_opened": 0, "public_anomaly_images_opened": 0, "public_gt_opened": 0,
+  "private_eligible": false, "public_quality_gate_defined": false,
+  "next_step": "Use measured fit/query costs and numerical failures to preregister a bounded public ablation. Do not select a method or threshold from synthetic profile alone. Preserve old H100/A100 parity failure."
+}
