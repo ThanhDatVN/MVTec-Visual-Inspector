@@ -21,7 +21,7 @@ STUDIES = ROOT / "reports/studies/modal"
 
 
 def render(output, *, pack_paths=None):
-    from report_round11 import closed
+    from modal_stage_audit import closed
 
     output = Path(output).resolve()
     quality_path = STUDIES / "full-deployment-public-quality.json"

@@ -14,7 +14,7 @@ from modal_full_common import attempt, reserve
 from modal_head_common import fingerprint
 from modal_proxy_classic_query import compute
 from modal_round14_common import read, sha, source_gate
-from report_round11 import closed
+from modal_stage_audit import closed
 
 ROOT = baseline.REPO / "reports/studies/modal"
 STUDY = "round51-proxy-private"
@@ -79,6 +79,7 @@ def main():
     p.update(contract=cfg, bundles=assets["result"]["bundles"], records=ap["records"], data_root=assets["result"]["data_root"],
              private_permit={"passed": True, "public_quality_sha256": cfg["public_quality_sha256"], "target_owner_portability_passed": True})
     p["sources"]["modal_round51_private_classic.py"] = sha(__file__)
+    p["sources"]["modal_stage_audit.py"] = sha(baseline.REPO / "scripts/modal_stage_audit.py")
     w = modal.Workspace.from_context()
     gross, live = float(w.billing.summary().metered_cost), w.billing.rates()
     assert gross + cfg["budget_usd"] + .2 + .4 + 2 <= 30

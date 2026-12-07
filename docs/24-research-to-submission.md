@@ -345,6 +345,20 @@ operational scheduling amendment under the earlier component-cache sequencing
 rule; original A100 model code, timeouts, source identity, seed0 and all
 normalization are unchanged. The unlaunched v1 config remains in history.
 
+Owned-stage completion for the explicitly overlapped workflow: the old global
+zero-task audit stays unchanged for every historical stage. New public/pack
+stages may instead use a separate owned-stage closeout: the actual root and
+all children must be terminal, its own app must be stopped, source bytes and
+ledger must match, and any other visible active apps must be the separately
+reserved private component stage. Record those other active tasks explicitly;
+never report global zero while they are running. Bind this receipt to exact
+launch/final-receipt hashes and require live meter + remaining private slots +
+USD0.60 egress + USD2 reserve<=30. This avoids waiting for all private PCA
+inference before using already completed public classic outputs. It changes
+no numerical/quality criterion. R50 reuses the unchanged R44 pack worker after
+this audit. During packing, any still-active public classic slots are also held
+fully and identified explicitly. Downloading its archive needs no new GPU work.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
