@@ -462,3 +462,13 @@ joined B differs by up to 6.37e-6. The old 1e-7 gates remain failed; this probe
 cannot grant private eligibility or select a new model. Keep account 1's
 USD 0.65 egress hold and USD 2 reserve inside its cumulative USD 30 ceiling.
 
+
+
+The local official-checker integration fixture passes the complete4090-image /
+8180-file count and naming layout, float16 TIFF/binary PNG decoding and exact
+archive-member SHA readback. It contains synthetic10x12 arrays only and is
+explicitly not a private/native/full-submission qualification. A prior hard-link
+fixture was rejected because tar preserved link members; independent file copies
+pass. Actual rendering already writes each TIFF separately and copies each mask
+with copyfile. The real native export must independently pass every final check.
+Fixture receipt: reports/studies/modal/official-count-fixture.json.

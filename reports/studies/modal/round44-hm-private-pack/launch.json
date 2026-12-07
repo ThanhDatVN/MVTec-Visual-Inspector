@@ -1,0 +1,68 @@
+{
+  "remote_directory": "/round44-hm-private-pack/eee280c040087ddb1c13",
+  "call_id": "fc-01M98GJPVVMY5P1N1FNK7X26HJ",
+  "payload": {
+    "contract": {
+      "stage": "One-pass bounded-prefetch packing of the closed exact private output records",
+      "categories": [
+        "can",
+        "fabric",
+        "fruit_jelly",
+        "rice",
+        "sheet_metal",
+        "vial",
+        "wallplugs",
+        "walnuts"
+      ],
+      "budget_usd": 0.2,
+      "phase": "private",
+      "maximum_prefetch_files": 8,
+      "maximum_file_bytes": 33554432,
+      "private_gt_opened": 0,
+      "retries": 0,
+      "field": "hm",
+      "account": 5
+    },
+    "source_directory": "/round41-mining-private/1b41dcd5369b3cf75b9e",
+    "model_identity": "c7cf978bc3ded6375bf16286b767c09e9c1aec68061c3915f82229f8f36c5918",
+    "metadata_sha256": {
+      "can": "48f9bd5d589f6545b60784aba698161d36b20456c265ebea34c3d5ff8b108f2b",
+      "fabric": "20402fda291e839803a4c90cdc0cff497d93fa04d72d2c2ae7ff73d8467c903d",
+      "fruit_jelly": "33a5fbc7ae587b5ab937be8af42b34a28b7d456b9576375f71974deabcccf43b",
+      "rice": "715ffb702f1767a058a59d960172ed7e12b1714d2162052eeba06fce37d980df",
+      "sheet_metal": "7bf5818927daeec27e37c0d06e2b754078d4f133013932060d8745af9bbd4d3d",
+      "vial": "19fa0187e0be90674ffe1aa34ea748fd90de4275be67caa20d3541c184cc3995",
+      "wallplugs": "afba321c03b1d21515a1655a8c887f418b6ac6a05569c0e075f2d9d06f65f713",
+      "walnuts": "e60d51c02f73ffa4bcd071ad48a7df6445dfa85cdc1e94e682d8befe2e0ec552"
+    },
+    "sources": {
+      "modal_round56_fast_pack.py": "a5362e795a64cb73a9c422a29e8d27a7841d687310235cc8408d8bf7afee33f2",
+      "modal_output_pack_fast.py": "50e1baa5731cc51e900fa3452288f3360a175f2ddfec2b0071fb595fc1afc6eb",
+      "modal_full_common.py": "67dcee14b610e9859c90c676f729b2f3bc0708a6ba9547fb0be73f95298ffb6a",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497",
+      "modal_round14_common.py": "21517f96773e7957215de60363b9b925a663ab50b10fea6ca600af8097c555aa",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b"
+    },
+    "protocol_commit": "0cf530c49964891bf358eeae687ea94a0c130bf4",
+    "identity": "eee280c040087ddb1c13272817c7721bf06a6215b8d20d2f848798d6db0f34a7"
+  },
+  "planned_usd": 0.16124333333333338,
+  "budget_guard": {
+    "gross_before_usd": 17.60694387,
+    "new_cap_usd": 0.2,
+    "cumulative_envelope": {
+      "gross_usd": 17.60694387,
+      "anchor_study": null,
+      "anchor_upper_bound_usd": null,
+      "additional_registered_compute_caps": [],
+      "new_compute_cap_usd": 0.2,
+      "compute_upper_bound_usd": 17.806943869999998,
+      "egress_hold_usd": 0.6,
+      "reserve_usd": 2,
+      "projected_upper_bound_usd": 20.40694387
+    },
+    "reserve_usd": 2,
+    "main_cap_usd": 30
+  }
+}

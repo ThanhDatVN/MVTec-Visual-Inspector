@@ -1,0 +1,640 @@
+{
+  "passed": true,
+  "categories": {
+    "can-port": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "can/validation/good/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "can/validation/good/001_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "can/validation/good/002_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "can/test_public/bad/000_overexposed.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "can/test_public/bad/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "can/test_public/bad/000_shift_1.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        }
+      ],
+      "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+      "private_rgb_opened": 0
+    },
+    "fabric-port": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "fabric/validation/good/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "fabric/validation/good/001_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "fabric/validation/good/002_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "fabric/test_public/bad/000_overexposed.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "fabric/test_public/bad/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "fabric/test_public/bad/000_shift_1.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        }
+      ],
+      "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+      "private_rgb_opened": 0
+    },
+    "fruit_jelly-port": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "fruit_jelly/validation/good/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "fruit_jelly/validation/good/001_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "fruit_jelly/validation/good/002_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "fruit_jelly/test_public/bad/000_overexposed.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "fruit_jelly/test_public/bad/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "fruit_jelly/test_public/bad/000_shift_1.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        }
+      ],
+      "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+      "private_rgb_opened": 0
+    },
+    "rice-port": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "rice/validation/good/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "rice/validation/good/001_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "rice/validation/good/002_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "rice/test_public/bad/000_overexposed.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "rice/test_public/bad/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "rice/test_public/bad/000_shift_1.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        }
+      ],
+      "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+      "private_rgb_opened": 0
+    },
+    "sheet_metal-port": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "sheet_metal/validation/good/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "sheet_metal/validation/good/001_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "sheet_metal/validation/good/002_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "sheet_metal/test_public/bad/000_overexposed.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "sheet_metal/test_public/bad/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "sheet_metal/test_public/bad/000_shift_1.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        }
+      ],
+      "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+      "private_rgb_opened": 0
+    },
+    "vial-port": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "vial/validation/good/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "vial/validation/good/001_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "vial/validation/good/002_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "vial/test_public/bad/000_overexposed.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "vial/test_public/bad/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "vial/test_public/bad/000_shift_1.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        }
+      ],
+      "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+      "private_rgb_opened": 0
+    },
+    "wallplugs-port": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "wallplugs/validation/good/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "wallplugs/validation/good/001_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "wallplugs/validation/good/002_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "wallplugs/test_public/bad/000_overexposed.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "wallplugs/test_public/bad/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "wallplugs/test_public/bad/000_shift_1.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        }
+      ],
+      "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+      "private_rgb_opened": 0
+    },
+    "walnuts-port": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "walnuts/validation/good/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "walnuts/validation/good/001_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "walnuts/validation/good/002_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": false
+        },
+        {
+          "id": "walnuts/test_public/bad/000_overexposed.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "walnuts/test_public/bad/000_regular.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        },
+        {
+          "id": "walnuts/test_public/bad/000_shift_1.png",
+          "relative_rms": 0.0,
+          "bit_equal": true,
+          "maximum_absolute_error": 0.0,
+          "native_float16_maximum_ulp": 0,
+          "native_float16_unequal_pixels": 0,
+          "fusion_gate_changed_pixels": 0,
+          "historical_1e7_gate_passed": true,
+          "delivery_equivalence_passed": true,
+          "public_mask_pixels_equal": true
+        }
+      ],
+      "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa",
+      "private_rgb_opened": 0
+    }
+  },
+  "private_rgb_opened": 0,
+  "images": 48,
+  "model_identity": "bc557b90ecac781e2096fe3f09b907ebbd17c47ee8e20abb26964d37054a58fa"
+}

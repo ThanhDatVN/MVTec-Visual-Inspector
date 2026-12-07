@@ -1,0 +1,76 @@
+{
+  "cap_usd": 1.0,
+  "held_reservations_usd": 0.8906073263888887,
+  "attempts": [
+    {
+      "stage": "bridge",
+      "status": "failed",
+      "seconds": 150.23726919700002,
+      "hourly_usd": 0.2532,
+      "error": "RuntimeError:Scoped transfer failed: TimeoutError"
+    }
+  ],
+  "reservations_without_attempt_receipt": [
+    {
+      "account": 4,
+      "action": "can",
+      "hourly_usd": 0.2532,
+      "reserved_usd": 0.08650999999999999,
+      "started_utc": 1796653943.9993095
+    },
+    {
+      "account": 4,
+      "action": "fabric",
+      "hourly_usd": 0.2532,
+      "reserved_usd": 0.08650999999999999,
+      "started_utc": 1796653943.9995954
+    },
+    {
+      "account": 4,
+      "action": "fruit_jelly",
+      "hourly_usd": 0.2532,
+      "reserved_usd": 0.08650999999999999,
+      "started_utc": 1796653943.9998715
+    },
+    {
+      "account": 4,
+      "action": "rice",
+      "hourly_usd": 0.2532,
+      "reserved_usd": 0.08650999999999999,
+      "started_utc": 1796653944.0001512
+    },
+    {
+      "account": 4,
+      "action": "sheet_metal",
+      "hourly_usd": 0.2532,
+      "reserved_usd": 0.08650999999999999,
+      "started_utc": 1796653944.0004
+    },
+    {
+      "account": 4,
+      "action": "vial",
+      "hourly_usd": 0.2532,
+      "reserved_usd": 0.08650999999999999,
+      "started_utc": 1796653944.0006785
+    },
+    {
+      "account": 4,
+      "action": "wallplugs",
+      "hourly_usd": 0.2532,
+      "reserved_usd": 0.08650999999999999,
+      "started_utc": 1796653944.0009496
+    },
+    {
+      "account": 4,
+      "action": "walnuts",
+      "hourly_usd": 0.2532,
+      "reserved_usd": 0.08650999999999999,
+      "started_utc": 1796653944.001203
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 0,
+    "failed": 0.010566687933522334
+  },
+  "scope": "Worker active estimate excludes controller/startup/storage/egress, not an invoice"
+}

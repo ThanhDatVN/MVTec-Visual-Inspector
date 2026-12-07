@@ -29,7 +29,7 @@ strong-mask pixels. The local joint proof uses the actual and original B, plus
 the separately public-verified PCA/mining arrays. Canonical native F16 metrics
 must replay within1e-10; each actual category and regular/shift scope must stay
 within0.003, retain the four prior utility contrasts and original mask counts,
-and keep quantization metric error within0.003. This final joint proof is pending.
+and keep quantization metric error within0.003. The [actual joint proof](49-actual-native-public-replay.md) subsequently passes: macro0.688688427137, canonical metric error0 and maximum actual metric difference7.10e-8; all1084 original strong masks are pixel equal.
 
 The architecture, weights, scalers, tails, mask policy and seed were frozen before
 private features. Independently qualified components may cache private inference
@@ -41,8 +41,8 @@ submission archive yet.
 The input inventory contains4090 originals across both private splits. The final
 bundle requires8180 native TIFF/PNG outputs, strict finite float16/binary readback,
 the unchanged official checker, archive-member SHA readback and final archive SHA.
-The user will upload the finished archive manually. Local CPU validation passed
-554 tests; the resumable download test subsequently passed separately.
+The user will upload the finished archive manually. Local CPU validation subsequently passed
+560 tests, including transport, context restore and strict archive readback checks.
 
 See the [execution plan](../docs/24-research-to-submission.md),
 [seed confirmations](47-all-eight-seed-confirmation.md), and
