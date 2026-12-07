@@ -19,6 +19,7 @@ Maximum actual/canonical metric difference is 7.10e-08, versus the registered 0.
 
 PCA and mining maps reproduce every public original exactly. Combined classic maps are exact except for a tiny fabric drift (maximum RMS9.61e-6, native F16 one ULP); all1084 strong masks are pixel equal to the immutable reference. The actual combined result above includes that drift. The rejected separated-process sheet-metal regression and H100 PCA regression remain preserved.
 
-The source4 cache is an exact SHA-verified mirror of the original bundle. Full classic allocation is USD6.08, with original model arithmetic and four independent A10 categories allowed concurrently under the same sum-of-slots cap. Account4 independently passed all24 normal and24 public portability fixtures before launch. Mining full4090 is complete and SHA-indexed; PCA and classic full inference are running. Final8180-file native export, the unchanged official checker, archive readback and local download/readback remain required. No archive is declared ready here.
+The source4 cache is an exact SHA-verified mirror of the original bundle. Account4 independently passes all24 normal and24 public portability fixtures before full launch. All three private components subsequently complete4090 originals. The complete native8180-file archive, unchanged official checker and independent local readback pass on08 December; see the [final submission receipt](50-full-native-submission.md). This report establishes public replay only, with no private quality score.
+
 
 [Machine-readable quality proof](studies/modal/full-deployment-public-quality.json). [Deployment parity history](48-deployment-parity.md). [Execution plan](../docs/24-research-to-submission.md).

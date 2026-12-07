@@ -40,3 +40,5 @@ Trước hết hoàn tất và bàn giao bản nộp sum10 hiện tại cùng ch
 Probe không có quyền cấp private eligibility. Một candidate mới cần normal numerical/calibration gates, replay đối chứng, đánh giá đủ8 nhóm và regular/shift, macro/worst-category safeguards, paired seed confirmation và native float16/mask checks trước một lượt full khác. Đăng ký con số gate trước khi chấm candidate; không suy gate từ bảng chẩn đoán này. Public vẫn là development đã dùng lại, kể cả khi chưa xem một ablation cụ thể.
 
 Những đường đã fail vẫn đóng: exposure/flat-field normalization, làm rỗng mask theo image threshold, attenuation highlight, đổi normalization để che regression, local PCA trực tiếp, và tăng độ phân giải đồng loạt. Một cơ chế mới phải có đối chứng phân biệt được nó với các thất bại này.
+
+Cập nhật 08/12/2026: bản nộp sum10 đã hoàn tất full inference, checker chính thức và kiểm tra local toàn bộ archive. Xem [bản bàn giao](../reports/50-full-native-submission.md). Ba hướng phía trên là kế hoạch nghiên cứu tiếp theo, chưa thay đổi công thức đã khóa của bản nộp này.
