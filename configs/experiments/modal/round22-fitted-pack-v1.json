@@ -1,0 +1,13 @@
+{
+  "stage": "Pack frozen classic banks, recovered mask banks and PCA coefficients for owner-only full inference",
+  "account": 1,
+  "budget_usd": 0.1,
+  "egress_cap_usd": 0.65,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "lanes": {"classic": 2, "pca": 5},
+  "execution": {"worker_seconds": 900, "controller_seconds": 5400, "retries": 0},
+  "new_fit": false,
+  "new_gpu_inference": false,
+  "private_rgb_opened": 0,
+  "production_promotion": false
+}
