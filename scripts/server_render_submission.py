@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STUDIES = ROOT / "reports/studies/modal"
 
 
-def render(output, *, pack_paths=None):
+def render(output, *, pack_paths=None, checkpoint_root=None):
     from modal_stage_audit import closed
 
     output = Path(output).resolve()
@@ -54,7 +54,8 @@ def render(output, *, pack_paths=None):
     environment = {"opencv": cv2.__version__, "numpy": np.__version__, "tifffile": tifffile.__version__}
     identity = hash_object({"private_archives": indices, "quality_sha256": hash_file(quality_path), "input_manifest_sha256": hash_file(manifest),
                             "renderer_sha256": hash_file(__file__), "environment": environment})
-    provenance = ROOT / "artifacts/private-export/render" / identity[:20]
+    checkpoint_base = Path(checkpoint_root) if checkpoint_root else ROOT / "artifacts/private-export/render"
+    provenance = checkpoint_base / identity[:20]
     provenance.mkdir(parents=True, exist_ok=True)
     output.mkdir(parents=True, exist_ok=True)
     rows_out = []
