@@ -13,3 +13,5 @@ Cả hai candidate qua điều kiện tăng macro≥0,003, worst-category≥−0
 Quy tắc chọn theo macro chọn **bỏ gate** toàn cục, giữ seed0, clipping PCA3/HM10, hệ số0,1 và mask mạnh độc lập. Giả thuyết gate cứng chặn supplier có ích nhận thêm bằng chứng; public được dùng lại nhiều lần nên chưa suy ra điểm private. Không chọn theo category, không thay gate sau khi đọc kết quả.
 
 Candidate **chưa được triển khai**: phải qua paired seed1/2 và các kiểm tra native/export trước khi tạo archive mới. Bản nộp thử sum10 cũ vẫn giữ nguyên để người dùng có thể nộp lấy điểm. [Kết quả](studies/modal/round61-support-gates/candidates.json), [protocol](../docs/26-support-and-native-probes.md), [xác nhận seed đã đăng ký](../configs/experiments/modal/round63-support-seeds-v1.json).
+
+Cập nhật cùng ngày: [R63 đã qua cả hai seed](53-ungated-seed-confirmation.md), bao gồm toàn bộ contrasts ở cả8 nhóm và phạm vi6 nhóm mở rộng. R64 đang tạo archive thử mới; chưa có điểm private hoặc chốt phương pháp cuối.
