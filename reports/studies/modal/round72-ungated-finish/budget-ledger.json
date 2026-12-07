@@ -1,0 +1,34 @@
+{
+  "cap_usd": 0.85,
+  "held_reservations_usd": 0.7977084375000001,
+  "attempts": [
+    {
+      "stage": "finalize",
+      "status": "completed",
+      "seconds": 3021.2194915070004,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "status": "completed",
+      "seconds": 244.38402895299998,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    }
+  ],
+  "reservations_without_attempt_receipt": [
+    {
+      "account": 5,
+      "action": "recovery",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.31984333333333337,
+      "started_utc": 1796676306.993684
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 0.2877359546360867,
+    "failed": 0
+  },
+  "scope": "Worker active estimate excludes controller/startup/storage/egress, not an invoice"
+}

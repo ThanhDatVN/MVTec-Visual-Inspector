@@ -1,0 +1,40 @@
+{
+  "identity": "a6fa7056bd3d29f727b71412cdeffd9ea35fc4d7eeef59d41f9a469b6afb8a8b",
+  "category": "wallplugs",
+  "phase": "candidates",
+  "images": 150,
+  "aupro_005": {
+    "incumbent_f16": {
+      "all": 0.764549552061017,
+      "regular": 0.807198295761627,
+      "shift": 0.7619126249718788
+    },
+    "uniform_f32": {
+      "all": 0.766849133056815,
+      "regular": 0.8120802047410008,
+      "shift": 0.764163392948892
+    },
+    "uniform_f16": {
+      "all": 0.7668476517132455,
+      "regular": 0.8120676132692795,
+      "shift": 0.7641573230473093
+    },
+    "rgb_f32": {
+      "all": 0.7687207328939341,
+      "regular": 0.8128484535324981,
+      "shift": 0.76594573028136
+    },
+    "rgb_f16": {
+      "all": 0.7687137975947453,
+      "regular": 0.8128404852876064,
+      "shift": 0.7659375254320084
+    }
+  },
+  "incumbent_replay_max_absolute_error": 0.0,
+  "mask_sha_and_counts_match": true,
+  "quantization_errors": {
+    "uniform": 1.2591471721390413e-05,
+    "rgb": 8.204849351600707e-06
+  },
+  "passed": true
+}

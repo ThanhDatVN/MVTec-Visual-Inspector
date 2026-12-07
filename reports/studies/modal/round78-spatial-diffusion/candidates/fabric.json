@@ -1,0 +1,40 @@
+{
+  "identity": "a6fa7056bd3d29f727b71412cdeffd9ea35fc4d7eeef59d41f9a469b6afb8a8b",
+  "category": "fabric",
+  "phase": "candidates",
+  "images": 156,
+  "aupro_005": {
+    "incumbent_f16": {
+      "all": 0.7943967267455687,
+      "regular": 0.8111900257003737,
+      "shift": 0.792809229935045
+    },
+    "uniform_f32": {
+      "all": 0.7873989163670433,
+      "regular": 0.8055489481308795,
+      "shift": 0.7858717082375472
+    },
+    "uniform_f16": {
+      "all": 0.787380915742944,
+      "regular": 0.8054942820683378,
+      "shift": 0.7858434988022136
+    },
+    "rgb_f32": {
+      "all": 0.7898684104670102,
+      "regular": 0.8093261606349085,
+      "shift": 0.7881941907822332
+    },
+    "rgb_f16": {
+      "all": 0.7898802285345349,
+      "regular": 0.8093438153750959,
+      "shift": 0.7882065586365483
+    }
+  },
+  "incumbent_replay_max_absolute_error": 0.0,
+  "mask_sha_and_counts_match": true,
+  "quantization_errors": {
+    "uniform": 5.4666062541675053e-05,
+    "rgb": 1.765474018744495e-05
+  },
+  "passed": true
+}

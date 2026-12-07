@@ -1,0 +1,40 @@
+{
+  "identity": "a6fa7056bd3d29f727b71412cdeffd9ea35fc4d7eeef59d41f9a469b6afb8a8b",
+  "category": "can",
+  "phase": "candidates",
+  "images": 162,
+  "aupro_005": {
+    "incumbent_f16": {
+      "all": 0.3084437026663185,
+      "regular": 0.34022915102730145,
+      "shift": 0.30045567744890933
+    },
+    "uniform_f32": {
+      "all": 0.26928793652866667,
+      "regular": 0.29957743471746623,
+      "shift": 0.26152392089782167
+    },
+    "uniform_f16": {
+      "all": 0.269279411828054,
+      "regular": 0.2995709522382804,
+      "shift": 0.26151595102108777
+    },
+    "rgb_f32": {
+      "all": 0.2943163243247977,
+      "regular": 0.3240732850093326,
+      "shift": 0.28650261739242233
+    },
+    "rgb_f16": {
+      "all": 0.29429589973458237,
+      "regular": 0.3241088944996332,
+      "shift": 0.2864802882416266
+    }
+  },
+  "incumbent_replay_max_absolute_error": 0.0,
+  "mask_sha_and_counts_match": true,
+  "quantization_errors": {
+    "uniform": 8.52470061268873e-06,
+    "rgb": 3.5609490300625435e-05
+  },
+  "passed": true
+}

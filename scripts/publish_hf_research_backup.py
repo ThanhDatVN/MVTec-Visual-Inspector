@@ -43,11 +43,11 @@ license: mit
 
 This repository preserves Git bundles of source code, experiment configurations and research receipts.
 It is a recovery copy for the project owner. It is not a benchmark dataset or pretrained model release.
-Raw dataset images, credentials, vendor backbone weights and the 16.89 GB trial prediction archive are excluded.
+Raw dataset images, credentials, vendor backbone weights and native prediction archives are excluded.
 The original dataset and model licenses still apply to separately acquired inputs.
 
 See `latest.json` for source commit, bundle SHA256 and restore command.
-The trial submission is documented in `reports/50-full-native-submission.md` inside the Git snapshot.
+Trial archives and subsequent research are indexed in `reports/README.md` inside the Git snapshot.
 New experiments do not imply a verified improvement on the benchmark server.
 """
     info = api.create_commit(repo_id=repo, repo_type="dataset", commit_message="Back up research snapshot " + commit[:12], operations=[

@@ -36,6 +36,13 @@ git history of these files is therefore part of the evidence.
 | 24 | [Research to submission](24-research-to-submission.md) | Full-eight mining/tail checks, alternatives, mask replay and conditions for a new server archive |
 | 25 | [Next mechanism tests](25-next-mechanism-tests.md) | Public region diagnostics and normal/synthetic hypotheses after sum10 |
 | 26 | [Support gates and native probes](26-support-and-native-probes.md) | Prospective R61 gate comparison and capped R60 native7B mechanism screen |
+| 27 | [Matched native ablation](27-matched-native-ablation.md) | Capacity/locality/direction family and execution-only completion |
+| 28 | [Additive supplier control](28-additive-native-control.md) | One conditional preservation-of-PCA contrast, registered before candidate quality |
+| 29 | [Nonlinear direction normal profile](29-directed-mining-normal.md) | Paired pointwise mining with source17/33 and target17 |
+| 30 | [Nonlinear direction public pilot](30-directed-public-pilot.md) | Finite self/direct by replace/add family, strict component and utility gates |
+| 31 | [Native early exit](31-native-early-exit.md) | Exact intermediate features and bounded warm-runtime comparison |
+| 32 | [Spatial refinement](32-spatial-refinement.md) | Finite uniform/RGB diffusion controls with native metrics and seed safeguards |
+| 33 | [Trial decision](33-trial-decision.md) | Evidence supporting the ungated trial, closed families and delivery checks |
 
 [templates/model-card.md](templates/model-card.md) is the template behind
 [MODEL_CARD.md](../MODEL_CARD.md).

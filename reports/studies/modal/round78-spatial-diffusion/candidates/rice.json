@@ -1,0 +1,40 @@
+{
+  "identity": "a6fa7056bd3d29f727b71412cdeffd9ea35fc4d7eeef59d41f9a469b6afb8a8b",
+  "category": "rice",
+  "phase": "candidates",
+  "images": 132,
+  "aupro_005": {
+    "incumbent_f16": {
+      "all": 0.7782371619471998,
+      "regular": 0.7763795279739002,
+      "shift": 0.7789837097021155
+    },
+    "uniform_f32": {
+      "all": 0.7855335810547648,
+      "regular": 0.7836600085524684,
+      "shift": 0.7863247505490208
+    },
+    "uniform_f16": {
+      "all": 0.7855336521114783,
+      "regular": 0.783654888106145,
+      "shift": 0.7863230527361825
+    },
+    "rgb_f32": {
+      "all": 0.785898937169574,
+      "regular": 0.7844296772740964,
+      "shift": 0.7866211756142168
+    },
+    "rgb_f16": {
+      "all": 0.7858946640592807,
+      "regular": 0.7844273572997825,
+      "shift": 0.7866177936297153
+    }
+  },
+  "incumbent_replay_max_absolute_error": 0.0,
+  "mask_sha_and_counts_match": true,
+  "quantization_errors": {
+    "uniform": 5.120446323392258e-06,
+    "rgb": 4.273110293384619e-06
+  },
+  "passed": true
+}
