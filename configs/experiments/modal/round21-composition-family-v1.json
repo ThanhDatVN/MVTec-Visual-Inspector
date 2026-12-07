@@ -1,0 +1,27 @@
+{
+  "stage": "Finite composition-by-tail-cap ablation before seed1/2 public queries",
+  "account": 4,
+  "budget_usd": 1.0,
+  "future_seed_screen_cap_usd": 10.0,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "variants": {"add3": {"operation": "sum", "tail_clip": 3}, "max10": {"operation": "max", "tail_clip": 10}, "add10": {"operation": "sum", "tail_clip": 10}},
+  "preference_if_exact_tie": ["add3", "max10", "add10"],
+  "pca_bonus": "clip(PCA-1,0,3)",
+  "mining_bonus": "clip((HM-q95)/(q99-q95),0,tail_clip)",
+  "fusion": "B +0.1*combine(pca_bonus,mining_bonus)*(B>=1)",
+  "decisions": {
+    "current": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+    "mining_tail": {"macro_aupro_delta_min": 0, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+    "pca_tail": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+    "max3": {"macro_aupro_delta_min": 0, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0}
+  },
+  "selection": "Highest all-eight macro among candidates passing every contrast and float16 gate; exact ties follow fixed preference. If none passes, retain max3 only if its R56 gate passed. No category or seed selection.",
+  "quantization_max_absolute_metric_error": 0.003,
+  "execution": {"score_seconds": 900, "controller_seconds": 10800, "max_inflight": 2, "retries": 0},
+  "normal_statistics": "SHA-pinned R56 validation/good calibration, no new fit",
+  "allowed_overlap": "Only already registered round19 normal-only paired fit, cap4.5; final family choice before seed1/2 public queries",
+  "new_gpu_inference": false,
+  "mask_changes": false,
+  "private_submission": false,
+  "production_promotion": false
+}
