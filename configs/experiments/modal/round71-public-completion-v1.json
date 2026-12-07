@@ -1,0 +1,148 @@
+{
+  "stage": "Complete only wall public inference on owned account4 from exact transferred fitted weights and normal statistics",
+  "account": 4,
+  "budget_usd": 1.2,
+  "egress_hold_usd": 0.3,
+  "retained_failed_envelope_usd": 0,
+  "future_other_hold_usd": 2.75,
+  "overhead_reserve_usd": 2.0,
+  "failed_hold_breakdown_usd": {},
+  "prospective_allocation": "Source3 retains its failed-call/egress envelopes; account4 retains1.25 legacy egress and1.5 followup plus2 overhead.",
+  "execution_reuse": "Completed metal predictions and wall weights/normal fixtures from R70 source bridge; no new fit or calibration. Same family and gates. Only data-root remapping to existing account4 SHA-identical cache.",
+  "categories": [
+    "sheet_metal",
+    "wallplugs"
+  ],
+  "arms": [
+    "global_raw",
+    "raw_expanded",
+    "global_debiased_fixed",
+    "global_debiased_ev99",
+    "local_raw",
+    "local_debiased",
+    "self",
+    "directed"
+  ],
+  "eligible_arms": [
+    "raw_expanded",
+    "global_debiased_fixed",
+    "global_debiased_ev99",
+    "local_raw",
+    "local_debiased",
+    "self",
+    "directed"
+  ],
+  "tie_preference": [
+    "self",
+    "global_debiased_fixed",
+    "raw_expanded",
+    "global_debiased_ev99",
+    "directed",
+    "local_raw",
+    "local_debiased"
+  ],
+  "normal_ranks": {
+    "sheet_metal": {
+      "raw": [
+        781,
+        518
+      ],
+      "expanded": [
+        1463,
+        1167
+      ],
+      "local": [
+        194,
+        128
+      ]
+    },
+    "wallplugs": {
+      "raw": [
+        1057,
+        789
+      ],
+      "expanded": [
+        1351,
+        1158
+      ],
+      "local": [
+        263,
+        196
+      ]
+    }
+  },
+  "rank_policy": "Global raw rank from R65 EV99 normals; expanded raw is matched to debiased EV99 rank. Fixed debiased rank equals raw. Local K4 uses floor((global_raw_rank+1)/4)-1 each component, so total PCA basis+mean storage never exceeds global and differs by at most3 feature columns/layer. Projection32 is shared fixed preprocessing, extra compute disclosed.",
+  "centroids": {
+    "k": 4,
+    "iterations": 25,
+    "seed": 0,
+    "tokens_per_original": 256,
+    "sampling": "CPU torch randperm seeded original ordinal, same selected tokens raw/debiased; cluster only layer38 as old R27",
+    "fit": "Separate raw/debiased centroids; all native tokens from same64 originals fit both layers per cluster",
+    "minimum_original_coverage": 8,
+    "minimum_tokens_per_component": 4097
+  },
+  "normal_calibration": "All19/33 validation/good outside fit. PCA layer P95 on min component residual, then joint-component normalized-layer mean/min followed by aggregate P95. Directed/self use identical whole-frame normal P95 on linear residual. No masks or anomaly inputs fit statistics.",
+  "source": "Closed R65 moments/fits and exact R7 native data/checkpoint. Raw H100 PCA controls compared to its own frozen H100 source, not substituted for old A100 parity.",
+  "teacher_layers": [
+    17,
+    33,
+    38,
+    39
+  ],
+  "query_precision": "Float32 with TF32 disabled, validated against explicit float64 oracle on first3 validation originals for every arm",
+  "normal_gate": {
+    "float32_relative_rms_max": 0.0001,
+    "legacy_h100_raw_relative_rms_max": 0.0001,
+    "pca_orthogonality_max": 1e-08,
+    "finite_nonconstant_maps": true
+  },
+  "execution": {
+    "normal_seconds": 480,
+    "public_seconds": 720,
+    "pack_seconds": 300,
+    "controller_seconds": 10800,
+    "max_inflight": 2,
+    "retries": 0,
+    "restore_seconds": 600
+  },
+  "max_public_archive_bytes": 2576980377,
+  "local_metric_engine": "Shared labels/negative draws and exact float32 storage; CPU fixtures plus exact replay of incumbent ungated on both entire public categories before candidate evaluation",
+  "incumbent_replay_metric_tolerance": 1e-10,
+  "legacy_h100_raw_metric_tolerance": 0.003,
+  "quantization_metric_tolerance": 0.003,
+  "utility_formula": "B+0.1*(clip(new_supplier-1,0,3)+clip((HM-q95)/width,0,10)); frozen actual B/HM and tail, ungated, original strong masks",
+  "primary_decision": {
+    "macro_aupro_delta_min": 0.003,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "component_decision": {
+    "macro_aupro_delta_min": 0.01,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "matched_decision": {
+    "macro_aupro_delta_min": 0,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "additional_component_contrasts": {
+    "global_debiased_ev99": [
+      "raw_expanded"
+    ],
+    "local_debiased": [
+      "local_raw",
+      "global_debiased_fixed"
+    ],
+    "directed": [
+      "self"
+    ]
+  },
+  "selection": "Highest fused native-F16 macro among eligible arms passing component-vs-global_raw, utility-vs-incumbent, additional matched contrasts and F32/F16 gates; tie preference fixed. Controls may win only if included in eligible_arms before scoring. No category switching. None passes means retain verified ungated trial.",
+  "promotion": "A pilot pass only opens a separately costed full-eight confirmation, paired supplier seeds and native checks. No private inference or final-method declaration in R66.",
+  "private_gt_opened": 0,
+  "private_quality_evaluated": false,
+  "production_promotion": false,
+  "inference_data_root": "/data/round14-seed"
+}
