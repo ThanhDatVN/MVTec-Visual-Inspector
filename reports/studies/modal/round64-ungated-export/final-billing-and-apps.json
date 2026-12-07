@@ -1,0 +1,62 @@
+{
+  "account": 5,
+  "captured_at_utc": "2026-12-07T19:43:06.139577+00:00",
+  "root_call_id": "fc-01M98YVPDDC1NFJXP3HMKEJH19",
+  "root_call": {
+    "status": "failed",
+    "sdk_raised": {
+      "type": "AssertionError",
+      "message": ""
+    }
+  },
+  "source_checks": {
+    "modal_round64_ungated_export.py": true,
+    "modal_export_context.py": true,
+    "server_render_ungated.py": true,
+    "server_ungated_recipe.py": true,
+    "server_selected_recipe.py": true,
+    "research_support_gates.py": true,
+    "server_validate_bundle.py": true,
+    "server_finalize_bundle.py": true,
+    "modal_stage_audit.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-HvCehreDxRK7e6LqMQTfYR",
+      "description": "mvi-round64-ungated-export",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-08 02:14:06+07:00",
+      "stopped_at": "2026-12-08 02:35:16+07:00"
+    }
+  ],
+  "shutdown": {
+    "app_id": "ap-HvCehreDxRK7e6LqMQTfYR",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-08 02:35:16+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "18.00839170",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02502819",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "17.27163383",
+      "Volumes": "0.71336351"
+    },
+    "adjustments": {
+      "Credits": "-17.27000000",
+      "Free Storage": "-0.71336351",
+      "Network Egress Allowance": "-0.02502819",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

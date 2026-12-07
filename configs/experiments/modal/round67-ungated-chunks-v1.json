@@ -1,0 +1,16 @@
+{
+  "stage": "Durable CPU chunks resume verified native output after R64 terminal root failure",
+  "account": 5, "budget_usd": 1.2,
+  "egress_hold_usd": 6.0, "retained_failed_export_envelope_usd": 0.7,
+  "future_research_hold_usd": 1.5, "overhead_reserve_usd": 2.0,
+  "submission_name": "mvi-ad2-global-sum10-ungated-seed0-20261208",
+  "recipe": {"operation": "sum", "tail_clip": 10, "support_gate": "none"},
+  "render_pages": [[0,512],[512,1024],[1024,1536],[1536,2048],[2048,2560],[2560,3072],[3072,3584],[3584,4090]],
+  "render_seconds": 900, "finalize_seconds": 2400, "recovery_seconds": 2400, "controller_seconds": 18000,
+  "max_inflight": 2, "retries": 0, "conditional_recovery_slots": 1,
+  "recovery_policy": "One separately reserved CPU slot may recover one terminal failed render page OR finalizer; require observed terminal call graph including TIMEOUT. No duplicate pending call, no second recovery, original deadlines remain durable.",
+  "reuse": "Validate old R64 marker identity from exact old renderer SHA, same quality/inputs/environment, all input IDs and actual map/mask SHA. Link each reused row to old identity under a new chunk-renderer identity. Preserve old receipts/files.",
+  "finalization": "Require all4090 new markers, then unchanged strict/official checker and per-member archive readback; recovery writes a fresh package-recovery folder",
+  "new_gpu_inference": false, "private_gt_opened": 0, "private_quality_evaluated": false, "web_submitted": false,
+  "final_method_declared": false
+}
