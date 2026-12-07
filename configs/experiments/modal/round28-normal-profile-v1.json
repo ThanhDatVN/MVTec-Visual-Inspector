@@ -1,0 +1,15 @@
+{
+  "stage": "Profile restored inference-only components on three frozen validation normals per category",
+  "lanes": {"classic": {"account": 2, "gpu": "A10", "budget_usd": 1.0}, "teacher": {"account": 5, "gpu": "H100", "budget_usd": 3.1}},
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "worker_seconds": 240,
+  "controller_seconds": 7200,
+  "normals_per_category": 3,
+  "warm_repeat": 1,
+  "maximum_relative_rms": {"base": 0.0000001, "hm": 0.00001, "pca": 0.01},
+  "private_rgb_opened": 0,
+  "public_rgb_opened": 0,
+  "optimizer_steps": 0,
+  "new_fit": false,
+  "retries": 0
+}
