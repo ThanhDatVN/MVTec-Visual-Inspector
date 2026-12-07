@@ -396,6 +396,22 @@ validation metadata; independently read/hash every archive member locally.
 This avoids downloading every private quarter map to the laptop and uses no
 GPU. All quality/model gates remain unchanged; the user still submits manually.
 
+Measured full-classic reservation is USD6.070546 (1.20 public warm mean plus
+cold/load and 120s/category). It does not fit account3's remaining ceiling;
+do not launch that planned route or silently shrink its safeguards. R53/R54
+instead prepare/qualify the same immutable classic bundle and exact inputs on
+account4. Its live gross is USD19.205442. Historical source4 egress transfers
+to accounts2/5 have already completed with whole-file SHA verification; retain
+their old records but release those future transfer holds, with no additional
+old reads authorized. A USD1 preparation cap, USD6.80 future port/full/pack
+hold, USD0.60 output egress and USD2 reserve give a USD29.605442 worst bound.
+Account1 allows one additional USD0.50 classic-bundle read to account4; its
+current gross plus that hold and USD2 remains below USD30. Account3's completed
+preparation and 48-image qualification remain valid historical evidence, but
+no private classic GPU inference ran there. Account4 must independently pass
+the same 48-image qualification and the actual all-public joint proof before
+full classic inference. No weights, statistics, mask rules or seed change.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
