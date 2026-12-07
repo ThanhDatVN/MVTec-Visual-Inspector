@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "images": 4090,
+  "files": 8180,
+  "native_cpu_public_fixtures_bit_equal": 8,
+  "archive": {
+    "path": "package/mvi-ad2-global-sum10-ungated-seed0-20261208.tar.gz",
+    "bytes": 17121118621,
+    "sha256": "b313e1369fdb19df4e6af1487d5347a3be6c9edc79b0bb315a17510f4449f468"
+  },
+  "validation": {
+    "path": "package/validation.json",
+    "bytes": 1104314,
+    "sha256": "43420ea656087dde34d44dea6fa44f6c6c0386598a7d46d621542ba5a68d91df"
+  },
+  "official_checker_passed": true,
+  "archive_members_readback": true,
+  "input_archives": {
+    "base": {
+      "path": "outputs.tar",
+      "sha256": "b2a07b3c1cdf51701a87c554372c5eaaad36813182b9ff8b0d02c0541663a94a",
+      "bytes": 3442606080,
+      "index_sha256": "51986c76ed69987f44a369660d2b69a3ea2ab5e8304037a828ac05559f909df9",
+      "files": 8197,
+      "images": 4090,
+      "remote_path": "/round44-base-private-pack/6bd596438a531423434f/outputs.tar"
+    },
+    "pca": {
+      "path": "outputs.tar",
+      "sha256": "31790d70f8ac15348dfd97025bd2678f1d7010d23e08e2c926295795fa26d5e0",
+      "bytes": 3588915200,
+      "index_sha256": "b65eca593c2d4f83924efb8f2d707033a81e267e4d8f2ecaaf813c913293541f",
+      "files": 4107,
+      "images": 4090,
+      "remote_path": "/round44-pca-private-pack/0b80cba59873a8a17580/outputs.tar"
+    },
+    "hm": {
+      "path": "outputs.tar",
+      "sha256": "975085860606e006798433e481288e5c914cc93e72a690693f9216107d185cbe",
+      "bytes": 3520481280,
+      "index_sha256": "2fabff2472a4ad688a7cb7cc754de59820dee426d04ce4dc8f8569487252d282",
+      "files": 4107,
+      "images": 4090,
+      "remote_path": "/round44-hm-private-pack/eee280c040087ddb1c13/outputs.tar"
+    }
+  },
+  "public_quality_sha256": "371bd785ffadd4724ad1cbe69901e6ce881d2897b6c981dccabda25b56d5a072",
+  "reused_previous_renderer_images": 883,
+  "new_gpu_inference": false,
+  "private_gt_opened": 0,
+  "private_quality_evaluated": false,
+  "web_submitted": false,
+  "final_method_declared": false,
+  "repaired_page": {
+    "passed": true,
+    "identity": "7855730853744cf00d58de1a58ff003a138154ac83d832e7f44e2bcc4b9b6a95",
+    "start": 3072,
+    "stop": 3584,
+    "images": 512,
+    "reused_previous_renderer": 0,
+    "copied_parent_checkpoints": 3964
+  },
+  "conditional_recovery_used": false,
+  "original_terminal_failures": [],
+  "recovery_parent": {
+    "study": "round69-ungated-recovery",
+    "directory": "/round69-ungated-recovery/88b565a05c650548aeb7",
+    "launch_sha256": "4490ac11341d855cd8bd6b8e85fe44f92891aeb5644fbea37a8b8482b89e28e9",
+    "final_sha256": "0c2baed6d850d07b9ffebbc5ddba6e882059b0a85790df4531c4680997bc04e8"
+  }
+}

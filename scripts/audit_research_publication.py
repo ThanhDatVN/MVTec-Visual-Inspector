@@ -67,6 +67,7 @@ def main():
         ("round69-ungated-recovery", "failed_parent", {"launch_sha256": "round64-ungated-export/launch.json", "final_sha256": "round64-ungated-export/final-billing-and-apps.json"}),
         ("round69-ungated-recovery", "failed_driver", {"launch_sha256": "round67-ungated-chunks/launch.json", "final_sha256": "round67-ungated-chunks/final-billing-and-apps.json"}),
         ("round72-ungated-finish", "recovery_parent", {"launch_sha256": "round69-ungated-recovery/launch.json", "final_sha256": "round69-ungated-recovery/final-billing-and-apps.json"}),
+        ("round77-early-exit-recovery", "failed_parent", {"launch_sha256": "round76-early-exit/launch.json", "final_sha256": "round76-early-exit/final-billing-and-apps.json"}),
     ):
         path = ROOT / "reports/studies/modal" / study / "launch.json"
         if path.exists():
@@ -80,11 +81,24 @@ def main():
         payload = json.loads(path.read_text())["payload"]
         references += [("reports/studies/modal/round71-public-completion/local-candidates.json", payload["closed_linear_family_sha256"]),
                        ("reports/studies/modal/round73-additive-native/result.json", payload["closed_additive_sha256"])]
+    path = ROOT / "reports/studies/modal/round75-directed-public/launch.json"
+    if path.exists():
+        payload = json.loads(path.read_text())["payload"]
+        references += [("reports/studies/modal/round74-directed-normal/result.json", payload["normal_parent_result_sha256"]),
+                       ("reports/studies/modal/round71-public-completion/local-candidates.json", payload["linear_control_sha256"])]
     # A checkout must retain the same frozen source bytes as the latest payloads.
-    for study in ("round69-ungated-recovery", "round70-scorer-bridge", "round71-public-completion", "round72-ungated-finish", "round74-directed-normal"):
+    for study in ("round69-ungated-recovery", "round70-scorer-bridge", "round71-public-completion", "round72-ungated-finish", "round74-directed-normal",
+                  "round75-directed-public", "round76-early-exit", "round77-early-exit-recovery"):
         path = ROOT / "reports/studies/modal" / study / "launch.json"
         if path.exists():
             references += [("scripts/" + name, digest) for name, digest in json.loads(path.read_text())["payload"]["sources"].items()]
+    path = ROOT / "reports/studies/modal/round78-spatial-diffusion/replay.json"
+    if path.exists():
+        pinned = json.loads(path.read_text())["pinned"]
+        references += [(name, pinned[key]) for name, key in (("scripts/research_spatial_diffusion.py", "evaluator"),
+                       ("scripts/spatial_diffusion.py", "operator"), ("scripts/research_paired_aupro.py", "metric"),
+                       ("scripts/research_native_float32.py", "storage_adapter"),
+                       ("configs/experiments/modal/round78-spatial-diffusion-v1.json", "config"))]
     for name, digest in references:
         current = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
         versioned = hashlib.sha256(git("show", "HEAD:" + name)).hexdigest()
