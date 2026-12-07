@@ -22,6 +22,8 @@ def main():
     api.create_repo(repo, repo_type="dataset", private=True, exist_ok=True)
     assert api.repo_info(repo, repo_type="dataset").private
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    audit = json.loads((ROOT / "reports/studies/modal/git-publication-audit.json").read_text())
+    assert audit["passed"] and audit["source_commit"] == commit
     folder = ROOT / "artifacts/research/hf-backup"
     folder.mkdir(parents=True, exist_ok=True)
     bundle = folder / (commit[:12] + ".bundle")

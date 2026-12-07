@@ -4,6 +4,13 @@
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
 ![License](https://img.shields.io/badge/code-MIT-green)
 
+Current research (08 Dec 2026): the ungated sum10 recipe reaches **0.701666 AU-PRO@0.05**
+on reused public development data and passes both additional seed confirmations.
+See [support-gate results](reports/51-support-gate-comparison.md),
+[seed confirmation](reports/53-ungated-seed-confirmation.md) and the
+[matched native ablation](docs/27-matched-native-ablation.md).
+Its new native archive is being finalized. Server scores below belong to the earlier v6 release.
+
 Industrial surface-defect **detection and localization learned from defect-free images only**
 (one-class anomaly detection). The project evaluated each method under a protocol fixed before the
 results, tested on three datasets, and finished with two submissions to MVTec's held-out benchmark
@@ -279,4 +286,4 @@ no code was copied.
 
 See [CITATION.cff](CITATION.cff).
 
-Latest research (08 Dec 2026): the [sum10 trial submission is ready](reports/50-full-native-submission.md):4090 private originals,8180 native TIFF/PNG files, official checking, cloud/local SHA readback and verified render provenance. Its actual native float16 public development macro AU-PRO is0.688688427, with both additional seeds confirmed and original strong masks. A separate preregistered [support-gate study](reports/51-support-gate-comparison.md) raises the reused-public macro to0.701666109 by removing the hard gate; seed1/2 confirmation is required before a new archive. [Native7B normal/synthetic probes](reports/52-native-mechanism-probe.md) open nuisance-subspace and directed-layer ablations, while ROI2x fails its screen. Each Modal account retains the30 USD cap and2 USD overhead reserve. The user uploads trial archives manually; no new private quality or web score is established.
+The [earlier sum10 trial archive](reports/50-full-native-submission.md) remains available with all8180 native files, official checking and cloud/local SHA readback. The separate ungated recipe passes [seed1/2 confirmation](reports/53-ungated-seed-confirmation.md), with public macros0.700742/0.700743. Its CPU export reuses the qualified private component caches. [Native7B probes](reports/52-native-mechanism-probe.md) led to a finite matched rank/locality/direction family; [normal-only profiling](reports/54-normal-mechanism-profile.md) and [the public protocol](docs/27-matched-native-ablation.md) document its controls. Each Modal account retains the30 USD cumulative cap and2 USD overhead reserve. The user uploads trial archives manually; no new private quality or web score is established.
