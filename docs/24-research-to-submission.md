@@ -217,6 +217,25 @@ The first proposed generator multiplied compilation by every image and was
 revised before any R38 config was committed or launched. Public measurements
 will replace these three-normal estimates for full-run allocation.
 
+R41 sequencing amendment, registered before private features: the architecture,
+seed0 weights, all normal-derived statistics, global sum10 fusion and legacy
+mask policy are already frozen and seed confirmations passed. A component
+whose own original-backend replay passes all 1084 public images exactly may
+compute private caches while classic portability/joint public quality is still
+being qualified. This overlaps independent inference; it grants no permission
+to fuse/export, refit, tune, inspect private scores for selection, or use private
+labels. Fusion/export still requires the complete joint public acceptance.
+The private runner only writes keyed finite float32 quarter-resolution arrays,
+SHA-pinned to input/model identities, with per-image checkpoints. Both splits
+share a single per-category model load. No training or quality metrics run.
+
+Private timeouts use completed public timings including data hash/output IO:
+ceil30(1.25*(load+cold_query+warm_p99*N)+120). Mining account 5 has a USD 20.34
+full4090 reservation, USD 0.30 subsequent CPU hold, USD 0.35 egress hold and
+USD 2 reserve, all within USD 30 including live prior usage. PCA gets a separate
+measured registration only after its own full public replay completes. Original
+failed H100 PCA remains rejected; deploy PCA on its original A100-80GB.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
