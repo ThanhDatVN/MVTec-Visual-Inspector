@@ -15,6 +15,7 @@ from modal_local_blocks import download
 from modal_proto import api_pb2
 from modal_round14_common import read
 from modal_stage_audit import closed
+from server_verify_render_provenance import verify
 
 from inspector.utils.hashing import hash_file
 
@@ -44,6 +45,16 @@ async def main():
     (target / "validation.json").write_bytes(raw)
     report = json.loads(raw)
     assert report["archive_sha256"] == archive["sha256"] and report["images"] == 4090 and report["files"] == 8180
+    provenance_raw = b"".join(volume.read_file(launch["remote_directory"] + "/render-provenance.json"))
+    assert len(provenance_raw) <= 8 << 20
+    provenance = json.loads(provenance_raw)
+    manifest = Path("artifacts/private-export/input-manifest.json")
+    archives = {f: read(Path("reports/studies/modal") / f"round44-{f}-private-pack/result.json")["archive"] for f in ("base", "pca", "hm")}
+    verification = verify(provenance, read(manifest)["records"], archives=archives,
+                          quality_sha256=result["public_quality_sha256"], manifest_sha256=hash_file(manifest),
+                          renderer_sha256=launch["payload"]["sources"]["server_render_submission.py"], members=report["sha256"])
+    assert verification["images"] == 4090 and verification["files"] == 8180
+    (target / "render-provenance.json").write_bytes(provenance_raw)
     internal = _Volume.from_name("mvi-research-results")
     await internal.hydrate()
     response = await internal.client._stub.VolumeGetFile2(api_pb2.VolumeGetFile2Request(
@@ -64,9 +75,13 @@ async def main():
                     digest.update(block)
             assert digest.hexdigest() == expected[member.name]
     assert hash_file(path) == archive["sha256"]
-    (target / "SHA256SUMS.txt").write_text(archive["sha256"] + "  " + name + "\n", encoding="utf-8")
+    checksums = [archive["sha256"] + "  " + name,
+                 hashlib.sha256(raw).hexdigest() + "  validation.json",
+                 hashlib.sha256(provenance_raw).hexdigest() + "  render-provenance.json"]
+    (target / "SHA256SUMS.txt").write_text("\n".join(checksums) + "\n", encoding="utf-8")
     local = {"passed": True, "archive": str(path.resolve()), "archive_sha256": archive["sha256"], "archive_bytes": archive["bytes"],
              "images": 4090, "files": 8180, "local_archive_members_readback": True, "official_checker_passed": True,
+             "render_provenance_verified": True, "render_provenance_sha256": hashlib.sha256(provenance_raw).hexdigest(),
              "private_quality_evaluated": False, "web_submitted": False}
     (target / "local-readback.json").write_text(json.dumps(local, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(local))
