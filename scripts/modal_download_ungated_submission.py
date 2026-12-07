@@ -15,7 +15,7 @@ from modal_local_blocks import download
 from modal_proto import api_pb2
 from modal_round14_common import read
 from modal_stage_audit import closed
-from server_verify_ungated_provenance import verify
+from server_verify_ungated_chunks_provenance import verify
 
 from inspector.utils.hashing import hash_file
 
@@ -31,7 +31,7 @@ async def read_metadata(volume, path, *, maximum_bytes=8 << 20):
 
 async def main():
     assert os.environ.get("MVI_MODAL_ACCOUNT") == "5"
-    study = "round64-ungated-export"
+    study = "round67-ungated-chunks"
     stage, _ = closed(study)
     result = stage["result"]
     assert result["passed"] and result["official_checker_passed"] and result["archive_members_readback"]
@@ -43,7 +43,8 @@ async def main():
     egress = launch["payload"]["contract"]["egress_hold_usd"]
     estimate = 3 * archive["bytes"] / 2**30 * float(rates["egress_gib_cost"])
     future = launch["payload"]["contract"]["future_research_hold_usd"]
-    assert estimate <= egress and envelope["compute_upper_bound_usd"] + egress + future + 2 <= 30
+    retained = launch["payload"]["contract"]["retained_failed_export_envelope_usd"]
+    assert estimate <= egress and envelope["compute_upper_bound_usd"] + egress + future + retained + 2 <= 30
     name = Path(archive["path"]).name
     assert name.endswith(".tar.gz")
     target = Path("artifacts/submissions") / name.removesuffix(".tar.gz")
@@ -65,7 +66,8 @@ async def main():
     assert all(all(item[k] == launch["payload"]["input_archives"][field][k] for k in item) for field, item in archives.items())
     verification = verify(provenance, read(manifest)["records"], archives=archives,
                           quality_sha256=result["public_quality_sha256"], manifest_sha256=hash_file(manifest),
-                          renderer_sha256=launch["payload"]["sources"]["server_render_ungated.py"], members=report["sha256"])
+                          renderer_sha256=launch["payload"]["sources"]["server_render_ungated_chunks.py"],
+                          legacy_renderer_sha256=launch["payload"]["sources"]["server_render_ungated.py"], members=report["sha256"])
     assert verification["images"] == 4090 and verification["files"] == 8180
     (target / "render-provenance.json").write_bytes(provenance_raw)
     internal = _Volume.from_name("mvi-research-results")
