@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "identity": "675c94a1a720ad7440572162d7a685cccfc37f06331f06b0fa15246a702764f0",
+  "base_identity": "675c94a1a720ad7440572162d7a685cccfc37f06331f06b0fa15246a702764f0",
+  "pinned": {
+    "config": "5bd31ec5a9d37e70c7006e90e0783083fce9cd01d1e9c19c23700b6aba8880c1",
+    "evaluator": "742b748af2c3d987274098c56b0b9290a54982437682c11b329c46db5e3c2169",
+    "metric": "57e2b7960532187dfcd19a706ab9316f5966b784695e91af035e415e4238209e",
+    "incumbent": "1a1d35006f6720f71e207ed413968181b2a4a24cf056589c3d480c7eb30f1061",
+    "packs": {
+      "base": "dd09623087ff265d1057a8a86ce9be2da4478f98eb550e27f6efec3b34c1fb97",
+      "pca": "272c36f7080432ed17eb7b39798639ca8e6b40323ea3f2682f42f11dab5171ba",
+      "hm": "f4dbf76f725dfbb87934046a386e6f5578e2e50f729d1fe862e59375a5014a30"
+    },
+    "tails": {
+      "sheet_metal": "6b1b3f44466007b89b50832dc86b916b8df7c3e3d06c5c89edd024797a10ddde",
+      "wallplugs": "615cb246705c9d8a317d409b1039c340cf670284ab637f3e05924876c36940fb"
+    }
+  },
+  "categories": {
+    "sheet_metal": {
+      "identity": "675c94a1a720ad7440572162d7a685cccfc37f06331f06b0fa15246a702764f0",
+      "category": "sheet_metal",
+      "phase": "replay",
+      "images": 114,
+      "aupro_005": {
+        "incumbent_f16": {
+          "all": 0.789034274419706,
+          "regular": 0.7922520510158604,
+          "shift": 0.7877231322511169
+        }
+      },
+      "incumbent_replay_max_absolute_error": 0.0,
+      "passed": true
+    },
+    "wallplugs": {
+      "identity": "675c94a1a720ad7440572162d7a685cccfc37f06331f06b0fa15246a702764f0",
+      "category": "wallplugs",
+      "phase": "replay",
+      "images": 150,
+      "aupro_005": {
+        "incumbent_f16": {
+          "all": 0.764549552061017,
+          "regular": 0.807198295761627,
+          "shift": 0.7619126249718788
+        }
+      },
+      "incumbent_replay_max_absolute_error": 0.0,
+      "passed": true
+    }
+  },
+  "private_quality_evaluated": false,
+  "production_promotion": false
+}
