@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "operational_only": true,
+  "records": [
+    {
+      "id": "wallplugs/validation/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "path": "wallplugs/validation/b738612bfbbd736a5e1e935d.npz",
+      "key": "00e9ca482bb4d7228c343f6e4c97aa3381ac5ebb9dc604049f3eca1460253792",
+      "sha256": "822b403d37c16f1a0e76e59dfa5afee1804a449374e292e2190f21cd59c368aa",
+      "input_sha256": "051545709afeb3265b1caaaff06d33503ee1a22e7b58de5e9d1890a96ab802c9"
+    },
+    {
+      "id": "wallplugs/validation/good/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "path": "wallplugs/validation/2d978bf3a1d8be799fcf206e.npz",
+      "key": "c2a69583cd76f2513d8629bdd1d0308a37869ff08a77d7b4bd0d01763e6ba61e",
+      "sha256": "607543a834d86a1361268a9763d3d709a1871111a3efef22c540d88a415d8f10",
+      "input_sha256": "bda1cd58b3aa10a7bf13566920536a8815802d15b20d6fb9e2f7e78d4f061059"
+    },
+    {
+      "id": "wallplugs/validation/good/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "path": "wallplugs/validation/909f7b5bcbdc64c0080f5198.npz",
+      "key": "09af67ee23eb719d9e42e3683683f2508fe94baa8ce006a75720caf4ed9bd0c3",
+      "sha256": "e2de07e6917797d64a3f5d28212d5168e6b250e9817004af090507e6c4644cdd",
+      "input_sha256": "3f5dc1b1146480102d8668f8370192815043beb332819cb139a5f26ac83d2438"
+    }
+  ],
+  "images": 3,
+  "load_seconds": 0.269306653000001,
+  "query_seconds": [
+    1.7923812929999983,
+    0.7386430039999965,
+    0.7464538629999993,
+    0.6498795229999956
+  ],
+  "maximum_observed_rss_gib": 6.161994934082031,
+  "peak_vram_gib": 1.3354125022888184,
+  "warm_repeat_bit_equal": true,
+  "backend": {
+    "gpu": "NVIDIA A10",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6",
+    "cublas_workspace": ":4096:8",
+    "deterministic_algorithms": true,
+    "tf32_matmul": false,
+    "tf32_cudnn": false
+  },
+  "private_rgb_opened": 0,
+  "public_gt_opened": 0,
+  "optimizer_steps": 0,
+  "reused_component_images": 0,
+  "model_identity": "3b42ab4fe078cded6dddf83aae845851c0243e17f25c2688590528e5b051d229"
+}

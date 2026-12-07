@@ -1,0 +1,85 @@
+{
+  "remote_directory": "/round37-original-normal-join/544fb350f64926029d9e",
+  "call_id": "fc-01M98BD1SA8J2SQV0T24HDNPYM",
+  "payload": {
+    "contract": {
+      "stage": "Prospective normal-only delivery equivalence after failed strict float32 replay",
+      "account": 2,
+      "categories": [
+        "can",
+        "fabric",
+        "fruit_jelly",
+        "rice",
+        "sheet_metal",
+        "vial",
+        "wallplugs",
+        "walnuts"
+      ],
+      "budget_usd": 0.05,
+      "relative_rms_max": 1e-05,
+      "native_float16_maximum_ulp": 1,
+      "fusion_gate_changed_pixels": 0,
+      "historical_relative_rms_max": 1e-07,
+      "public_quality_gate_required": true,
+      "private_execution_eligible": false,
+      "retries": 0
+    },
+    "parents": {
+      "legacy": {
+        "directory": "/round36-legacy-profile/918a0cd199fdcb2875d3",
+        "model_identity": "b54e3446e685912710f605501c60ba95813ec142b520df29c77ce8f74d533897",
+        "metadata_sha256": {
+          "can": "cf906654c887590e6228b5589d0fa37bc1cd21046651d5d3f6615a04c184bf3b",
+          "fabric": "234a04b61153def5acbcfee8974a041fb7d3285717f2b0eaf3d81fe9d93d736b",
+          "fruit_jelly": "073323bddafc8b0c4a675c51b793e9755a6e81bd32008cb53527302e86fcbcfc",
+          "rice": "d2f23cedb7a625f1194348cf015d8e5d8b06430aafcdbc0994119ece56a93aad",
+          "sheet_metal": "999979e85f9fc00c442a2562aa207508601aa80f7a5c1216c329087aa53909e0",
+          "vial": "6f530ec904c4fff40c1f29d38559b174b4baf1a62ff5777d3f49d012280d58d5",
+          "wallplugs": "7eb22d086351f1f8614a1954a110719abbab388dd8fd54a032e7d56141852316",
+          "walnuts": "eaae6cc4126c67d7e957e624c3a3485ba392fea388a35b12af42ce4a371d8293"
+        }
+      },
+      "native": {
+        "directory": "/round36-native-profile/a5db07572d109a09ea08",
+        "model_identity": "3b42ab4fe078cded6dddf83aae845851c0243e17f25c2688590528e5b051d229",
+        "metadata_sha256": {
+          "can": "acaf378bd94f13619a94211ac28e49d11670f09a07643f4a6194cb0e60e81157",
+          "fabric": "7850f283ba022943561c7ac2439f912818a083e37b6ab3b4ebcedb4ca9b88701",
+          "fruit_jelly": "6046798416d6282738c143e1751ede2f0f8f20584a45c9ac5759b482c9235cdb",
+          "rice": "c2249557b63e3b420a791e2f5dbd7f4943b7ec67c4ff6a4ec741e7ed189dfc22",
+          "sheet_metal": "2b86412a0429fab2ce887f68a8b85f795b9c551a34d6d9cf1e49abda511ef898",
+          "vial": "61d77f33e93b3c8272b5fcb17cadfce4860cc7a430d096b347a5286c449b83fb",
+          "wallplugs": "87cad5e153229501ead216ee7985788614eccfd06d93cbdac56b3bc4851ed39f",
+          "walnuts": "eb961d1d1bfeb246a6f2baed8e7885830c380468b2ffa13e5e02a2109ebef58e"
+        }
+      }
+    },
+    "bundles": {
+      "classic": {
+        "directory": "/results/round24-classic-bridge/3e7510fd28c5ab1aa06e/bundles/classic",
+        "index_sha256": "3355cbbd7482bb1cb6f53dee3688cd42713545539868f2fffa4684f84cea0d9a"
+      }
+    },
+    "sources": {
+      "modal_round37_normal_join.py": "41a81c4d00bfdc4652172019a77d5d09a8a2cc2b041b055039fd5cee8c1ff779",
+      "modal_full_common.py": "67dcee14b610e9859c90c676f729b2f3bc0708a6ba9547fb0be73f95298ffb6a",
+      "modal_full_models.py": "9aec2b6a90a4fe626365c99798cebf586c2f2a09f31035945e04b8a2936a2359",
+      "modal_full_protocol.py": "2cddc0624f63eab540c0561d05f67fa1d43028bbf4961b411952266587e597e6",
+      "modal_deployment_equivalence.py": "5e5e565f2d82c3740d280b4e89902953144ee74cd7ef90728b36dfd2e9e36a8c",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497",
+      "modal_round14_common.py": "21517f96773e7957215de60363b9b925a663ab50b10fea6ca600af8097c555aa",
+      "modal_round16_scoring.py": "682b6074dde34eb5ef75da40083e2a695c7946ab965afe82193eeb2ce00eff3c",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b"
+    },
+    "protocol_commit": "28894169fecd1d2de32b9a94fccb86a1ed38907e",
+    "identity": "544fb350f64926029d9e81110cac0dbc23fe123d5345532f3425f8dcea56db7e"
+  },
+  "planned_usd": 0.02907666666666667,
+  "budget_guard": {
+    "gross_before_usd": 8.23985306,
+    "new_cap_usd": 0.05,
+    "reserve_usd": 2,
+    "main_cap_usd": 30
+  }
+}

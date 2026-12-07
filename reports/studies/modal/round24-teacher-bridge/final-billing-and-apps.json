@@ -1,0 +1,54 @@
+{
+  "captured_at_utc": "2026-12-07T11:47:30.435793+00:00",
+  "account": 5,
+  "root_call_id": "fc-01M984CRQ0BK92PR6FED7THKJ2",
+  "root_call": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-QJRuxZay3GrI7zDzQmCVmB",
+      "description": "mvi-round24-fitted-bridge",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 18:29:48+07:00",
+      "stopped_at": "2026-12-07 18:45:07+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round24_bridge.py": true,
+    "modal_bundle_io.py": true,
+    "modal_durable_control.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-QJRuxZay3GrI7zDzQmCVmB",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-07 18:45:07+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "0.88395516",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02059166",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "0.15342795",
+      "Volumes": "0.71336351"
+    },
+    "adjustments": {
+      "Credits": "-0.15000000",
+      "Free Storage": "-0.71336351",
+      "Network Egress Allowance": "-0.02059166",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

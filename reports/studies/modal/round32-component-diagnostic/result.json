@@ -1,0 +1,356 @@
+{
+  "passed": true,
+  "operational_only": true,
+  "quality_gate_waived": false,
+  "records": [
+    {
+      "id": "can/validation/good/000_regular.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.0005233779958758004,
+          "unequal_float16_pixels": 13959,
+          "maximum_absolute_error": 0.01171875
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 0.00027337647364041723,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0
+    },
+    {
+      "id": "can/validation/good/001_regular.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.00048264490967579656,
+          "unequal_float16_pixels": 12774,
+          "maximum_absolute_error": 0.0068359375
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 0.00024367500759395398,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0
+    },
+    {
+      "id": "can/validation/good/002_regular.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.00040611483427494606,
+          "unequal_float16_pixels": 11219,
+          "maximum_absolute_error": 0.00634765625
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 0.000208953119895785,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0
+    },
+    {
+      "id": "can/test_public/bad/000_overexposed.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.00036587066935688005,
+          "unequal_float16_pixels": 10894,
+          "maximum_absolute_error": 0.00439453125
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 0.00018172243733224027,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0,
+      "old_raw_mask_unequal_pixels": 0,
+      "restored_mask_unequal_pixels": 0
+    },
+    {
+      "id": "can/test_public/bad/000_regular.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.0004153179128473554,
+          "unequal_float16_pixels": 11045,
+          "maximum_absolute_error": 0.011474609375
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 0.000207278011637148,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0,
+      "old_raw_mask_unequal_pixels": 0,
+      "restored_mask_unequal_pixels": 0
+    },
+    {
+      "id": "can/test_public/bad/000_shift_1.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.0003760373270750219,
+          "unequal_float16_pixels": 11314,
+          "maximum_absolute_error": 0.0029296875
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 0.00018299646069424452,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0,
+      "old_raw_mask_unequal_pixels": 0,
+      "restored_mask_unequal_pixels": 0
+    },
+    {
+      "id": "fabric/validation/good/000_regular.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.00030916492207854146,
+          "unequal_float16_pixels": 14204,
+          "maximum_absolute_error": 0.0009765625
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 9.0158076904765e-05,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0
+    },
+    {
+      "id": "fabric/validation/good/001_regular.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.0003070945777016172,
+          "unequal_float16_pixels": 13287,
+          "maximum_absolute_error": 0.0009765625
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 8.730739162667503e-05,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0
+    },
+    {
+      "id": "fabric/validation/good/002_regular.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.0003079016601534822,
+          "unequal_float16_pixels": 13627,
+          "maximum_absolute_error": 0.0009765625
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 8.978444276619877e-05,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0
+    },
+    {
+      "id": "fabric/test_public/bad/000_overexposed.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.0002894605228167162,
+          "unequal_float16_pixels": 11909,
+          "maximum_absolute_error": 0.0009765625
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 7.826609537818483e-05,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0,
+      "old_raw_mask_unequal_pixels": 0,
+      "restored_mask_unequal_pixels": 0
+    },
+    {
+      "id": "fabric/test_public/bad/000_regular.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.0002960238981876994,
+          "unequal_float16_pixels": 12797,
+          "maximum_absolute_error": 0.0009765625
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 7.952940207148288e-05,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0,
+      "old_raw_mask_unequal_pixels": 0,
+      "restored_mask_unequal_pixels": 0
+    },
+    {
+      "id": "fabric/test_public/bad/000_shift_1.png",
+      "components": {
+        "dino": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "mask_cnn": {
+          "float16_bit_equal": true,
+          "float16_relative_rms": 0.0,
+          "unequal_float16_pixels": 0,
+          "maximum_absolute_error": 0.0
+        },
+        "native_cnn": {
+          "float16_bit_equal": false,
+          "float16_relative_rms": 0.0002916794408524566,
+          "unequal_float16_pixels": 12219,
+          "maximum_absolute_error": 0.001953125
+        }
+      },
+      "old_raw_reconstructed_base_relative_rms": 0.0,
+      "new_raw_reconstructed_base_relative_rms": 7.666895257913168e-05,
+      "direct_wrapper_vs_reconstruction_relative_rms": 0.0,
+      "direct_mask_vs_reconstructed_unequal_pixels": 0,
+      "old_raw_mask_unequal_pixels": 0,
+      "restored_mask_unequal_pixels": 0
+    }
+  ],
+  "backend": {
+    "gpu": "NVIDIA A10",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6",
+    "cudnn_version": 91002,
+    "tf32_matmul": false,
+    "tf32_cudnn": true,
+    "deterministic_cudnn": true,
+    "fp16_reduced_precision_reduction": true
+  },
+  "private_rgb_opened": 0,
+  "public_gt_opened": 0,
+  "new_fit": false
+}

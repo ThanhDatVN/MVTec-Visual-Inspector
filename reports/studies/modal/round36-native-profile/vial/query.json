@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "operational_only": true,
+  "records": [
+    {
+      "id": "vial/validation/good/000_regular.png",
+      "native": [
+        1400,
+        1900
+      ],
+      "label": 0,
+      "path": "vial/validation/3d634a64d585f3959db3df67.npz",
+      "key": "3f3375b85a61feca6f300ad77b894644ea184258c6df301030fb59f80b82016e",
+      "sha256": "3cffb5233c88ecb9d68b481037b1d2f2b74f16e09486e4b65229295dc7e722c0",
+      "input_sha256": "8b2b0e792bb7ec3637ab094260f195f2fdc7f23442fe587d8a7f62783a08e58f"
+    },
+    {
+      "id": "vial/validation/good/001_regular.png",
+      "native": [
+        1400,
+        1900
+      ],
+      "label": 0,
+      "path": "vial/validation/e0b27f73a41eaff673693c62.npz",
+      "key": "aa7bc80333c17e282d4f307228e14e9a7e5f72ad09ca0b43f5a96f266c6b76a7",
+      "sha256": "611a7cecb471a8f109150d91bef92936af152031a81c5ab20fdc22db2ed3640d",
+      "input_sha256": "fd70d9f44dca2a11eaae9b6945be41828944a12dbe1ceaea0ced9724f35cf92d"
+    },
+    {
+      "id": "vial/validation/good/002_regular.png",
+      "native": [
+        1400,
+        1900
+      ],
+      "label": 0,
+      "path": "vial/validation/baccff9e52cfa423282c89d9.npz",
+      "key": "b4f7de9b491fe7e3506e86fd5997281c07ba42f406c2e93335c09afd605735c4",
+      "sha256": "d0e061393447dbd47c43a57ea528bff9ea62b4fd355b272c24c73f5d1d47a21e",
+      "input_sha256": "2aa64a1e0f8c9a6612c0b5fa3b420b5c41d5c7d0f202a16d9e7ac5f1ccee9c71"
+    }
+  ],
+  "images": 3,
+  "load_seconds": 1.6637515120000002,
+  "query_seconds": [
+    1.6860904520000002,
+    0.37661064,
+    0.3691564510000003,
+    0.325920631999999
+  ],
+  "maximum_observed_rss_gib": 5.937282562255859,
+  "peak_vram_gib": 0.8541774749755859,
+  "warm_repeat_bit_equal": true,
+  "backend": {
+    "gpu": "NVIDIA A10",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6",
+    "cublas_workspace": ":4096:8",
+    "deterministic_algorithms": true,
+    "tf32_matmul": false,
+    "tf32_cudnn": false
+  },
+  "private_rgb_opened": 0,
+  "public_gt_opened": 0,
+  "optimizer_steps": 0,
+  "reused_component_images": 0,
+  "model_identity": "3b42ab4fe078cded6dddf83aae845851c0243e17f25c2688590528e5b051d229"
+}

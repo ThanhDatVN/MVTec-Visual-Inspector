@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "operational_only": true,
+  "records": [
+    {
+      "id": "fabric/validation/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "path": "fabric/validation/ccf699ed6b0c1a6cefd99249.npz",
+      "key": "48f6bebc74db1c9497e50da5b765574960b4184249a4fd7e56060c54e4be89f4",
+      "sha256": "453ac6ea8de8388a2c6b85a7f94d24df4d77a93fa19b6d4b9d7a9ca8f5366d55",
+      "input_sha256": "20b464765bdbd0c325d5b6846a37007db2611385789b4c4c3acf707b890d3c66",
+      "binary": {
+        "path": "fabric/masks/ccf699ed6b0c1a6cefd99249.png",
+        "sha256": "23eaed105dafcb6900645eba66b19cbea2eca18b50666ab88e567eaa884cad17"
+      }
+    },
+    {
+      "id": "fabric/validation/good/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "path": "fabric/validation/38a74ba66900550db3b44535.npz",
+      "key": "355802d31208f4f9fd09bdfb64447efb345e67185d3e502cbfa75a48e4c4a24f",
+      "sha256": "136b1953270b0e16daf4846fe33af7e452a4f4b5d620a42fdc42bf55161d2755",
+      "input_sha256": "7711559ac3b7386eda79794aff6ded320b8009e553b1dfc1c4ff3dc67055f56d",
+      "binary": {
+        "path": "fabric/masks/38a74ba66900550db3b44535.png",
+        "sha256": "23eaed105dafcb6900645eba66b19cbea2eca18b50666ab88e567eaa884cad17"
+      }
+    },
+    {
+      "id": "fabric/validation/good/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "path": "fabric/validation/e19f50f066e6d2d8ec433e06.npz",
+      "key": "aa472ba871d0eed9d6d6b9486e089f8ed34f3f67ad1fbb1eb729549741e11216",
+      "sha256": "72745f39ce2e4c9b6b80ef385c1419a50c517455b52622830227f7c9cbb6c1fe",
+      "input_sha256": "24c3cbd55f990bd21d320d824c2b27905a2c1f55bc4799d10bbeeb99f9d8ce06",
+      "binary": {
+        "path": "fabric/masks/e19f50f066e6d2d8ec433e06.png",
+        "sha256": "23eaed105dafcb6900645eba66b19cbea2eca18b50666ab88e567eaa884cad17"
+      }
+    }
+  ],
+  "images": 3,
+  "load_seconds": 12.083833794999999,
+  "query_seconds": [
+    23.081594226000004,
+    2.702689867999993,
+    4.195475801000001,
+    1.9654153649999984
+  ],
+  "maximum_observed_rss_gib": 6.661293029785156,
+  "peak_vram_gib": 3.2453770637512207,
+  "warm_repeat_bit_equal": true,
+  "backend": {
+    "gpu": "NVIDIA A10G",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6",
+    "cublas_workspace": null,
+    "deterministic_algorithms": false,
+    "tf32_matmul": false,
+    "tf32_cudnn": true
+  },
+  "private_rgb_opened": 0,
+  "public_gt_opened": 0,
+  "optimizer_steps": 0,
+  "reused_component_images": 0,
+  "model_identity": "b54e3446e685912710f605501c60ba95813ec142b520df29c77ce8f74d533897"
+}

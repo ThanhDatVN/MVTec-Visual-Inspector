@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "operational_only": true,
+  "original_owner_raw_replay_passed": false,
+  "records": [
+    {
+      "id": "walnuts/validation/good/000_regular.png",
+      "raw_float16_bit_equal": false,
+      "raw_relative_rms": 1.2306605043639746e-05,
+      "maximum_absolute_error": 0.00048828125,
+      "unequal_raw_pixels": 3
+    },
+    {
+      "id": "walnuts/validation/good/001_regular.png",
+      "raw_float16_bit_equal": false,
+      "raw_relative_rms": 1.3401537801074611e-05,
+      "maximum_absolute_error": 0.00048828125,
+      "unequal_raw_pixels": 4
+    },
+    {
+      "id": "walnuts/validation/good/002_regular.png",
+      "raw_float16_bit_equal": false,
+      "raw_relative_rms": 1.362368375293922e-05,
+      "maximum_absolute_error": 0.00048828125,
+      "unequal_raw_pixels": 4
+    }
+  ],
+  "private_rgb_opened": 0,
+  "public_rgb_opened": 0,
+  "new_fit": false,
+  "backend": {
+    "gpu": "NVIDIA A10G",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6",
+    "cudnn": 91002,
+    "cublas": "12.6.4.1",
+    "cublas_workspace": null,
+    "fp16_reduced_precision_reduction": true
+  }
+}

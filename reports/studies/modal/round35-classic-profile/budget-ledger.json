@@ -1,0 +1,68 @@
+{
+  "cap_usd": 1.0,
+  "held_reservations_usd": 0.8810276041666666,
+  "attempts": [
+    {
+      "stage": "can-profile",
+      "status": "completed",
+      "seconds": 25.87710864,
+      "hourly_usd": 1.4352,
+      "error": null
+    },
+    {
+      "stage": "fabric-profile",
+      "status": "completed",
+      "seconds": 32.873963572,
+      "hourly_usd": 1.4352,
+      "error": null
+    },
+    {
+      "stage": "fruit_jelly-profile",
+      "status": "completed",
+      "seconds": 33.491285722,
+      "hourly_usd": 1.4352,
+      "error": null
+    },
+    {
+      "stage": "rice-profile",
+      "status": "completed",
+      "seconds": 30.859289192000002,
+      "hourly_usd": 1.4352,
+      "error": null
+    },
+    {
+      "stage": "sheet_metal-profile",
+      "status": "completed",
+      "seconds": 21.190561411000004,
+      "hourly_usd": 1.4352,
+      "error": null
+    },
+    {
+      "stage": "vial-profile",
+      "status": "completed",
+      "seconds": 24.972629197999993,
+      "hourly_usd": 1.4352,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-profile",
+      "status": "completed",
+      "seconds": 29.42648738599999,
+      "hourly_usd": 1.4352,
+      "error": null
+    },
+    {
+      "stage": "walnuts-profile",
+      "status": "failed",
+      "seconds": 30.759814008,
+      "hourly_usd": 1.4352,
+      "error": "AssertionError:{'base': 8.658684696970463e-07}"
+    }
+  ],
+  "reservations_without_attempt_receipt": [],
+  "measured_active_usd": {
+    "completed": 0.079211608281572,
+    "failed": 0.012262912517856
+  },
+  "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+}

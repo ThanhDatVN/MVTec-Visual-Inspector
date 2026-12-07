@@ -1,0 +1,63 @@
+{
+  "captured_at_utc": "2026-12-07T11:47:27.148474+00:00",
+  "account": 2,
+  "root_call_id": "fc-01M98565MBBHSASJ9S2TYA4T22",
+  "root_call": {
+    "status": "failed",
+    "phase": "normal_profile",
+    "error": "RuntimeError:can-profile:RuntimeError:AssertionError:{'base': 0.00027337647364041723}; fabric-profile:RuntimeError:AssertionError:{'base': 9.0158076904765e-05}"
+  },
+  "apps": [
+    {
+      "app_id": "ap-oYBgLIym2wYHbuh2W8fyEk",
+      "description": "mvi-round28-normal-profile",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 18:45:37+07:00",
+      "stopped_at": "2026-12-07 18:46:57+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round28_profile.py": true,
+    "modal_full_models.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_durable_control.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true,
+    "modal_bank_checkpoint.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_round4_features.py": true,
+    "modal_routing_gradient.py": true,
+    "modal_context_reconstruction.py": true,
+    "modal_round7_nn.py": true,
+    "modal_round16_scoring.py": true,
+    "modal_full_protocol.py": true,
+    "ad2_e21_fusion.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-oYBgLIym2wYHbuh2W8fyEk",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-07 18:46:57+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "3.21235139",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02039857",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "1.62836235",
+      "Volumes": "1.56195283"
+    },
+    "adjustments": {
+      "Credits": "-1.63000000",
+      "Free Storage": "-1.56195283",
+      "Network Egress Allowance": "-0.02039857",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

@@ -1,0 +1,1199 @@
+{
+  "remote_directory": "/round31-component-reference/d9e46d0466746acd1cbb",
+  "call_id": "fc-01M985HXR3ATY5XVT67FESKA7S",
+  "payload": {
+    "contract": {
+      "stage": "Export tiny frozen raw component fixtures to isolate restored B numerical drift",
+      "account": 1,
+      "budget_usd": 0.04,
+      "categories": [
+        "can",
+        "fabric"
+      ],
+      "splits": [
+        "validation",
+        "test_public"
+      ],
+      "originals_per_split": 3,
+      "worker_seconds": 300,
+      "private_rgb_opened": 0,
+      "new_gpu_inference": false,
+      "new_fit": false,
+      "retries": 0
+    },
+    "controls": {
+      "can": {
+        "manifest_hash": "2c45b5ef47aaaaff7b2aa5273920091dc3a7c32d4ae16e6011fd25dffcb4fddb",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "fabric": {
+        "manifest_hash": "cbc4c624a3784fe98cbed6c0a74913d8d06c0ac68540e4808da1a444336611e7",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "fruit_jelly": {
+        "manifest_hash": "70f67c0c47572a3a71a69c8fce3e27598a7b6980d5af38f95d56fe9966c476dc",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "rice": {
+        "manifest_hash": "aa16b80d32ba11dbf15d9fb53f5654d53b560427f49f3102c72a92ff7994c200",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "sheet_metal": {
+        "manifest_hash": "71cc81abff3949c6c10b4596340b877469c56a56acf86f9264d7443581a393c2",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "b9b2aa1feb37ff28d4c0d8a16119f5c95886d6600d28beb4727b8ceca6de7c68",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "vial": {
+        "manifest_hash": "616727a870424a36f69d8424f02df11b7f12c4c00d2c11c62f973829afb61feb",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "wallplugs": {
+        "manifest_hash": "6fc083b1816deacf02e994d0aac801adf6aeabec2456d21c6f3d30075d10b042",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      },
+      "walnuts": {
+        "manifest_hash": "bc69bdf05116659db1a6c14b1cc342e8a896fe1d334551a3d6110133128f21bb",
+        "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+        "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+        "recipes": [
+          {
+            "experiment": {
+              "name": "unnamed",
+              "tier": null,
+              "owner": "own",
+              "notes": ""
+            },
+            "data": {
+              "root": null,
+              "layout": "mvtec_ad2",
+              "category": "can",
+              "fit_split": "train",
+              "val_split": "validation",
+              "test_split": "test_public",
+              "val_carve_fraction": 0.15,
+              "val_carve_seed": 0,
+              "train_limit": null,
+              "train_subset_seed": null
+            },
+            "preprocess": {
+              "resize_mode": "aspect_preserving",
+              "long_side": 448,
+              "short_side": null,
+              "interpolation_down": "area",
+              "interpolation_up": "linear",
+              "normalize": "imagenet",
+              "augment": "none"
+            },
+            "model": {
+              "name": null
+            },
+            "postproc": {
+              "normalize_scores": true,
+              "gaussian_sigma": 4.0,
+              "upsample_to_native": true
+            },
+            "thresholds": {
+              "target_fpr": 0.01,
+              "policy": "relax",
+              "op_sigma_n": 3.0,
+              "report_oracle": true
+            },
+            "metrics": {
+              "aupro_limits": [
+                0.05,
+                0.3
+              ],
+              "aupro_num_thresholds": 512,
+              "pixel_auroc_bins": 65536,
+              "max_negative_samples": 2000000,
+              "sampling_seed": 0
+            },
+            "run": {
+              "seed": 0,
+              "seeds": [
+                0,
+                1,
+                2
+              ],
+              "deterministic": true,
+              "device": "auto",
+              "precision": "fp32",
+              "batch_size": 8,
+              "num_workers": 0
+            },
+            "tracking": {
+              "enabled": true,
+              "uri": null,
+              "experiment": "mvtec-visual-inspector",
+              "log_artifact_subset": 10
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "preprocess": {
+              "resize_mode": "none",
+              "long_side": null
+            },
+            "model": {
+              "name": "tiled_knn",
+              "backbone": "vit_huge_plus_patch16_dinov3",
+              "weights": "lvd1689m",
+              "layers": [
+                7,
+                15,
+                23,
+                31
+              ],
+              "scale": 0.625,
+              "tile": 640,
+              "overlap": 128,
+              "brightness": [
+                0.8,
+                1.2
+              ],
+              "candidate_fraction": 0.1,
+              "bank_size": 100000,
+              "density_neighbors": 100,
+              "subset_size": 4096,
+              "image_score": "max",
+              "compute": "bf16",
+              "tile_batch": 2
+            }
+          },
+          {
+            "experiment": {
+              "tier": "T3",
+              "owner": "own"
+            },
+            "model": {
+              "name": "patchcore",
+              "backbone": "wide_resnet50_2",
+              "weights": "IMAGENET1K_V1",
+              "layers": [
+                "layer2",
+                "layer3"
+              ],
+              "patch_pool": 3,
+              "projection_dim": 1024,
+              "candidate_fraction": 0.1,
+              "bank_ratio": null,
+              "bank_size": 10000,
+              "coreset_projection_dim": 128,
+              "patch_neighbors": 1,
+              "patch_reduction": "nearest",
+              "reweight": true,
+              "reweight_neighbors": 9,
+              "batch_size": 1,
+              "feature_dtype": "float16"
+            },
+            "preprocess": {
+              "long_side": 1280
+            }
+          }
+        ]
+      }
+    },
+    "reference_directory": "/round16-reference-export/16595f8e89d377136dc4",
+    "reference_sha256": "8b07b8b7bdee3a6146418445d2717b82f11645ee09476e770d7998157f4e6b14",
+    "native_directory": "/round3-eight/3790b013a0011263b9ba",
+    "sources": {
+      "modal_round31_reference.py": "686377fcc4a50f876b99f12e4fa98529fd5b85c2beb11ecf314dce19286fa462",
+      "modal_full_common.py": "67dcee14b610e9859c90c676f729b2f3bc0708a6ba9547fb0be73f95298ffb6a",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497",
+      "modal_round14_common.py": "21517f96773e7957215de60363b9b925a663ab50b10fea6ca600af8097c555aa",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b"
+    },
+    "protocol_commit": "5d2a0b9b7a977581443ac99a2da42770740229a1",
+    "identity": "d9e46d0466746acd1cbbd0cf451308f8fd7c9eac32e8409088091449cf2004f6"
+  },
+  "planned_usd": 0.02907666666666667,
+  "budget_guard": {
+    "gross_before_usd": 24.37393291,
+    "new_cap_usd": 0.04,
+    "reserve_usd": 2,
+    "main_cap_usd": 30
+  }
+}
