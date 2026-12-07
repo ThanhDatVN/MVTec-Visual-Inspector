@@ -1,6 +1,7 @@
 """Audit source publication without printing credential matches or artifact contents."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
@@ -15,6 +16,9 @@ def git(*args):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
     commit = git("rev-parse", "HEAD").decode().strip()
     patterns = {"hf_token": rb"\bhf_[A-Za-z0-9]{25,}\b", "github_token": rb"\bgh[pousr]_[A-Za-z0-9]{30,}\b",
                 "github_fine_grained": rb"\bgithub_pat_[A-Za-z0-9_]{35,}\b", "modal_key": rb"\b(?<!-)(?:ak|as)-[A-Za-z0-9_-]{20,}\b",
@@ -108,7 +112,9 @@ def main():
               "new_history_uncompressed_bytes": total, "secret_findings": findings,
               "context_metadata_files_checked": len(checks), "metadata_byte_mismatches": mismatches,
               "passed": not findings and not mismatches, "scope": "No credentials, raw datasets, weights or prediction archives are added by this audit"}
-    target = ROOT / "reports/studies/modal/git-publication-audit.json"
+    target = (ROOT / args.output).resolve() if args.output else ROOT / "reports/studies/modal/git-publication-audit.json"
+    assert target.is_relative_to(ROOT)
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes((json.dumps(result, indent=2) + "\n").encode())
     print(json.dumps(result))
 

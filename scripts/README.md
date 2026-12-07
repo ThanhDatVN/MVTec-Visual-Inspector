@@ -1,5 +1,28 @@
 # Scripts
 
+## Current trial handoff and source publication
+
+The [ready ungated trial](../reports/55-ungated-trial-submission.md) uses the frozen R72
+CPU export and qualified seed0 composition. `finalize_ungated_handoff.py` requires the
+complete local/cloud readback and closed candidate-family results, rehashes the archive,
+then writes upload notes, checksums and the readiness report. It does not submit to MVTec.
+
+`audit_research_publication.py` scans tracked files and new Git history for credentials,
+and verifies the byte bindings of frozen source and metadata. Its default output is the
+publication receipt; `--output artifacts/git-publication/<commit>-audit.json` keeps an
+audit for the final pinned commit without modifying tracked files.
+`publish_hf_research_backup.py` uploads the audited Git bundle to the owner's private HF
+backup; `verify_hf_research_backup.py` downloads that exact revision and tests a real restore.
+Dataset pixels, checkpoints and prediction archives are excluded from the source backup.
+
+`push_pinned_after_login.py --commit <40-character-sha> --check` validates the ready
+snapshot and its audit without network writes. An optional bounded Windows waiter can
+wait for the already-open Git login process, then push only that audited commit to
+`research/modal-improvements-20261202` on the configured user repository and verify the
+remote SHA. It uses no force push or authentication automation. Its ignored receipt is
+`artifacts/git-publication/queued-push.json`; a waiting receipt does not mean publication
+has succeeded. Stop the helper if the owner cancels the push.
+
 ## Normal-tail calibration after R47
 
 `modal_round15_calibration.py` runs the R48 CPU-only supplier × mapping factorial on verified
