@@ -9,11 +9,11 @@ from pathlib import Path
 
 import numpy as np
 from modal_pca_native_fusion_report import decision
+from research_native_float32 import exact_postprocess_map as postprocess_map
 from research_paired_aupro import PairedPRO
 from server_selected_recipe import array, pack
 from server_ungated_recipe import selected
 
-from inspector.models.base import postprocess_map
 from inspector.utils.hashing import hash_file, hash_object
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,6 +107,7 @@ def main():
     eligible = [n for n, r in choices.items() if r["component_qualified"]]
     winner = max(eligible, key=lambda n: (choices[n]["component_macro_f16"], -cfg["tie_preference"].index(n))) if eligible else None
     pinned = {"config": hash_file(ROOT / CONFIG), "evaluator": hash_file(__file__), "metric": hash_file(ROOT / "scripts/research_paired_aupro.py"),
+              "native_storage_adapter": hash_file(ROOT / "scripts/research_native_float32.py"),
               "parent_outcome": hash_file(parent / "local-candidates.json"), "parent_readback": hash_file(parent / "local-pack-readback.json"),
               "incumbent": hash_file(STUDIES / "round61-support-gates/candidates.json"),
               "packs": {f: hash_file(ROOT / f"artifacts/modal/output-packs/round44-{f}-public-pack/extracted/index.json") for f in ("base", "pca", "hm")},
