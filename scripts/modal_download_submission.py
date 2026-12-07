@@ -49,7 +49,10 @@ async def main():
     assert len(provenance_raw) <= 8 << 20
     provenance = json.loads(provenance_raw)
     manifest = Path("artifacts/private-export/input-manifest.json")
+    expected_manifest = next(row for row in launch["payload"]["context"]["files"] if row["path"] == manifest.as_posix())
+    assert hash_file(manifest) == expected_manifest["sha256"]
     archives = {f: read(Path("reports/studies/modal") / f"round44-{f}-private-pack/result.json")["archive"] for f in ("base", "pca", "hm")}
+    assert all(all(item[k] == launch["payload"]["input_archives"][field][k] for k in item) for field, item in archives.items())
     verification = verify(provenance, read(manifest)["records"], archives=archives,
                           quality_sha256=result["public_quality_sha256"], manifest_sha256=hash_file(manifest),
                           renderer_sha256=launch["payload"]["sources"]["server_render_submission.py"], members=report["sha256"])
