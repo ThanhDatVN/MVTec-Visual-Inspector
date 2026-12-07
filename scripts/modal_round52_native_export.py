@@ -75,8 +75,9 @@ def compute(p, grants, directory):
     registered = read(Path("/workspace/artifacts/private-export/input-manifest.json"))["records"]
     assert input_manifest("/data/full-private") == registered
     submission = Path(directory) / p["contract"]["submission_name"]
-    render(submission, pack_paths=inputs)
-    provenance = list(Path("/workspace/artifacts/private-export/render").glob("*/provenance.json"))
+    checkpoints = Path(directory) / "render-checkpoints"
+    render(submission, pack_paths=inputs, checkpoint_root=checkpoints)
+    provenance = list(checkpoints.glob("*/provenance.json"))
     assert len(provenance) == 1
     shutil.copyfile(provenance[0], Path(directory) / "render-provenance.json")
     official = "/workspace/artifacts/research/official-code-utils/MVTecAD2_public_code_utils"
