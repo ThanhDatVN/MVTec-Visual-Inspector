@@ -481,3 +481,19 @@ measures strict validation, official encoding checks, gzip and archive readback,
 and cannot qualify a real submission. Retain future export0.70 USD, egress and
 reserve2 within account5's30 USD ceiling. Use measured timing to verify or
 prospectively amend the still-unlaunched CPU export deadline; no model change.
+
+R58 passes all eight exact native F16 fixtures on the final CPU owner. Three
+render/write/readback repeats take0.074-0.144s per image; weighted per-category
+maxima project481s for4090 images. Strict validation, official encoding checks,
+gzip and archive readback extrapolate1114s, before transfer/small-file I/O and
+cold overhead. Retain the7200s CPU timeout and0.70 USD cap. These eight samples
+are a timing projection, not an upper bound on private entropy or wall time.
+
+The sampled native TIFF size projects17,318,539,856 bytes before masks/archive
+overhead; all raw F16 pixels total32,737,509,120 bytes. Prospectively use R52v2
+with a6 USD final-owner egress hold instead of1 USD, retaining the frozen native
+encoding and all quality checks. Three complete reads of the projected archive
+must fit this hold; the actual archive byte count/live egress rate is checked
+again before download. Account5 live gross17.466944 + CPU0.70 + egress6 + reserve2
+is26.166944 USD, below30. R58 is closed with zero active tasks. No private output
+has yet been fused, encoded or submitted by this profile.
