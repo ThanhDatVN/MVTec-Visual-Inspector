@@ -1,0 +1,22 @@
+{
+  "stage": "Normal and synthetic native7B mechanism probe, no candidate quality evaluation",
+  "account": 5,
+  "budget_usd": 1.0,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "normal_selection": "Lexicographically first validation/good original in each R3 SHA-pinned manifest; disjoint from training fit; eight originals, no GT",
+  "layers_zero_based": [1, 5, 9, 17, 25, 33, 38, 39],
+  "sizes_pixels": [2, 4, 8, 16, 32],
+  "positions_fraction_xy": [[0.25, 0.25], [0.75, 0.75]],
+  "perturbation": "RGB alternating checkerboard +/-16, clipped to uint8, centered fixed box",
+  "nuisance_control": "One global multiplicative lighting change 1.05, clipped uint8 per original",
+  "roi": {"side_pixels": 256, "scales": [1, 2], "position_index": 0, "interpolation": "bilinear", "origin": "floor to patch16 grid around fixed position; no score or GT routing"},
+  "semantic_free": {"unique_native_geometries": 5, "fit": ["flat128", "seed0 uniform RGB noise [112,144]", "Gaussian33 blurred same noise"], "heldout": "Gaussian33 blurred independent seed1 uniform RGB noise", "tokens_per_image": 128, "pca_q": 144, "pca_iterations": 2, "ranks": [8, 32, 128], "centering": "Within each image over all tokens before sampling; shared pooled basis per layer across geometries, no category routing", "random_control": "Independent Gaussian orthonormal basis per layer, same ranks"},
+  "forward_upper_bound": {"native_normal_synthetic": 96, "small_roi": 96, "semantic_free": 20, "warm_repeat": 1, "total": 213},
+  "gpu": "H100", "seconds": 600, "cpu": 4, "memory_gib": 64,
+  "max_containers": 1, "retries": 0,
+  "numerical_gates": {"repeat_max_absolute_error": 0, "basis_orthogonality_max_absolute_error": 0.0001, "finite_features_and_metrics": true},
+  "mechanism_screen": {"positional_followup": "Heldout semantic-free centered variance removal rank32 >=0.5 and >=5x matched random control, AND median synthetic delta energy retained >=0.8 across originals at sizes2/4/8. Otherwise do not train debiased PCA.", "detail_followup": "ROI2x median local cosine delta >=1.5x ROI1x for sizes2/4/8 in >=6 of8 categories at layer39, with local/halo response >=2x off-support at size8. This only opens normal-calibrated matched-ROI ablation.", "layer_followup": "A shallower predeclared layer must beat layer39 median cosine delta >=1.5x for sizes2/4/8 in >=6 categories, with >=2x local/off response at size8. Then preregister a matched directed-prediction ablation. Do not select category-specific layers."},
+  "account_future_holds_usd": {"previous_and_next_archive_egress": 6.0, "bounded_followup_research": 2.5, "possible_new_native_cpu_export": 0.7, "unmetered_overhead": 2.0},
+  "private_images_opened": 0, "public_anomaly_images_opened": 0, "public_gt_opened": 0,
+  "production_promotion": false, "candidate_private_eligibility": false
+}
