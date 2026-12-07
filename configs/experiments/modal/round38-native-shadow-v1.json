@@ -1,0 +1,48 @@
+{
+  "stage": "All-public original classic component replay after normal delivery-equivalence gate",
+  "account": 2,
+  "phase": "test_public",
+  "lane": "native",
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "images": {
+    "can": 162,
+    "fabric": 156,
+    "fruit_jelly": 80,
+    "rice": 132,
+    "sheet_metal": 114,
+    "vial": 140,
+    "wallplugs": 150,
+    "walnuts": 150
+  },
+  "seconds": {
+    "can": 240,
+    "fabric": 300,
+    "fruit_jelly": 150,
+    "rice": 240,
+    "sheet_metal": 180,
+    "vial": 150,
+    "wallplugs": 240,
+    "walnuts": 270
+  },
+  "controller_seconds": 2370,
+  "budget_usd": 0.81,
+  "allowed_overlap": [
+    "mvi-round36-original-classic",
+    "mvi-round30-public-shadow",
+    "mvi-round40-private-data"
+  ],
+  "timing_policy": "1.5*(load+first_query+max_other_normal_query*images)+60, ceil30",
+  "joint_public_gate_required": true,
+  "private_execution_eligible": false,
+  "retries": 0,
+  "overlap_hold_usd": 2.81
+}

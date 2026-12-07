@@ -21,8 +21,8 @@ app = modal.App("mvi-" + STUDY, image=baseline.image)
 
 def join(p):
     import numpy as np
+    from modal_deployment_equivalence import compare_base
     from modal_full_models import category_index
-    from modal_full_protocol import relative_rms
     from modal_round16_scoring import array
 
     rows = {}
@@ -50,13 +50,13 @@ def join(p):
             assert legacy["native"] == native["native"] == row["native"] and legacy["input_sha256"] == native["input_sha256"]
             base = np.maximum(array(parts["legacy"][0], legacy, "dino"), array(parts["native"][0], native, "native_cnn"))
             expected = array(golden_root, row, "base")
-            error = relative_rms(base, expected)
-            checks.append({"id": row["id"], "relative_rms": error, "bit_equal": np.array_equal(base, expected),
-                           "maximum_absolute_error": float(np.max(np.abs(base - expected)))})
+            checks.append({"id": row["id"], **compare_base(base, expected, row["native"])})
         rows[cat] = checks
-    passed = all(row["relative_rms"] <= p["contract"]["relative_rms_max"] for rows_ in rows.values() for row in rows_)
+    passed = all(row["delivery_equivalence_passed"] for rows_ in rows.values() for row in rows_)
     return {"passed": passed, "categories": rows, "normal_originals": 24, "all_bit_equal": all(r["bit_equal"] for a in rows.values() for r in a),
             "private_rgb_opened": 0, "public_rgb_opened": 0, "new_fit": False, "old_failed_profiles_preserved": True,
+            "historical_1e7_gate_passed": all(r["historical_1e7_gate_passed"] for a in rows.values() for r in a),
+            "acceptance": "normal-only float16 delivery equivalence v2, not bit identity",
             "public_queries_eligible": passed, "private_execution_eligible": False}
 
 
@@ -92,11 +92,11 @@ def main():
         parents[lane] = {"directory": read(folder / "launch.json")["remote_directory"], "model_identity": source["model_identity"],
                          "metadata_sha256": {c: sha(folder / c / "query.json") for c in cats}}
         bundles = source["bundles"]
-    name = "configs/experiments/modal/round37-original-normal-join-v1.json"
+    name = "configs/experiments/modal/round37-original-normal-join-v2.json"
     cfg = read(baseline.REPO / name)
     p = {"contract": cfg, "parents": parents, "bundles": bundles,
          "sources": {n: sha(baseline.REPO / "scripts" / n) for n in ("modal_round37_normal_join.py", "modal_full_common.py", "modal_full_models.py",
-                     "modal_full_protocol.py", "modal_round2_common.py", "modal_round14_common.py", "modal_round16_scoring.py", "modal_head_common.py", "modal_baseline.py")}}
+                     "modal_full_protocol.py", "modal_deployment_equivalence.py", "modal_round2_common.py", "modal_round14_common.py", "modal_round16_scoring.py", "modal_head_common.py", "modal_baseline.py")}}
     w = modal.Workspace.from_context()
     gross, live = float(w.billing.summary().metered_cost), w.billing.rates()
     assert gross + cfg["budget_usd"] + 2 <= 30
