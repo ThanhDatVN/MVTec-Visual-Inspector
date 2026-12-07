@@ -1,0 +1,53 @@
+{
+  "stage": "All-public restored-model shadow inference, no private inputs",
+  "account": 5,
+  "lane": "mining",
+  "phase": "test_public",
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "images": {
+    "can": 162,
+    "fabric": 156,
+    "fruit_jelly": 80,
+    "rice": 132,
+    "sheet_metal": 114,
+    "vial": 140,
+    "wallplugs": 150,
+    "walnuts": 150
+  },
+  "seconds": {
+    "can": 690,
+    "fabric": 900,
+    "fruit_jelly": 180,
+    "rice": 390,
+    "sheet_metal": 540,
+    "vial": 510,
+    "wallplugs": 720,
+    "walnuts": 720
+  },
+  "controller_seconds": 5250,
+  "budget_usd": 6.8,
+  "profile_study": "round35-mining-profile",
+  "profile_result_sha256": "92b11dda13fdc59f49841ea838960118fd3cfcc3774e66fe31d85bbbc0bdf996",
+  "normal_timing_safety": 1.5,
+  "maximum_relative_rms": {
+    "base": 1e-07,
+    "pca": 1e-07,
+    "hm": 1e-05
+  },
+  "strong_masks": "Every classic public output must match its frozen native mask pixel for pixel",
+  "combined_native_float16_metric_tolerance": 0.003,
+  "combined_scoring_still_required": true,
+  "new_fit": false,
+  "optimizer_steps": 0,
+  "private_rgb_opened": 0,
+  "retries": 0
+}
