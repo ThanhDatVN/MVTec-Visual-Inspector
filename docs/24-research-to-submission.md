@@ -252,6 +252,29 @@ only after collecting its durable completed/failed receipt; active/ambiguous
 slots remain fully reserved. Local extraction checks every indexed member and
 all byte hashes. Normalized private scores are not used to choose a recipe.
 
+After complete public timing measurements, the uncommitted/unlaunched PCA
+draft (USD 20.84, per-image p99) is replaced before registration by a batch
+runtime budget: ceil30(1.20*(load+cold_query+public_warm_mean*N)+120), USD 16.47.
+All images within a category have the same geometry and fixed feature/query
+schedule. The public mean includes additional golden-map hash/read/parity IO
+which the private cache omits. Keep per-image durable checkpoints and fail
+closed if a time limit is hit; no extra attempt may breach USD 30. Mining's
+already launched p99-based USD 20.34 protocol is unchanged. This changes
+operational time allocation, never weights, precision, normalization or output.
+
+R46 stages the unchanged classic bundle plus exact private image bytes on
+account 3, freeing account 2 for original A100 PCA. The CPU preparation cap is
+USD 1, with USD 4 future classic compute hold, USD 0.40 egress hold and USD 2
+reserve inside account 3's USD 30 total. Account 1 retains its old USD 0.65
+egress reservation plus a separate additional USD 0.50 for this second classic
+read (13,042,759,680 bytes, estimated USD 0.486). Its gross USD 24.413933 plus
+both egress holds and USD 2 reserve remains below USD 30. Original bundle
+destination stays account 2 in the immutable index; the new owner's explicit
+copy is recorded separately. No credentials transfer. Account 3 must pass an
+original-backend portability check before any full classic private inference;
+the full public joint quality gate is still required. Preparation computes no
+private features. Final classic allocation uses completed public timings.
+
 
 Before any private query, run a single capped USD 0.10 A10 probe in account 1,
 using its original DINO weights, fitted walnuts bank and three original M02
