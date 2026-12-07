@@ -32,7 +32,7 @@ def compute(cat, p, directory):
         teacher_models,
         teacher_predict,
     )
-    from modal_local_subspaces import replay_error
+    from modal_full_protocol import relative_rms
     from modal_round16_scoring import array
 
     from inspector.data.transforms import load_image
@@ -73,7 +73,7 @@ def compute(cat, p, directory):
             actual = teacher_predict(models, image)
         torch.cuda.synchronize()
         timings.append(time.perf_counter() - tick)
-        diff = {f: replay_error(a, array(fields[f][0], lookup[f][row["id"]], f)) for f, a in actual.items()}
+        diff = {f: relative_rms(a, array(fields[f][0], lookup[f][row["id"]], f)) for f, a in actual.items()}
         assert all(np.isfinite(v) and v <= p["contract"]["maximum_relative_rms"][f] for f, v in diff.items()), str(diff)
         errors.append({"id": row["id"], "relative_rms": diff})
         maximum_rss = max(maximum_rss, psutil.Process().memory_info().rss / 2**30)
@@ -150,7 +150,7 @@ def main(lane: str):
                      ("modal_round28_profile.py", "modal_full_models.py", "modal_full_common.py", "modal_round2_common.py", "modal_round14_common.py",
                       "modal_durable_control.py", "modal_head_common.py", "modal_baseline.py", "modal_bank_checkpoint.py", "modal_dinov3_7b_maps.py",
                       "modal_round4_features.py", "modal_routing_gradient.py", "modal_context_reconstruction.py", "modal_round7_nn.py",
-                      "modal_round16_scoring.py", "modal_local_subspaces.py", "ad2_e21_fusion.py")}}
+                      "modal_round16_scoring.py", "modal_full_protocol.py", "ad2_e21_fusion.py")}}
     w = modal.Workspace.from_context()
     gross, live = float(w.billing.summary().metered_cost), w.billing.rates()
     assert gross + cfg["budget_usd"] + 2 <= 30
