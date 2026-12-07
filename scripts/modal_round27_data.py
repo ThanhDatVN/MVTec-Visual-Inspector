@@ -116,9 +116,9 @@ def main():
                       "modal_round14_common.py", "modal_durable_control.py", "modal_head_common.py", "modal_baseline.py")}}
     w = modal.Workspace.from_context()
     gross, live = float(w.billing.summary().metered_cost), w.billing.rates()
-    assert gross + cfg["budget_usd"] + 2 <= 30
+    assert gross + cfg["budget_usd"] + cfg["overlap_hold_usd"] + 2 <= 30
     apps = json.loads(subprocess.check_output([sys.executable, "-m", "modal", "app", "list", "--json"], text=True))
-    assert not any(int(a["tasks"]) for a in apps if a["description"].startswith("mvi-"))
+    assert all(a["description"] == cfg["allowed_overlap"] for a in apps if a["description"].startswith("mvi-") and int(a["tasks"]))
     rates = {"cpu": 4 * float(live["cpu_hour_cost"]) + 8 * float(live["mem_gib_hour_cost"]),
              "controller": .125 * float(live["cpu_hour_cost"]) + .5 * float(live["mem_gib_hour_cost"])}
     planned = (8 * 1230 * rates["cpu"] + 7230 * rates["controller"]) / 3600
@@ -130,5 +130,5 @@ def main():
     job = pipeline.spawn(p, directory, rates)
     baseline.write_json(ROOT / study / "launch.json", {"remote_directory": directory.removeprefix("/results"), "call_id": job.object_id,
                         "payload": p, "rates": rates, "planned_usd": planned,
-                        "budget_guard": {"gross_before_usd": gross, "new_cap_usd": cfg["budget_usd"], "reserve_usd": 2, "main_cap_usd": 30}})
+                        "budget_guard": {"gross_before_usd": gross, "new_cap_usd": cfg["budget_usd"], "bridge_hold_usd": cfg["overlap_hold_usd"], "reserve_usd": 2, "main_cap_usd": 30}})
     print(json.dumps({"study": study, "call_id": job.object_id, "planned_usd": planned}))
