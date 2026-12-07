@@ -1,0 +1,69 @@
+{
+  "stage": "R59 paired seed confirmation of the globally selected add10 composition",
+  "account": 4,
+  "budget_usd": 10.0,
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "vial",
+    "walnuts"
+  ],
+  "known_categories": [],
+  "all_categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "vial",
+    "walnuts"
+  ],
+  "primary": "Each seed must pass paired HM-vs-std and the frozen global add10 against current/PCA-tail/own mining-tail/own max3, native float16. Selection fixed before either seed public query.",
+  "quantization_max_absolute_metric_error": 0.003,
+  "decisions": {
+    "primary": {
+      "macro_aupro_delta_min": 0.015,
+      "worst_category_aupro_delta_min": -0.02,
+      "regular_shift_macro_delta_min": 0
+    },
+    "pca_tail": {
+      "macro_aupro_delta_min": 0.015,
+      "worst_category_aupro_delta_min": -0.02,
+      "regular_shift_macro_delta_min": 0
+    },
+    "retained_gain": {
+      "macro_aupro_delta_min": 0,
+      "worst_category_aupro_delta_min": -0.02,
+      "regular_shift_macro_delta_min": 0
+    },
+    "objective": {
+      "macro_aupro_delta_min": 0.01,
+      "worst_category_aupro_delta_min": -0.02,
+      "regular_shift_macro_delta_min": 0
+    },
+    "max3": {
+      "macro_aupro_delta_min": 0,
+      "worst_category_aupro_delta_min": -0.02,
+      "regular_shift_macro_delta_min": 0
+    }
+  },
+  "execution": {
+    "normal_seconds": 360,
+    "public_seconds": 630,
+    "calibration_seconds": 360,
+    "score_seconds": 900,
+    "controller_seconds": 18000,
+    "retries": 0
+  },
+  "masks": "Byte-preserved strong M02/v5-style masks; native pixel/image counts must replay for all subsets",
+  "production_promotion": false,
+  "private_submission": false,
+  "deployment_seed": 0,
+  "timeout_amendment": "R53 measured public queries at most378.98s;630s allows over50 percent headroom for four small heads. No numerical or quality rule changes.",
+  "composition_parent": "round21-composition-family",
+  "required_recipe": {
+    "operation": "sum",
+    "tail_clip": 10
+  }
+}

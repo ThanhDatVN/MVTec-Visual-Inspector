@@ -11,8 +11,8 @@ from modal_round19_scoring import ARMS, verdict  # noqa: E402
 
 
 def inputs():
-    cfg = json.loads((ROOT / "configs/experiments/modal/round19-confirm-screen-v1.json").read_text())
-    values = {"current": .5, "pca_tail": .5, "std": .5, "hm": .53, "mining_tail": .53, "complement": .55, "complement_f16": .55}
+    cfg = json.loads((ROOT / "configs/experiments/modal/round19-confirm-screen-v2.json").read_text())
+    values = {"current": .5, "pca_tail": .5, "std": .5, "hm": .53, "mining_tail": .53, "max3": .53, "complement": .55, "complement_f16": .55}
     rows = {c: {"aupro_005": {n: dict.fromkeys(("all", "regular", "shift"), values[n]) for n in ARMS}, "mask_reference_equal": True}
             for c in cfg["categories"]}
     return rows, cfg
