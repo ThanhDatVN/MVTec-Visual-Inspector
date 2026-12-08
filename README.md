@@ -16,7 +16,11 @@ The English [technical guide](docs/README.md) explains the methodology, assumpti
 controls and limitations. Start with [architecture](docs/ARCHITECTURE.md),
 [model design](docs/MODEL_DESIGN.md), [results](docs/RESULTS.md) and
 [research lessons](docs/LESSONS_LEARNED.md). The [project audit](PROJECT_AUDIT.md) and
-[publication plan](PUBLICATION_PLAN.md) distinguish verified remote source from pending archival work.
+[publication plan](PUBLICATION_PLAN.md) distinguish verified remote copies from remaining recovery gaps.
+
+The approved [private archive recovery receipt](reports/studies/project-audit-20261208/publication-verification.json)
+records full SHA-256 download checks for both frozen submissions. This backs up benchmark outputs;
+full trained-model/dataset recovery remains a separate, unverified level. Local deletion is not authorized.
 The public development score is **0.701666 AU-PRO@0.05** with both additional seed confirmations.
 See [support-gate results](reports/51-support-gate-comparison.md),
 [seed confirmation](reports/53-ungated-seed-confirmation.md) and the
