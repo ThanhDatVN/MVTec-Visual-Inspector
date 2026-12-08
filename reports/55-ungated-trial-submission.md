@@ -1,5 +1,7 @@
 # Bản nộp thử ungated sẵn sàng để nộp web
 
+Cập nhật sau khi người dùng nộp, 08/12/2026: server đã trả AU-PRO **71,47 / 70,32**, SegF1 **53,79 / 51,69**, ClassF1 **79,10 / 79,46**. Xem [báo cáo trực quan](61-ungated-server-results.md). Nội dung dưới đây giữ vai trò biên bản kiểm tra trước lượt nộp; các receipt đã khóa không bị sửa theo điểm server.
+
 08/12/2026, Asia/Saigon. **READY** sau checker chính thức, kiểm từng member trên cloud/local, whole-archive SHA và render/input lineage. Người dùng nộp thủ công.
 
 [Archive](../artifacts/submissions/mvi-ad2-global-sum10-ungated-seed0-20261208/mvi-ad2-global-sum10-ungated-seed0-20261208.tar.gz) — **17,121,118,621 bytes**,17,12GB, được loại khỏi Git.

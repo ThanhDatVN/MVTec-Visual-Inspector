@@ -1,9 +1,10 @@
 # Reports
 
-**Current trial (08 Dec 2026): [ungated native archive, ready for manual upload](55-ungated-trial-submission.md).**
-The full archive passed structural and SHA readback checks; its private benchmark score is not yet known.
+**Latest scored result (08 Dec 2026): [ungated server results and visual analysis](61-ungated-server-results.md).**
+Private / mixed AU-PRO is 71.47 / 70.32; SegF1 is 53.79 / 51.69. The original
+[archive readiness report](55-ungated-trial-submission.md) preserves its pre-upload checks.
 
-**Start with [00-final-report.md](00-final-report.md).** It covers the whole project: the final system,
+**The historical [00-final-report.md](00-final-report.md)** covers the original v1/v6 system,
 the results, the technical analysis, and the figures. The reports below hold the details of each
 experiment, in the order they were run. Every number in them traces back to a run in `runs/` or to
 a table in `studies/`.
@@ -65,6 +66,7 @@ a table in `studies/`.
 | R75 nonlinear direction utility | Does nonlinear direction improve component and actual ungated utility? | Two matched heads by two fixed utility modes,264 reused public originals | All four fail. Best additive gain0.001794 is below0.003; wall component regresses sharply. No full-eight/private opening | [Nonlinear public results](58-directed-public-pilot.md) |
 | R76/R77 exact early exit | Can unused backbone suffix blocks be skipped while retaining exact intermediate features? |64 forwards, eight validation normals, grouped/single index sets | Exact every feature/grid; median warm speedup1.153×/1.981×, runtime gates pass. Opt-in helper only | [Early-exit profile](59-native-early-exit.md) |
 | R78 CPU spatial refinement | Does bounded uniform/RGB smoothing improve the qualified ungated map? |1084 originals, exact full-eight replay, same mask SHA/counts and nativeF32/F16 | Both fail: macro0.696234/0.701315 versus0.701666. RGB wins uniform but can regresses0.014148. No seed/private opening | [Spatial refinement](60-spatial-refinement.md) |
+| S3 ungated server result | Does the frozen complete trial improve the recorded server result? | User-provided scored row; six aggregate metrics independently cross-checked with exact public method/project entry | AU-PRO71.47/70.32, +8.50/+9.59 points vs v6; SegF1+0.03/+0.02, ClassF1-0.18/+0.01. No private category attribution or significance claim | [Visual server analysis](61-ungated-server-results.md) |
 
 Bold rows are pre-registered tests on held-out data. Everything else is development evidence,
 labelled as such where it is reported.

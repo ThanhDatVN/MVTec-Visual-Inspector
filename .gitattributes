@@ -1,5 +1,10 @@
 # Preserve byte-level worker identities recorded by the trained Modal pilots.
 # Existing historical baseline files deliberately keep their original policy.
+scripts/server_results_report.py text eol=lf
+output/html/mvtec-server-results-20261208.html text eol=lf
+reports/61-ungated-server-results.md text eol=lf
+reports/figures/server-20261208-*.svg text eol=lf
+reports/studies/ad2-server/ungated-20261208/*.json text eol=lf
 scripts/modal_vector_residual_model.py text eol=lf
 scripts/modal_vector_fit.py text eol=lf
 scripts/modal_vector_fit_common.py text eol=lf
