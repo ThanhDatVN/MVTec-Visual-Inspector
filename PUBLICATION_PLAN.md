@@ -1,6 +1,8 @@
 # Publication plan for owner review
 
-**Status: PREPARED — NOT APPROVED / NOT EXECUTED.** This plan covers the archival candidate, not a new benchmark experiment. The user's master prompt Phase 8 and [AGENTS.md](AGENTS.md) require owner review before expanding publication. Cleanup is a separate later decision.
+**Status: OWNER APPROVED — EXECUTING.** The owner approved this plan with “duyệt” on 8 December 2026. This covers the archival publication tier, not a new benchmark experiment. Cleanup is a separate later decision and remains unapproved.
+
+The initial source candidate `7b29a5879e66f19f0ae2aef1c2c9c169b6871a80` is on GitHub. The private source backup at HF revision `6650b0a84d712547a85a06206cf8510b3a889f91` was downloaded, SHA-checked and restored. Two frozen archives are uploading; their remote verification is still pending. Publication status receipts preserve each exact revision.
 
 ## Proposed first publication tier
 
