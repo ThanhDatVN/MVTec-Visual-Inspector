@@ -1,0 +1,86 @@
+{
+  "completed_utc": "2026-12-08T18:18:27.384768+00:00",
+  "owner_approved_on": "2026-12-08",
+  "approved_tier": "SOURCE_AND_TWO_PRIVATE_FROZEN_SUBMISSIONS",
+  "github": {
+    "url": "https://github.com/ThanhDatVN/MVTec-Visual-Inspector",
+    "branch": "research/modal-improvements-20261202",
+    "independently_restored_source_commit": "7b29a5879e66f19f0ae2aef1c2c9c169b6871a80",
+    "cpu_research_tests_passed": 598,
+    "cpu_research_tests_skipped": 5,
+    "ci_commit": "548d25c199ef8729e8834140f1f9d6535313e9b4",
+    "ci_run": 48076653533,
+    "hosted_jobs_passed": 11,
+    "git_lfs_objects_in_source_history": 0,
+    "source_code_license": "MIT_UNCHANGED",
+    "default_branch_unchanged": true
+  },
+  "initial_hf_source": {
+    "repo_id": "Datk4/MVTec-Visual-Inspector-research-backup",
+    "private": true,
+    "hf_revision": "6650b0a84d712547a85a06206cf8510b3a889f91",
+    "source_commit": "7b29a5879e66f19f0ae2aef1c2c9c169b6871a80",
+    "downloaded_sha256": "50341e25184edce67748020ab0986b11b416ff936b5a7e45cb6b58c28f8dc4bb",
+    "bundle_bytes": 21701190,
+    "git_bundle_verify": true,
+    "restored_head_matches": true,
+    "git_fsck": true
+  },
+  "hf_submissions": {
+    "repo_id": "Datk4/MVTec-Visual-Inspector-artifacts",
+    "private": true,
+    "hf_revision": "5194a6359bf50aa0b2ef628363a3c0be6ae40f21",
+    "verified_count": 2,
+    "total_archive_bytes": 34015209010,
+    "entries": [
+      {
+        "path": "submissions/mvi-ad2-global-sum10-ungated-seed0-20261208.tar.gz",
+        "bytes": 17121118621,
+        "sha256": "b313e1369fdb19df4e6af1487d5347a3be6c9edc79b0bb315a17510f4449f468",
+        "independent_download": true,
+        "fresh_xet_cache": true,
+        "chunk_cache_disabled": true,
+        "structure": {
+          "passed": true,
+          "file_count": 8180,
+          "image_identities": 4090,
+          "categories": 8,
+          "splits": 2,
+          "maps_and_masks_paired": true,
+          "no_links_or_path_escapes": true,
+          "uncompressed_member_bytes": 17134939415,
+          "scope": "Streaming header/count/identity check without extraction. Existing numeric validation applies through exact full-archive SHA equality; pixel decoding was not repeated."
+        }
+      },
+      {
+        "path": "submissions/mvi-ad2-global-sum10-seed0-20261207.tar.gz",
+        "bytes": 16894090389,
+        "sha256": "2525e75b62ff752ff012092acf209e787b8aed1fd6e94b971b199f9f0c6bc53e",
+        "independent_download": true,
+        "fresh_xet_cache": true,
+        "chunk_cache_disabled": true,
+        "structure": {
+          "passed": true,
+          "file_count": 8180,
+          "image_identities": 4090,
+          "categories": 8,
+          "splits": 2,
+          "maps_and_masks_paired": true,
+          "no_links_or_path_escapes": true,
+          "uncompressed_member_bytes": 16908053539,
+          "scope": "Streaming header/count/identity check without extraction. Existing numeric validation applies through exact full-archive SHA equality; pixel decoding was not repeated."
+        }
+      }
+    ]
+  },
+  "limits": [
+    "Source commit identifies the accompanying recovery snapshot, not a replacement for frozen archive-producer lineage.",
+    "Full archive SHA equality preserves earlier numeric validation; pixel decoding was not repeated in this readback.",
+    "Output archives cannot perform inference on new inputs. Full model/dataset/inference restoration remains UNVERIFIED.",
+    "Subsequent maintenance-source checkpoints are pinned in private source-bundle receipts and HF latest.json."
+  ],
+  "paid_cloud_compute_started": false,
+  "original_assets_deleted": 0,
+  "cleanup_bytes_reclaimed": 0,
+  "local_deletion_authorized": false
+}

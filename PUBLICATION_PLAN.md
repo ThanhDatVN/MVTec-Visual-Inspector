@@ -1,8 +1,8 @@
 # Publication plan for owner review
 
-**Status: OWNER APPROVED — EXECUTING.** The owner approved this plan with “duyệt” on 8 December 2026. This covers the archival publication tier, not a new benchmark experiment. Cleanup is a separate later decision and remains unapproved.
+**Status: APPROVED PAYLOAD PUBLISHED AND INDEPENDENTLY VERIFIED.** The owner approved this plan on 8 December 2026. Verification of both prediction archives completed on 9 December 2026 (Asia/Saigon). Cleanup remains a separate, unapproved decision.
 
-The initial source candidate `7b29a5879e66f19f0ae2aef1c2c9c169b6871a80` is on GitHub. The private source backup at HF revision `6650b0a84d712547a85a06206cf8510b3a889f91` was downloaded, SHA-checked and restored. Two frozen archives are uploading; their remote verification is still pending. Publication status receipts preserve each exact revision.
+The source candidate `7b29a5879e66f19f0ae2aef1c2c9c169b6871a80` is on GitHub and its private HF source backup at revision `6650b0a84d712547a85a06206cf8510b3a889f91` was downloaded, SHA-checked and restored. Research-test discovery was repaired at `548d25c`, with all 11 hosted CI jobs passing. Both frozen archives at private HF revision `5194a6359bf50aa0b2ef628363a3c0be6ae40f21` were downloaded with a fresh cache, matched to the approved full SHA-256 values, and checked for 8,180 paired map/mask files each. See the [publication receipt](reports/studies/project-audit-20261208/publication-verification.json). Subsequent source checkpoints are pinned separately by the private source-bundle receipts and HF `latest.json`.
 
 ## Proposed first publication tier
 

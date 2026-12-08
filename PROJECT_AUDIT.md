@@ -14,7 +14,7 @@ The registry contains **754 overlapping evidence records**: 421 legacy runs, 151
 
 - Added English reader guides, audit/publication/storage policies and an experiment catalog without moving historical research paths.
 - Corrected nine optional-Modal imports in tests. An independent core environment now passes **566 tests, 30 skips**; adding the lightweight research dependencies passes **598 tests, 5 skips**. The published baseline first failed with nine collection errors, which remains recorded rather than rewritten as a pass.
-- Added a CPU research CI job to exercise mocked SDK behavior. Its hosted execution is **NOT_RUN** until publication.
+- Added a CPU research CI job to exercise mocked SDK behavior. The first published run exposed seven script-module import errors; repository-relative pytest discovery was repaired at548d25c. All11 hosted jobs then passed, including the research profile, Torch CPU and six Linux/Windows Python profiles. The initial failure remains recorded.
 - Created a private Vietnamese, theory-focused Markdown curriculum outside both Git and OneDrive. Earlier code-oriented drafts are labeled superseded.
 
 No numerical model worker, frozen contract, benchmark prediction or source-byte binding was changed. No new paid computation, publication or original-asset deletion was performed for this archival batch.

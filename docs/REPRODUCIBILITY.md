@@ -14,10 +14,10 @@ The existing default GitHub branch is not the latest research revision. Until pu
 ```powershell
 git clone https://github.com/ThanhDatVN/MVTec-Visual-Inspector.git
 cd MVTec-Visual-Inspector
-git checkout --detach 0e7a900111d716c34ff12ed01acf28a34ef27faa
+git checkout --detach 548d25c199ef8729e8834140f1f9d6535313e9b4
 ```
 
-This hash is the starting published revision for the archival task. New archival documents may remain unpublished pending the owner's publication review. The restore manifest must distinguish a verified published commit from a pending local commit.
+This published revision includes the archival guide and repaired research test discovery. All11 hosted CI jobs passed, including Linux/Windows Python3.10–3.12, Torch CPU and the SDK research profile. The initial archival snapshot7b29a58 was also independently cloned and passed598 CPU research tests, with5 Torch-module skips; the same profile passed after the discovery repair. Source-only HF backup revisions and prediction-archive revisions are pinned separately in publication receipts. Restoring source does not establish full model/data/inference recovery.
 
 The historical `requirements-lock.txt` describes an observed Windows/CUDA environment; it is not a universal lock for every Modal study or operating system. Read each frozen image/payload version for native research. The original local `.venv` has a recorded binary-loading issue; an independent clean CPU check is more informative than reusing it.
 

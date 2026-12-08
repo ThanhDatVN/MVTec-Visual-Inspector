@@ -25,13 +25,13 @@ The two frozen native submission archives contain 34,015,209,010 bytes in total.
 
 | Material | Destination | Current state |
 |---|---|---|
-| Source, configuration, cleaned notebooks, metrics and English guides | Existing GitHub research branch | Starting source verified; archival candidate pending review |
-| Source Git bundles | Existing private HF source-backup dataset | Older bundle independently restored; current candidate not uploaded |
-| Frozen prediction archives | Proposed separate private HF artifact dataset | Two-file first tier planned, not created/uploaded |
+| Source, configuration, cleaned notebooks, metrics and English guides | Existing GitHub research branch | Approved archival source published and independently restored; all11 CI jobs pass at548d25c |
+| Source Git bundles | Existing private HF source-backup dataset | Approved7b29a58 source downloaded/SHA/restored at HF6650b0a; later checkpoints have separate latest receipts |
+| Frozen prediction archives | Separate private HF artifact dataset | Both files at HF5194a635 independently downloaded/full-SHA/structure verified; no deletion authorized |
 | Dataset pixels and vendor weights | Original licensed sources; private backup only after rights/quota review | Local or external copies retained; full restoration unverified |
 | Feature caches, fitted parameters and unique study assets | Private content-addressed archive in a later reviewed tier | Manifested locally; do not delete |
 | Owner learning notes, full path/hash inventories, access and restore receipts | Owner-profile archive outside OneDrive and Git | Created locally; not a separate physical-device backup |
 
-The [publication plan](PUBLICATION_PLAN.md) keeps the first private upload small enough to review. Archiving all 97.909 GB of unique content could approach the account's free private-storage limit; actual remaining account quota is unverified. No paid upgrade is authorized by this archival task.
+The approved [publication plan](PUBLICATION_PLAN.md) was executed for the first private tier. Before upload, authenticated owned-private-repository usage was58,166,919 bytes with no owned buckets, leaving sufficient headroom under the conservative100GB free policy for the34.015GB payload. Archiving every remaining unique asset still requires a new rights/role/quota review. No paid upgrade is authorized.
 
 **Actual bytes reclaimed: 0.** No original assets have been deleted. Final remaining disk usage must be measured again after any separately authorized cleanup; subtracting a dry-run estimate from this snapshot would not be an actual measurement.
