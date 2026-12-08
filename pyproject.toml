@@ -94,7 +94,7 @@ inspector = ["py.typed"]
 # ---------------------------------------------------------------------------
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "scripts"]
 addopts = "-ra --strict-markers"
 markers = [
     "needs_dataset: requires the real MVTec dataset on disk (skipped in CI)",

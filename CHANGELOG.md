@@ -8,6 +8,9 @@
 - Guard optional Modal SDK imports in nine test modules and add a CPU research CI profile.
   Independent candidate checks: 566 passed / 30 skipped with core dependencies;
   598 passed / 5 skipped with the research overlay. Hosted CI is not yet run for this candidate.
+- Include repository-local scripts in pytest's import path. The first hosted research job exposed
+  seven collection errors that the isolated runner's explicit script path had masked; all other
+  hosted jobs passed. This changes test discovery only, not numerical research workers.
 - Keep the owner's Vietnamese theory curriculum and full private inventories outside Git/OneDrive.
 - No new artifact publication or local research-asset deletion is included in this candidate.
 

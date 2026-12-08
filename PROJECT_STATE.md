@@ -17,7 +17,7 @@ Stop PDF polishing. Keep operational restore instructions separate from the theo
 - Do not start paid experiments or cloud compute for this task.
 - Do not print credentials. `.env` is local and excluded from Git; access values do not belong in documentation.
 - The personal curriculum belongs outside this Git root.
-- Before expanding publication, prepare the concrete repository/platform/visibility/content/storage plan requested in Phase8.
+- The owner approved PUBLICATION_PLAN.md with “duyệt” on 8 December 2026. Proceed with the specified GitHub source, private HF source bundle and two private prediction archives; no further publication permission is needed within that tier. Cleanup remains separately unapproved.
 - Preserve the existing MIT source license; dataset/model licenses remain separate. Do not change repository visibility.
 
 ## Verified starting state
@@ -53,6 +53,8 @@ Stop PDF polishing. Keep operational restore instructions separate from the theo
 - The independent research dependency overlay passed598 tests, with5 Torch-module skips and3 expected SDK warnings. The core-only profile passed566 tests with30 optional-dependency skips. No worker/algorithm changed.
 - The private curriculum is now a 12-chapter theory-focused Markdown course, with an aggregate `GIAO_TRINH_KY_THUAT.md`, offline figures and conceptual exercises. Code-oriented/PDF drafts are superseded outside the reading route. No PDF is required.
 - A private selected-text payload scan reviewed8,764 files/234,675,366 bytes with zero credential-pattern findings. It does not inspect every possible secret format.
-- No new publication has occurred. Phase8 requires a concrete owner-reviewed plan for this archival batch; final deletion remains separately unapproved.
+- The owner-approved candidate7b29a5879e66f19f0ae2aef1c2c9c169b6871a80 was pushed and independently cloned/tested:598 passed/5 skipped, CLI/fsck passed. HF private source revision6650b0a84d712547a85a06206cf8510b3a889f91 was downloaded, SHA-checked and restored. The two approved archives are uploading; do not call them remotely verified yet.
+- Authenticated HF storage inventory reports58,166,919 bytes in owned private repositories and no owned buckets; the approved tier fits the conservative100GB free policy without any paid upgrade. Receipt is private MANIFEST/hf-storage-preflight.json.
+- Hosted CI passed all jobs except the new research profile, which exposed7 script-module collection errors. Add scripts to pytest's repository-relative pythonpath and verify the repaired profile. No numerical worker change is needed.
 - Public audit/storage/publication/risk documents and private navigation/access/restore/dry-run records are drafted. Proposed first private tier is exactly two frozen archives totaling34,015,209,010 bytes; no dataset/model redistribution or paid upgrade is included.
 - The private restore PowerShell script passes syntax parsing. Runtime PlanOnly is blocked by this machine's script execution policy; do not bypass it or report an end-to-end script pass. Equivalent pinned clone and CPU checks have separate successful receipts.
