@@ -1,5 +1,8 @@
 from types import SimpleNamespace
 
+import pytest
+
+pytest.importorskip("modal")
 from modal.exception import NotFoundError
 from modal_collect_stage import metadata_names
 

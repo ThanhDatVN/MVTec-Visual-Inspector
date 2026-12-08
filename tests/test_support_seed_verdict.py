@@ -3,6 +3,9 @@ import copy
 import sys
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip("modal")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from modal_round63_support_seeds import verdict
 

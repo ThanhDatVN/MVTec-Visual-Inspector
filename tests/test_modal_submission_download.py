@@ -2,6 +2,8 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
+
+pytest.importorskip("modal")
 from modal_download_submission import read_metadata
 
 

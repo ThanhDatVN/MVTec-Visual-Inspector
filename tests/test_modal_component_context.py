@@ -2,6 +2,8 @@ import sys
 from types import SimpleNamespace
 
 import pytest
+
+pytest.importorskip("modal")
 from modal_component_models import NativePrediction
 
 

@@ -1,6 +1,9 @@
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
+
+pytest.importorskip("modal")
 from modal_original_classic import normalized
 from modal_round32_diagnostic import reconstruct
 

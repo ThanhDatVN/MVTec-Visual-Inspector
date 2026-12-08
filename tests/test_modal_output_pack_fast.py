@@ -2,6 +2,8 @@ import json
 
 import numpy as np
 import pytest
+
+pytest.importorskip("modal")
 from modal_bundle_io import unpack_indexed
 from modal_head_common import save_npz
 from modal_output_pack_fast import pack_records
