@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật cho bản nộp thử hiện tại
 
+Cập nhật sau lượt nộp: [báo cáo61](../reports/61-ungated-server-results.md) ghi điểm server 08/12/2026; [kế hoạch34](34-post-server-results-and-next-work.md) phân biệt feedback đã đọc với các thử nghiệm tương lai. Quyết định và số liệu public trước nộp dưới đây được giữ nguyên.
+
 08/12/2026, Asia/Saigon. Chọn công thức ungated seed0 đã xác nhận trên đủ8 nhóm, không dùng chất lượng private để chọn phương pháp. Public development đã được tái sử dụng nhiều vòng; các con số dưới đây chưa phải điểm server.
 
 | Hướng | Bằng chứng quyết định | Quyết định |

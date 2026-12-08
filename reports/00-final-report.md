@@ -1,5 +1,10 @@
 # MVTec Visual Inspector — final technical report
 
+**Historical v1/v6 report.** The subsequent ungated submission was scored on 08 Dec 2026:
+AU-PRO@0.05 **71.47 / 70.32**, SegF1 **53.79 / 51.69**, ClassF1 **79.10 / 79.46**.
+See the [current visual results and analysis](61-ungated-server-results.md).
+The laptop constraints, two-submission count and "final v6" references below describe the earlier stage.
+
 One-class industrial defect detection and localization: models fitted on defect-free images only,
 evaluated under a protocol fixed before the results, and finished with two submissions to MVTec's
 held-out benchmark server. This report is the single entry point. It summarizes every experiment,

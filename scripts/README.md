@@ -1,5 +1,18 @@
 # Scripts
 
+## Scored ungated results
+
+`server_results_report.py` builds the latest six-section visual report, editable DOCX,
+standalone HTML dashboard and metric-only PNG/SVG figures. It reads the owner's screenshot
+transcription and historical CSV, verifies all six means against an exact method/project
+match in a SHA-pinned public leaderboard snapshot, and saves aggregate rank distributions.
+It never reads category-level private feedback or dataset pixels. On this Windows workspace,
+document-only dependencies are isolated under `artifacts/runtime/report-deps`; the normal
+research Python runtime runs the builder without changing model dependencies.
+The committed aggregate distributions and `public-api-crosscheck.json` support rebuilding
+without the locally retained raw API response. Document rendering uses the verified official
+LibreOffice administrative image in the ignored runtime directory, with a separate profile.
+
 ## Current trial handoff and source publication
 
 The [ready ungated trial](../reports/55-ungated-trial-submission.md) uses the frozen R72

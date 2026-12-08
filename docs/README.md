@@ -43,6 +43,7 @@ git history of these files is therefore part of the evidence.
 | 31 | [Native early exit](31-native-early-exit.md) | Exact intermediate features and bounded warm-runtime comparison |
 | 32 | [Spatial refinement](32-spatial-refinement.md) | Finite uniform/RGB diffusion controls with native metrics and seed safeguards |
 | 33 | [Trial decision](33-trial-decision.md) | Evidence supporting the ungated trial, closed families and delivery checks |
+| 34 | [Post-server analysis and next work](34-post-server-results-and-next-work.md) | Scored ungated result, public mask diagnostics, proposed gates and matched runtime measurement |
 
 [templates/model-card.md](templates/model-card.md) is the template behind
 [MODEL_CARD.md](../MODEL_CARD.md).

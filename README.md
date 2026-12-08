@@ -4,14 +4,19 @@
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
 ![License](https://img.shields.io/badge/code-MIT-green)
 
-Current research (08 Dec 2026): the ungated sum10 recipe reaches **0.701666 AU-PRO@0.05**
-on reused public development data and passes both additional seed confirmations.
+Latest server result (08 Dec 2026): **ungated sum10 seed0 reaches AU-PRO@0.05
+71.47 / 70.32** on private / private_mixed, versus v6's 62.97 / 60.73.
+SegF1 is **53.79 / 51.69** and ClassF1 **79.10 / 79.46**; runtime and memory are unreported.
+See the [visual results report](reports/61-ungated-server-results.md),
+[PDF](output/pdf/mvtec-server-results-20261208.pdf),
+[editable Word report](output/docx/mvtec-server-results-20261208.docx) and
+[standalone interactive dashboard](output/html/mvtec-server-results-20261208.html).
+The public development score is **0.701666 AU-PRO@0.05** with both additional seed confirmations.
 See [support-gate results](reports/51-support-gate-comparison.md),
 [seed confirmation](reports/53-ungated-seed-confirmation.md) and the
 [matched native ablation](docs/27-matched-native-ablation.md).
 Its [new native trial archive is ready](reports/55-ungated-trial-submission.md):
 4,090 images / 8,180 files, official checker and complete cloud/local readback passed.
-Server scores below belong to the earlier v6 release.
 The [matched native family](reports/56-matched-native-family.md) and
 [nonlinear direction pilot](reports/58-directed-public-pilot.md) find no eligible candidate.
 An [exact early-exit profile](reports/59-native-early-exit.md) speeds feature extraction
@@ -20,26 +25,28 @@ also fails the incumbent safeguards. The [trial decision](docs/33-trial-decision
 retains the globally fixed ungated recipe.
 
 Industrial surface-defect **detection and localization learned from defect-free images only**
-(one-class anomaly detection). The project evaluated each method under a protocol fixed before the
-results, tested on three datasets, and finished with two submissions to MVTec's held-out benchmark
-server. Everything ran on a laptop GPU with 4 GB of memory.
+(one-class anomaly detection). The project evaluated methods under recorded protocols and tested
+on three datasets. The original v1/v6 stage used a laptop GPU with 4 GB of memory; the subsequent
+native 7B research and the current ungated submission used separately qualified Modal backends.
 
-**Final result (MVTec AD 2, held-out splits, scored by MVTec's server):**
+**Scored submissions (MVTec AD 2 private splits, MVTec server):**
 
 | system | AU-PRO@0.05 private / mixed | SegF1 private / mixed | ClassF1 private / mixed |
 |---|---|---|---|
 | v1: PatchCore, WRN50, 640 px (first submission) | 37.64 / 35.11 | 26.42 / 23.01 | 73.91 / 76.21 |
-| **v6: tiled DINOv3 ViT-H+ + WRN50, learned-head maps (final)** | **62.97 / 60.73** | **53.76 / 51.67** | **79.28 / 79.45** |
+| v6: tiled DINOv3 ViT-H+ + WRN50, learned-head maps | 62.97 / 60.73 | 53.76 / 51.67 | 79.28 / 79.45 |
+| **Ungated sum10 seed0: native retrieval + 7B PCA/mining tails (08 Dec 2026)** | **71.47 / 70.32** | **53.79 / 51.69** | **79.10 / 79.46** |
 
 v6 equals the VAND 3.0 challenge winner on SegF1 (ISVL, 53.81 / 51.43) and is 3–4 points below the
 VAND 4.0 winner (SuperADD, 57.42 / 54.35). Under the changed lighting it loses the least SegF1 of
 the published systems. It met the bar written down before the upload on both splits:
 +10 AU-PRO, +20 SegF1, and no ClassF1 loss over v1.
 
-![Server results against published systems](reports/figures/fig1_server_comparison.png)
+![Evolution of the project's scored submissions](reports/figures/server-20261208-evolution.png)
 
-**Start here:** [reports/00-final-report.md](reports/00-final-report.md) is the technical report:
-method, every experiment, figures and analysis. [reports/README.md](reports/README.md) is the
+**Start here:** [reports/61-ungated-server-results.md](reports/61-ungated-server-results.md) covers
+the latest scored result, limitations and next steps. [reports/00-final-report.md](reports/00-final-report.md)
+preserves the original v1/v6 technical report. [reports/README.md](reports/README.md) is the
 experiment register. [docs/](docs/README.md) holds the research documents: protocol, metrics,
 decision log, pre-registered experiment plan, review, and open problems.
 
