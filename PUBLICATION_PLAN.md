@@ -1,0 +1,38 @@
+# Publication plan for owner review
+
+**Status: PREPARED — NOT APPROVED / NOT EXECUTED.** This plan covers the archival candidate, not a new benchmark experiment. The user's master prompt Phase 8 and [AGENTS.md](AGENTS.md) require owner review before expanding publication. Cleanup is a separate later decision.
+
+## Proposed first publication tier
+
+| Destination | Visibility | Exact content / operation | Expected payload |
+|---|---|---|---|
+| [Existing GitHub repository](https://github.com/ThanhDatVN/MVTec-Visual-Inspector), branch `research/modal-improvements-20261202` | Existing public visibility preserved | Ordinary additive commit(s): English guide/audit documents, three local inventory/security/catalog utilities, registry/source index, nine optional-SDK test guards, CPU research CI and front-page links | A few MB of new text; exact staged-byte receipt attached before approval |
+| [Existing HF source backup](https://huggingface.co/datasets/Datk4/MVTec-Visual-Inspector-research-backup) | Private | New source-only Git bundle of the approved candidate plus pinned manifest/README; retain older snapshots | Roughly 20–40 MB; actual bundle bytes/SHA recorded before upload |
+| Proposed `Datk4/MVTec-Visual-Inspector-artifacts` dataset repository on HF | **Private from creation** | Only the two frozen prediction archives in the table below, their checksum manifest and sanitized provenance/retention notice | Exactly **34,015,209,010 archive bytes**, plus small text metadata |
+
+No force-push, history rewrite, default-branch change, release tag, repository visibility change, live Space, endpoint or paid compute is included. GitHub's current `main` remains older than the research branch; the reader instructions explicitly pin the verified research revision.
+
+## Frozen private payload
+
+| Repository-relative local source | Bytes | SHA-256 |
+|---|---:|---|
+| `artifacts/submissions/mvi-ad2-global-sum10-ungated-seed0-20261208/mvi-ad2-global-sum10-ungated-seed0-20261208.tar.gz` | 17,121,118,621 | `b313e1369fdb19df4e6af1487d5347a3be6c9edc79b0bb315a17510f4449f468` |
+| `artifacts/submissions/mvi-ad2-global-sum10-seed0-20261207/mvi-ad2-global-sum10-seed0-20261207.tar.gz` | 16,894,090,389 | `2525e75b62ff752ff012092acf209e787b8aed1fd6e94b971b199f9f0c6bc53e` |
+
+Proposed remote names are `submissions/<same archive filename>`. These contain benchmark predictions and must remain private. They are not trained detectors and cannot regenerate predictions for new input images. The repository card must state research-backup purpose, applicable dataset restrictions, and that the source MIT license does not grant redistribution rights to these assets. Do not assign an open dataset license to them.
+
+## Excluded from this tier
+
+Never upload credentials, `.env`, encrypted credential containers, the personal Vietnamese curriculum, full machine-path inventories, signed URLs or third-party account details. Do not add dataset pixels, raw anomaly maps, prediction archives, fitted binary caches or vendor weights to Git/Git LFS. No private labels are available for upload.
+
+Raw datasets, other feature caches and fitted-model assets are **not approved for the first HF tier**. Their 55,484-file inventory is too heterogeneous for automatic redistribution. A second tier requires identifying each fitted parameter's role and license, deduplicating without losing path/provenance mapping, checking actual account quota and preparing its own payload list. Preserve these local assets meanwhile. Remote-only private Modal volumes remain outside this local inventory.
+
+## Cost, rights and verification
+
+[HF's storage policy](https://huggingface.co/docs/hub/en/storage-limits), checked 8 December 2026, lists 100 GB private storage for free users. The authenticated account is not PRO; its total remaining quota is **UNVERIFIED**. Check the account's actual availability before upload; stop if a paid change is needed. No paid service or upgrade is part of this plan. Full readback of tier one transfers approximately another 34 GB and needs separate local disk space; upload duration is not yet measured.
+
+The existing MIT source license stays intact. Dataset/model terms remain separate; archive access stays private. Any asset whose backup rights cannot be established is held locally and excluded rather than silently relicensed.
+
+After approval: commit in coherent groups, push normally, independently clone the exact new Git commit and run appropriate checks; upload pinned source bundle and private archives; retrieve each intended HF revision into an independent readback location; compare full SHA-256 and native archive structure; update the artifact manifest with actual URLs, revision and restore evidence. A successful upload response alone is insufficient. Only then prepare a separately approved exact cleanup action.
+
+The public `reports/studies/project-audit-20261208/candidate-verification.json` records the candidate checks. The private archive's `MANIFEST/source-bundle-receipt.json` pins the final local commit, bundle SHA/bytes and complete staged-publication file list. It is a local verification receipt, not proof of remote publication. **This plan does not authorize any deletion.**

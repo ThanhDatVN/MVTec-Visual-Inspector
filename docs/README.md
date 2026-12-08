@@ -1,4 +1,19 @@
-# Research documents
+# Technical guide and research documents
+
+Read the current guide for mechanisms, assumptions and experimental interpretation. The numbered
+documents below preserve protocols and decisions at the time of each experiment; later outcomes
+do not retroactively make an unsuccessful method successful.
+
+| Topic | Guide |
+|---|---|
+| Architecture and method | [Architecture](ARCHITECTURE.md), [methodology](METHODOLOGY.md), [model design](MODEL_DESIGN.md) |
+| Data and fitting | [Dataset](DATASET.md), [data pipeline](DATA_PIPELINE.md), [training guide](TRAINING_GUIDE.md) |
+| Measurement and evidence | [Evaluation](EVALUATION_GUIDE.md), [experiments](EXPERIMENTS.md), [results](RESULTS.md), [error analysis](ERROR_ANALYSIS.md) |
+| Reproduction and operation | [Reproducibility](REPRODUCIBILITY.md), [deployment](DEPLOYMENT.md), [troubleshooting](TROUBLESHOOTING.md) |
+| Research judgment | [Limitations](LIMITATIONS.md), [lessons](LESSONS_LEARNED.md), [future work](FUTURE_WORK.md) |
+| Archival status | [Audit](../PROJECT_AUDIT.md), [storage](../STORAGE_REPORT.md), [publication plan](../PUBLICATION_PLAN.md), [risks](../RISK_REGISTER.md) |
+
+## Historical protocols
 
 These documents were written before or alongside the experiments: what the project set out to
 test, how it would measure it, and what it decided at each gate. The results are in

@@ -1,6 +1,9 @@
 import asyncio
 import hashlib
 
+import pytest
+
+pytest.importorskip("modal")
 import modal._utils.http_utils as http
 from modal_local_blocks import download
 

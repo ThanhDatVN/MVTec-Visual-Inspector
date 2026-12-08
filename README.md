@@ -11,6 +11,12 @@ See the [visual results report](reports/61-ungated-server-results.md),
 [PDF](output/pdf/mvtec-server-results-20261208.pdf),
 [editable Word report](output/docx/mvtec-server-results-20261208.docx) and
 [standalone interactive dashboard](output/html/mvtec-server-results-20261208.html).
+
+The English [technical guide](docs/README.md) explains the methodology, assumptions, experimental
+controls and limitations. Start with [architecture](docs/ARCHITECTURE.md),
+[model design](docs/MODEL_DESIGN.md), [results](docs/RESULTS.md) and
+[research lessons](docs/LESSONS_LEARNED.md). The [project audit](PROJECT_AUDIT.md) and
+[publication plan](PUBLICATION_PLAN.md) distinguish verified remote source from pending archival work.
 The public development score is **0.701666 AU-PRO@0.05** with both additional seed confirmations.
 See [support-gate results](reports/51-support-gate-comparison.md),
 [seed confirmation](reports/53-ungated-seed-confirmation.md) and the
@@ -37,14 +43,15 @@ native 7B research and the current ungated submission used separately qualified 
 | v6: tiled DINOv3 ViT-H+ + WRN50, learned-head maps | 62.97 / 60.73 | 53.76 / 51.67 | 79.28 / 79.45 |
 | **Ungated sum10 seed0: native retrieval + 7B PCA/mining tails (08 Dec 2026)** | **71.47 / 70.32** | **53.79 / 51.69** | **79.10 / 79.46** |
 
-v6 equals the VAND 3.0 challenge winner on SegF1 (ISVL, 53.81 / 51.43) and is 3–4 points below the
-VAND 4.0 winner (SuperADD, 57.42 / 54.35). Under the changed lighting it loses the least SegF1 of
-the published systems. It met the bar written down before the upload on both splits:
+Historical v6 SegF1 is close to the recorded ISVL comparison (53.81 / 51.43) and below the
+recorded SuperADD comparison (57.42 / 54.35). These are the report's dated cross-method
+comparisons, not a current challenge ranking. v6 met the bar written down before its upload on both splits:
 +10 AU-PRO, +20 SegF1, and no ClassF1 loss over v1.
 
 ![Evolution of the project's scored submissions](reports/figures/server-20261208-evolution.png)
 
-**Start here:** [reports/61-ungated-server-results.md](reports/61-ungated-server-results.md) covers
+**Evidence:** [English results](docs/RESULTS.md) summarizes the latest scores and causal limits.
+[reports/61-ungated-server-results.md](reports/61-ungated-server-results.md) preserves
 the latest scored result, limitations and next steps. [reports/00-final-report.md](reports/00-final-report.md)
 preserves the original v1/v6 technical report. [reports/README.md](reports/README.md) is the
 experiment register. [docs/](docs/README.md) holds the research documents: protocol, metrics,
@@ -80,7 +87,31 @@ decision log, pre-registered experiment plan, review, and open problems.
 7. **41 negative results are documented** with their evidence
    ([14-negative-results.md](reports/14-negative-results.md)).
 
-## How the final system works
+## Current benchmark composition
+
+The latest native-feature research combines normal retrieval evidence with PCA and hard-mining
+reconstruction tails. Its globally fixed additive score improves continuous localization ranking;
+the mask branch is separately preserved. Seed 0 is deployed; seeds 1/2 are confirmations, not an ensemble.
+
+```mermaid
+flowchart LR
+    I[High-resolution image] --> R[Native DINO and CNN retrieval]
+    I --> P[7B feature PCA residual]
+    I --> H[Normal hard-mining reconstruction]
+    R --> B[Normalized base evidence]
+    P --> T[Calibrated clipped tails]
+    H --> T
+    B --> F[Globally fixed ungated sum]
+    T --> F
+    F --> A[Continuous map: AU-PRO]
+    B --> M[Preserved mask branch: F1]
+```
+
+See [model design](docs/MODEL_DESIGN.md) for the accepted formula and its assumptions. The newer
+7B research requires its qualified backends and private fitted assets. It is not packaged as a
+drop-in `inspector serve` artifact. Runtime and peak memory for the full latest method are unreported.
+
+## Historical v6 service architecture
 
 ```mermaid
 flowchart LR

@@ -1,0 +1,637 @@
+﻿path,symbol_type,symbol,line,signature,purpose
+src/inspector/__init__.py,module,__init__,1,,MVTec Visual Inspector.
+src/inspector/__main__.py,module,__main__,1,,`python -m inspector`: the same command line as the `inspector` entry point.
+src/inspector/api/__init__.py,module,__init__,1,,"Deployment: exported artifacts, input guards and the HTTP inspection service."
+src/inspector/api/artifact.py,module,artifact,1,,A fitted detector as a deployable artifact.
+src/inspector/api/artifact.py,ClassDef,Prediction,34,,Implementation helper; inspect surrounding caller and tests
+src/inspector/api/artifact.py,FunctionDef,save_artifact,52,"model: PatchCore, calibration_scores: np.ndarray, directory: str | Path, *, target_fpr: float=0.01, category: str='', smoothing_sigma: float=4.0, guards: InputGuards | None=None, train_ids: list[str] | None=None, extra: dict[str, Any] | None=None","`train_ids` (the training split in fit order) makes nearest-normal explanations
+name the training image each bank entry came from."
+src/inspector/api/artifact.py,ClassDef,Inspector,115,,"Loaded artifact: image in, score + decision + native-resolution map out."
+src/inspector/api/artifact.py,FunctionDef,load_artifact,182,"directory: str | Path, *, device: str='auto'",Implementation helper; inspect surrounding caller and tests
+src/inspector/api/artifact.py,FunctionDef,overlay,215,"image: np.ndarray, anomaly_map: np.ndarray, threshold: float","Heatmap over the image on a scale fixed by the threshold, not by the image."
+src/inspector/api/artifact.py,FunctionDef,decision,45,self,`refused` when the image is outside the conditions the threshold was set in (E08).
+src/inspector/api/artifact.py,FunctionDef,__init__,118,"self, model: PatchCore, meta: dict[str, Any], guards: InputGuards | None=None, train_ids: list[str] | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/api/artifact.py,FunctionDef,predict,132,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/api/artifact.py,FunctionDef,explain,151,"self, image: np.ndarray",The nearest *normal* training patch to the image's most anomalous patch.
+src/inspector/api/guards.py,module,guards,1,,Input guards: refuse to decide on images outside the conditions the model was fitted in.
+src/inspector/api/guards.py,FunctionDef,image_stats,25,image: np.ndarray,Implementation helper; inspect surrounding caller and tests
+src/inspector/api/guards.py,ClassDef,InputGuards,39,,Implementation helper; inspect surrounding caller and tests
+src/inspector/api/guards.py,FunctionDef,fit,47,"cls, images: Iterable[np.ndarray]",Implementation helper; inspect surrounding caller and tests
+src/inspector/api/guards.py,FunctionDef,false_flag_bound,54,self,"Marginal probability that a clean exchangeable image trips one guard, per guard."
+src/inspector/api/guards.py,FunctionDef,check,58,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/api/guards.py,FunctionDef,as_dict,71,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/api/service.py,module,service,1,,HTTP inspection service over one exported artifact.
+src/inspector/api/service.py,FunctionDef,_decode,31,data: bytes,Implementation helper; inspect surrounding caller and tests
+src/inspector/api/service.py,FunctionDef,_png,38,"image: np.ndarray, max_side: int=1024","Base64 PNG, downscaled so a response stays a few hundred kB, not megabytes."
+src/inspector/api/service.py,FunctionDef,create_app,49,artifact: str | Path | Inspector,Implementation helper; inspect surrounding caller and tests
+src/inspector/api/service.py,FunctionDef,health,59,,Implementation helper; inspect surrounding caller and tests
+src/inspector/api/service.py,AsyncFunctionDef,predict,74,"file: UploadFile=File(...), heatmap: bool=False, explain: bool=False",Implementation helper; inspect surrounding caller and tests
+src/inspector/app/__init__.py,module,__init__,1,,Interactive demo over one exported artifact.
+src/inspector/app/demo.py,module,demo,1,,Gradio demo over one exported artifact.
+src/inspector/app/demo.py,FunctionDef,build_demo,20,artifact: str | Path,Implementation helper; inspect surrounding caller and tests
+src/inspector/app/demo.py,FunctionDef,run,27,image: np.ndarray,Implementation helper; inspect surrounding caller and tests
+src/inspector/cli.py,module,cli,1,,Command line interface.
+src/inspector/cli.py,FunctionDef,_add_config_args,25,parser: argparse.ArgumentParser,Implementation helper; inspect surrounding caller and tests
+src/inspector/cli.py,FunctionDef,_resolve,41,args,Implementation helper; inspect surrounding caller and tests
+src/inspector/cli.py,FunctionDef,cmd_info,61,args,Implementation helper; inspect surrounding caller and tests
+src/inspector/cli.py,FunctionDef,cmd_fixtures,72,args,Implementation helper; inspect surrounding caller and tests
+src/inspector/cli.py,FunctionDef,cmd_audit,87,args,Run the split-integrity audit (protocol §5) against real data.
+src/inspector/cli.py,FunctionDef,cmd_eda,143,args,"Phase P1 exploratory analysis (docs/04, tasks 1.5-1.7)."
+src/inspector/cli.py,FunctionDef,cmd_run,193,args,Fit and evaluate models through the shared runner.
+src/inspector/cli.py,FunctionDef,cmd_results,265,args,Regenerate the results table from the registry — never by hand.
+src/inspector/cli.py,FunctionDef,cmd_study,279,args,"E02 aggregation, E03 calibration and the exchangeability diagnostic,
+computed from stored predictions — no model is refitted."
+src/inspector/cli.py,FunctionDef,cmd_export,304,args,"Fit a model on one category and write a deployable artifact with its
+threshold frozen on that category's validation normals."
+src/inspector/cli.py,FunctionDef,cmd_serve,334,args,Implementation helper; inspect surrounding caller and tests
+src/inspector/cli.py,FunctionDef,cmd_demo,343,args,Implementation helper; inspect surrounding caller and tests
+src/inspector/cli.py,FunctionDef,cmd_fetch,350,args,Download a dataset that does not require an account.
+src/inspector/cli.py,FunctionDef,build_parser,392,,Implementation helper; inspect surrounding caller and tests
+src/inspector/cli.py,FunctionDef,main,494,argv: list[str] | None=None,Implementation helper; inspect surrounding caller and tests
+src/inspector/cli.py,FunctionDef,progress,367,"done: int, total: int",Implementation helper; inspect surrounding caller and tests
+src/inspector/config.py,module,config,1,,"Configuration loading, composition and hashing."
+src/inspector/config.py,ClassDef,ConfigError,26,ValueError,"Raised for a malformed config, a missing base, or a bad override."
+src/inspector/config.py,FunctionDef,deep_merge,30,"base: dict[str, Any], override: dict[str, Any]",Recursively merge ``override`` into ``base``; ``override`` wins.
+src/inspector/config.py,FunctionDef,_read_yaml,46,path: Path,Implementation helper; inspect surrounding caller and tests
+src/inspector/config.py,FunctionDef,_resolve,56,"path: Path, seen: tuple[Path, ...]=()",Implementation helper; inspect surrounding caller and tests
+src/inspector/config.py,FunctionDef,parse_override,76,item: str,"Parse a ``a.b.c=value`` CLI override. Values go through the YAML scalar
+parser so ``true``/``3``/``0.1``/``null`` acquire their natural types."
+src/inspector/config.py,FunctionDef,apply_overrides,92,"cfg: dict[str, Any], overrides: list[str]",Apply ``a.b=value`` overrides.
+src/inspector/config.py,FunctionDef,load_config,114,"path: str | Path, overrides: list[str] | None=None","Load, compose and override a config, returning the fully resolved mapping."
+src/inspector/config.py,FunctionDef,config_hash,126,"cfg: dict[str, Any]",Primary experiment key: SHA-256 of the canonical resolved config.
+src/inspector/config.py,FunctionDef,flatten,131,"cfg: dict[str, Any], prefix: str=''","Flatten to ``a.b.c -> value`` for MLflow params, which are flat."
+src/inspector/config.py,FunctionDef,dump,145,"cfg: dict[str, Any], path: str | Path",Write the resolved config next to the run artifacts.
+src/inspector/data/__init__.py,module,__init__,1,,Data layer.
+src/inspector/data/__init__.py,FunctionDef,load_category,45,"root: str | Path, category: str, *, layout: str='mvtec_ad2', split_csv: str | Path | None=None, require_masks: bool=True","Index one category, whichever dataset it belongs to."
+src/inspector/data/core.py,module,core,1,,Dataset indexing — torch-free.
+src/inspector/data/core.py,ClassDef,Sample,23,,"One image, its label, and where its mask is (if any)."
+src/inspector/data/core.py,ClassDef,DatasetIndex,50,,"An ordered, immutable collection of `Sample`s with split-level provenance."
+src/inspector/data/core.py,FunctionDef,_iter_images,183,directory: Path,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,_find_mask,192,"mask_dir: Path, image_path: Path, suffix: str",Locate the mask for an image.
+src/inspector/data/core.py,FunctionDef,discover_split,213,"root: str | Path, category: str, split: str, *, layout: DatasetLayout | str='mvtec_ad2', require_masks: bool=True",Index one split of one category.
+src/inspector/data/core.py,FunctionDef,discover_category,294,"root: str | Path, category: str, *, layout: DatasetLayout | str='mvtec_ad2', splits: Sequence[str] | None=None, require_masks: bool=True",Index every split that exists on disk for a category.
+src/inspector/data/core.py,FunctionDef,is_normal,34,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,stem,38,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,rel_id,41,"self, root: Path","Stable identifier for reporting: path relative to the dataset root,
+POSIX-normalised so it matches across Windows and Linux runs."
+src/inspector/data/core.py,FunctionDef,__init__,58,"self, samples: Sequence[Sample], *, root: Path, category: str, split_name: str, layout: DatasetLayout",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,__len__,74,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,__getitem__,77,"self, i: int",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,__iter__,80,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,__repr__,83,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,samples,91,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,n_normal,95,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,n_anomalous,99,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,labels,103,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,defect_types,107,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,filter,110,"self, *, label: int | None=None, defect_type: str | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,subset,119,"self, indices: Sequence[int]",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,rename_split,122,"self, split_name: str",Relabel the protocol split (used when carving validation from train).
+src/inspector/data/core.py,FunctionDef,_with,137,"self, samples: Sequence[Sample]",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/core.py,FunctionDef,content_hashes,147,self,"SHA-256 of each image's *bytes*, keyed by relative id."
+src/inspector/data/core.py,FunctionDef,manifest,155,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/integrity.py,module,integrity,1,,"Split integrity and leakage detection (protocol §5, rules L1-L7)."
+src/inspector/data/integrity.py,ClassDef,LeakReport,25,,Result of a pairwise split-overlap check.
+src/inspector/data/integrity.py,FunctionDef,check_splits_disjoint,47,"indices: Mapping[str, DatasetIndex]",L1: no image content appears in two splits.
+src/inspector/data/integrity.py,FunctionDef,check_duplicates_within,80,index: DatasetIndex,Exact duplicates inside one split.
+src/inspector/data/integrity.py,FunctionDef,phash,106,"path: str | Path, hash_size: int=8",Perceptual hash (DCT-based) as a 64-bit int.
+src/inspector/data/integrity.py,FunctionDef,hamming,131,"a: int, b: int",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/integrity.py,FunctionDef,check_near_duplicates,135,"indices: Mapping[str, DatasetIndex], *, max_distance: int=4, pairs: tuple[str, str]=('train', 'test_public')",L6: near-identical captures across two splits.
+src/inspector/data/integrity.py,FunctionDef,calibrate_phash_threshold,177,"index: DatasetIndex, *, percentile: float=1.0","Within-split pHash distance distribution, used to pick `max_distance`."
+src/inspector/data/integrity.py,FunctionDef,check_masks_present,207,index: DatasetIndex,Every anomalous sample in a labelled split has a mask.
+src/inspector/data/integrity.py,FunctionDef,check_mask_binary,222,"index: DatasetIndex, *, limit: int | None=None",Masks contain exactly two values.
+src/inspector/data/integrity.py,FunctionDef,check_private_split_unlabeled,251,index: DatasetIndex,L7: private splits expose no ground truth.
+src/inspector/data/integrity.py,FunctionDef,audit,264,"indices: Mapping[str, DatasetIndex], *, near_duplicates: bool=False",Run the full structural audit. Used by `inspector audit` and by tests.
+src/inspector/data/integrity.py,FunctionDef,__bool__,33,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/integrity.py,FunctionDef,__str__,36,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/layout.py,module,layout,1,,On-disk layout descriptions for the datasets we read.
+src/inspector/data/layout.py,ClassDef,DatasetLayout,42,,Where splits and masks live for one dataset family.
+src/inspector/data/layout.py,FunctionDef,get_layout,94,name: str,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/layout.py,FunctionDef,masks_available,55,"self, split: str",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/splits.py,module,splits,1,,Split construction.
+src/inspector/data/splits.py,ClassDef,SplitAssignment,24,,"A recorded train/validation partition, reproducible from its own fields."
+src/inspector/data/splits.py,FunctionDef,carve_validation,44,"train_index: DatasetIndex, *, val_fraction: float=0.15, seed: int=0, min_val: int=4","Split a normal-only train index into (train, validation)."
+src/inspector/data/splits.py,FunctionDef,ensure_validation,100,"indices: dict[str, DatasetIndex], *, val_fraction: float=0.15, seed: int=0",Return indices guaranteed to have a normal-only `validation` entry.
+src/inspector/data/splits.py,FunctionDef,digest,33,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/synthetic_defects.py,module,synthetic_defects,1,,"Synthetic defects on normal images, for learning how to combine anomaly maps (E23)."
+src/inspector/data/synthetic_defects.py,FunctionDef,synthetic_rng,25,"seed: int, category: str, image_id: str, variant: int, version: str='2'","Stable across category ordering, sharding, hosts and Python hash randomization."
+src/inspector/data/synthetic_defects.py,FunctionDef,value_noise,34,"h: int, w: int, rng: np.random.Generator, octaves: int=3","Smooth noise in [0, 1]: random grids at a few coarse scales, upsampled bicubically and summed."
+src/inspector/data/synthetic_defects.py,FunctionDef,blob_defect,48,"image: np.ndarray, rng: np.random.Generator",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/synthetic_defects.py,FunctionDef,stroke_defect,72,"image: np.ndarray, rng: np.random.Generator",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/synthetic_defects.py,FunctionDef,synthetic_defect,97,"image: np.ndarray, rng: np.random.Generator, p_stroke: float=0.4","One defect on an HxWx3 uint8 normal image: (defective image, boolean mask)."
+src/inspector/data/transforms.py,module,transforms,1,,Deterministic image and mask transforms (protocol §4.1).
+src/inspector/data/transforms.py,FunctionDef,_cv2,35,,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/transforms.py,FunctionDef,_interp_flag,46,name: Interpolation,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/transforms.py,FunctionDef,target_size,56,"width: int, height: int, *, mode: ResizeMode, long_side: int | None, short_side: int | None=None","Resolve the output (width, height) for one source size."
+src/inspector/data/transforms.py,ClassDef,ImageTransform,84,,"A frozen, recordable preprocessing policy."
+src/inspector/data/transforms.py,FunctionDef,shading,170,"array: np.ndarray, *, sigma_fraction: float=0.1","The smooth illumination component of an HxWxC float image: a Gaussian blur with
+sigma = `sigma_fraction` x the long side, computed on a 16x reduced copy (the blur is far
+wider than the reduction, so nothing it keeps is lost) and resized back."
+src/inspector/data/transforms.py,FunctionDef,relight,182,"image: np.ndarray, rng: np.random.Generator","A random change of light direction, intensity and colour on a uint8 image (E15)."
+src/inspector/data/transforms.py,FunctionDef,exposure_shift,207,"image: np.ndarray, stops: float","A global exposure change of `stops`, with the matching gamma, on a uint8 image."
+src/inspector/data/transforms.py,FunctionDef,load_image,220,"path, *, rgb: bool=True",Read an image as HxWx3 uint8 RGB.
+src/inspector/data/transforms.py,FunctionDef,load_mask,233,path,Read a ground-truth mask as a boolean HxW array.
+src/inspector/data/transforms.py,FunctionDef,upsample_map,241,"anomaly_map: np.ndarray, size: tuple[int, int]","Bilinearly upsample an anomaly map to (width, height)."
+src/inspector/data/transforms.py,FunctionDef,smooth_map,257,"anomaly_map: np.ndarray, sigma: float",Gaussian-smooth an anomaly map (PatchCore's sigma=4 by default).
+src/inspector/data/transforms.py,FunctionDef,as_dict,102,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/data/transforms.py,FunctionDef,output_size,105,"self, width: int, height: int",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/transforms.py,FunctionDef,scale_factor,110,"self, width: int, height: int",Linear scale applied to the image. <1 means downscaling.
+src/inspector/data/transforms.py,FunctionDef,resize_image,116,"self, image: np.ndarray",Resize an HxWx3 uint8 image with the direction-appropriate filter.
+src/inspector/data/transforms.py,FunctionDef,resize_mask,127,"self, mask: np.ndarray","Resize a boolean mask with nearest-neighbour, then re-binarize."
+src/inspector/data/transforms.py,FunctionDef,normalize_image,144,"self, image: np.ndarray","uint8 HxWx3 -> float32 CxHxW, normalized."
+src/inspector/data/transforms.py,FunctionDef,__call__,164,"self, image: np.ndarray, mask: np.ndarray | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/data/visa.py,module,visa,1,,VisA (Visual Anomaly) dataset support.
+src/inspector/data/visa.py,ClassDef,VisaRow,77,,One line of `1cls.csv`.
+src/inspector/data/visa.py,FunctionDef,read_split_csv,91,path: str | Path,Read the official one-class split.
+src/inspector/data/visa.py,FunctionDef,discover_visa,118,"root: str | Path, category: str, *, split_csv: str | Path | None=None, require_masks: bool=True, verify_exists: bool=True",Index one VisA category from the official split.
+src/inspector/data/visa.py,FunctionDef,read_defect_types,200,"root: str | Path, category: str",Map image path -> defect type from a category's `image_anno.csv`.
+src/inspector/data/visa.py,FunctionDef,summarize,223,"root: str | Path, *, split_csv: str | Path | None=None","Per-category counts, for the dataset audit report."
+src/inspector/data/visa.py,FunctionDef,is_normal,87,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/eda.py,module,eda,1,,"Exploratory data analysis (docs/04, Phase P1, tasks 1.5-1.7)."
+src/inspector/eda.py,ClassDef,DefectRegion,38,,One connected ground-truth region.
+src/inspector/eda.py,FunctionDef,measure_regions,70,"index: DatasetIndex, *, with_contrast: bool=True",Measure every connected defect region in a labelled split.
+src/inspector/eda.py,FunctionDef,summarize_regions,116,regions: Sequence[DefectRegion],"Percentile summary of defect size. The low percentiles are the ones that
+matter: the median defect is rarely the one a model misses."
+src/inspector/eda.py,ClassDef,ResolutionVerdict,156,,What one candidate input resolution does to this category's defects.
+src/inspector/eda.py,FunctionDef,resolution_impact,194,"regions: Sequence[DefectRegion], native_size: tuple[int, int], *, candidates: Sequence[int]=(256, 320, 448, 512, 1024), mode: ResizeMode='aspect_preserving', include_native: bool=True","For each candidate resolution, what happens to the defect population."
+src/inspector/eda.py,ClassDef,ResolutionDecision,266,,"The resolution decision for one category, with its justification."
+src/inspector/eda.py,FunctionDef,recommend_resolution,312,"verdicts: Sequence[ResolutionVerdict], *, prefer: str='smallest_safe', max_single_pass_megapixels: float=DEFAULT_SINGLE_PASS_MEGAPIXELS",Pick a resolution by a stated rule rather than by habit.
+src/inspector/eda.py,ClassDef,SplitStats,390,,Global intensity statistics for one split.
+src/inspector/eda.py,FunctionDef,split_statistics,409,"index: DatasetIndex, *, max_images: int | None=200","Intensity statistics, used to detect lighting shift between splits."
+src/inspector/eda.py,FunctionDef,lighting_shift,445,"train: SplitStats, other: SplitStats",How far `other` has drifted from `train` in intensity.
+src/inspector/eda.py,ClassDef,CategoryReport,469,,Implementation helper; inspect surrounding caller and tests
+src/inspector/eda.py,FunctionDef,analyse_category,500,"indices: dict[str, DatasetIndex], *, test_split: str='test_public', candidates: Sequence[int]=(256, 320, 448, 512, 1024), max_images_for_stats: int | None=200",Run the full P1 analysis for one category.
+src/inspector/eda.py,FunctionDef,verify_transform_policy,555,"transform: ImageTransform, report: CategoryReport",Check a configured transform against the measured defect population.
+src/inspector/eda.py,FunctionDef,area_fraction,50,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/eda.py,FunctionDef,equivalent_diameter,54,self,Diameter of a disc with the same area.
+src/inspector/eda.py,FunctionDef,min_extent,63,self,"The thin dimension. A 200x2 scratch survives downscaling only as long
+as *this* stays above a pixel, which is what the equivalent diameter
+hides."
+src/inspector/eda.py,FunctionDef,verdict,174,self,"A blunt label, so the table can be read without interpretation."
+src/inspector/eda.py,FunctionDef,as_dict,190,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/eda.py,FunctionDef,long_side,274,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/eda.py,FunctionDef,verdict,278,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/eda.py,FunctionDef,as_dict,281,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/eda.py,FunctionDef,as_dict,403,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/eda.py,FunctionDef,as_dict,483,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/eda_report.py,module,eda_report,1,,Report rendering.
+src/inspector/eda_report.py,FunctionDef,_table,23,"headers: list[str], rows: list[list[str]]",Implementation helper; inspect surrounding caller and tests
+src/inspector/eda_report.py,FunctionDef,_resolution_table,29,verdicts: list[ResolutionVerdict],Implementation helper; inspect surrounding caller and tests
+src/inspector/eda_report.py,FunctionDef,render_eda_report,48,reports: list[CategoryReport],"Render the Phase P1 EDA report (docs/04, Gate G1)."
+src/inspector/eda_report.py,FunctionDef,write_eda_report,232,"reports: list[CategoryReport], out_dir: str | Path",Write the markdown report and its machine-readable twin.
+src/inspector/evaluate.py,module,evaluate,1,,The shared evaluator.
+src/inspector/evaluate.py,ClassDef,SplitPredictions,59,,"Raw model outputs for one split, in dataset order."
+src/inspector/evaluate.py,ClassDef,EvalConfig,245,,Everything that changes a metric value. Part of every run's identity.
+src/inspector/evaluate.py,FunctionDef,image_metrics,269,"val: SplitPredictions, test: SplitPredictions, cfg: EvalConfig",Image-level metrics at a validation-calibrated operating point.
+src/inspector/evaluate.py,FunctionDef,pixel_metrics,311,"val: SplitPredictions, test: SplitPredictions, cfg: EvalConfig",Pixel-level metrics in one streaming pass per split.
+src/inspector/evaluate.py,FunctionDef,evaluate,386,"val: SplitPredictions, test: SplitPredictions, cfg: EvalConfig","Every reported metric for one (validation, test) pair."
+src/inspector/evaluate.py,FunctionDef,__len__,74,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/evaluate.py,FunctionDef,from_model,78,"cls, model: AnomalyModel, index: DatasetIndex, *, image_fn: ImageFn | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/evaluate.py,FunctionDef,with_scores,118,"self, scores: np.ndarray",The same maps with a different image score — for aggregation studies.
+src/inspector/evaluate.py,FunctionDef,native_maps,137,"self, sigma: float",Implementation helper; inspect surrounding caller and tests
+src/inspector/evaluate.py,FunctionDef,masks,141,self,"Ground truth aligned with `native_maps`; normal images get all-zero
+masks, so they contribute negatives to every FPR denominator."
+src/inspector/evaluate.py,FunctionDef,raw_range,153,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/evaluate.py,FunctionDef,save,159,"self, directory: str | Path, *, with_maps: bool=True, relative_to: str | Path | None=None",Write predictions as JSON (+ raw maps as float16 npz).
+src/inspector/evaluate.py,FunctionDef,load,207,"cls, directory: str | Path, split: str, *, root: str | Path | None=None",Load saved predictions; relative mask paths resolve against `root`.
+src/inspector/evaluate.py,FunctionDef,digest,235,self,"Hash of ids, labels and scores — identifies a prediction artifact."
+src/inspector/evaluate.py,FunctionDef,as_dict,263,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/evaluate.py,FunctionDef,rel,174,path: str | None,Implementation helper; inspect surrounding caller and tests
+src/inspector/fetch.py,module,fetch,1,,Dataset acquisition.
+src/inspector/fetch.py,ClassDef,RemoteDataset,29,,Implementation helper; inspect surrounding caller and tests
+src/inspector/fetch.py,ClassDef,FetchResult,75,,"What a fetch did, and the hashes needed to prove it later."
+src/inspector/fetch.py,FunctionDef,_check_digest,95,"path: Path, expected: str",Implementation helper; inspect surrounding caller and tests
+src/inspector/fetch.py,FunctionDef,_download,106,"url: str, dest: Path, *, chunk: int=1 << 20, progress=None","Stream a URL to `dest`, writing to a temporary file first."
+src/inspector/fetch.py,FunctionDef,fetch,134,"key: str, out_dir: str | Path='data/raw', *, extract: bool=True, force: bool=False, progress=None, manifest_dir: str | Path='data/manifests'","Download (and optionally extract) a dataset, verify it, and record its manifest."
+src/inspector/fetch.py,FunctionDef,_extract,206,"archive: Path, out_dir: Path, spec: RemoteDataset, *, digest: str","Extract into `out_dir / spec.extract_dirname`, once."
+src/inspector/fetch.py,FunctionDef,_safe_extract,230,"tar: tarfile.TarFile, dest: Path","Extract, refusing members that would escape `dest`."
+src/inspector/fetch.py,FunctionDef,verify,250,"key: str, out_dir: str | Path='data/raw', manifest_dir: str | Path='data/manifests'",Re-hash the downloaded files against the recorded manifest.
+src/inspector/fixtures.py,module,fixtures,1,,Procedural fixture generator.
+src/inspector/fixtures.py,ClassDef,FixtureSpec,47,,How many images of each kind to generate.
+src/inspector/fixtures.py,FunctionDef,_smooth_noise,72,"rng: np.random.Generator, h: int, w: int, scale: float","Band-limited noise: upsampling coarse noise gives spatially correlated
+texture, unlike per-pixel noise which no real sensor produces."
+src/inspector/fixtures.py,FunctionDef,_normal_strip,82,"rng: np.random.Generator, w: int, h: int",Dark-field brushed metal: horizontal grain plus a faint lighting gradient.
+src/inspector/fixtures.py,FunctionDef,_normal_blob,91,"rng: np.random.Generator, w: int, h: int","Back-lit translucent discs that overlap: bright field, soft alpha
+compositing, so 'normal' contains a range of local intensities."
+src/inspector/fixtures.py,FunctionDef,_normal_grain,106,"rng: np.random.Generator, w: int, h: int","A natural-product analogue: an ellipse whose size, tilt and internal
+texture vary a lot between samples. This is the false-positive stressor —
+a weak normality model will flag ordinary variation."
+src/inspector/fixtures.py,FunctionDef,_inject,136,"rng: np.random.Generator, img: np.ndarray, defect: str",Implementation helper; inspect surrounding caller and tests
+src/inspector/fixtures.py,FunctionDef,_to_rgb_png,200,arr: np.ndarray,Implementation helper; inspect surrounding caller and tests
+src/inspector/fixtures.py,FunctionDef,generate,205,"root: str | Path, spec: FixtureSpec | None=None, seed: int=0, *, overwrite: bool=False",Write the full synthetic dataset tree and return its root.
+src/inspector/fixtures.py,FunctionDef,n_images_per_category,57,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/__init__.py,module,__init__,1,,Metric implementations.
+src/inspector/metrics/aupro.py,module,aupro,1,,Per-Region Overlap (PRO) and AU-PRO.
+src/inspector/metrics/aupro.py,ClassDef,PROCurve,42,,The sampled PRO-vs-FPR curve and its integral.
+src/inspector/metrics/aupro.py,FunctionDef,_trapz_to_limit,58,"fpr: np.ndarray, pro: np.ndarray, limit: float","Trapezoidal integral of pro over fpr on [0, limit], divided by limit."
+src/inspector/metrics/aupro.py,FunctionDef,_region_scores,88,"score: np.ndarray, mask: np.ndarray",Split one image's scores into per-region sorted arrays and negatives.
+src/inspector/metrics/aupro.py,ClassDef,PROAccumulator,101,,Streaming collector for the PRO curve.
+src/inspector/metrics/aupro.py,FunctionDef,pro_curve,187,"scores: Sequence[np.ndarray] | Iterable[np.ndarray], masks: Sequence[np.ndarray] | Iterable[np.ndarray], *, integration_limit: float=0.05, num_thresholds: int | None=512, max_negative_samples: int | None=2000000, seed: int=0",Compute the PRO curve for in-memory maps.
+src/inspector/metrics/aupro.py,FunctionDef,_pick_thresholds,227,"negatives: np.ndarray, regions: list[np.ndarray], limit: float, num_thresholds: int | None","Threshold grid, dense where the integration happens."
+src/inspector/metrics/aupro.py,FunctionDef,au_pro,250,"scores: Sequence[np.ndarray], masks: Sequence[np.ndarray], *, integration_limit: float=0.05, num_thresholds: int | None=512, max_negative_samples: int | None=2000000, seed: int=0",Normalized AU-PRO. Convenience wrapper over `pro_curve`.
+src/inspector/metrics/aupro.py,FunctionDef,au_pro,53,self,"Normalized area under the curve, in [0, 1]."
+src/inspector/metrics/aupro.py,FunctionDef,__init__,112,"self, *, negative_rate: float=1.0, seed: int=0",Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/aupro.py,FunctionDef,add,122,"self, score: np.ndarray, mask: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/aupro.py,FunctionDef,negatives,136,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/aupro.py,FunctionDef,curves,141,"self, limits: Sequence[float], *, num_thresholds: int | None=512, negatives: np.ndarray | None=None","One threshold sweep, integrated at every requested limit."
+src/inspector/metrics/image_level.py,module,image_level,1,,Image-level detection metrics.
+src/inspector/metrics/image_level.py,ClassDef,ImageMetrics,18,,Image-level results at one operating point.
+src/inspector/metrics/image_level.py,FunctionDef,_validate,38,"labels: np.ndarray, scores: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/image_level.py,FunctionDef,image_auroc,52,"labels, scores",Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/image_level.py,FunctionDef,image_aupr,59,"labels, scores",Average precision. Honest under the class imbalance of a real line.
+src/inspector/metrics/image_level.py,FunctionDef,f1_max,65,"labels, scores","Best achievable F1 over all thresholds, and the threshold achieving it."
+src/inspector/metrics/image_level.py,FunctionDef,fpr_at_threshold,99,"labels, scores, threshold: float",Realized false-positive rate on normals at a fixed threshold.
+src/inspector/metrics/image_level.py,FunctionDef,recall_at_threshold,112,"labels, scores, threshold: float",Defect catch rate at a fixed threshold. 1 - recall is the escape rate.
+src/inspector/metrics/image_level.py,FunctionDef,compute_image_metrics,121,"labels, scores, *, threshold: float, threshold_source: str",All image-level metrics at one operating point.
+src/inspector/metrics/image_level.py,FunctionDef,escape_rate_by_defect,160,"labels, scores, defect_types, threshold: float",Per-defect-type miss rate at a fixed threshold.
+src/inspector/metrics/image_level.py,FunctionDef,as_dict,34,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/pixel_level.py,module,pixel_level,1,,"Pixel-level metrics: AUROC, SegF1, IoU."
+src/inspector/metrics/pixel_level.py,ClassDef,PixelMetrics,25,,Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/pixel_level.py,FunctionDef,_score_range,40,scores: Iterable[np.ndarray],Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/pixel_level.py,ClassDef,PixelHistogram,53,,Streaming pixel-AUROC accumulator over a fixed score range.
+src/inspector/metrics/pixel_level.py,FunctionDef,pixel_auroc,90,"scores: Sequence[np.ndarray], masks: Sequence[np.ndarray], *, bins: int=1 << 16",Histogram-based pixel AUROC for in-memory maps.
+src/inspector/metrics/pixel_level.py,FunctionDef,segmentation_metrics,108,"scores: Sequence[np.ndarray], masks: Sequence[np.ndarray], *, threshold: float, threshold_source: str",Pooled SegF1 / precision / recall / IoU at a fixed pixel threshold.
+src/inspector/metrics/pixel_level.py,FunctionDef,compute_pixel_metrics,139,"scores: Sequence[np.ndarray], masks: Sequence[np.ndarray], *, threshold: float, threshold_source: str, bins: int=1 << 16",Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/pixel_level.py,FunctionDef,as_dict,36,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/pixel_level.py,FunctionDef,__init__,61,"self, lo: float, hi: float, *, bins: int=1 << 16",Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/pixel_level.py,FunctionDef,add,68,"self, score: np.ndarray, mask: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/pixel_level.py,FunctionDef,auroc,77,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/metrics/ranking.py,module,ranking,1,,"Exact ROC-AUC and average precision, without scikit-learn."
+src/inspector/metrics/ranking.py,FunctionDef,roc_auc,30,"labels: np.ndarray, scores: np.ndarray",Area under the ROC curve for binary labels.
+src/inspector/metrics/ranking.py,FunctionDef,average_precision,54,"labels: np.ndarray, scores: np.ndarray","Average precision: sum of precision at each threshold, weighted by the
+recall gained there."
+src/inspector/metrics/ranking.py,FunctionDef,pca_fit,93,"matrix: np.ndarray, n_components: int",PCA by SVD on the centred matrix.
+src/inspector/metrics/ranking.py,FunctionDef,pca_reconstruct,118,"vector: np.ndarray, mean: np.ndarray, components: np.ndarray",Project onto the principal subspace and back.
+src/inspector/metrics/ranking.py,FunctionDef,trapezoid,126,"y: np.ndarray, x: np.ndarray",Trapezoidal integral of y over x.
+src/inspector/models/__init__.py,module,__init__,1,,"Anomaly models, tier 0 upward (docs/03)."
+src/inspector/models/__init__.py,FunctionDef,build_model,32,"name: str, transform=None, **kwargs","Construct a model by name, importing torch only when one needs it."
+src/inspector/models/anomalib_patchcore.py,module,anomalib_patchcore,1,,"anomalib's PatchCore as a comparator inside the shared runner (E00, step C2; owner=lib)."
+src/inspector/models/anomalib_patchcore.py,ClassDef,AnomalibPatchCore,31,AnomalyModel,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/anomalib_patchcore.py,FunctionDef,__init__,36,"self, transform: ImageTransform | None=None, *, backbone: str='wide_resnet50_2', weights: str | None=None, layers: tuple[str, ...]=('layer2', 'layer3'), coreset_sampling_ratio: float=0.01, num_neighbors: int=9, batch_size: int=4, device: str='auto', seed: int=0, **kwargs: Any",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/anomalib_patchcore.py,FunctionDef,hparams,62,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/anomalib_patchcore.py,FunctionDef,fit_extra,73,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/anomalib_patchcore.py,FunctionDef,_fit,76,"self, images: Iterator[np.ndarray]",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/anomalib_patchcore.py,FunctionDef,_score,105,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,module,autoencoder,1,,"Convolutional autoencoder baseline (docs/03, Tier 1)."
+src/inspector/models/autoencoder.py,FunctionDef,_build_network,32,"in_channels: int, base: int, depth: int, latent: int",Symmetric conv encoder/decoder. Built lazily so torch stays optional.
+src/inspector/models/autoencoder.py,FunctionDef,ssim_map,72,"a, b, *, window: int=11, sigma: float=1.5, data_range: float=2.0","Per-pixel SSIM between two (B, C, H, W) tensors."
+src/inspector/models/autoencoder.py,ClassDef,ConvAutoencoder,105,AnomalyModel,Conv autoencoder scored by reconstruction residual.
+src/inspector/models/autoencoder.py,ClassDef,ConvAE,37,nn.Module,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,blur,89,x,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,__init__,113,"self, transform: ImageTransform | None=None, *, loss: str='l2', latent_dim: int=128, base_channels: int=32, depth: int=4, epochs: int=60, lr: float=0.0002, batch_size: int=8, val_fraction: float=0.1, early_stopping_patience: int=12, residual: str='multiscale', score_map: str | None=None, device: str='auto', seed: int=0, verbose: bool=False, **kwargs",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,_normalized_range,171,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,hparams,178,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,_reconstruct,195,"self, batch",Reconstruct a batch of any spatial size.
+src/inspector/models/autoencoder.py,FunctionDef,_loss,216,"self, output, target",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,_fit,226,"self, images: Iterator[np.ndarray]",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,fit_extra,307,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,_score,311,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,state_dict,350,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,__init__,38,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/autoencoder.py,FunctionDef,forward,66,"self, x: torch.Tensor",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,module,backbone,1,,Frozen backbone feature extraction.
+src/inspector/models/backbone.py,FunctionDef,is_vit,38,backbone: str,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,FunctionDef,vit_block,42,layer: str,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,ClassDef,FeatureSpec,49,,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,FunctionDef,timm_state_dict,77,"backbone: str, tag: str",The parameters of timm's pretrained `<backbone>.<tag>` (downloaded on first use).
+src/inspector/models/backbone.py,FunctionDef,timm_vit,84,"backbone: str, tag: str",timm's pretrained ViT `<backbone>.<tag>` at any input size (downloaded on first use).
+src/inspector/models/backbone.py,FunctionDef,resolve_device,91,requested: str='auto',Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,ClassDef,FeatureExtractor,99,,A frozen CNN that returns patch descriptors for a batch of images.
+src/inspector/models/backbone.py,FunctionDef,batched,290,"images: Iterable[np.ndarray], batch_size: int","Group preprocessed (3, H, W) images into (B, 3, H, W) batches."
+src/inspector/models/backbone.py,FunctionDef,as_dict,66,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,FunctionDef,__init__,102,"self, spec: FeatureSpec | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,FunctionDef,_build,111,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,FunctionDef,_build_vit,155,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,FunctionDef,_vit_maps,169,"self, model, tensor","Patch-token maps (B, C, H/p, W/p) of the requested blocks, after the final norm (as
+DINOv2's own `get_intermediate_layers`). The input is resized to a multiple of the patch
+size, so the token grid covers the whole image and the map stays aligned with it."
+src/inspector/models/backbone.py,FunctionDef,model,185,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,FunctionDef,embed_batch,188,"self, batch: np.ndarray",Patch descriptors for one batch.
+src/inspector/models/backbone.py,FunctionDef,iter_embeddings,244,"self, batches: Iterable[np.ndarray]","Yield `(descriptors, grid)` one image at a time, as host fp16/fp32 arrays."
+src/inspector/models/backbone.py,FunctionDef,embed_all,261,"self, batches: Iterable[np.ndarray], *, progress=None","Descriptors for every image, concatenated on the host."
+src/inspector/models/backbone.py,FunctionDef,peak_vram_mb,282,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,FunctionDef,make_hook,143,name: str,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/backbone.py,FunctionDef,hook,144,"_module, _inputs, output",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/base.py,module,base,1,,The anomaly-model interface.
+src/inspector/models/base.py,ClassDef,Prediction,40,,One image's result: a scalar score and a native-resolution map.
+src/inspector/models/base.py,ClassDef,RawPrediction,52,,What a model emits before any post-processing.
+src/inspector/models/base.py,FunctionDef,postprocess_map,66,"raw_map: np.ndarray, *, input_size: tuple[int, int], native_size: tuple[int, int], sigma: float","Raw map -> input geometry -> Gaussian(sigma, input px) -> native geometry."
+src/inspector/models/base.py,ClassDef,FitRecord,84,,What a fitted model was fitted on.
+src/inspector/models/base.py,ClassDef,AnomalyModel,95,ABC,Base class for every one-class anomaly detector in the project.
+src/inspector/models/base.py,FunctionDef,__post_init__,46,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/base.py,FunctionDef,__init__,107,"self, transform: ImageTransform | None=None, *, smoothing_sigma: float=0.0",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/base.py,FunctionDef,_fit,115,"self, images: Iterator[np.ndarray]","Fit on preprocessed normal images (float32 CxHxW, already resized)."
+src/inspector/models/base.py,FunctionDef,_score,119,"self, image: np.ndarray",Score one preprocessed image.
+src/inspector/models/base.py,FunctionDef,fitted,128,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/base.py,FunctionDef,fit,131,"self, index: DatasetIndex, *, allow_splits: tuple[str, ...]=()",Fit on a normal-only split.
+src/inspector/models/base.py,FunctionDef,fit_extra,164,self,"Model-specific facts worth recording (memory-bank size, epochs run)."
+src/inspector/models/base.py,FunctionDef,hparams,168,self,Every constructor setting that changes behaviour.
+src/inspector/models/base.py,FunctionDef,_iter_preprocessed,176,"self, index: DatasetIndex",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/base.py,FunctionDef,predict_raw,182,"self, image: np.ndarray",Score a native-resolution HxWx3 uint8 image; no post-processing.
+src/inspector/models/base.py,FunctionDef,predict_image,204,"self, image: np.ndarray",Score a native-resolution image and return a post-processed native map.
+src/inspector/models/base.py,FunctionDef,predict_sample,215,"self, sample: Sample",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/base.py,FunctionDef,predict_index,218,"self, index: DatasetIndex","Score a whole split, streaming so multi-megapixel maps are never all
+resident at once."
+src/inspector/models/base.py,FunctionDef,image_scores,224,"self, index: DatasetIndex",Just the scalar scores — the cheap path for threshold selection.
+src/inspector/models/base.py,FunctionDef,state_dict,229,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/base.py,FunctionDef,__repr__,232,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,module,patchcore,1,,"PatchCore — the project's core retrieval model (docs/03, Tier 3)."
+src/inspector/models/patchcore.py,FunctionDef,random_projection,55,"dim_in: int, dim_out: int, seed: int","A seeded Gaussian projection matrix (dim_in, dim_out)."
+src/inspector/models/patchcore.py,FunctionDef,greedy_coreset,67,"features: np.ndarray, n_select: int, *, seed: int=0, device: str='auto', tile: int=16384",Greedy k-center selection; returns sorted row indices of the coreset.
+src/inspector/models/patchcore.py,FunctionDef,_squared_distances,112,"data, squared_norms, centre, tile: int",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,_late_settings,135,"hparams: dict[str, Any]",`hparams` without the late settings that sit at their defaults.
+src/inspector/models/patchcore.py,ClassDef,PatchScores,141,,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,knn_search,148,"queries, bank, k: int, *, chunk: int=4096","Exact k-nearest-neighbour distances and indices, chunked over queries."
+src/inspector/models/patchcore.py,FunctionDef,score_patches,168,"descriptors, bank, *, patch_neighbors: int=1, patch_reduction: PatchReduction='nearest', reweight: bool=True, reweight_neighbors: int=9, chunk: int=4096",Patch anomaly scores and the image score for one image.
+src/inspector/models/patchcore.py,ClassDef,PatchCore,238,AnomalyModel,PatchCore with streaming candidate sampling and a greedy coreset bank.
+src/inspector/models/patchcore.py,FunctionDef,__init__,248,"self, transform: ImageTransform | None=None, *, backbone: str='wide_resnet50_2', weights: str='IMAGENET1K_V1', layers: tuple[str, ...]=('layer2', 'layer3'), patch_pool: int=3, projection_dim: int=1024, candidate_fraction: float=0.1, bank_ratio: float | None=0.01, bank_size: int | None=None, coreset_projection_dim: int | None=128, patch_neighbors: int=1, patch_reduction: PatchReduction='nearest', reweight: bool=True, reweight_neighbors: int=9, bank_exposures: tuple[float, ...]=(), bank_relight: int=0, query_chunk: int=4096, batch_size: int=4, feature_dtype: str='float16', device: str='auto', seed: int=0, **kwargs",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,_variants_per_image,323,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,_iter_preprocessed,326,"self, index",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,_fit,343,"self, images: Iterator[np.ndarray]",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,hparams,410,self,Every setting that changes behaviour — part of the run identity.
+src/inspector/models/patchcore.py,FunctionDef,fit_extra,426,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,_bank,430,"self, device",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,_score,440,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,reference_differences,456,,"Known, deliberate or unresolved differences from the author code."
+src/inspector/models/patchcore.py,FunctionDef,state_dict,484,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/patchcore.py,FunctionDef,load_state_dict,496,"self, state: dict[str, Any]",Restore a fitted bank. Hyperparameters must match the constructor.
+src/inspector/models/reference/__init__.py,module,__init__,1,,"Third-party reference implementations, vendored at pinned commits for comparison (owner=lib)."
+src/inspector/models/reference/anomalib_v2_3_0.py,module,anomalib_v2_3_0,1,,
+src/inspector/models/reference/anomalib_v2_3_0.py,ClassDef,TimmFeatureExtractor,35,nn.Module,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,ClassDef,SparseRandomProjection,68,,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,ClassDef,KCenterGreedy,112,,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,ClassDef,PatchcoreModel,163,nn.Module,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,__init__,36,"self, backbone: str, layers: Sequence[str], pre_trained: bool=True",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,_map_layer_to_idx,51,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,forward,59,"self, inputs: torch.Tensor",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,__init__,69,"self, eps: float=0.1, random_state: int | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,_sparse_random_matrix,75,"self, n_features: int",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,_johnson_lindenstrauss_min_dim,97,"n_samples: int, eps: float=0.1",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,fit,101,"self, embedding: torch.Tensor",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,transform,108,"self, embedding: torch.Tensor",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,__init__,113,"self, embedding: torch.Tensor, sampling_ratio: float",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,reset_distances,121,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,update_distances,124,"self, cluster_center: int | torch.Tensor | None",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,get_new_idx,134,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,select_coreset_idxs,138,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,sample_coreset,155,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,__init__,164,"self, layers: Sequence[str], backbone: str='wide_resnet50_2', pre_trained: bool=True, num_neighbors: int=9",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,forward,184,"self, input_tensor: torch.Tensor",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,generate_embedding,205,"self, features: dict[str, torch.Tensor]",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,reshape_embedding,214,embedding: torch.Tensor,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,subsample_embedding,218,"self, sampling_ratio: float, device: torch.device | str='cpu'",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,euclidean_dist,228,"x: torch.Tensor, y: torch.Tensor",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,nearest_neighbors,237,"self, embedding: torch.Tensor, n_neighbors: int",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/reference/anomalib_v2_3_0.py,FunctionDef,compute_anomaly_score,264,"self, patch_scores: torch.Tensor, locations: torch.Tensor, embedding: torch.Tensor",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,module,tiled_knn,1,,"Tiled foundation-feature nearest-neighbour model (R1 + R8, after SuperADD)."
+src/inspector/models/tiled_knn.py,FunctionDef,tile_plan,41,"length: int, tile: int, overlap: int","Windows along one axis, in tokens: (start, end, keep_from, keep_to)."
+src/inspector/models/tiled_knn.py,FunctionDef,load_vit,69,"backbone: str, weights: str",timm's pretrained `<backbone>.<weights>` at any input size (downloaded on first use).
+src/inspector/models/tiled_knn.py,ClassDef,TiledKNN,76,AnomalyModel,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,density_subsample,338,"x: np.ndarray, n: int, *, k: int=100, subset: int=4096, device: str='cpu', seed: int=0","Indices of `n` rows of `x` that cover it, preferring points in sparse regions."
+src/inspector/models/tiled_knn.py,FunctionDef,__init__,82,"self, transform: ImageTransform | None=None, *, backbone: str='vit_large_patch16_dinov3', weights: str='lvd1689m', layers: tuple[int, ...]=(5, 11, 17, 23), scale: float=0.625, tile: int=640, overlap: int=128, brightness: tuple[float, float]=(0.8, 1.2), candidate_fraction: float=0.1, bank_size: int=100000, density_neighbors: int=100, subset_size: int=4096, image_score: str='max', compute: str='autocast', tile_batch: int=2, query_chunk: int=1024, bank_chunk: int=32768, device: str='auto', seed: int=0, **kwargs",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,device,131,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,net,140,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,patch,156,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,_grid,159,"self, image: np.ndarray","Per-layer feature grids (C, Ht, Wt) of one normalized CHW image, tiled and stitched."
+src/inspector/models/tiled_knn.py,FunctionDef,_embed_windows,188,"self, net, x, batch, grids, ht, wt",Embed one batch of windows and write each one's kept tokens into the per-layer grids.
+src/inspector/models/tiled_knn.py,FunctionDef,_iter_preprocessed,206,"self, index",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,_fit,215,"self, images: Iterator[np.ndarray]",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,_nn_distance,255,"self, li: int, queries","Euclidean distance of each query (N, C) fp16 to its nearest bank entry, fp32."
+src/inspector/models/tiled_knn.py,FunctionDef,layer_maps,272,"self, image: np.ndarray","Per-block distance maps (L, Ht, Wt) of one preprocessed image, each divided by its
+feature dimension; their mean is the anomaly map. Exposed for learned fusion (E23)."
+src/inspector/models/tiled_knn.py,FunctionDef,_score,286,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,hparams,291,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,fit_extra,300,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/tiled_knn.py,FunctionDef,state_dict,303,self,Fitted arrays and JSON metadata; no model object or pickle needed.
+src/inspector/models/tiled_knn.py,FunctionDef,load_state_dict,313,"self, state: dict[str, Any]","Restore a bank on this device, checking configuration and array integrity."
+src/inspector/models/trivial.py,module,trivial,1,,Tier 0 — trivial floors (docs/03).
+src/inspector/models/trivial.py,ClassDef,RandomScorer,28,AnomalyModel,Uniform random scores. The control.
+src/inspector/models/trivial.py,ClassDef,MeanIntensityScorer,60,AnomalyModel,Gaussian model of the global mean intensity. Four lines of statistics.
+src/inspector/models/trivial.py,ClassDef,HistogramScorer,93,AnomalyModel,"Chi-square distance between an image's intensity histogram and the mean
+training histogram."
+src/inspector/models/trivial.py,ClassDef,PixelPCAScorer,136,AnomalyModel,PCA on raw downscaled pixels; score is the reconstruction residual.
+src/inspector/models/trivial.py,FunctionDef,__init__,40,"self, transform: ImageTransform | None=None, *, seed: int=0, **kwargs",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,_fit,45,"self, images: Iterator[np.ndarray]",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,_score,49,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,fit_extra,53,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,hparams,56,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,_fit,71,"self, images: Iterator[np.ndarray]",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,_score,81,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,fit_extra,89,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,__init__,105,"self, transform: ImageTransform | None=None, *, bins: int=64, **kwargs",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,_histogram,109,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,_fit,114,"self, images: Iterator[np.ndarray]",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,_score,120,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,fit_extra,129,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,hparams,132,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,__init__,149,"self, transform: ImageTransform | None=None, *, n_components: int=16, work_size: int=64, **kwargs",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,_flatten,161,"self, image: np.ndarray","Downscale to a small grid and flatten. PCA on full-resolution pixels
+would need a covariance the size of the image squared."
+src/inspector/models/trivial.py,FunctionDef,_fit,170,"self, images: Iterator[np.ndarray]",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,_score,179,"self, image: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,fit_extra,187,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/models/trivial.py,FunctionDef,hparams,190,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/pipeline.py,module,pipeline,1,,The experiment pipeline.
+src/inspector/pipeline.py,ClassDef,ExperimentResult,36,,"One row of the canonical results table (docs/02 §4, extended by docs/13 §9)."
+src/inspector/pipeline.py,FunctionDef,_max_or_nan,140,*values: float,Implementation helper; inspect surrounding caller and tests
+src/inspector/pipeline.py,FunctionDef,run_with_predictions,145,"model: AnomalyModel, indices: dict[str, DatasetIndex], *, seed: int=0, test_split: str='test_public', eval_config: EvalConfig | None=None","Fit, predict and evaluate; also return the raw predictions for storage."
+src/inspector/pipeline.py,FunctionDef,run_experiment,213,"model: AnomalyModel, indices: dict[str, DatasetIndex], *, workdir: str | Path | None=None, seed: int=0, test_split: str='test_public', fpr1_percentile: float=99.0, sigma_n: float=3.0, aupro_limits: tuple[float, ...]=(0.05, 0.3), aupro_num_thresholds: int | None=512, smoothing_sigma: float | None=None, threshold_policy: str='relax', report_oracle: bool=True, keep_predictions: bool=False","Fit, calibrate on validation, evaluate on test, return one results row."
+src/inspector/pipeline.py,FunctionDef,aggregate_seeds,255,"results: list[ExperimentResult], metric: str","(mean, sample std, n) of one metric across seeds."
+src/inspector/pipeline.py,FunctionDef,as_row,122,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/pipeline.py,FunctionDef,summary,130,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/__init__.py,module,__init__,1,,"Post-processing: normalization, thresholding, binarization, calibration."
+src/inspector/postproc/binarize.py,module,binarize,1,,From a continuous anomaly map to a defect mask: thresholding plus shape post-processing.
+src/inspector/postproc/binarize.py,FunctionDef,line_kernel,29,"radius: int, angle_deg: float, thickness: int=1",A centred line segment of half-length `radius` at `angle_deg` (0 = horizontal).
+src/inspector/postproc/binarize.py,FunctionDef,oriented_closing,41,"mask: np.ndarray, radius: int, n_angles: int","Union of the input and its line closings at `n_angles` orientations in [0, 180)."
+src/inspector/postproc/binarize.py,FunctionDef,fill_holes,64,mask: np.ndarray,Fill every region's interior (outer contours drawn filled).
+src/inspector/postproc/binarize.py,FunctionDef,erode,75,"mask: np.ndarray, radius: int",Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/binarize.py,FunctionDef,remove_small,84,"mask: np.ndarray, min_area: int",Drop connected regions (8-connectivity) smaller than `min_area` pixels.
+src/inspector/postproc/binarize.py,ClassDef,MaskRule,97,,"Everything that turns a map into a mask, given its threshold. Recorded with a submission."
+src/inspector/postproc/binarize.py,FunctionDef,validation_thresholds,152,"native_maps, lo: float, hi: float, *, n_sigma: float=3.0, gains: tuple[float, ...]=(), rates: tuple[float, ...]=()","Pixel thresholds from the native maps of normal validation images, in one pass."
+src/inspector/postproc/binarize.py,FunctionDef,as_dict,117,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/binarize.py,FunctionDef,work_map,120,"self, anomaly_map: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/binarize.py,FunctionDef,to_native,128,"self, mask: np.ndarray, shape: tuple[int, int]",Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/binarize.py,FunctionDef,apply,135,"self, anomaly_map: np.ndarray, tau: float",Native-resolution boolean mask for a native-resolution map.
+src/inspector/postproc/roi.py,module,roi,1,,"Object region of interest, estimated from training normals only."
+src/inspector/postproc/roi.py,FunctionDef,_cv2,26,,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/roi.py,FunctionDef,_lab,32,"image: np.ndarray, work_size: int",Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/roi.py,FunctionDef,_border,41,"shape: tuple[int, int], border: float",Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/roi.py,ClassDef,BackgroundModel,51,,A Gaussian colour model (CIELAB) of the background.
+src/inspector/postproc/roi.py,FunctionDef,fit_background,71,"images: Iterable[np.ndarray], *, work_size: int=256, border: float=0.05, quantile: float=0.995, trim: float=0.05",Fit on the border band of training images.
+src/inspector/postproc/roi.py,FunctionDef,object_mask,108,"image: np.ndarray, model: BackgroundModel, *, relative_area: float=0.1, margin: float=0.03",Boolean object region at the model's work size.
+src/inspector/postproc/roi.py,FunctionDef,mask_on_grid,147,"mask: np.ndarray, grid: tuple[int, int]","A region mask resampled onto a model's raw-map grid (cells at least half
+inside count). Never empty: an empty result falls back to the full grid."
+src/inspector/postproc/roi.py,FunctionDef,distance2,60,"self, lab: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/roi.py,FunctionDef,border_foreground_share,64,"self, image: np.ndarray","Share of the border band classified as foreground — the assumption
+check: if the object often reaches the frame edge, the model is wrong."
+src/inspector/postproc/roi.py,FunctionDef,moments,93,x: np.ndarray,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/roi.py,FunctionDef,d2,97,"x: np.ndarray, mean: np.ndarray, inv: np.ndarray",Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,module,thresholds,1,,"Thresholds and score normalization, with provenance attached."
+src/inspector/postproc/thresholds.py,ClassDef,Threshold,35,,A decision threshold that knows where it came from.
+src/inspector/postproc/thresholds.py,FunctionDef,min_achievable_fpr,84,n_calibration: int,The finest false-alarm rate a rank-based rule can resolve from `n` normals.
+src/inspector/postproc/thresholds.py,FunctionDef,conformal_rank,110,"n: int, target_fpr: float",The largest k with k/(n+1) <= target_fpr; 0 if none exists.
+src/inspector/postproc/thresholds.py,FunctionDef,from_validation_fpr,121,"validation_scores: np.ndarray, *, target_fpr: float=0.01, split_name: str='validation', policy: InsufficientPolicy='reject'",Conservative threshold for a target image-level false-alarm rate.
+src/inspector/postproc/thresholds.py,FunctionDef,from_validation_percentile,193,"validation_scores: np.ndarray, *, percentile: float=99.0, split_name: str='validation', policy: InsufficientPolicy='reject'",`OP-FPR1` stated as a percentile; delegates to `from_validation_fpr`.
+src/inspector/postproc/thresholds.py,FunctionDef,from_validation_sigma,215,"validation_maps: np.ndarray | list[np.ndarray], *, n_sigma: float=3.0, split_name: str='validation'",`OP-3SIGMA`: mean + n*std of anomaly-map values over validation images.
+src/inspector/postproc/thresholds.py,FunctionDef,sigma_from_stats,252,"mean: float, std: float, *, n_sigma: float=3.0, n_pixels: float=0.0, split_name: str='validation'",`OP-3SIGMA` from pooled statistics computed in a streaming pass.
+src/inspector/postproc/thresholds.py,FunctionDef,pixel_quantile_from_histogram,270,"counts: np.ndarray, edges: np.ndarray, *, pixel_fpr: float=0.001, split_name: str='validation'",`OP-PIXQ`: the validation pixel score above which at most `pixel_fpr` of pixels lie.
+src/inspector/postproc/thresholds.py,FunctionDef,from_test_f1_max,306,"labels, scores, *, split_name: str='test_public'",`OP-F1MAX`: the F1-maximizing threshold. **Oracle** — uses test labels.
+src/inspector/postproc/thresholds.py,ClassDef,ScoreNormalizer,324,,"Fit-once, then frozen min-max normalizer for anomaly maps (rule L3)."
+src/inspector/postproc/thresholds.py,FunctionDef,__post_init__,53,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,label,69,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,comparator,73,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,as_dict,76,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,apply,79,"self, scores: np.ndarray",Boolean decisions: True where a score is strictly above the threshold.
+src/inspector/postproc/thresholds.py,FunctionDef,__init__,333,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,fitted,339,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,source_split,343,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,bounds,347,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,fit,352,"self, maps: np.ndarray | list[np.ndarray], *, split_name: str",Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,fit_bounds,374,"self, low: float, high: float, *, split_name: str",Fit from bounds already computed in a streaming pass.
+src/inspector/postproc/thresholds.py,FunctionDef,transform,396,"self, maps","Scale to [0, 1] using the frozen validation bounds."
+src/inspector/postproc/thresholds.py,FunctionDef,state_dict,412,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/postproc/thresholds.py,FunctionDef,from_state_dict,416,"cls, state: dict",Implementation helper; inspect surrounding caller and tests
+src/inspector/results.py,module,results,1,,Results table generation.
+src/inspector/results.py,FunctionDef,append_results,57,"results: Sequence[ExperimentResult], path: str | Path","Append rows, writing the header only when the file is new."
+src/inspector/results.py,FunctionDef,write_results,72,"results: Sequence[ExperimentResult], path: str | Path","Write a complete table (overwriting), sorted for stable diffs."
+src/inspector/results.py,FunctionDef,render_markdown,85,results: Sequence[ExperimentResult],A compact markdown view of a set of runs.
+src/inspector/robustness/__init__.py,module,__init__,1,,"Robustness evaluation (docs/05, Phase P7)."
+src/inspector/robustness/corruptions.py,module,corruptions,1,,"Corruption suite for the robustness study (docs/05, Phase P7)."
+src/inspector/robustness/corruptions.py,FunctionDef,_cv2,37,,Implementation helper; inspect surrounding caller and tests
+src/inspector/robustness/corruptions.py,FunctionDef,_as_uint8,43,array: np.ndarray,Implementation helper; inspect surrounding caller and tests
+src/inspector/robustness/corruptions.py,FunctionDef,gaussian_blur,52,"image, mask, severity, d_med, rng","Defocus/vibration as a Gaussian kernel, scaled to the defect size."
+src/inspector/robustness/corruptions.py,FunctionDef,defocus_blur,67,"image, mask, severity, d_med, rng","True optical defocus is a *disc*, not a Gaussian."
+src/inspector/robustness/corruptions.py,FunctionDef,exposure,89,"image, mask, severity, d_med, rng, *, direction: int=1","Global exposure shift in stops, plus the matching gamma."
+src/inspector/robustness/corruptions.py,FunctionDef,exposure_up,103,"image, mask, severity, d_med, rng",Implementation helper; inspect surrounding caller and tests
+src/inspector/robustness/corruptions.py,FunctionDef,exposure_down,107,"image, mask, severity, d_med, rng",Implementation helper; inspect surrounding caller and tests
+src/inspector/robustness/corruptions.py,FunctionDef,spatial_light,111,"image, mask, severity, d_med, rng",An off-axis lamp: a smooth multiplicative gradient across the frame.
+src/inspector/robustness/corruptions.py,FunctionDef,resize_roundtrip,133,"image, mask, severity, d_med, rng",Downscale then upscale back to native.
+src/inspector/robustness/corruptions.py,FunctionDef,noise_jpeg,151,"image, mask, severity, d_med, rng","Sensor noise then JPEG, in that order."
+src/inspector/robustness/corruptions.py,FunctionDef,translate,170,"image, mask, severity, d_med, rng",Small rigid translation — a fixture that moved.
+src/inspector/robustness/corruptions.py,ClassDef,Corruption,202,,Implementation helper; inspect surrounding caller and tests
+src/inspector/robustness/corruptions.py,FunctionDef,apply_corruption,228,"image: np.ndarray, mask: np.ndarray | None, name: str, severity: int, *, median_defect_diameter: float=8.0, seed: int=0",Apply one corruption at one severity.
+src/inspector/robustness/corruptions.py,FunctionDef,severity_grid,266,"names: Sequence[str] | None=None, severities: Sequence[int]=SEVERITIES","The (corruption, severity) grid to evaluate."
+src/inspector/runner.py,module,runner,1,,The experiment runner — one source of truth for CLI and notebooks.
+src/inspector/runner.py,FunctionDef,affects_results,68,rel_path: str,Whether a package-relative source path is part of the implementation id.
+src/inspector/runner.py,FunctionDef,source_hash,75,root: Path,SHA-256 over the result-producing Python sources under `root`.
+src/inspector/runner.py,FunctionDef,implementation_id,93,,"The package's `source_hash`, in sorted path order."
+src/inspector/runner.py,FunctionDef,split_listing,103,"indices: dict[str, DatasetIndex]","Hash of each split's image ids: cheap, and it pins the split assignment."
+src/inspector/runner.py,ClassDef,RunSpec,117,,Everything that determines a run's result.
+src/inspector/runner.py,FunctionDef,transform_from_config,147,"cfg: dict[str, Any]",Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,eval_config_from_config,159,"cfg: dict[str, Any]",Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,model_kwargs,176,"cfg: dict[str, Any], method: str",Constructor arguments for `method` from the config's `model:` block.
+src/inspector/runner.py,FunctionDef,limit_split,191,"index: DatasetIndex, n: int, *, seed: int","The first `n` samples of a seeded permutation, kept in their original order."
+src/inspector/runner.py,FunctionDef,prepare,203,"cfg: dict[str, Any], *, method: str, category: str, seed: int, data_root: str | Path, role: str='development', overrides: dict[str, Any] | None=None","Resolve a run: build the model, index the data, and freeze the spec."
+src/inspector/runner.py,FunctionDef,_atomic_write,261,"path: Path, text: str",Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,_result_from_dict,267,"data: dict[str, Any]",Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,ClassDef,Registry,272,,"Filesystem registry of runs, keyed by `run_id`."
+src/inspector/runner.py,FunctionDef,execute,361,"spec: RunSpec, model: AnomalyModel, indices: dict[str, DatasetIndex], *, data_root: str | Path, registry: Registry, force: bool=False, save_maps: bool=True","Run once, or reload the completed run. Returns (result, reused)."
+src/inspector/runner.py,FunctionDef,spec_summary,419,spec: RunSpec,Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,identity,128,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,run_id,132,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,config_hash,136,self,"Hash of the spec alone, without the implementation — two runs with
+the same config hash and different run ids differ only in code."
+src/inspector/runner.py,FunctionDef,__init__,275,"self, root: str | Path='reports/runs'",Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,path,278,"self, run_id: str",Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,load_result,281,"self, run_id: str",Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,completed,287,"self, run_id: str",A completed result whose prediction artifacts are present.
+src/inspector/runner.py,FunctionDef,write,297,"self, spec: RunSpec, result: ExperimentResult, predictions: list[SplitPredictions], *, data_root: str | Path, provenance: dict[str, Any], save_maps: bool=True",Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,write_failure,323,"self, spec: RunSpec, error: BaseException, provenance: dict[str, Any]",Implementation helper; inspect surrounding caller and tests
+src/inspector/runner.py,FunctionDef,results,338,"self, *, status: str='completed', **match: Any","All registry results, optionally filtered on result fields."
+src/inspector/runner.py,FunctionDef,load_predictions,350,"self, run_id: str, split: str, *, root: str | Path | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/stats.py,module,stats,1,,Statistics for model comparison (docs/02 §1.4).
+src/inspector/stats.py,ClassDef,ComparisonResult,17,,Outcome of a paired comparison between two models.
+src/inspector/stats.py,FunctionDef,bootstrap_ci,38,"values: np.ndarray, *, statistic=np.mean, n_resamples: int=1000, confidence: float=0.95, seed: int=0",Percentile bootstrap CI over images.
+src/inspector/stats.py,FunctionDef,paired_wilcoxon,75,"a: np.ndarray, b: np.ndarray, *, alpha: float=0.05",Paired Wilcoxon signed-rank test on per-image scores.
+src/inspector/stats.py,FunctionDef,holm_bonferroni,120,"p_values: list[float], *, alpha: float=0.05",Holm-Bonferroni step-down correction.
+src/inspector/stats.py,FunctionDef,compare_models,143,"values_a: np.ndarray, values_b: np.ndarray, *, family_size: int=1, alpha: float=0.05",Paired Wilcoxon with a **Bonferroni** adjustment for `family_size` tests.
+src/inspector/stats.py,ClassDef,PairedBootstrap,176,,"A paired, class-stratified bootstrap of a metric difference."
+src/inspector/stats.py,FunctionDef,paired_bootstrap_difference,195,"labels: np.ndarray, scores_a: np.ndarray, scores_b: np.ndarray, metric, *, n_resamples: int=2000, confidence: float=0.95, seed: int=0, name: str=''","Bootstrap CI for `metric(labels, a) - metric(labels, b)` on the same images."
+src/inspector/stats.py,FunctionDef,binomial_upper_bound,248,"failures: int, trials: int, *, confidence: float=0.95",One-sided exact (Clopper-Pearson) upper bound on a rate.
+src/inspector/stats.py,FunctionDef,__str__,29,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/stats.py,FunctionDef,excludes_zero,187,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/stats.py,FunctionDef,__str__,190,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,module,studies,1,,"Studies that run on stored predictions, without refitting (docs/13, E02/E03)."
+src/inspector/studies.py,FunctionDef,_top_fraction_mean,49,"values: np.ndarray, fraction: float",Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,aggregate,64,"preds: SplitPredictions, rule: str","Image scores from stored raw maps under one rule; `stored` keeps the
+model's own image score (e.g. PatchCore's re-weighted maximum)."
+src/inspector/studies.py,ClassDef,OperatingPoint,83,,Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,rank_threshold,112,"calibration: np.ndarray, target: float","Conservative rank threshold with the `relax` policy; (value, effective, met)."
+src/inspector/studies.py,FunctionDef,sigma_threshold,122,"calibration: np.ndarray, n_sigma: float=3.0",Mean + n*std of image scores: the heuristic applied to image scores.
+src/inspector/studies.py,FunctionDef,mad_threshold,128,"calibration: np.ndarray, n_sigma: float=3.0",Median + n * 1.4826 * MAD: a robust version of the sigma rule.
+src/inspector/studies.py,FunctionDef,operating_point,135,"rule: str, threshold: float, test_scores: np.ndarray, test_labels: np.ndarray, *, requested: float=float('nan'), effective: float=float('nan'), met: bool=False, n_calibration: int=0",Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,ClassDef,NormalShift,168,,Do test normals look like calibration normals to the model?
+src/inspector/studies.py,FunctionDef,normal_shift,182,"val_scores: np.ndarray, test: SplitPredictions","AUROC between validation normals and test normals, and its two-sided test."
+src/inspector/studies.py,FunctionDef,calibration_source_study,205,"val: SplitPredictions, test: SplitPredictions, *, targets: tuple[float, ...]=(0.02, 0.05, 0.1), draws: int=500, seed: int=0",Does the *source* of the calibration normals explain an excess FPR?
+src/inspector/studies.py,FunctionDef,train_proximity,261,"indices: dict, *, test_split: str, size: int=64","How close is each calibration normal, and each test normal, to its
+nearest *training* image — in plain pixels, independent of any model?"
+src/inspector/studies.py,FunctionDef,exceedance_p_value,306,"fp: int, n_test: int, n_calibration: int, k: int","Exact permutation p-value for `fp` test normals above the k-th largest
+of `n_calibration` calibration normals, if all normals are exchangeable."
+src/inspector/studies.py,FunctionDef,aggregation_study,331,"runs: list[tuple[SplitPredictions, SplitPredictions]], *, rules: tuple[str, ...]=('stored', 'max', 'top0.1%', 'top1%', 'top5%', 'mean'), target_fpr: float=0.01, reference: str='stored', n_resamples: int=10000, seed: int=0, extra: dict[str, list[tuple[np.ndarray, np.ndarray]]] | None=None","Compare aggregation rules on the same maps, pooled over fitting seeds."
+src/inspector/studies.py,FunctionDef,calibration_study,419,"val: SplitPredictions, test: SplitPredictions, *, sizes: tuple[int, ...]=(20, 40, 80), targets: tuple[float, ...]=(0.01, 0.02, 0.05), draws: int=200, seed: int=0",Operating-point variability as a function of calibration-set size.
+src/inspector/studies.py,FunctionDef,summarize_calibration,454,rows: list[dict],"Median and 5-95% range of realized FPR and recall per (rule, target, size)."
+src/inspector/studies.py,ClassDef,RunGroup,489,,"Runs that differ only in their fitting seed, so they can be pooled."
+src/inspector/studies.py,FunctionDef,group_runs,503,"registry_root: str | Path, *, role: str='development', implementation: str | None=None",Group completed registry runs by everything except the seed.
+src/inspector/studies.py,FunctionDef,run_studies,559,"registry_root: str | Path, *, role: str='development', methods: list[str] | None=None, categories: list[str] | None=None, target_fpr: float=0.01, sizes: tuple[int, ...]=(20, 40, 80), targets: tuple[float, ...]=(0.01, 0.02, 0.05), draws: int=200, n_resamples: int=10000, seed: int=0, data_root: str | Path | None=None, roi_methods: tuple[str, ...]=(), region_size: bool=False, implementation: str | None=None","E02, E03 and the exchangeability diagnostics over a registry."
+src/inspector/studies.py,FunctionDef,region_size_study,664,"test: SplitPredictions, *, sigma: float, fpr_limit: float=0.05, negative_rate: float=0.02, bins: tuple[float, ...]=REGION_AREA_BINS, seed: int=0","Per-region overlap at a fixed pixel false-positive rate, by region size."
+src/inspector/studies.py,FunctionDef,method_comparisons,714,"groups: list[RunGroup], registry_root: str | Path, *, reference_method: str='patchcore', n_resamples: int=10000, seed: int=0","Paired image-level comparison of every method against a reference, per
+category, on the same test images."
+src/inspector/studies.py,FunctionDef,_indices_for,772,"group: RunGroup, data_root: str | Path",Rebuild the group's exact splits.
+src/inspector/studies.py,FunctionDef,_proximity_for,791,"group: RunGroup, data_root: str | Path",Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,roi_study,801,"group: RunGroup, registry_root: str | Path, data_root: str | Path, *, margins: tuple[float, ...]=ROI_MARGINS, reducers: tuple[str, ...]=('max', 'top5%'), target_fpr: float=0.01, n_resamples: int=10000, seed: int=0, max_train_images: int=100",E02b: restrict the image score to the object region.
+src/inspector/studies.py,FunctionDef,_fmt,897,"value: Any, spec: str='.3f'",Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,render_studies,903,"study: dict[str, Any]","The generated study tables. Interpretation belongs in a hand-written
+report that cites these; this file only states what was computed."
+src/inspector/studies.py,FunctionDef,fpr,96,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,recall,100,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,fpr_upper95,104,self,Clopper-Pearson upper bound for the realized test FPR.
+src/inspector/studies.py,FunctionDef,as_dict,108,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,as_dict,178,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,thumbs,276,samples,Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,nearest,287,samples,Implementation helper; inspect surrounding caller and tests
+src/inspector/studies.py,FunctionDef,region_scores,857,"preds: SplitPredictions, margin: float, reducer: str",Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,module,tracking,1,,MLflow run tracking (docs/06 §4).
+src/inspector/tracking.py,ClassDef,RunTracker,28,,A thin wrapper over an MLflow run. Also usable as a no-op.
+src/inspector/tracking.py,FunctionDef,_is_number,143,value: Any,Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,track,148,"cfg: dict[str, Any], **kwargs",`with track(cfg) as run:` — the standard entry point for an experiment.
+src/inspector/tracking.py,FunctionDef,__init__,31,"self, cfg: dict[str, Any], *, enabled: bool=True, uri: str | None=None, experiment: str='mvtec-visual-inspector', run_name: str | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,_default_name,61,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,__enter__,74,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,__exit__,80,"self, exc_type, exc, tb",Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,_log_startup,88,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,log_metrics,108,"self, metrics: dict[str, float], step: int | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,log_params,114,"self, params: dict[str, Any]",Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,set_tags,118,"self, tags: dict[str, Any]",Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,log_dict,122,"self, payload: dict[str, Any], name: str",Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,log_artifact,126,"self, path: str | Path, subdir: str | None=None",Implementation helper; inspect surrounding caller and tests
+src/inspector/tracking.py,FunctionDef,log_dataset_manifest,130,"self, manifests: dict[str, dict]",Record the split manifests so a result can be tied to exact bytes.
+src/inspector/tracking.py,FunctionDef,reportable,137,self,"False when the tree was dirty: such a run may not enter the headline
+table (docs/06 §2)."
+src/inspector/utils/__init__.py,module,__init__,1,,"Shared utilities: hashing, seeding, environment capture."
+src/inspector/utils/env.py,module,env,1,,Run provenance capture.
+src/inspector/utils/env.py,FunctionDef,_git,16,*args: str,Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/env.py,FunctionDef,git_info,30,,"Current commit, branch, and whether the working tree has uncommitted changes."
+src/inspector/utils/env.py,FunctionDef,library_versions,43,,Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/env.py,FunctionDef,device_info,62,,Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/env.py,FunctionDef,capture,83,,"Full provenance record, logged as MLflow params/tags on every run."
+src/inspector/utils/hashing.py,module,hashing,1,,Content hashing.
+src/inspector/utils/hashing.py,FunctionDef,hash_file,19,path: str | Path,"SHA-256 of a file's bytes, streamed so multi-megapixel images do not
+have to be held in memory."
+src/inspector/utils/hashing.py,FunctionDef,hash_bytes,29,data: bytes,Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/hashing.py,FunctionDef,canonical_json,33,obj: Any,"Deterministic JSON: sorted keys, no insignificant whitespace."
+src/inspector/utils/hashing.py,FunctionDef,hash_object,41,obj: Any,"SHA-256 of any JSON-serializable object, order-independent."
+src/inspector/utils/hashing.py,FunctionDef,short,46,"digest: str, n: int=12",Abbreviate a digest for log lines and run names.
+src/inspector/utils/memory.py,module,memory,1,,"Peak host memory per pipeline stage (docs/13, F07)."
+src/inspector/utils/memory.py,ClassDef,PeakRSS,20,,Context manager: peak resident memory (MB) of this process while open.
+src/inspector/utils/memory.py,ClassDef,PeakVRAM,63,,Context manager: peak allocated CUDA memory (MB) while open; NaN without CUDA.
+src/inspector/utils/memory.py,FunctionDef,__init__,23,"self, interval: float=0.02",Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/memory.py,FunctionDef,_sample,30,"self, rss_mb: Callable[[], float]",Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/memory.py,FunctionDef,__enter__,35,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/memory.py,FunctionDef,__exit__,51,"self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None",Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/memory.py,FunctionDef,__init__,66,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/memory.py,FunctionDef,__enter__,70,self,Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/memory.py,FunctionDef,__exit__,81,"self, *_exc: object",Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/memory.py,FunctionDef,rss_mb,42,,Implementation helper; inspect surrounding caller and tests
+src/inspector/utils/seed.py,module,seed,1,,Deterministic seeding.
+src/inspector/utils/seed.py,FunctionDef,seed_everything,17,"seed: int, *, deterministic: bool=True",Seed every RNG this project touches.
+src/inspector/utils/seed.py,FunctionDef,make_rng,53,seed: int,A local numpy Generator.

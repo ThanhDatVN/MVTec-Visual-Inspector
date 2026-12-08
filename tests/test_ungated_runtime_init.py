@@ -2,8 +2,10 @@
 import builtins
 from types import SimpleNamespace
 
-import modal_round69_ungated_recovery as worker
 import pytest
+
+pytest.importorskip("modal")
+import modal_round69_ungated_recovery as worker
 
 
 def test_render_page_prepares_dependencies_before_import(monkeypatch, tmp_path):
