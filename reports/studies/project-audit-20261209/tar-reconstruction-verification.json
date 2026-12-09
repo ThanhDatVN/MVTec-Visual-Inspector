@@ -1,0 +1,58 @@
+{
+  "scope": "Verified exact reconstruction from canonical raw inputs plus original TAR metadata; no original source/archive modified or deleted. Pilot auxiliary selection metadata is a byte-for-byte copy of the original selection JSON.",
+  "archives": [
+    {
+      "archive_source": "artifacts/modal/pilot-data.tar",
+      "archive_bytes": 315463680,
+      "archive_sha256": "f4dfad9dc92ba9c81a21a9ba7dbc50a09753b0e5084e07d672622dfaed39d549",
+      "recipe": "reports/studies/project-audit-20261209/tar-recipes/pilot.json",
+      "recipe_bytes": 236818,
+      "recipe_sha256": "213c13960547059a3ca2d61b061bd1441b7d8c4ed0dcfa32900cea9f238f6dd3",
+      "canonical_file_count": 84,
+      "auxiliary_json_count": 1,
+      "verify_reconstruction_sha_passed": true,
+      "dataset_member_pixels_embedded": false
+    },
+    {
+      "archive_source": "artifacts/modal/round14-assets/public-data.tar",
+      "archive_bytes": 1161717760,
+      "archive_sha256": "5bc75143475093b87cfb5228d3208db3c146b1b8cc247f71a92a751813208cb7",
+      "recipe": "reports/studies/project-audit-20261209/tar-recipes/round14.json",
+      "recipe_bytes": 1695544,
+      "recipe_sha256": "c7a00c6193c0b5fb304d0d62fc7d29142bde8f90e7978e2b14843c8564ecb30a",
+      "canonical_file_count": 624,
+      "auxiliary_json_count": 0,
+      "verify_reconstruction_sha_passed": true,
+      "dataset_member_pixels_embedded": false
+    },
+    {
+      "archive_source": "artifacts/modal/round16-assets/public-data.tar",
+      "archive_bytes": 6465423360,
+      "archive_sha256": "6ffee3eac5c26d2ff8a4842ddc63042bd4339b598c2ffb17231a4d05b10d9d10",
+      "recipe": "reports/studies/project-audit-20261209/tar-recipes/round16.json",
+      "recipe_bytes": 5296751,
+      "recipe_sha256": "507068a236d200cbebdfc14a7806f8489fbab822030e4c25eef81702e9820024",
+      "canonical_file_count": 1979,
+      "auxiliary_json_count": 0,
+      "verify_reconstruction_sha_passed": true,
+      "dataset_member_pixels_embedded": false
+    },
+    {
+      "archive_source": "artifacts/modal/round60-native-mechanism/normal-only.tar",
+      "archive_bytes": 31283200,
+      "archive_sha256": "27b5239e834388b03fe9d59611349d026c1ecbee9c283113c6c1fc82dff7989c",
+      "recipe": "reports/studies/project-audit-20261209/tar-recipes/round60-normal.json",
+      "recipe_bytes": 26783,
+      "recipe_sha256": "cf9e2578d9ed63ce3c12a31a1ad64aad811b7dbe8f71fd4047ee3d5fcd8aecb8",
+      "canonical_file_count": 8,
+      "auxiliary_json_count": 0,
+      "verify_reconstruction_sha_passed": true,
+      "dataset_member_pixels_embedded": false
+    }
+  ],
+  "total_archive_bytes": 7973888000,
+  "total_recipe_bytes": 7255896,
+  "dataset_member_pixels_embedded": false,
+  "cloud_compute_calls": 0,
+  "deleted_files": 0
+}

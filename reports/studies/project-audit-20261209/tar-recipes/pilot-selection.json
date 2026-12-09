@@ -1,0 +1,555 @@
+{
+  "config": {
+    "stage": "M01",
+    "budget_usd": 4.0,
+    "account": 1,
+    "categories": [
+      "sheet_metal",
+      "walnuts"
+    ],
+    "train_normals": 16,
+    "validation_normals": 8,
+    "test_normals": 6,
+    "test_anomalous": 6,
+    "seed": 0,
+    "gpu_candidates": [
+      "L4",
+      "A10",
+      "L40S"
+    ],
+    "tile_batches": [
+      2,
+      4,
+      8
+    ],
+    "cpu": 4,
+    "memory_mib": 16384,
+    "timeout_seconds": 600,
+    "numeric_metric_tolerance": 0.003,
+    "selection": "minimum_measured_usd_per_completed_job",
+    "role": "development_hardware_pilot"
+  },
+  "selected": {
+    "sheet_metal": {
+      "train": [
+        {
+          "id": "sheet_metal/train/good/025_regular.png",
+          "label": 0,
+          "sha256": "f2ebf2e08250bd5d1e75577b0aa0a2be31b595129ca27f7d46e48e1fccfebcdc",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/028_regular.png",
+          "label": 0,
+          "sha256": "84e9547c7e47c7babd827b9a488e7e77c1f56b1ea49615fc408a5c0b87220dfd",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/039_regular.png",
+          "label": 0,
+          "sha256": "5d373f94486944e38613107a8d78db085583a25ee2fb566fa6ba5b1b53c4c511",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/040_regular.png",
+          "label": 0,
+          "sha256": "dedd8f25d253617d82180b51d7e36342ae1857456463db7a2d0ff444be915efe",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/048_regular.png",
+          "label": 0,
+          "sha256": "ceaa63543cc9ef0cce3e6560f131e256bbe5739196e902d53fb20a19b22dab67",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/052_regular.png",
+          "label": 0,
+          "sha256": "c047b10d8dc7e97a1484bfaf6e6b4026a21982bad3ce3b279ea23a9630f143b9",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/057_regular.png",
+          "label": 0,
+          "sha256": "7d5267b5001af794f8c5813e470ddc2930eeae9f32905a9cd7d7580d06448766",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/080_regular.png",
+          "label": 0,
+          "sha256": "a4ae07cd33e848c71a3ebd577dc2b07daf05c710d1829bc3de80542029eb81ef",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/081_regular.png",
+          "label": 0,
+          "sha256": "b90bf9283fa3248630b9e3d73c20664b693bee5bf5b15f96eb03189e0abfe155",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/091_regular.png",
+          "label": 0,
+          "sha256": "aed3877b37856255589cd1cf2a34b526a65243f6abec915b5d7151b2c23a5e65",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/117_regular.png",
+          "label": 0,
+          "sha256": "95691c280dffc8c2b34cd84a58b2ae5e0fca8869a17a7733eadb0c8746572731",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/122_regular.png",
+          "label": 0,
+          "sha256": "a187430cc2606c8484d0a8fc37147e49b139435eb94486c32c0ba789f1882420",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/125_regular.png",
+          "label": 0,
+          "sha256": "b4225580488f4162a8bae9cbc323a3677748d3ee501c87581f03662e41bfd8ed",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/128_regular.png",
+          "label": 0,
+          "sha256": "31fa92d8e93ce3acbded40de3709a40f817231382727338bd85c17ddb6fb30d2",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/132_regular.png",
+          "label": 0,
+          "sha256": "48062bc0fed8f01b9583d1ac6c24776eee27398fa794642c525526a64595a75f",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/train/good/135_regular.png",
+          "label": 0,
+          "sha256": "cfea8a9d5ea01be641e41bab08ce38c3f2156c9280476895239663c740a04db7",
+          "mask": null,
+          "mask_sha256": null
+        }
+      ],
+      "validation": [
+        {
+          "id": "sheet_metal/validation/good/004_regular.png",
+          "label": 0,
+          "sha256": "0c0dbc3070d0f1274b1c0d1bba7a1928c85962c3ecdda77e8906cadc9c742839",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/validation/good/008_regular.png",
+          "label": 0,
+          "sha256": "35cbe5d913d18f253702e79fd81fd5ae29e2bdc43d335b327fc29c01a360427c",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/validation/good/010_regular.png",
+          "label": 0,
+          "sha256": "1dabda9c503ec99804823e823cb3ef61d79974166dcf1078dc3e78c8471d3ff0",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/validation/good/011_regular.png",
+          "label": 0,
+          "sha256": "a76f950befa4f2ca129618a7bdc35704f6100dfa87ebab6295058df3fed20bce",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/validation/good/012_regular.png",
+          "label": 0,
+          "sha256": "06db01572060fd6010166c746df12a99b641af6f1466d4c45c447d0f72e158ec",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/validation/good/014_regular.png",
+          "label": 0,
+          "sha256": "97b5dab73cc564f791336bd99464a7e65b3eeea5f70788da0b4ba1c2bba3b3bf",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/validation/good/016_regular.png",
+          "label": 0,
+          "sha256": "aaad54a580f4f84ea6c515d5e4b971082fcffab6345b739c1e33de460bdd2809",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/validation/good/017_regular.png",
+          "label": 0,
+          "sha256": "7b63ff09fba8219c687ba5a7e5a88384858694a6b11a738d6e0f6a2f703c3cef",
+          "mask": null,
+          "mask_sha256": null
+        }
+      ],
+      "test_public": [
+        {
+          "id": "sheet_metal/test_public/good/000_regular.png",
+          "label": 0,
+          "sha256": "8bdf3653ae53b64193082a38534b4f52f89c33b539ad842e1aa59a65e0cb95ef",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/test_public/good/000_shift_2.png",
+          "label": 0,
+          "sha256": "8d8629d3a33df067fae1cf0c05bd04ec6451668c46a3d5c64f32ed1cadb8c375",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/test_public/good/001_regular.png",
+          "label": 0,
+          "sha256": "b387f0fa325fbccdd10f4a37720650cfa426c25993f527d518d0b72511f0b78b",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/test_public/good/001_shift_1.png",
+          "label": 0,
+          "sha256": "74a6cdeec308ace90643d21cd78e171a0013550c5a059002c5b047ddb3c788ae",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/test_public/good/002_regular.png",
+          "label": 0,
+          "sha256": "225307916672dbb34f40c0d3c4a698e329ae863f62888b4a8934b53b322b9e5e",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/test_public/good/002_shift_3.png",
+          "label": 0,
+          "sha256": "004840bb87b60158730e9781cbaf3fdc7d3e406ce2b3fcc812bdb9e93a55ecae",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "sheet_metal/test_public/bad/000_shift_3.png",
+          "label": 1,
+          "sha256": "2b4b011a4fd426a80cc607641f3ebf513b501bc315c458d0be62da69506ca0be",
+          "mask": "sheet_metal/test_public/ground_truth/bad/000_shift_3_mask.png",
+          "mask_sha256": "afa1623d22a144731f49f10a7aaf94d9458ef88b0f6f97ebd9e46afe3913050d"
+        },
+        {
+          "id": "sheet_metal/test_public/bad/002_shift_3.png",
+          "label": 1,
+          "sha256": "cade7a1fdefc32489a198f1f61f8149287c528aff27acd6a854a70d89f6a0780",
+          "mask": "sheet_metal/test_public/ground_truth/bad/002_shift_3_mask.png",
+          "mask_sha256": "148bf182652661b16c0d659ef77972208c87d9334469a979baef581eb98ec136"
+        },
+        {
+          "id": "sheet_metal/test_public/bad/002_underexposed.png",
+          "label": 1,
+          "sha256": "937ac988269b6d954649c086f711d0851d793a3da2de92ccad64573f56c06854",
+          "mask": "sheet_metal/test_public/ground_truth/bad/002_underexposed_mask.png",
+          "mask_sha256": "148bf182652661b16c0d659ef77972208c87d9334469a979baef581eb98ec136"
+        },
+        {
+          "id": "sheet_metal/test_public/bad/004_regular.png",
+          "label": 1,
+          "sha256": "fb2d36c0de9aee3bff6447715c8d4718e57fbd6298d457953ee744baf012e940",
+          "mask": "sheet_metal/test_public/ground_truth/bad/004_regular_mask.png",
+          "mask_sha256": "734af60930bec884ff5df78ef8fb82505fa424394456c9e216dd5c861d131b62"
+        },
+        {
+          "id": "sheet_metal/test_public/bad/012_shift_2.png",
+          "label": 1,
+          "sha256": "92f1c95ac037b88893e65b571625dad91512c98090fdd57e3041f4341d9b0e98",
+          "mask": "sheet_metal/test_public/ground_truth/bad/012_shift_2_mask.png",
+          "mask_sha256": "8e92c585e72e2e023bf1aab241afe2cdd2d1eae4b66171566539ac2a7bf28c25"
+        },
+        {
+          "id": "sheet_metal/test_public/bad/012_shift_3.png",
+          "label": 1,
+          "sha256": "58de738eed178ad52b44d45e2c11f9d2343db30d9cb6d55c2783396c1fa38846",
+          "mask": "sheet_metal/test_public/ground_truth/bad/012_shift_3_mask.png",
+          "mask_sha256": "8e92c585e72e2e023bf1aab241afe2cdd2d1eae4b66171566539ac2a7bf28c25"
+        }
+      ]
+    },
+    "walnuts": {
+      "train": [
+        {
+          "id": "walnuts/train/good/057_regular.png",
+          "label": 0,
+          "sha256": "ee837f28f39846aaabb7e768cad4950f3a34f3a9dabaf2f11a73781376b490ba",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/058_regular.png",
+          "label": 0,
+          "sha256": "225c95bc05b04fe446a3cede8f87b48e4c0893cc02415de542d21df803f86d47",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/115_regular.png",
+          "label": 0,
+          "sha256": "c8aaf44785cd8b800c7abb6d9564c02975ecbf6d2dc539b894e94057f1fa099f",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/129_regular.png",
+          "label": 0,
+          "sha256": "92f1884d40e904357337d6f74aa5c0d2e78fa647c8c5b585b75c2d7a5ffd105d",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/133_regular.png",
+          "label": 0,
+          "sha256": "41e16dea6be683ca82072eac77994814569e2e1bd9ac7ec9daabefa9253307db",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/152_regular.png",
+          "label": 0,
+          "sha256": "a62cd993a84feb272da7a5a27c44449a326246d15807443e62b6598f452b6460",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/178_regular.png",
+          "label": 0,
+          "sha256": "272a1ec4b9c8f1a3ae440f786713a6f08dfc90362be03fd518df7f2f08d2049e",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/190_regular.png",
+          "label": 0,
+          "sha256": "6288e812f30d980994bdeada1b2086c6ed76d9dbcb0f37a7821dd01038d77ae6",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/233_regular.png",
+          "label": 0,
+          "sha256": "9748a617d01c4c493b1f100659a3d55f0f76d5f82df19f686469447d9230afef",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/237_regular.png",
+          "label": 0,
+          "sha256": "2eddcfc8e482bfd514f30fb004409f211193f01c6540544d9645d5a4f1d6ee26",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/258_regular.png",
+          "label": 0,
+          "sha256": "b4f63e134a545f0674920670370f18d447ae47cc4dd0e8ebded8f7bfd97bcd7b",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/303_regular.png",
+          "label": 0,
+          "sha256": "794b0ff15ebc588174b325226cd93d41893effbb2bd059603d3858370aaf7307",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/313_regular.png",
+          "label": 0,
+          "sha256": "da2d77d6058b8ec9ea9b72de60878915d933151cb4f3e56826f2ce1b6329c627",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/321_regular.png",
+          "label": 0,
+          "sha256": "c55f50fba673cc88840709cd284f34f74364f6452a9ae6b943bcdd0faf39e2d9",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/421_regular.png",
+          "label": 0,
+          "sha256": "4ea1e4fd2641e9b11922ffa853f3af1572fbde5d828a7d65e73ffadc44fdc380",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/train/good/422_regular.png",
+          "label": 0,
+          "sha256": "afacd36a51b9b17afbe3b8987ef4743c7a654e3f59397f8480d5517a77a02777",
+          "mask": null,
+          "mask_sha256": null
+        }
+      ],
+      "validation": [
+        {
+          "id": "walnuts/validation/good/002_regular.png",
+          "label": 0,
+          "sha256": "04f2ea5b5f8fb3b56abb41255a72d346d5b85727cbe1cdd0db4e2423cc1bab03",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/validation/good/003_regular.png",
+          "label": 0,
+          "sha256": "0319e509d7404dfaac965f26abf90fc58c18f2cd95bcdcf68e32811cdea47b31",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/validation/good/006_regular.png",
+          "label": 0,
+          "sha256": "5e6c97ecf7957e271c4782f9e6b164949141e60a7ec6f356984330c483d762e0",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/validation/good/015_regular.png",
+          "label": 0,
+          "sha256": "ad55c3a4a2247f0d4dada40971415832f638f3e7aef16efe7815a3fb11717c09",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/validation/good/022_regular.png",
+          "label": 0,
+          "sha256": "29338777f0fba0606f5e241c1b9e4dd636dad5d9be940312258706b383b98fa4",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/validation/good/025_regular.png",
+          "label": 0,
+          "sha256": "f8bcdcf0056a6d955b9ea9c2c5a5bb9d0c7d83aa2ca040781a5a7ef411669d17",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/validation/good/030_regular.png",
+          "label": 0,
+          "sha256": "b0018926d7d8939963d15296e7e901a6c8e46e5ac29634744aaa02b923f07016",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/validation/good/043_regular.png",
+          "label": 0,
+          "sha256": "ef582407a1cb26501374c2b362e5c4385c60a1a822e5934975256e09b9ca17f4",
+          "mask": null,
+          "mask_sha256": null
+        }
+      ],
+      "test_public": [
+        {
+          "id": "walnuts/test_public/good/000_overexposed.png",
+          "label": 0,
+          "sha256": "d5988021feb70bc3c65f793b1c37823dd1066378b63245c85bd94b9bed21dcce",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/test_public/good/001_regular.png",
+          "label": 0,
+          "sha256": "b6dd602fb3261fac35d007d3ee1806cf4a977fc9c11cea0b673813ce07dd581a",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/test_public/good/003_overexposed.png",
+          "label": 0,
+          "sha256": "a1478b73d5d51e046edcafc16b54b1bf5f44464dffe11b40030afce539730789",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/test_public/good/006_regular.png",
+          "label": 0,
+          "sha256": "74f741d6bccafcab78bbe3782e1cd40c7ddd27142fb55768661af466c49d1d4d",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/test_public/good/008_shift_2.png",
+          "label": 0,
+          "sha256": "bbdd230289b6775d9b7dc7e66d2c764b05a1ee1fb1371989179c4ca5aec0e570",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/test_public/good/009_shift_1.png",
+          "label": 0,
+          "sha256": "4da28356522ffc9b44c25ce09dd359854c50568aaba730a3b740dbaafabcd93f",
+          "mask": null,
+          "mask_sha256": null
+        },
+        {
+          "id": "walnuts/test_public/bad/000_overexposed.png",
+          "label": 1,
+          "sha256": "510299cfc1fb149600f444e6daeaf24f7065123982a94c85a66ce05aadbc7a69",
+          "mask": "walnuts/test_public/ground_truth/bad/000_overexposed_mask.png",
+          "mask_sha256": "c0c49cf486e3c294e1b2cd1f284c0aa892469aed03584071ae52c52500da8d81"
+        },
+        {
+          "id": "walnuts/test_public/bad/002_shift_2.png",
+          "label": 1,
+          "sha256": "0af2ba0fdb408d7fca5dcb918e9868ed7413923a634a3e8d22afc0095ba4df31",
+          "mask": "walnuts/test_public/ground_truth/bad/002_shift_2_mask.png",
+          "mask_sha256": "161f82e841360dac416262c69086449d6f7c9fa57a74622b0dd783928935dd2d"
+        },
+        {
+          "id": "walnuts/test_public/bad/010_overexposed.png",
+          "label": 1,
+          "sha256": "93c5de9342dd4cd969dacd21c5c9441f84334333d199e9ac339bcc3cb23d2b95",
+          "mask": "walnuts/test_public/ground_truth/bad/010_overexposed_mask.png",
+          "mask_sha256": "a26169eeb8d6a8e47669862773b910b1329dcf5ea1f3e1059e2893fa4ec7b0d9"
+        },
+        {
+          "id": "walnuts/test_public/bad/011_shift_2.png",
+          "label": 1,
+          "sha256": "c5dfe759b07296767745820e244d88cf7f772cf804c8c7c508e5a79b7654ba18",
+          "mask": "walnuts/test_public/ground_truth/bad/011_shift_2_mask.png",
+          "mask_sha256": "44b756866d4cc8e048e08aa6e0d18d1167795c308c72feb299ea34c801e6b00d"
+        },
+        {
+          "id": "walnuts/test_public/bad/012_shift_3.png",
+          "label": 1,
+          "sha256": "f91bd6d3a4eef43abac05d9c86bbb75b71358631800f8482f9ec822984182428",
+          "mask": "walnuts/test_public/ground_truth/bad/012_shift_3_mask.png",
+          "mask_sha256": "a303eb8012453171a4f576b14e0dab1400328cf61d783b0c91dd921e64e9da77"
+        },
+        {
+          "id": "walnuts/test_public/bad/014_underexposed.png",
+          "label": 1,
+          "sha256": "de2ff2f29e650e1d2798ac5b700b5aa4f20f571e9333c1290f4420ad92f799fc",
+          "mask": "walnuts/test_public/ground_truth/bad/014_underexposed_mask.png",
+          "mask_sha256": "6e66dfb1e1b77bf72ea6691bbdd317026115216ad817f479ebf3cc0e0336f322"
+        }
+      ]
+    }
+  },
+  "selection_hash": "91672db310fcea46bc1fd5ded4905972a8c81c06a231ccc701b34e1bfe5a48c5"
+}
