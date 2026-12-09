@@ -277,6 +277,9 @@ def main() -> int:
                 if subprocess.run(command, stdout=log, stderr=log).returncode:
                     raise RuntimeError("CPU dependency restore failed; inspect install log")
             summary["environment"] = "CPU_DEPENDENCIES_INSTALLED_TESTS_REQUIRE_SEPARATE_RUN"
+            if args.mode == "all":
+                # A fresh interpreter may have no service SDK until this install.
+                sys.path.insert(0, str(destination / "dependencies"))
     summary["assets"] = [restore_asset(asset, destination) for asset in assets]
     summary["passed"] = True
     (destination / "restore-receipt.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

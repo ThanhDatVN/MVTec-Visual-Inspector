@@ -1,7 +1,9 @@
 """Restore safety and real file/archive roundtrips; no remote or paid services."""
 import hashlib
 import io
+import json
 import os
+import subprocess
 import sys
 import tarfile
 import zipfile
@@ -119,3 +121,54 @@ def test_remote_native_stderr_is_suppressed_and_files_preserved(tmp_path, monkey
         restore_asset(item, tmp_path / "restored")
     assert "transport diagnostic" not in capfd.readouterr().err
     assert (tmp_path / "restored/model").is_dir()
+
+
+def test_all_restores_hf_asset_with_only_newly_installed_sdk(tmp_path):
+    """A clean interpreter must use the SDK installed by All, without a global SDK."""
+    import archive_restore
+
+    payload = tmp_path / "payload.bin"
+    payload.write_bytes(b"fresh-environment-state")
+    marker = tmp_path / "sdk-used.txt"
+    destination = tmp_path / "restored"
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"schema": 1, "source_commit": "a" * 40, "assets": [
+        binding("model/state.bin", payload.read_bytes(), {
+            "kind": "hf", "repo_id": "fixture/private", "filename": "state.bin", "revision": "b" * 40,
+        }),
+    ]}), encoding="utf-8")
+    sdk = ("from pathlib import Path\n"
+           "def hf_hub_download(*args, **kwargs):\n"
+           f"    Path({str(marker)!r}).write_text('used', encoding='ascii')\n"
+           f"    return {str(payload)!r}\n")
+    runner = tmp_path / "clean_runner.py"
+    runner.write_text(f'''
+import sys, sysconfig, importlib.util
+from pathlib import Path
+from types import SimpleNamespace
+stdlib = Path(sysconfig.get_path('stdlib'))
+sys.path[:] = [str(stdlib), str(stdlib / 'lib-dynload'),
+               str(Path(sys.base_prefix) / 'DLLs'), str(Path(sys.executable).parent),
+               *[p for p in sys.path if p.endswith('.zip')]]
+spec = importlib.util.spec_from_file_location('restore_adapter', {archive_restore.__file__!r})
+adapter = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(adapter)
+def source(destination, revision, bundle, bundle_sha):
+    path = destination / 'source'
+    path.mkdir()
+    return path
+def install(command, **kwargs):
+    target = Path(command[command.index('--target') + 1])
+    target.mkdir()
+    (target / 'huggingface_hub.py').write_text({sdk!r}, encoding='utf-8')
+    return SimpleNamespace(returncode=0)
+adapter.restore_source = source
+adapter.subprocess.run = install
+sys.argv = ['archive_restore', '--mode', 'all', '--manifest', {str(manifest)!r},
+            '--destination', {str(destination)!r}]
+raise SystemExit(adapter.main())
+''', encoding="utf-8")
+    result = subprocess.run([sys.executable, "-I", "-S", str(runner)], capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert marker.read_text(encoding="ascii") == "used"
+    assert (destination / "model/state.bin").read_bytes() == payload.read_bytes()

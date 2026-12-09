@@ -21,6 +21,8 @@ python scripts/archive_restore.py --mode model --manifest C:\PrivateArchive\mode
 
 Omit `--plan-only` to perform the selected restoration. For source-only restoration, supply `--revision <complete-40-character-SHA>` instead of a manifest. A local `--source-bundle` also requires its `--bundle-sha256`. Consult the latest independently verified publication receipt for the source SHA; an older default branch is not the research checkpoint.
 
+All mode uses its newly installed dependency directory when retrieving assets, so a clean launching interpreter does not need a preinstalled service SDK. A fresh-interpreter regression covers this case. Environment mode installs dependencies without running tests; its successful installation receipt is separate from subsequent package/CLI qualification.
+
 The owner's operational manifests remain outside Git. A minimal synthetic example illustrates the format without publishing private model inventories:
 
 ```json

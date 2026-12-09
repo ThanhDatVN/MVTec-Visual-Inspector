@@ -12,6 +12,11 @@ Stop PDF polishing. Keep operational restore instructions separate from the theo
 
 ## Current verified checkpoint — 9 December 2026
 
+- Latest independently verified publication:source `964612108d5d8ecd927736e962b8780878d7140b`,11 passing CI jobs(run48217768004), private HF source `876cc89b922269406900950db7d0e64ecb03965c`. The21,622,112-byte bundle has SHA `c528ec6796628ab8d154c0d9d1361c943a15be20c3c3f0d9239d0c7121f9ecc7`; fresh-process/cache retrieval and Git restore pass. Earlier source receipts remain dated below.
+- New restore maintenance candidate:All mode now imports its newly installed SDKs before asset retrieval. A clean-interpreter regression failed on the previous adapter and passes after correction;34 focused checks,690 independent Torch CPU tests, ruff and mypy55-source checks pass. This changes only the restoration adapter/test, not numerical workers.
+- A real owner-local standalone Python All run restored pinned source9646121 from the published HF bundle, installed dependencies and retrieved one private HF metadata JSON.625 installed-package tests/5 Torch skips plus CLI version/fixtures/audit pass with no original workspace/venv packages. Initial missing setuptools.build_meta failure is preserved. The small runtime/pip/build tools and third-party constraints remain private; do not mistake this metadata smoke for full inference.
+- Tier3 upload completed at private HF `54eee3472b3afbdc780c8e3d7a69e8c6aa3f7d17`,metadata4,736,116 bytes; independent full readback/member/alias verification is active, not yet passed. Tier4 upload is now active after that commit. The generic status notes below retain earlier phases.
+
 - Published source: `2f48f995c181d03cd9c1483ea46694807b904fb8`; independent GitHub checkout/fsck/CLI/research checks pass. The independent Torch CPU suite passes689 tests, and all11 hosted CI jobs pass (run48210114186).
 - Private HF source revision `604eef760c789acdc916df1f579154fa6fc82ff5` independently downloaded with a fresh cache:21,602,006-byte bundle, SHA `8fed2294d5461a6ac51892f85eb5d4bf79b16d1f7c2858e0fc11c5a6c45ca323`, restored/fsck passed.
 - The corrected source preserves raw recipe/auxiliary JSON bytes. An independent no-autocrlf GitHub checkout actually reconstructed the315,463,680-byte pilot TAR with its frozen SHA. Earlier5fbefce normalization failure is preserved, not rewritten as a pass.
