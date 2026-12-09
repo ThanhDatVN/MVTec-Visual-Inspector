@@ -2,6 +2,8 @@
 
 Started 2026-12-08 (Asia/Saigon), at published commit `0e7a900111d716c34ff12ed01acf28a34ef27faa`.
 
+Latest maintenance checkpoint:source9646121/HF876cc89 independently restored and11 CI jobs pass. Tier3 upload is complete at54eee347; readback/member/alias checks and Tier4 upload remain active. Fresh standalone owner-Python qualification found and preserved a missing build-backend failure, then successfully installed dependencies, restored one real private HF metadata file and passed625 installed-package tests/5 Torch skips + CLI. All-mode SDK loading was corrected with a clean-interpreter regression; new candidate690 Torch CPU tests,34 focused checks, ruff/mypy pass. No numerical worker, cleanup or paid computation changed.
+
 Current9 December checkpoint: source2f48f995 and private HF source604eef76 independently restored;689 Torch CPU tests and11 hosted jobs pass. Tier2 fitted147-file/8.912GB readback and PCA/mining/classic CPU replays **PASS** at HF82c6be48. VisA, MPDD, WRN and DINO H+ retrieval checks pass. Tier3 upload, historical readback, AD2 and DINO7B downloads remain active. Owner also approved Tier4:1,200 objects/2,334,444,588 bytes plus8MiB metadata, payload SHAd13531d26a0e272a8b569ab1f0e23afe26660078c07a23e286aad6744583a3ef; queued after Tier3 commit.4,999 initial source files match Git blobs;1,678 newline variants were actually regenerated with full SHA. No initial hashed asset is unmapped in the pending-coverage analysis; pending is not verified. No cleanup is authorized. The table below is the first-tier phase record; current receipts supersede its old pending labels.
 
 | Phase | Status | Evidence / next action |
