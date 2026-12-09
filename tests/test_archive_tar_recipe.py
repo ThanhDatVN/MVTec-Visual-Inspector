@@ -2,7 +2,10 @@
 import csv
 import hashlib
 import io
+import json
+import subprocess
 import tarfile
+from pathlib import Path
 
 import pytest
 from archive_tar_recipe import canonical_path, rebuild, record
@@ -80,3 +83,28 @@ def test_explicit_auxiliary_json_preserves_frozen_selection_bytes(tmp_path):
     metadata.write_bytes(b'{"password":"synthetic-forbidden-value"}')
     with pytest.raises(ValueError):
         record(archive, manifest, root, [metadata])
+
+
+def test_published_recipe_and_auxiliary_bytes_match_frozen_receipt():
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads((root / "reports/studies/project-audit-20261209/tar-reconstruction-verification.json").read_text())
+    for row in report["archives"]:
+        raw = (root / row["recipe"]).read_bytes()
+        assert len(raw) == row["recipe_bytes"]
+        assert hashlib.sha256(raw).hexdigest() == row["recipe_sha256"]
+        for item in json.loads(raw)["segments"]:
+            if item["kind"] == "auxiliary_json":
+                auxiliary = (root / item["path"]).read_bytes()
+                assert len(auxiliary) == item["bytes"]
+                assert hashlib.sha256(auxiliary).hexdigest() == item["sha256"]
+
+
+def test_git_index_preserves_raw_recipe_bytes_across_operating_systems():
+    root = Path(__file__).resolve().parents[1]
+    if not (root / ".git").exists():
+        pytest.skip("Source-archive installation has no Git index")
+    folder = root / "reports/studies/project-audit-20261209/tar-recipes"
+    for path in folder.glob("*.json"):
+        relative = path.relative_to(root).as_posix()
+        index = subprocess.check_output(["git", "show", ":" + relative], cwd=root)
+        assert hashlib.sha256(index).hexdigest() == hashlib.sha256(path.read_bytes()).hexdigest()

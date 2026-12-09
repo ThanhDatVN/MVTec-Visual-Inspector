@@ -271,3 +271,5 @@ reports/studies/modal/round41-mining-private/launch.json -text whitespace=cr-at-
 reports/studies/modal/round41-mining-private/final-billing-and-apps.json -text whitespace=cr-at-eol
 reports/studies/modal/round41-mining-private/budget-ledger.json -text whitespace=cr-at-eol
 reports/studies/modal/round41-mining-private/closeout.json -text whitespace=cr-at-eol
+# Recovery recipes bind original TAR and auxiliary JSON bytes, including CRLF.
+reports/studies/project-audit-20261209/tar-recipes/*.json -text whitespace=cr-at-eol
