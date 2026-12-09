@@ -1,5 +1,7 @@
 # Publication plan for owner review
 
+Current9 December checkpoint: first-tier archives and Tier2 fitted states are independently verified. Tier3 and separately reviewed Tier4 are approved and in progress. Their upload/readback status remains distinct. See the [recovery record](docs/RECOVERY_VERIFICATION.md); the first-tier completion statement below does not claim later tiers are complete.
+
 **Status: APPROVED PAYLOAD PUBLISHED AND INDEPENDENTLY VERIFIED.** The owner approved this plan on 8 December 2026. Verification of both prediction archives completed on 9 December 2026 (Asia/Saigon). Cleanup remains a separate, unapproved decision.
 
 The source candidate `7b29a5879e66f19f0ae2aef1c2c9c169b6871a80` is on GitHub and its private HF source backup at revision `6650b0a84d712547a85a06206cf8510b3a889f91` was downloaded, SHA-checked and restored. Research-test discovery was repaired at `548d25c`, with all 11 hosted CI jobs passing. Both frozen archives at private HF revision `5194a6359bf50aa0b2ef628363a3c0be6ae40f21` were downloaded with a fresh cache, matched to the approved full SHA-256 values, and checked for 8,180 paired map/mask files each. See the [publication receipt](reports/studies/project-audit-20261208/publication-verification.json). Subsequent source checkpoints are pinned separately by the private source-bundle receipts and HF `latest.json`.
@@ -54,3 +56,11 @@ The owner separately approved1,446 unique objects/8,711,131,963 bytes plus at mo
 Container-member hashes and5,262 path/recipe mappings preserve original identities without uploading duplicate extracted files. Four canonical-input TARs instead use exact source recipes with no dataset member pixels. Static review found no object/string arrays in4,539 selected NPZ archives/11,924 array headers; no method-quality filter was applied. Unselected support/partial files remain local and must not be treated as remotely backed up by this tier.
 
 The new authenticated preflight measured43,049,659,120 private logical bytes; payload plus the full metadata allowance yields51,769,179,691 bytes, before any later small source checkpoint. Keep the repository private, preserve existing revisions and original data/backbone conditions, and independently download/verify every object and container member. This new publication approval also authorizes neither deletion nor paid compute.
+
+## Approved fourth tier: earlier notebook/report evidence
+
+The owner approved1,200 objects/2,334,444,588 bytes plus at most8MiB metadata under `legacy/` in the same private HF artifact repository. Approved payload-list SHA: `d13531d26a0e272a8b569ab1f0e23afe26660078c07a23e286aad6744583a3ef`. A cross-root audit found these earlier caches outside the Modal-only tier; negative results and original numeric values are preserved.
+
+Two original containers retain335 members and8,627 path aliases. The native-export context contains a243,960-byte BSD-3-Clause tifffile wheel with its license. No RGB dataset/fixture images, vendor backbone weights, credentials, owner curriculum or unselected partial/upstream references are included. Review covered118,688 array headers and32 string arrays; int64 confusion-count tensors were manually distinguished from RGB. Security scans have declared limits.
+
+Prepared metadata is4,434,158 bytes before bounded cards. Counting earlier approved tiers, the new allowance and128MiB source-checkpoint storage headroom gives54,246,230,615 conservative private bytes, below100GB without an upgrade. The reserve is storage planning, not permission for unrelated publication. Upload the exact list, preserve revisions, independently verify every object/member/alias and run a limited functional restore. No cleanup, paid computation or visibility change is authorized.

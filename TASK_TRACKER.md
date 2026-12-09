@@ -2,6 +2,8 @@
 
 Started 2026-12-08 (Asia/Saigon), at published commit `0e7a900111d716c34ff12ed01acf28a34ef27faa`.
 
+Current9 December checkpoint: source2f48f995 and private HF source604eef76 independently restored;689 Torch CPU tests and11 hosted jobs pass. Tier2 fitted147-file/8.912GB readback and PCA/mining/classic CPU replays **PASS** at HF82c6be48. VisA, MPDD, WRN and DINO H+ retrieval checks pass. Tier3 upload, historical readback, AD2 and DINO7B downloads remain active. Owner also approved Tier4:1,200 objects/2,334,444,588 bytes plus8MiB metadata, payload SHAd13531d26a0e272a8b569ab1f0e23afe26660078c07a23e286aad6744583a3ef; queued after Tier3 commit.4,999 initial source files match Git blobs;1,678 newline variants were actually regenerated with full SHA. No initial hashed asset is unmapped in the pending-coverage analysis; pending is not verified. No cleanup is authorized. The table below is the first-tier phase record; current receipts supersede its old pending labels.
+
 | Phase | Status | Evidence / next action |
 |---|---|---|
 | 1. Read-only audit | COMPLETED_WITH_DOCUMENTED_LIMITS | 137,214 files; six vanished renderer help-cache files reconciled; 55,484 content hashes; no original assets modified/deleted |

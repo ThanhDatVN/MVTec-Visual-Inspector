@@ -1,5 +1,7 @@
 # Storage report — inventory snapshot of 8 December 2026
 
+For later completed and pending work, use the [9 December recovery record](docs/RECOVERY_VERIFICATION.md). Totals below remain the initial snapshot; no cleanup has occurred.
+
 Units below are decimal bytes/GB. The starting workspace contains **131,305,244,033 logical bytes** (131.305 GB). The Windows compressed-size API reported 131,304,746,855 bytes after file-identity deduplication. This is an estimate, not a promise of physical disk space recovered by deletion, particularly in a synchronized OneDrive directory.
 
 | Workspace component | Logical bytes | Retention reason |

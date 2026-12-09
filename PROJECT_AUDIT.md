@@ -1,5 +1,7 @@
 # Project audit — 8 December 2026
 
+This is the initial inventory snapshot. The [9 December recovery record](docs/RECOVERY_VERIFICATION.md) supersedes old pending verification/publication labels below while preserving the original audit history.
+
 This audit preserves a normal-only industrial anomaly-detection research project and its evidence. The latest scored system, `LTD-GlobalSum10-Ungated-s0`, reaches AU-PRO@0.05 **71.47 / 70.32**, SegF1 **53.79 / 51.69** and ClassF1 **79.10 / 79.46** on private/private_mixed. Runtime and memory remain unmeasured in the displayed benchmark record.
 
 ## Scope and findings

@@ -2,6 +2,8 @@
 
 [`scripts/archive_restore.py`](../scripts/archive_restore.py) restores source and explicitly indexed assets into a **new destination**. It does not start Modal containers, fit models, run benchmark submissions or delete files. Use Python 3.11 or later and authenticate separately for private services.
 
+The [dated recovery record](RECOVERY_VERIFICATION.md) distinguishes completed readbacks, CPU arithmetic checks, pending transfers and native inference that has not run. Use its evidence limits with the private immutable receipts.
+
 | Mode | Operation | What a successful receipt establishes |
 |---|---|---|
 | `source` | Clone the fixed public GitHub repository or a SHA-checked local Git bundle; detach at a complete commit SHA; run Git fsck | Source revision and Git object integrity |
@@ -35,6 +37,8 @@ The owner's operational manifests remain outside Git. A minimal synthetic exampl
 ```
 
 Supported sources are local files, canonical HTTPS addresses, HF repository files pinned to immutable commits and existing Modal Volume reads. For HF, specify `repo_id`, `repo_type`, `revision` and `filename`. For Modal, specify `volume` and `remote_path`, then select the correct account through the existing authenticated launcher/profile before running. A multi-account inventory must be restored in the appropriate account context or first backed up to an approved owner repository. Never put access tokens or signed URLs into a manifest.
+
+Source is restored under `destination/source`; asset paths are relative to `destination`. This staging layout deliberately keeps downloaded assets separate from the checked-out source. Use explicit data/cache/bundle paths when resuming a command. Frozen Modal workers still require their original declared mount layout and numerical backend; downloading a manifest does not create those mounts, run inference or relax their assertions.
 
 Dataset archives can declare `archive_format` (`tar` or `zip`) and a `members` list containing each exact `archive_path`, destination `path`, `bytes` and `sha256`. Unknown members are not extracted. Missing members, links, unsafe paths, duplicate names and hash mismatches fail the operation. Source files and unsuccessful readbacks are retained for inspection. HF staging is retained too; reserve space for both staging and restored copies.
 

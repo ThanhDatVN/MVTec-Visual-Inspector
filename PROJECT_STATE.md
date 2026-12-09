@@ -10,6 +10,23 @@ Latest user steering: the learning material must explain techniques and theory, 
 code/functions/files or syntax exercises. Markdown is the primary deliverable; no PDF is required.
 Stop PDF polishing. Keep operational restore instructions separate from the theory curriculum.
 
+## Current verified checkpoint — 9 December 2026
+
+- Published source: `2f48f995c181d03cd9c1483ea46694807b904fb8`; independent GitHub checkout/fsck/CLI/research checks pass. The independent Torch CPU suite passes689 tests, and all11 hosted CI jobs pass (run48210114186).
+- Private HF source revision `604eef760c789acdc916df1f579154fa6fc82ff5` independently downloaded with a fresh cache:21,602,006-byte bundle, SHA `8fed2294d5461a6ac51892f85eb5d4bf79b16d1f7c2858e0fc11c5a6c45ca323`, restored/fsck passed.
+- The corrected source preserves raw recipe/auxiliary JSON bytes. An independent no-autocrlf GitHub checkout actually reconstructed the315,463,680-byte pilot TAR with its frozen SHA. Earlier5fbefce normalization failure is preserved, not rewritten as a pass.
+- Tier2 is now independently verified at private HF `82c6be48ef4385e8533cd7aa4654a5b8dab0cfe7`:147 fitted/provenance files/8,911,811,561 bytes plus5 metadata files/76,813 bytes. PCA, mining and classic CPU replays on the fresh HF states all pass. Receipt: private `MANIFEST/verified-hf-fitted.json`. Native encoder/backend replay remains NOT_RUN.
+- Tier3 exact approved1,446-object upload is active. Independent readback and functional historical-container restore are queued; neither is complete yet. Keep its approved payload-list SHA unchanged.
+- VisA full archive/member hashes, MPDD1,628 members and canonical WRN full SHA/strict load/synthetic CPU forward pass. AD2 and both DINO vendor downloads remain active, not verified.
+- The owner also approved Tier4:1,200 exact legacy notebook/report objects/2,334,444,588 bytes plus at most8MiB metadata in the same private HF repo. Payload-list SHA `d13531d26a0e272a8b569ab1f0e23afe26660078c07a23e286aad6744583a3ef`; private RESTORE/PUBLICATION_TIER4_PLAN.md and MANIFEST/tier4-owner-approval.json bind the scope. Its publisher is queued after the Tier3 commit to preserve parent revisions. No cleanup/paid compute is included.
+-642 small historical support files/3,573,003 bytes were copied and SHA-verified into the private owner's `LEGACY_SUPPORT` folder. This is a local same-device copy, not remote verification. Ten partial files remain untouched in their original locations.
+- DINO H+ now passes canonical full SHA and486 safetensors-header/contiguous-offset checks. AD2 and DINO7B remain active. Source-byte coverage is4,999 exact historical Git blobs plus1,678 actually regenerated newline variants/86,046,141 bytes, all initial SHA matches. A mixed-newline reference file is explicitly represented, not silently normalized.
+- Private manifest now includes147 newly recovered fitted/provenance rows (55,631 total), applies only completed receipts and retains all deletion flags false. Cross-root pending-coverage analysis finds no unmapped initial hashed asset; this is planning coverage, not proof that pending readbacks passed.962 additional excluded unique files/335,439,709 bytes and a956,887-byte small partial have protected local copies; these are not remote backups. A201,326,592-byte partial is an exact prefix of its complete Tier3 container.
+- The private report/navigation refresh helper reads actual receipts and leaves the Vietnamese theory curriculum untouched. Do not run obsolete close-publication/learning builders. Historical and legacy functional-restore watchers plus the dataset/vendor-manifest watcher are active; they must retain pending labels until their real checks pass.
+- No original asset deletion, paid cloud computation, visibility/default-branch change or benchmark submission occurred. Cleanup remains NOT_AUTHORIZED.
+
+The older phase notes below are dated operational history. Use this checkpoint and the latest private receipts when they supersede an earlier pending status.
+
 ## Boundaries
 
 - Do not modify frozen numerical research workers, contracts, source-byte bindings or historical results.
