@@ -2,6 +2,8 @@
 
 Restoring source, replaying metrics, reproducing inference and repeating expensive training are separate tasks.
 
+For the current additive restore adapter and its explicitly scoped modes, see [Pinned archive restoration](ARCHIVE_RESTORE.md). Owner manifests and asset access remain private; do not infer complete model/data coverage from a source-only restore.
+
 | Level | Required assets | Acceptance evidence |
 |---|---|---|
 | Source and CPU smoke | Pinned Git revision, Python3.11/3.12, core/dev dependencies | Fresh clone, `git fsck`, CLI fixtures/audit and relevant tests |
