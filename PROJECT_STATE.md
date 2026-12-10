@@ -13,13 +13,13 @@ As of 10 December 2026 (Asia/Saigon), all four separately approved private HF ar
 - Four input TARs / 7,973,888,000 bytes are exact-regeneratable from published recipes and independently verified canonical inputs. A 201,326,592-byte partial was actually restored from a fresh HF parent. Initial source bytes include 4,999 direct Git matches and 1,678 actual regenerated newline variants.
 - 56 golden files beyond the 147 fitted/provenance subset were already retrieved from existing Modal Volumes with original SHA. Protected owner copies and actual adapter restore pass; they are not a new HF tier.
 - Owner-local Python All installed dependencies, retrieved one real private HF metadata file and passed 625 tests / five optional Torch skips plus CLI. This environment smoke does not imply full native inference. The original PowerShell runtime remains NOT_RUN_POLICY_BLOCKED.
-- Original assets deleted: 0. Actual bytes reclaimed: 0. No deletion approval exists. The prior rejected 17 GB block directory stays outside any cleanup allowlist; no workaround.
+- The owner explicitly approved the exact cleanup proposal on10 December2026:38,948 verified files plus12 explicit directories,236,842,779,113 logical bytes, proposal SHA `8985692329755a54abf8094119eb36609a322ce5e1ac29872ecba6e074913462`. The native PowerShell command was rejected by automatic command review (`blocked by policy`) before process creation. Original assets deleted:0; actual bytes reclaimed:0. This is an execution restriction, not missing owner permission. The separate prior17GB block-cache hold also remains excluded.
 
 ## Next authorized work
 
 1. Compare current HEAD with the private latest GitHub/HF verification receipts. If both match and pass, do not repeat publication; otherwise finish the documentation-only publication and independent retrieval. Preserve all older receipts.
 2. Use current private operational guides, offline reference and qualification harness; refresh their checkpoint only when needed. Never replace the theory curriculum with obsolete builders.
-3. Read the current exact cleanup proposal and its approval record. Without explicit owner approval of that exact payload, stop before deletion. Publication approval is not cleanup approval.
+3. Cleanup authorization is already recorded privately in `cleanup-owner-approval-20261210.json`; do not ask the owner to approve that unchanged payload again. Read `cleanup-automatic-review-rejection-20261210.json` before any continuation. Do not retry the rejected deletion with another tool/language, smaller batches or an execution-policy workaround. Read-only checks and documentation remain allowed; execution requires the external command restriction to change.
 
 ## Boundaries
 
