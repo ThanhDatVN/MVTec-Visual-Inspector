@@ -13,8 +13,8 @@ Current checkpoint: 10 December 2026 (Asia/Saigon). Earlier progress snapshots r
 | 7. Security and licensing | COMPLETED_WITH_DECLARED_LIMITS | Source MIT unchanged; asset licenses separate; full-ref/tracked-file scan checkpoints retained privately; pattern scans have declared limits |
 | 8. Approved publication | FOUR_ARTIFACT_TIERS_VERIFIED | Full independent readbacks; source Git/HF acceptance is pinned in private latest receipts outside the published snapshot |
 | 9. Restore verification | COMPLETED_WITH_EXPLICIT_SCOPE | Fitted CPU heads, licensed dataset/vendor bytes, container/member/alias smokes, exact recipes, standalone environment; native GPU/full new-directory expansion NOT_RUN; PowerShell runtime NOT_RUN_POLICY_BLOCKED |
-| 10. Local cleanup | NOT_AUTHORIZED | Exact current allowlist requires separate owner approval; zero assets deleted / zero bytes reclaimed |
+| 10. Local cleanup | OWNER_APPROVED_COMMAND_POLICY_BLOCKED | Exact236,842,779,113-byte proposal approved; automatic review rejected the native command before start (`blocked by policy`); zero assets deleted / zero bytes reclaimed; no repeat approval needed |
 | 11. Lightweight local archive | COMPLETED_LOCALLY | Private course, manifests, access/restore metadata and offline source; same physical laptop, not an independent device backup |
-| 12. Completion report | REPORT_WITH_CLEANUP_GATE | Private owner report separates completed checks, native NOT_RUN limits and the remaining exact cleanup approval |
+| 12. Completion report | REPORT_WITH_EXECUTION_RESTRICTION | Private owner report separates completed checks, native NOT_RUN limits, recorded owner approval and the automatic command-review rejection |
 
-No paid cloud computation, new benchmark submission, external message, visibility/default-branch change or original-asset deletion was started. Approval for four publication payloads does not authorize cleanup. The previously rejected block-cache target remains excluded.
+No paid cloud computation, new benchmark submission, external message, visibility/default-branch change or original-asset deletion was started. The owner separately approved the exact cleanup payload; automatic command review prevents execution. This restriction is distinct from owner approval. No alternate-tool retry was attempted. The previously rejected block-cache target remains excluded.
