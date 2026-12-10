@@ -1,0 +1,109 @@
+{
+  "captured_at_utc": "2026-12-05T03:32:42.069657+00:00",
+  "account": 4,
+  "study": "round14-seed-screen",
+  "owned_app_info": {
+    "description": "mvi-round14-seed-screen",
+    "app_id": "ap-GsWVE8dsdm8X5xOJyKUMLD",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-05 10:14:47+07:00",
+      "created_by": "thnhdataivn",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-05 10:31:24+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "normal": {
+        "id": "fu-MkOWJW8MojirEw948uRrND",
+        "summary": {
+          "gpu_config": [
+            {
+              "count": 1,
+              "gpu_type": "H100!"
+            }
+          ]
+        }
+      },
+      "pipeline": {
+        "id": "fu-2ckBgliEPdDiJC8IKUiDvI",
+        "summary": {}
+      },
+      "preflight": {
+        "id": "fu-IWgAN7BNGnJALFlRNNwbxQ",
+        "summary": {}
+      },
+      "public": {
+        "id": "fu-lsg1RtjMfh7he4oDOzauQt",
+        "summary": {
+          "gpu_config": [
+            {
+              "count": 1,
+              "gpu_type": "H100!"
+            }
+          ]
+        }
+      },
+      "replay": {
+        "id": "fu-AOo0rXkd2Z7Qhmk3ohNCgR",
+        "summary": {}
+      },
+      "score": {
+        "id": "fu-NjzUMONPk1d6lOKduohOan",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-GsWVE8dsdm8X5xOJyKUMLD",
+      "description": "mvi-round14-seed-screen",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-05 10:14:47+07:00",
+      "stopped_at": "2026-12-05 10:31:24+07:00"
+    },
+    {
+      "app_id": "ap-UilqCedyeduL2NKK4tb8xq",
+      "description": "mvi-round14-seed-fit",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-05 10:05:22+07:00",
+      "stopped_at": "2026-12-05 10:12:54+07:00"
+    },
+    {
+      "app_id": "ap-VQKujQyR4NNi3jHfDAEelW",
+      "description": "mvi-round14-warm",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-05 09:58:41+07:00",
+      "stopped_at": "2026-12-05 10:03:34+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "3.27957052",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00815836",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "2.33592474",
+      "Volumes": "0.93141215"
+    },
+    "adjustments": {
+      "Credits": "-2.34000000",
+      "Free Storage": "-0.93141215",
+      "Network Egress Allowance": "-0.00815836",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Cumulative workspace meter, not study-only invoice; source/ledger receipts remain separate."
+}

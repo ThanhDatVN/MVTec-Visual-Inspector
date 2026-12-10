@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "source_checks": {
+    "modal_round6_response.py": true,
+    "modal_round6_common.py": true,
+    "modal_directional_residual.py": true,
+    "modal_round5_local.py": true,
+    "modal_round5_common.py": true,
+    "modal_local_subspaces.py": true,
+    "modal_round4_common.py": true,
+    "modal_round4_features.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_streaming_moments.py": true,
+    "modal_pca_native_fusion.py": true,
+    "modal_pca_native_fusion_report.py": true,
+    "ad2_e21_fusion.py": true
+  },
+  "root_call_completed": true,
+  "owned_app_zero_tasks": true,
+  "local_tests": {
+    "passed": 10,
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_modal_directional_residual.py tests/test_modal_streaming_moments.py tests/test_modal_numeric_checks.py tests/test_modal_native_cnn_geometry.py tests/test_modal_pca_native_fusion_report.py -q"
+  },
+  "ruff": "PASS new scripts and tests",
+  "figure": "PNG inspected; SVG parsed as XML; whitespace normalized",
+  "categories": {
+    "sheet_metal": {
+      "fit_ids_exact": true,
+      "normal_probe_ids_outside_global_and_response_fit": true,
+      "fixed_raw_scales": true,
+      "scalar_alpha_matches_equal_image_energy": true,
+      "backend_consistent": true,
+      "raw_map_replay_max_rms": 0,
+      "raw_metrics_replay_exact": true,
+      "B_masks_match_R28": true,
+      "normal_count": 19,
+      "public_count": 114
+    },
+    "wallplugs": {
+      "fit_ids_exact": true,
+      "normal_probe_ids_outside_global_and_response_fit": true,
+      "fixed_raw_scales": true,
+      "scalar_alpha_matches_equal_image_energy": true,
+      "backend_consistent": true,
+      "raw_map_replay_max_rms": 0,
+      "raw_metrics_replay_exact": true,
+      "B_masks_match_R28": true,
+      "normal_count": 33,
+      "public_count": 150
+    }
+  },
+  "private_submission": false,
+  "baseline_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+  "production_diff_empty": true
+}

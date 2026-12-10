@@ -1,0 +1,40 @@
+{
+  "receipt_checks": {
+    "round9-replay": {
+      "source_checks": 24,
+      "zero_tasks": true,
+      "unstarted_slots": 0,
+      "unresolved_started": 0
+    },
+    "round9-layer-controls": {
+      "source_checks": 27,
+      "zero_tasks": true,
+      "unstarted_slots": 0,
+      "unresolved_started": 0
+    },
+    "round9-fixed-mean": {
+      "source_checks": 28,
+      "zero_tasks": true,
+      "unstarted_slots": 0,
+      "unresolved_started": 0
+    }
+  },
+  "numerical_checks": {
+    "sheet_metal": {
+      "same48_originals": true,
+      "normal_scale_and_map_replay_max_error": 0,
+      "frozen_r33_metrics_and_diagnostics_replay_exact": true,
+      "geometry_exposure_consistent": true
+    },
+    "wallplugs": {
+      "same48_originals": true,
+      "normal_scale_and_map_replay_max_error": 0,
+      "frozen_r33_metrics_and_diagnostics_replay_exact": true,
+      "geometry_exposure_consistent": true
+    }
+  },
+  "decisions_recomputed": true,
+  "production_diff_from_6108496_empty": true,
+  "baseline_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+  "scope": "Cloud numerical receipts and cross-artifact checks, no local Torch or private/rank claim"
+}

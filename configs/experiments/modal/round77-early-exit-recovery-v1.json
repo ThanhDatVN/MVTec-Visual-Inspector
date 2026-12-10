@@ -1,0 +1,51 @@
+{
+  "stage": "R76 data-only recovery: restore exact eight SHA-verified normals in an isolated cache before unchanged probe",
+  "account": 4,
+  "budget_usd": 0.3,
+  "prior_public_download_hold_usd": 0.3,
+  "future_other_hold_usd": 2.15,
+  "overhead_reserve_usd": 2,
+  "allocation": "Allocate0.3 from the prior1.5 research hold, leaving1.2 research plus1.25 legacy egress. Preserve the prior public-download envelope separately.",
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "data_root": "/data/early-exit-normal",
+  "indices": {
+    "grouped": [
+      9,
+      17,
+      25,
+      33
+    ],
+    "single": [
+      17
+    ]
+  },
+  "repeats": 2,
+  "timm_version": "1.0.30",
+  "eva_module_sha256": "a8c9807ef5e8dabc725c1e2a89439760a900d6af6cdafefea18fc121173643a2",
+  "reference": "Frozen R60 feature_maps and installed EVA default stop_early=False; same preprocessing/model/weights/RoPE/dtype/normalization",
+  "candidate": "Same forward_intermediates call with stop_early=True. No layer pruning or parameter edits.",
+  "numerical_gate": "Every selected feature value and grid must be exactly equal for both repetitions, all eight normal originals and both index sets",
+  "runtime_gate": {
+    "median_warm_speedup_min": 1.1,
+    "worst_warm_speedup_min": 0.95
+  },
+  "timing": "CUDA synchronize around the complete feature helper; use second repeat of each matched full/early pair for warm speedup",
+  "worker_seconds": 180,
+  "controller_seconds": 1800,
+  "retries": 0,
+  "public_rgb_opened": 0,
+  "private_rgb_opened": 0,
+  "optimizer_steps": 0,
+  "private_eligible": false,
+  "promotion": "Normal exactness/performance only. Any later candidate must retain its actual full-public/native/seed gates before private use. Do not change frozen historical helpers or the current trial archive.",
+  "retained_failed_profile_usd": 0.3
+}

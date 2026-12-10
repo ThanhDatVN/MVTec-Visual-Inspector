@@ -1,0 +1,254 @@
+{
+  "cache_key": "338b9d2bb172df3078bb04083529d217ee39fcc8cb6a05e82ce6c10de6d2fd8f",
+  "contract": {
+    "stage": "M03a-M04a",
+    "role": "single-category development pilot; no production promotion",
+    "account": 1,
+    "category": "fruit_jelly",
+    "seed": 0,
+    "historical_rice_gate": "remains failed; this pilot uses a newly trained matched A10 logistic control",
+    "prerequisites": [
+      "fruit_jelly original component gate passed",
+      "exact A10 fit-repeat passed",
+      "previous baseline controller finished"
+    ],
+    "features": {
+      "folds": 2,
+      "assignment": "M00 frozen train_head_folds",
+      "variants": 3,
+      "generator": "stable-v2",
+      "generator_hash_version": "2",
+      "gpu": "A10",
+      "tile_batch": 2,
+      "attention_backend": "default",
+      "stored_dtype": "float16",
+      "application": "full-bank DINO checkpoint and full-bank WRN maps from the same A10 control"
+    },
+    "heads": {
+      "models": [
+        "lr2",
+        "cnn5"
+      ],
+      "lr2": "four per-pixel features: normalized DINO mean, WRN and their 3x3 maxima",
+      "cnn5": "Conv(5,16,3)-ReLU-Conv(16,16,3)-ReLU-Conv(16,1,1)",
+      "max_parameters": 100000,
+      "steps": 400,
+      "batch_size": 8,
+      "crop_size": 64,
+      "lr": {
+        "lr2": 0.01,
+        "cnn5": 0.003
+      },
+      "weight_decay": 0.0001,
+      "synthetic_holdout_fraction": 0.2,
+      "statistics_crops": 128,
+      "validation_crops": 64,
+      "validation_every": 50,
+      "positive_center_probability": 0.5,
+      "maximum_positive_weight": 10.0,
+      "checkpoint_selection": "minimum weighted BCE on frozen synthetic-holdout crops",
+      "threshold_policies": [
+        "normal-validation 3sigma",
+        "synthetic-validation F1 on 101 fixed thresholds in [0,1]"
+      ]
+    },
+    "budget": {
+      "cache_usd": 2.0,
+      "head_usd": 0.5,
+      "account_main_limit_usd": 25.0
+    },
+    "success": "validate cache isolation and compare one frozen CNN against its matched LR2 control; full four-category screening and new confirmation remain required"
+  },
+  "synthetic_holdout_ids": [
+    "fruit_jelly/train/good/004_regular.png",
+    "fruit_jelly/train/good/006_regular.png",
+    "fruit_jelly/train/good/007_regular.png",
+    "fruit_jelly/train/good/008_regular.png",
+    "fruit_jelly/train/good/010_regular.png",
+    "fruit_jelly/train/good/012_regular.png",
+    "fruit_jelly/train/good/013_regular.png",
+    "fruit_jelly/train/good/029_regular.png",
+    "fruit_jelly/train/good/037_regular.png",
+    "fruit_jelly/train/good/047_regular.png",
+    "fruit_jelly/train/good/048_regular.png",
+    "fruit_jelly/train/good/054_regular.png",
+    "fruit_jelly/train/good/063_regular.png",
+    "fruit_jelly/train/good/079_regular.png",
+    "fruit_jelly/train/good/085_regular.png",
+    "fruit_jelly/train/good/099_regular.png",
+    "fruit_jelly/train/good/100_regular.png",
+    "fruit_jelly/train/good/101_regular.png",
+    "fruit_jelly/train/good/103_regular.png",
+    "fruit_jelly/train/good/113_regular.png",
+    "fruit_jelly/train/good/122_regular.png",
+    "fruit_jelly/train/good/128_regular.png",
+    "fruit_jelly/train/good/147_regular.png",
+    "fruit_jelly/train/good/153_regular.png",
+    "fruit_jelly/train/good/154_regular.png",
+    "fruit_jelly/train/good/155_regular.png",
+    "fruit_jelly/train/good/161_regular.png",
+    "fruit_jelly/train/good/162_regular.png",
+    "fruit_jelly/train/good/167_regular.png",
+    "fruit_jelly/train/good/175_regular.png",
+    "fruit_jelly/train/good/186_regular.png",
+    "fruit_jelly/train/good/187_regular.png",
+    "fruit_jelly/train/good/188_regular.png",
+    "fruit_jelly/train/good/191_regular.png",
+    "fruit_jelly/train/good/198_regular.png",
+    "fruit_jelly/train/good/199_regular.png",
+    "fruit_jelly/train/good/201_regular.png",
+    "fruit_jelly/train/good/204_regular.png",
+    "fruit_jelly/train/good/208_regular.png",
+    "fruit_jelly/train/good/210_regular.png",
+    "fruit_jelly/train/good/211_regular.png",
+    "fruit_jelly/train/good/221_regular.png",
+    "fruit_jelly/train/good/224_regular.png",
+    "fruit_jelly/train/good/229_regular.png",
+    "fruit_jelly/train/good/230_regular.png",
+    "fruit_jelly/train/good/231_regular.png",
+    "fruit_jelly/train/good/235_regular.png",
+    "fruit_jelly/train/good/237_regular.png",
+    "fruit_jelly/train/good/243_regular.png",
+    "fruit_jelly/train/good/251_regular.png",
+    "fruit_jelly/train/good/256_regular.png",
+    "fruit_jelly/train/good/257_regular.png",
+    "fruit_jelly/train/good/260_regular.png"
+  ],
+  "training_images": 210,
+  "synthetic_holdout_images": 53,
+  "positive_weight": 10.0,
+  "centers": {
+    "lr2": [
+      0.6848311424255371,
+      0.8204392790794373,
+      0.7064146399497986,
+      0.8407254815101624
+    ],
+    "cnn5": [
+      0.5531792044639587,
+      0.6443780064582825,
+      0.6302689909934998,
+      0.6886680126190186,
+      0.8204392790794373
+    ]
+  },
+  "spreads": {
+    "lr2": [
+      0.34590208530426025,
+      0.2790524661540985,
+      0.35772669315338135,
+      0.2880016267299652
+    ],
+    "cnn5": [
+      0.43661001324653625,
+      0.38810497522354126,
+      0.373779833316803,
+      0.3415784537792206,
+      0.2790524661540985
+    ]
+  },
+  "scales": {
+    "fold-0": [
+      [
+        0.027873113751411438,
+        0.14206716418266296,
+        0.3857625424861908,
+        2.587024450302124,
+        1.4700430631637573
+      ],
+      [
+        0.7778804302215576,
+        1.4700430631637573
+      ]
+    ],
+    "fold-1": [
+      [
+        0.027975980192422867,
+        0.14230424165725708,
+        0.38671424984931946,
+        2.5787453651428223,
+        1.4654041528701782
+      ],
+      [
+        0.7767305970191956,
+        1.4654041528701782
+      ]
+    ],
+    "full": [
+      [
+        0.027118736878037453,
+        0.1386309266090393,
+        0.3763641119003296,
+        2.5062315464019775,
+        1.505622148513794
+      ],
+      [
+        0.7539066076278687,
+        1.505622148513794
+      ]
+    ]
+  },
+  "curves": [
+    {
+      "step": 0,
+      "lr2": 1.4310929700732231,
+      "cnn5": 1.1459296271204948
+    },
+    {
+      "step": 50,
+      "lr2": 0.8098144233226776,
+      "cnn5": 0.6847185678780079
+    },
+    {
+      "step": 100,
+      "lr2": 0.7185347229242325,
+      "cnn5": 0.6329414285719395
+    },
+    {
+      "step": 150,
+      "lr2": 0.6729871407151222,
+      "cnn5": 0.583715196698904
+    },
+    {
+      "step": 200,
+      "lr2": 0.6438639275729656,
+      "cnn5": 0.6409902460873127
+    },
+    {
+      "step": 250,
+      "lr2": 0.6192624717950821,
+      "cnn5": 0.5182620882987976
+    },
+    {
+      "step": 300,
+      "lr2": 0.6059059575200081,
+      "cnn5": 0.5512233600020409
+    },
+    {
+      "step": 350,
+      "lr2": 0.5987232737243176,
+      "cnn5": 0.5336963161826134
+    },
+    {
+      "step": 400,
+      "lr2": 0.5937641859054565,
+      "cnn5": 0.494110144674778
+    }
+  ],
+  "heads": {
+    "lr2": {
+      "best_step": 400,
+      "validation_bce": 0.5937641859054565,
+      "parameters": 5,
+      "weights_sha256": "a830fc1a9590d2a3b8e927afbcc3aca1ca81e76d763202ca296ba3dea484bc14",
+      "synthetic_threshold": 0.74
+    },
+    "cnn5": {
+      "best_step": 400,
+      "validation_bce": 0.494110144674778,
+      "parameters": 3073,
+      "weights_sha256": "263dd6684981c28ae9a13ad04fadb746d30df683d309acfd5e4339621439ff4c",
+      "synthetic_threshold": 0.74
+    }
+  }
+}

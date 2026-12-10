@@ -1,0 +1,61 @@
+{
+  "stage": "M01",
+  "role": "development_hardware_pilot",
+  "comparisons": [
+    {
+      "gpu": "A10",
+      "batch": 2,
+      "seconds": 213.089802722,
+      "active_compute_usd": 0.08388635233822735,
+      "mean_dino_p95_ms": 825.1820470500031,
+      "max_metric_difference": 0.0017573909797347076,
+      "numeric_gate": true
+    },
+    {
+      "gpu": "A10",
+      "batch": 4,
+      "seconds": 190.248866171,
+      "active_compute_usd": 0.07489463698265035,
+      "mean_dino_p95_ms": 842.1725044250015,
+      "max_metric_difference": 0.0017573675605360162,
+      "numeric_gate": true
+    },
+    {
+      "gpu": "A10",
+      "batch": 8,
+      "seconds": 177.198587307,
+      "active_compute_usd": 0.06975717720318901,
+      "mean_dino_p95_ms": 803.5459104249996,
+      "max_metric_difference": 0.0017573909797347076,
+      "numeric_gate": true
+    },
+    {
+      "gpu": "L4",
+      "batch": 2,
+      "seconds": 338.25947645400004,
+      "active_compute_usd": 0.104973190859558,
+      "mean_dino_p95_ms": 1248.851291400002,
+      "max_metric_difference": 0.0,
+      "numeric_gate": true
+    },
+    {
+      "gpu": "L40S",
+      "batch": 2,
+      "seconds": 132.24209134400002,
+      "active_compute_usd": 0.08328313041531023,
+      "mean_dino_p95_ms": 354.81566592499735,
+      "max_metric_difference": 0.02777777777777779,
+      "numeric_gate": false
+    }
+  ],
+  "numeric_reference": "L4 tile batch 2",
+  "provisional_gpu": "A10",
+  "provisional_tile_batch": 2,
+  "estimated_active_compute_usd": 0.4167944877989349,
+  "accuracy_improvement_established": false,
+  "limitations": [
+    "16 training normals/category; DINO banks are smaller than the final 100k banks",
+    "12 timed images/category; warm model-only latency excludes decoding",
+    "active compute estimates exclude build, startup, idle, CPU preparation and storage"
+  ]
+}

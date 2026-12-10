@@ -1,0 +1,71 @@
+{
+  "captured_at_utc": "2026-12-07T20:55:27.813765+00:00",
+  "account": 4,
+  "root_call_id": "fc-01M993V8KTEPX3VMQ8DJQP96F3",
+  "root_call": {
+    "status": "completed",
+    "phase": "pack",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-Onv2oJ3VUbVDXOKbrs9EzO",
+      "description": "mvi-round71-public-completion",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-08 03:41:28+07:00",
+      "stopped_at": "2026-12-08 03:53:43+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_baseline.py": true,
+    "modal_bundle_io.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_durable_control.py": true,
+    "modal_full_common.py": true,
+    "modal_full_protocol.py": true,
+    "modal_head_common.py": true,
+    "modal_local_blocks.py": true,
+    "modal_local_subspaces.py": true,
+    "modal_pilot.py": true,
+    "modal_round14_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round4_features.py": true,
+    "modal_round60_probe_core.py": true,
+    "modal_round66_matched_native.py": true,
+    "modal_round66_models.py": true,
+    "modal_round68_matched_recovery.py": true,
+    "modal_round71_public_completion.py": true,
+    "modal_round7_common.py": true,
+    "modal_round7_nn.py": true,
+    "modal_streaming_moments.py": true,
+    "research_native_ablation.py": true,
+    "research_native_ablation_recovery.py": true,
+    "research_native_ablation_transferred.py": true,
+    "research_paired_aupro.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-Onv2oJ3VUbVDXOKbrs9EzO",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-08 03:53:43+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "23.88340592",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02302216",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "21.88981298",
+      "Volumes": "1.97038376"
+    },
+    "adjustments": {
+      "Credits": "-21.89000000",
+      "Free Storage": "-1.97038376",
+      "Network Egress Allowance": "-0.02302216",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

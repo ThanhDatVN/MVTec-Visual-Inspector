@@ -1,0 +1,35 @@
+{
+  "identity": "d14de89081d1de708dcb8933cdfb8f849f0cef60924995244a9d31d28975ce36",
+  "category": "fruit_jelly",
+  "images": 80,
+  "phase": "candidates",
+  "aupro_005": {
+    "soft_f32": {
+      "all": 0.5367340762535441,
+      "regular": 0.534159725636683,
+      "shift": 0.5379699216123424
+    },
+    "soft_f16": {
+      "all": 0.5367258848759084,
+      "regular": 0.5341530590089396,
+      "shift": 0.5379682820831697
+    },
+    "ungated_f32": {
+      "all": 0.5367104077353185,
+      "regular": 0.5341335731665734,
+      "shift": 0.5379499737080076
+    },
+    "ungated_f16": {
+      "all": 0.5367040179097752,
+      "regular": 0.5341246103817625,
+      "shift": 0.5379473592756764
+    }
+  },
+  "mask_sha_and_counts_match": true,
+  "replay_max_absolute_error": null,
+  "quantization_errors": {
+    "soft": 8.19137763563571e-06,
+    "ungated": 8.962784810884195e-06
+  },
+  "passed": true
+}

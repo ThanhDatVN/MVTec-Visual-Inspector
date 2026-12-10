@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "operational_only": true,
+  "records": [
+    {
+      "id": "rice/validation/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "path": "rice/validation/049158f1535257b62a2b9a44.npz",
+      "key": "1c765d4f5671023cb5e1f0f19b6cf7eead61af35207466a9c040c33455bf14e0",
+      "sha256": "b086002ab718849ede057620db26930d3993f0d1257b0abca91021864b92a78e",
+      "input_sha256": "2bacc449fe2ea32141f5f2a188b13b4ab0da7d933163825d6ca57f75a5f5e924"
+    },
+    {
+      "id": "rice/validation/good/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "path": "rice/validation/6ebbc9f037e5b882d96a2530.npz",
+      "key": "744758e2d43ba3b0c5cfa4793c4fb916ab18041bc9be4899a3b9ae80b9d49d85",
+      "sha256": "82d01ddbef9bfe8f530c0f923af05bfaa2d86428be05f5eeded9652baa5ef570",
+      "input_sha256": "8385c1f95a0d7411ab9091bef51b59d00d34ac91e64ba092eb14d0ddaa25c071"
+    },
+    {
+      "id": "rice/validation/good/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "path": "rice/validation/615b15c00352922b7b510fdf.npz",
+      "key": "4c117800fa19071fabe81688a138590e2d18816ccd79d24b6095ac045bcccb9c",
+      "sha256": "6cf42bb54347934280b3e140f7edecddaf95ae7c32112259240fa98d145b7606",
+      "input_sha256": "7ae01092cac1667b7a22f5f9720449bec6c40664584af41499aae7a7f3ab3a70"
+    }
+  ],
+  "images": 3,
+  "load_seconds": 1.4748872859999977,
+  "query_seconds": [
+    2.0145244469999994,
+    0.8558388129999983,
+    0.876024141000002,
+    0.7370879420000023
+  ],
+  "maximum_observed_rss_gib": 6.154258728027344,
+  "peak_vram_gib": 1.3354125022888184,
+  "warm_repeat_bit_equal": true,
+  "backend": {
+    "gpu": "NVIDIA A10",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6",
+    "cublas_workspace": ":4096:8",
+    "deterministic_algorithms": true,
+    "tf32_matmul": false,
+    "tf32_cudnn": false
+  },
+  "private_rgb_opened": 0,
+  "public_gt_opened": 0,
+  "optimizer_steps": 0,
+  "reused_component_images": 0,
+  "model_identity": "3b42ab4fe078cded6dddf83aae845851c0243e17f25c2688590528e5b051d229"
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Sizing from real R32 tensor geometry; cache transfer/throughput and full-host-memory fit not yet benchmarked. No feature precision change proposed. Not a measured training speedup.",
+  "categories": {
+    "sheet_metal": {
+      "float32_group_bytes_per_original": 570949632,
+      "host_gib_for_48_fit_plus8_selection": 29.77734375,
+      "teacher_fraction_of_profiled_step": 0.963532278672204,
+      "teacher_forward_seconds_for500_steps": 628.8922019999994,
+      "teacher_forward_seconds_for56_cached_originals": 70.43592662399993,
+      "observed_r33_host_rss_with8_selection_cached_gib": 10.937419891357422,
+      "extrapolated_rss_after_adding48_fit_groups_gib": 36.46085739135742
+    },
+    "wallplugs": {
+      "float32_group_bytes_per_original": 641728512,
+      "host_gib_for_48_fit_plus8_selection": 33.46875,
+      "teacher_fraction_of_profiled_step": 0.9665490463068549,
+      "teacher_forward_seconds_for500_steps": 735.0530145,
+      "teacher_forward_seconds_for56_cached_originals": 82.325937624,
+      "observed_r33_host_rss_with8_selection_cached_gib": 11.543621063232422,
+      "extrapolated_rss_after_adding48_fit_groups_gib": 40.23112106323242
+    }
+  },
+  "future_gate": "Require bit-exact teacher groups and decoder update replay, host RSS/runtime profile, original/source/backend cache identity before using a cache for longer training",
+  "raw_four_bf16_layers_same_bytes_as_two_f32_groups": true
+}

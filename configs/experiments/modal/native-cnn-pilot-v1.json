@@ -1,0 +1,78 @@
+{
+  "stage": "R3-native-cnn-pilot",
+  "role": "matched native-resolution CNN branch after global released-mask replacement failed; development only",
+  "account": 3,
+  "categories": [
+    "sheet_metal",
+    "wallplugs"
+  ],
+  "seed": 0,
+  "normal_images": 64,
+  "normal_selection": "stable SHA256(category, seed, original training ID); identical IDs for both resolutions",
+  "variants": [
+    "resize1280",
+    "native"
+  ],
+  "encoder": {
+    "backbone": "wide_resnet50_2",
+    "weights": "IMAGENET1K_V1",
+    "layers": [
+      "layer2"
+    ],
+    "descriptor_dimensions": 512,
+    "patch_pool": 3,
+    "forward": "full frame at each resolution; no tiling or fallback resize",
+    "feature_storage": "float16; extraction and nearest distances float32"
+  },
+  "bank": {
+    "positions_per_original": 1024,
+    "normalized_lattice": [
+      16,
+      64
+    ],
+    "coreset_projection": 128,
+    "bank_size": 10000,
+    "selection": "existing project greedy coreset on fixed Gaussian projection; no gradient steps",
+    "query_chunk": 1024,
+    "reweight": false
+  },
+  "normal_geometry_gate": {
+    "largest_training_or_validation_normal": "native pixel area",
+    "maximum_allocated_vram_gib": 20,
+    "gate_failure": "stop native feasibility before test inference; do not silently resize"
+  },
+  "maps": {
+    "cnn_smoothing": "Gaussian sigma 4 native pixels for both variants",
+    "fusion": "P95-normalized maximum with byte-pinned frozen current M02 DINO maps, identical DINO supplier across both variants",
+    "mask": "unchanged v5 P95x1.3 and MaskRule morphology/mark; threshold from normal validation only"
+  },
+  "test_access": "select IDs, fit both banks and save checksummed parameters before opening test features; no test-selected thresholds",
+  "evaluation": {
+    "all_public_images": true,
+    "subsets": [
+      "all",
+      "regular",
+      "shift"
+    ],
+    "paired_object_resamples": 10000,
+    "bootstrap_seed": 20261203,
+    "oracle": false
+  },
+  "decision": {
+    "macro_segf1_delta_min": 0.01,
+    "worst_category_segf1_delta_min": -0.03,
+    "macro_aupro_delta_min": -0.01,
+    "macro_classf1_delta_min": 0,
+    "anchor": "report current full-bank M02 context separately; a win over the matched subset control is not v6 reproduction"
+  },
+  "known_before_registration": "full eight-category published-mask policy failed; R3 candidate native CNN metrics have not been observed",
+  "budget_usd": 4.0,
+  "account_main_usd": 25.0,
+  "timeouts": {
+    "prepare": 1800,
+    "gpu_category": 1800,
+    "cpu_evaluate": 900,
+    "controller": 10800
+  },
+  "promotion": false
+}

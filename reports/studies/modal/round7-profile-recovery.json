@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-04",
+  "original_result_sha256": "8ef779d67f7835adfd92b2b72c9244acf77369889d375195e62cc60771f74515",
+  "original_root_call": {
+    "status": "completed",
+    "phase": "stopped_smoke_gate",
+    "passed": false
+  },
+  "original_apps": [
+    {
+      "app_id": "ap-GeXkb233QWQ4dYXjpxbAPd",
+      "description": "mvi-round7-nn",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 13:43:22+07:00",
+      "stopped_at": "2026-12-04 13:45:02+07:00"
+    }
+  ],
+  "original_active_estimate_usd": {
+    "completed": 0.04949300481834833,
+    "failed": 0
+  },
+  "original_reserved_unstarted": [
+    {
+      "account": 3,
+      "action": "sheet_metal-normal",
+      "hourly_usd": 4.991199999999999,
+      "reserved_usd": 0.8734599999999999,
+      "started_utc": 1796366618.6670525
+    },
+    {
+      "account": 3,
+      "action": "wallplugs-normal",
+      "hourly_usd": 4.991199999999999,
+      "reserved_usd": 0.8734599999999999,
+      "started_utc": 1796366618.6673105
+    },
+    {
+      "account": 3,
+      "action": "sheet_metal-public",
+      "hourly_usd": 4.991199999999999,
+      "reserved_usd": 0.8734599999999999,
+      "started_utc": 1796366618.667584
+    },
+    {
+      "account": 3,
+      "action": "wallplugs-public",
+      "hourly_usd": 4.991199999999999,
+      "reserved_usd": 0.8734599999999999,
+      "started_utc": 1796366618.6678393
+    },
+    {
+      "account": 3,
+      "action": "sheet_metal-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.055510000000000004,
+      "started_utc": 1796366618.6680853
+    },
+    {
+      "account": 3,
+      "action": "wallplugs-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.055510000000000004,
+      "started_utc": 1796366618.6683545
+    }
+  ],
+  "worker_and_controller_wrapper_AST_checks": {
+    "preflight": true,
+    "smoke": true,
+    "normal": true,
+    "public": true,
+    "score": true,
+    "pipeline": true,
+    "main": true
+  },
+  "numerical_functions": "Imported unchanged from modal_round7_nn; no bank/response/metric/quality-gate edits",
+  "profile_revision": "One fixed complete warm-up pass then one full measured pass at the same3.2s maximum, with cold receipt retained; no best-of-N selection"
+}

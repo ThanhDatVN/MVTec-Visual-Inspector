@@ -1,0 +1,66 @@
+{
+  "account": 5,
+  "captured_at_utc": "2026-12-07T19:58:24.477851+00:00",
+  "root_call_id": "fc-01M990WYBER41AFCEEKEANCN40",
+  "root_call": {
+    "status": "failed",
+    "phase": "render_pages",
+    "error": "RuntimeError:render-0000-0512:AssertionError:Pending/unknown call cannot be duplicated; render-0512-1024:AssertionError:Pending/unknown call cannot be duplicated"
+  },
+  "call_status_counts": {
+    "SUCCESS": 1,
+    "FAILURE": 2
+  },
+  "source_checks": {
+    "modal_round67_ungated_chunks.py": true,
+    "server_render_ungated_chunks.py": true,
+    "server_render_ungated.py": true,
+    "server_ungated_recipe.py": true,
+    "research_support_gates.py": true,
+    "server_selected_recipe.py": true,
+    "server_validate_bundle.py": true,
+    "server_finalize_bundle.py": true,
+    "modal_stage_audit.py": true,
+    "modal_export_context.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true,
+    "modal_durable_control.py": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-j1QqjtmSSr6yXeNkSr8tKk",
+      "description": "mvi-round67-ungated-chunks",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-08 02:49:57+07:00",
+      "stopped_at": "2026-12-08 02:50:58+07:00"
+    }
+  ],
+  "shutdown": {
+    "app_id": "ap-j1QqjtmSSr6yXeNkSr8tKk",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-08 02:50:58+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "18.00839289",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02502939",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "17.27366713",
+      "Volumes": "0.71336351"
+    },
+    "adjustments": {
+      "Credits": "-17.27000000",
+      "Free Storage": "-0.71336351",
+      "Network Egress Allowance": "-0.02502939",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

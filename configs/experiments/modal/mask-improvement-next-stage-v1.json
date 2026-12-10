@@ -1,0 +1,101 @@
+{
+  "stage": "R4-mask-specific-research",
+  "registered_local_date": "2026-12-03",
+  "timezone": "Asia/Saigon",
+  "status": "research design and tested morphology prototype; no new cloud job launched",
+  "known_before_registration": [
+    "All eight public categories have already been used for development.",
+    "The global released-mask screen failed. Native CNN raises AU-PRO but reduces mask SegF1.",
+    "Label-aware diagnostics locate sheet_metal FP inside anomalous images and wallplugs FP far from true defects.",
+    "Perfect-GT-score can replay loses most positive pixels under v5 erosion; this is not a model accuracy measurement."
+  ],
+  "primary_objective": "native mask SegF1; map-only gains are secondary and do not satisfy the ranking objective",
+  "first_cpu_candidate": {
+    "implementation_status": "mask function tested; bounded Modal evaluation worker still to implement",
+    "account": 1,
+    "budget_usd": 0.6,
+    "prior_round2_account_cap_usd": 15.1,
+    "round2_account_allocation_usd": 16,
+    "account_main_usd": 25,
+    "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+    "control": "exact frozen M02/v5-style mask composition and recorded input identities, not historical v6 reproduction",
+    "candidate": "v5 erosion per connected component; restore the pre-erosion component only when erosion deletes it completely",
+    "candidate_source": "scripts/modal_component_preserving_mask.py",
+    "unchanged": ["component maps", "normal-validation P95x1.3 threshold", "oriented closing", "fill", "image mark=0.9", "min_area=0", "continuous map files"],
+    "normal_gate": "report candidate/control FP pixel counts on actual normal validation; stop before public scoring if candidate pixel FPR increases by more than 0.00001",
+    "public_evaluation": "one fixed global policy across all eight categories; no category selection or threshold sweep",
+    "decision": {
+      "macro_segf1_delta_min": 0.01,
+      "worst_category_segf1_delta_min": -0.03,
+      "macro_classf1_delta_min": 0,
+      "image_decisions_identical": true,
+      "maps_byte_identical": true,
+      "paired_object_resamples": 10000,
+      "paired_ci95_lower_must_be_positive": true
+    }
+  },
+  "vector_residual_mask_pilot": {
+    "implementation_status": "design only; encoder/cache/decoder worker not implemented",
+    "account": 3,
+    "budget_usd": 8,
+    "prior_r3_stage_cap_usd": 4,
+    "round2_account_allocation_usd": 24,
+    "account_main_usd": 25,
+    "categories": ["can", "sheet_metal", "wallplugs"],
+    "seed": 0,
+    "normal_originals": 96,
+    "selection": "stable SHA256(category, seed, original ID), then disjoint roles by that order",
+    "partitions": {"bank_only": 48, "head_train_only": 32, "head_holdout_only": 16},
+    "no_bank_leakage": "neither head-training nor head-holdout originals or descendants enter the bank; the same bank is retained for test",
+    "frozen_backbone": "M01-pinned DINOv3 H+, 1280 dimensions per block, blocks 7/15/23/31; same weight SHA and full-dimensional NN arithmetic as the frozen supplier",
+    "retrieval": "per-block full-dimensional nearest reference; retain index, centered difference vector and scalar distance; do not project before NN",
+    "bank_size_per_layer": 10000,
+    "normalization": "per-block channel statistics from bank/head-training normals only",
+    "forbidden_training_inputs": ["test_public features or labels", "test_private", "test_private_mixed", "label-aware diagnostics or oracles"],
+    "models": {
+      "scalar_control": "per-block scalar L2 and cosine residuals, then common mask decoder",
+      "vector_candidate": "per-block 1280-channel absolute retrieval residual plus cosine, learned 1x1 projection to 64 channels after residual construction, then common mask decoder"
+    },
+    "decoder": "same lightweight FPN and native WRN shallow/RGB detail path for both arms; separate projection per DINO block; output stride 2 or finer; parameter cap 2000000",
+    "context": "fixed native 1024x1024 tiles, overlap 256, identical train/inference padding, DINO scale 0.625 gives 640x640 input and 40x40 tokens; full-image coverage, no hard DINO-only proposal gate",
+    "training": {
+      "steps_max": 1000,
+      "checkpoint_every": 100,
+      "batch_size_initial": 1,
+      "loss": "weighted BCE plus Dice, weight clamp 10; identical crops and optimizer schedule for both arms",
+      "checkpoint_selection": "minimum held-out original-image loss, with no public labels",
+      "augmentation": "same stable-v2 synthetic family and bounded label-preserving illumination augmentation for both arms; a second synthetic family is held out from training",
+      "geometry_gate": "normal-only smoke must establish tile coverage, feature alignment, NN-distance replay and <=20 GiB peak VRAM before training/test access"
+    },
+    "calibration": {
+      "source": "original-separated synthetic holdout plus defect-free validation, never public anomaly labels",
+      "sampling_unit": "normal original ID; aggregate correlated descendants together and report original/augmented families separately",
+      "threshold_grid": "0.05 to 0.95 in fixed 0.05 steps",
+      "objective": "maximum worst-family holdout SegF1 among thresholds with empirical normal image FPR <=0.10 and normal pixel FPR <=0.001",
+      "infeasible": "stop the candidate; no threshold relaxation after seeing public results",
+      "qualification": "small normal sets give empirical rates, not a 1% FPR guarantee under capture shift"
+    },
+    "public_anchors": ["same-data scalar control", "current full-bank M02 masks, separately identified"],
+    "decision": {
+      "macro_segf1_gain_vs_both_anchors_min": 0.015,
+      "worst_category_segf1_delta_min": -0.03,
+      "macro_classf1_delta_min": 0,
+      "worst_category_normal_image_fpr_increase_max": 0.05,
+      "regular_and_shift_macro_segf1_delta_min": 0,
+      "bootstrap_unit": "original object with all captures; class-stratified within category",
+      "public_role": "development only, no production promotion from this three-category pilot"
+    }
+  },
+  "other_workspace_proposals": {
+    "2": {"task": "full-dimensional published ISVL++ checkpoint/code/threshold reference after provenance and feasibility gate", "new_cap_usd": 6, "prior_round2_cap_usd": 13.5},
+    "4": {"task": "eight-category fixed-candidate validation only if a mask pilot passes; re-estimate from measured pilot before launch", "new_cap_usd": 6},
+    "5": {"task": "reserve for one independent refinement or seed replication after a positive gate", "new_cap_usd": 4}
+  },
+  "proposed_new_envelopes_total_usd": 24.6,
+  "spending_in_this_research_turn_usd": 0,
+  "not_accuracy_evidence": ["GT-score replay", "quarter-grid oracle", "perfect normal-image rejection oracle", "synthetic fixture checks"],
+  "historical_rice_reproduction_gate": "failed; not waived",
+  "production_changes": false,
+  "private_submission": false,
+  "top100_rank_established": false
+}

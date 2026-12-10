@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "images": 4090,
+  "files": 8180,
+  "native_cpu_public_fixtures_bit_equal": 8,
+  "archive": {
+    "path": "package/mvi-ad2-global-sum10-seed0-20261207.tar.gz",
+    "sha256": "2525e75b62ff752ff012092acf209e787b8aed1fd6e94b971b199f9f0c6bc53e",
+    "bytes": 16894090389
+  },
+  "validation": {
+    "path": "package/validation.json",
+    "sha256": "c1e03e5f26c7716af702b58e6bcc8047524a9a9b0334fa20a02183514e1f01d6",
+    "bytes": 1104306
+  },
+  "official_checker_passed": true,
+  "archive_members_readback": true,
+  "input_archives": {
+    "base": {
+      "path": "outputs.tar",
+      "sha256": "b2a07b3c1cdf51701a87c554372c5eaaad36813182b9ff8b0d02c0541663a94a",
+      "bytes": 3442606080,
+      "index_sha256": "51986c76ed69987f44a369660d2b69a3ea2ab5e8304037a828ac05559f909df9",
+      "files": 8197,
+      "images": 4090,
+      "remote_path": "/round44-base-private-pack/6bd596438a531423434f/outputs.tar"
+    },
+    "pca": {
+      "path": "outputs.tar",
+      "sha256": "31790d70f8ac15348dfd97025bd2678f1d7010d23e08e2c926295795fa26d5e0",
+      "bytes": 3588915200,
+      "index_sha256": "b65eca593c2d4f83924efb8f2d707033a81e267e4d8f2ecaaf813c913293541f",
+      "files": 4107,
+      "images": 4090,
+      "remote_path": "/round44-pca-private-pack/0b80cba59873a8a17580/outputs.tar"
+    },
+    "hm": {
+      "path": "outputs.tar",
+      "sha256": "975085860606e006798433e481288e5c914cc93e72a690693f9216107d185cbe",
+      "bytes": 3520481280,
+      "index_sha256": "2fabff2472a4ad688a7cb7cc754de59820dee426d04ce4dc8f8569487252d282",
+      "files": 4107,
+      "images": 4090,
+      "remote_path": "/round44-hm-private-pack/eee280c040087ddb1c13/outputs.tar"
+    }
+  },
+  "public_quality_sha256": "5de784effcf9e81a7e4e84d449dad6336cc737cee3990e175a09b133849bf846",
+  "private_gt_opened": 0,
+  "private_quality_evaluated": false,
+  "web_submitted": false
+}

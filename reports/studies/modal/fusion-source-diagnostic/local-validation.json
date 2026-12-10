@@ -1,0 +1,19 @@
+{
+  "captured_at_utc": "2026-12-03T13:05:49.791990+00:00",
+  "pytest": {
+    "command": "pytest tests/test_modal_fusion_contributions.py tests/test_modal_pca_native_fusion_report.py tests/metrics/test_aupro.py -q",
+    "passed": 17,
+    "exit_code": 0
+  },
+  "ruff": {
+    "paths": [
+      "scripts/modal_fusion_source_diagnostic.py",
+      "scripts/modal_fusion_contributions.py",
+      "scripts/modal_fusion_diagnostic_collect.py",
+      "tests/test_modal_fusion_contributions.py"
+    ],
+    "exit_code": 0
+  },
+  "baseline_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+  "src_changed": false
+}

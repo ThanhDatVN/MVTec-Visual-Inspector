@@ -1,0 +1,190 @@
+{
+  "aupro_005": {
+    "cnn": {
+      "all": 0.2667319373514022,
+      "regular": 0.28493497451689725,
+      "shift": 0.2634491800806714
+    },
+    "control": {
+      "all": 0.6741173653377189,
+      "regular": 0.6699334079625102,
+      "shift": 0.6756895330664412
+    },
+    "pca": {
+      "all": 0.6765824095341746,
+      "regular": 0.6622405533374243,
+      "shift": 0.6788332408724774
+    },
+    "replacement": {
+      "all": 0.6767932447367527,
+      "regular": 0.6625802695839529,
+      "shift": 0.6790176145395336
+    },
+    "bounded": {
+      "all": 0.7248934971210202,
+      "regular": 0.7056107586793227,
+      "shift": 0.7291135131580218
+    },
+    "max3": {
+      "all": 0.6820193361456752,
+      "regular": 0.6687416439054202,
+      "shift": 0.6841472205450796
+    }
+  },
+  "masks": {
+    "control": {
+      "all": {
+        "segf1": 0.720688979306534,
+        "classf1": 0.8108108108108109,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          915564,
+          442356,
+          267318
+        ],
+        "image_counts": [
+          90,
+          42,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.7188056554219957,
+        "classf1": 0.8108108108108109,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          151351,
+          72633,
+          45783
+        ],
+        "image_counts": [
+          15,
+          7,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.7210631396000536,
+        "classf1": 0.8108108108108109,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          764213,
+          369723,
+          221535
+        ],
+        "image_counts": [
+          75,
+          35,
+          0,
+          0
+        ]
+      }
+    },
+    "bounded": {
+      "all": {
+        "segf1": 0.6279195787970953,
+        "classf1": 0.8108108108108109,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1008123,
+          1019989,
+          174759
+        ],
+        "image_counts": [
+          90,
+          42,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.6388866410022235,
+        "classf1": 0.8108108108108109,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          165793,
+          156079,
+          31341
+        ],
+        "image_counts": [
+          15,
+          7,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.6258051670364058,
+        "classf1": 0.8108108108108109,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          842330,
+          863910,
+          143418
+        ],
+        "image_counts": [
+          75,
+          35,
+          0,
+          0
+        ]
+      }
+    },
+    "max3": {
+      "all": {
+        "segf1": 0.11350162793685133,
+        "classf1": 0.8108108108108109,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          1059378,
+          16424926,
+          123504
+        ],
+        "image_counts": [
+          90,
+          42,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.12413688740230372,
+        "classf1": 0.8108108108108109,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          174729,
+          2443239,
+          22405
+        ],
+        "image_counts": [
+          15,
+          7,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.11161295890180749,
+        "classf1": 0.8108108108108109,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          884649,
+          13981687,
+          101099
+        ],
+        "image_counts": [
+          75,
+          35,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "normal_threshold": 1.394781617825356,
+  "control_metrics": "Reused audited R20 metrics with unchanged source map/GT inventories and SHA checks",
+  "new_feature_queries": 0,
+  "optimizer_steps": 0
+}

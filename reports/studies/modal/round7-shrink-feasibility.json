@@ -1,0 +1,34 @@
+{
+  "model": "Uniform soft shrink M=I-aUU^T, a in[0,1], same frozen R30b basis",
+  "identity": "r(a)=1-(2a-a^2)*(1-r(1)); applies to averaged per-probe normalized energies",
+  "gate": {
+    "illumination_retained_max": 0.8,
+    "local_retained_min": 0.8
+  },
+  "categories": {
+    "sheet_metal": {
+      "full_projection_illumination_retained": 0.40394607176002506,
+      "full_projection_local_retained": 0.3623556493803333,
+      "k_required_by_illumination_min": 0.33554010891356584,
+      "k_allowed_by_local_max": 0.31365446867934876,
+      "jointly_feasible": false,
+      "a_interval": null,
+      "best_illumination_retained_at_local_gate": 0.813045021833652
+    },
+    "wallplugs": {
+      "full_projection_illumination_retained": 0.34010883014847587,
+      "full_projection_local_retained": 0.34185256985517376,
+      "k_required_by_illumination_min": 0.3030802791996748,
+      "k_allowed_by_local_max": 0.30388328030999023,
+      "jointly_feasible": true,
+      "a_interval": [
+        0.16518282193025924,
+        0.16566390483809834
+      ],
+      "best_illumination_retained_at_local_gate": 0.799470106657922
+    }
+  },
+  "both_categories_feasible": false,
+  "scope": "Analytical normal proxy only; no new feature extraction, public queries or anomaly quality claim",
+  "next_hypothesis": "Direction-specific nuisance/protected-local covariance selection; normal fit/holdout disjoint, raw NN reference unchanged. Not implemented or validated here"
+}

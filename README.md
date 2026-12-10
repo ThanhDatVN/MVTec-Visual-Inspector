@@ -4,27 +4,60 @@
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
 ![License](https://img.shields.io/badge/code-MIT-green)
 
-Industrial surface-defect **detection and localization learned from defect-free images only**
-(one-class anomaly detection). The project evaluated each method under a protocol fixed before the
-results, tested on three datasets, and finished with two submissions to MVTec's held-out benchmark
-server. Everything ran on a laptop GPU with 4 GB of memory.
+Latest server result (08 Dec 2026): **ungated sum10 seed0 reaches AU-PRO@0.05
+71.47 / 70.32** on private / private_mixed, versus v6's 62.97 / 60.73.
+SegF1 is **53.79 / 51.69** and ClassF1 **79.10 / 79.46**; runtime and memory are unreported.
+See the [visual results report](reports/61-ungated-server-results.md),
+[PDF](output/pdf/mvtec-server-results-20261208.pdf),
+[editable Word report](output/docx/mvtec-server-results-20261208.docx) and
+[standalone interactive dashboard](output/html/mvtec-server-results-20261208.html).
 
-**Final result (MVTec AD 2, held-out splits, scored by MVTec's server):**
+The English [technical guide](docs/README.md) explains the methodology, assumptions, experimental
+controls and limitations. Start with [architecture](docs/ARCHITECTURE.md),
+[model design](docs/MODEL_DESIGN.md), [results](docs/RESULTS.md) and
+[research lessons](docs/LESSONS_LEARNED.md). The [project audit](PROJECT_AUDIT.md) and
+[publication plan](PUBLICATION_PLAN.md) distinguish verified remote copies from remaining recovery gaps.
+
+The approved [private archive recovery receipt](reports/studies/project-audit-20261208/publication-verification.json)
+records full SHA-256 download checks for both frozen submissions. This backs up benchmark outputs;
+full trained-model/dataset recovery remains a separate, unverified level. Local deletion is not authorized.
+The public development score is **0.701666 AU-PRO@0.05** with both additional seed confirmations.
+See [support-gate results](reports/51-support-gate-comparison.md),
+[seed confirmation](reports/53-ungated-seed-confirmation.md) and the
+[matched native ablation](docs/27-matched-native-ablation.md).
+Its [new native trial archive is ready](reports/55-ungated-trial-submission.md):
+4,090 images / 8,180 files, official checker and complete cloud/local readback passed.
+The [matched native family](reports/56-matched-native-family.md) and
+[nonlinear direction pilot](reports/58-directed-public-pilot.md) find no eligible candidate.
+An [exact early-exit profile](reports/59-native-early-exit.md) speeds feature extraction
+by 1.15×/1.98× on eight normals. The [CPU spatial-refinement family](reports/60-spatial-refinement.md)
+also fails the incumbent safeguards. The [trial decision](docs/33-trial-decision.md)
+retains the globally fixed ungated recipe.
+
+Industrial surface-defect **detection and localization learned from defect-free images only**
+(one-class anomaly detection). The project evaluated methods under recorded protocols and tested
+on three datasets. The original v1/v6 stage used a laptop GPU with 4 GB of memory; the subsequent
+native 7B research and the current ungated submission used separately qualified Modal backends.
+
+**Scored submissions (MVTec AD 2 private splits, MVTec server):**
 
 | system | AU-PRO@0.05 private / mixed | SegF1 private / mixed | ClassF1 private / mixed |
 |---|---|---|---|
 | v1: PatchCore, WRN50, 640 px (first submission) | 37.64 / 35.11 | 26.42 / 23.01 | 73.91 / 76.21 |
-| **v6: tiled DINOv3 ViT-H+ + WRN50, learned-head maps (final)** | **62.97 / 60.73** | **53.76 / 51.67** | **79.28 / 79.45** |
+| v6: tiled DINOv3 ViT-H+ + WRN50, learned-head maps | 62.97 / 60.73 | 53.76 / 51.67 | 79.28 / 79.45 |
+| **Ungated sum10 seed0: native retrieval + 7B PCA/mining tails (08 Dec 2026)** | **71.47 / 70.32** | **53.79 / 51.69** | **79.10 / 79.46** |
 
-v6 equals the VAND 3.0 challenge winner on SegF1 (ISVL, 53.81 / 51.43) and is 3–4 points below the
-VAND 4.0 winner (SuperADD, 57.42 / 54.35). Under the changed lighting it loses the least SegF1 of
-the published systems. It met the bar written down before the upload on both splits:
+Historical v6 SegF1 is close to the recorded ISVL comparison (53.81 / 51.43) and below the
+recorded SuperADD comparison (57.42 / 54.35). These are the report's dated cross-method
+comparisons, not a current challenge ranking. v6 met the bar written down before its upload on both splits:
 +10 AU-PRO, +20 SegF1, and no ClassF1 loss over v1.
 
-![Server results against published systems](reports/figures/fig1_server_comparison.png)
+![Evolution of the project's scored submissions](reports/figures/server-20261208-evolution.png)
 
-**Start here:** [reports/00-final-report.md](reports/00-final-report.md) is the technical report:
-method, every experiment, figures and analysis. [reports/README.md](reports/README.md) is the
+**Evidence:** [English results](docs/RESULTS.md) summarizes the latest scores and causal limits.
+[reports/61-ungated-server-results.md](reports/61-ungated-server-results.md) preserves
+the latest scored result, limitations and next steps. [reports/00-final-report.md](reports/00-final-report.md)
+preserves the original v1/v6 technical report. [reports/README.md](reports/README.md) is the
 experiment register. [docs/](docs/README.md) holds the research documents: protocol, metrics,
 decision log, pre-registered experiment plan, review, and open problems.
 
@@ -58,7 +91,31 @@ decision log, pre-registered experiment plan, review, and open problems.
 7. **41 negative results are documented** with their evidence
    ([14-negative-results.md](reports/14-negative-results.md)).
 
-## How the final system works
+## Current benchmark composition
+
+The latest native-feature research combines normal retrieval evidence with PCA and hard-mining
+reconstruction tails. Its globally fixed additive score improves continuous localization ranking;
+the mask branch is separately preserved. Seed 0 is deployed; seeds 1/2 are confirmations, not an ensemble.
+
+```mermaid
+flowchart LR
+    I[High-resolution image] --> R[Native DINO and CNN retrieval]
+    I --> P[7B feature PCA residual]
+    I --> H[Normal hard-mining reconstruction]
+    R --> B[Normalized base evidence]
+    P --> T[Calibrated clipped tails]
+    H --> T
+    B --> F[Globally fixed ungated sum]
+    T --> F
+    F --> A[Continuous map: AU-PRO]
+    B --> M[Preserved mask branch: F1]
+```
+
+See [model design](docs/MODEL_DESIGN.md) for the accepted formula and its assumptions. The newer
+7B research requires its qualified backends and private fitted assets. It is not packaged as a
+drop-in `inspector serve` artifact. Runtime and peak memory for the full latest method are unreported.
+
+## Historical v6 service architecture
 
 ```mermaid
 flowchart LR
@@ -162,10 +219,103 @@ them. The notebooks are generated by `scripts/report_build_notebooks.py` and nev
 
 ## Compute
 
+The Modal research round uses five workspaces with 30 USD each. The
+[first pilot report](reports/15-modal-pilot.md) records hardware and batch measurements.
+Token setup, the isolated `.venv-modal` launcher, budget allocation and experiment gates are in the
+[Modal experiment and development plan](docs/15-modal-experiment-and-development-plan.md).
+Copy `.env.example` to the ignored `.env` on a new checkout and fill the token pairs locally.
+The bounded M01 worker is `scripts/modal_pilot.py`. The
+[full-bank component reproduction](reports/16-modal-full-bank-baseline.md) evaluated all eight
+categories: seven passed and rice exceeded the numeric tolerance; the historical gate remains failed.
+A separate [matched A10 head pilot](reports/17-modal-matched-head-pilot.md) completed on fruit_jelly.
+Both CNNs improve map AU-PRO versus a retrained LR2 control but worsen standalone mask F1.
+A CPU follow-up of v6's existing composition gives CNN5 AU-PRO 0.5725 versus LR2 0.5218 and
+max-rule 0.5574 with byte-identical copied masks. This is one-category development evidence;
+the copied mask rule rejects all 20 public normal images. No production recipe was promoted.
+The [architecture research and ranking roadmap](docs/16-deep-architecture-research.md) proposes
+a DINOv3/INP residual decoder, native-resolution CNN features and mask calibration, with
+source-verified benchmark comparisons and a bounded next-round budget.
+The [released-reference and residual pilot](reports/18-modal-reference-and-residual-pilot.md)
+records actual SuperADD-bank inference, a comparison that holds continuous maps fixed, and
+two compressed INP configurations with frozen-weight inference-context audits.
+Published masks lift four-category M02-control SegF1 from 0.6149 to 0.6356 and ClassF1 from
+0.8419 to 0.8787 with byte-identical map files; walnuts loses SegF1 and vial still rejects every normal.
+The compressed models remain below the established controls; they do not reproduce full ISVL++.
+The report retains failed attempts, source/checkpoint receipts and account-specific cost envelopes.
+The [eight-category extension](reports/19-eight-category-mask-screen.md) rejects global mask replacement:
+SegF1 0.6094 → 0.6073 and ClassF1 0.8052 → 0.7770, despite fewer normal false alarms.
+The object-paired SegF1 interval spans zero; wallplugs loses 0.0933 SegF1. v6 stays frozen.
+The [matched native CNN pilot](reports/20-native-cnn-pilot.md) then completed on workspace 3.
+On sheet_metal/wallplugs, native input raises macro AU-PRO from 0.5399 to 0.6207 against the
+same-normal/same-bank-size resize control, but SegF1 falls from 0.5587 to 0.5134 and ClassF1
+from 0.8205 to 0.8162. It fails the registered pilot; shift-mask false positives dominate the
+wallplugs regression. The full-bank M02 anchor and v6/LR2 remain separate comparisons.
+
+The [mask failure analysis](reports/21-mask-failure-research.md) separates false regions from
+boundary errors and identifies small-component erosion loss with label-aware diagnostics.
+The [next mask research plan](docs/19-mask-improvement-research.md) proposes a tested
+component-preserving erosion prototype and a full-dimensional retrieval-residual decoder.
+These diagnostics are not new detector accuracy results; no additional cloud job was launched.
+The subsequent [bounded R4 execution](reports/22-mask-improvement-experiments.md) completed:
+component-preserving erosion fails the eight-category gain gate (SegF1 0.609422 to 0.609411),
+with identical classifications/maps and 2,168 native PNGs independently audited.
+The full-dimensional residual decoder passes normal-only A10 arithmetic/geometry checks
+at 2.425 GiB peak with 580,097 parameters; no head training or new head accuracy is claimed.
+The following [trained scalar/vector pilot](reports/23-trained-vector-residual-pilot.md)
+completed six heads with 1,000 optimizer steps each and full-dimensional 10k banks.
+No category passed both calibration gates, so all three stopped before head public inference.
+A frozen can normal probe showed vector false-alarm captures rise from 1/16 crops to 4/16
+full images with exact same-context probability replay; scalar stayed at 0/16.
+The [public leaderboard snapshot](reports/24-mvtec-leaderboard-targets.md) distinguishes
+the current top-100 private SegF1 cutoff (54.87) from the default AU-PRO cutoff (77.25).
+An independent [PCA/KNN map pilot](reports/25-subspace-map-pilot.md) uses the same H+ normal
+banks to test an additional map supplier; it changes no production mask or recipe.
+It passes the matched map gates (macro AU-PRO 0.0949 to 0.2906) but remains below the
+stronger M02 fused context (0.4109). A separate fixed PCA/native-CNN composition follows
+the replayed R3 control and fails (0.6207 to 0.4693); see [report 26](reports/26-pca-native-cnn-fusion.md).
+These results do not establish a v6 or top-100 improvement.
+
 | where | hardware | used for |
 |---|---|---|
-| laptop | RTX 3050 4 GB, Ryzen 5 6600H, 16 GB RAM | all AD 2 work, including the DINOv3 ViT-H+ export (~9.5 h for eight categories) |
+| laptop | RTX 3050 4 GB, Ryzen 5 6600H, 16 GB RAM | original AD 2 work, including the DINOv3 ViT-H+ export (~9.5 h for eight categories) |
 | remote GPU | Tesla T4 16 GB | VisA ablation sweep, autoencoder, anomalib comparison, MPDD (`scripts/visa_k1_experiments.py`) |
+| Modal | A10 and CPU workers | bounded AD 2 component, native-CNN, trained-head and PCA pilots; cached CPU map composition |
+
+Earlier bounded research (04 Dec 2026): [matched feature controls](reports/38-matched-layer-controls.md)
+trace the metal gain mainly to feature selection and expose wallplugs shift regression.
+A fixed, normal-calibrated PCA mean passes the two-category component safeguards
+(AU-PRO0.658340→0.704190). Inside F7 the gain falls to0.004757 and wallplugs regresses,
+failing the registered quality gate; see [report39](reports/39-balanced-fusion.md).
+These reused development results do not establish
+a private-score or top-100 improvement.
+
+The [scoring-only controls](reports/40-residual-distribution-scoring.md) and
+[robust image-wise residual estimator](reports/41-robust-image-location.md) also fail
+the registered quality gates. Exact frozen controls replay successfully; the reports
+record the negative results, deterministic-kernel recovery, costs and the next paired
+architecture/gradient experiment design. Production remains unchanged.
+
+Earlier bounded research (05 Dec 2026): the [four-head factorial](reports/42-routing-gradient-factorial.md)
+finds that normal hard-mining improves two-category macro AU-PRO0.718850→0.756727.
+Adding group routing reaches0.757110 but fails the registered added-benefit gate,
+so conditional F7 remains unlaunched. Full normal caching passes numerical and memory
+checks and exactly reproduces the historical control after500 steps. Normal-shift pixel
+false positives still rise; no new mask, private score or top-100 result is established.
+
+Earlier bounded research (05 Dec 2026): [paired new-seed replication](reports/43-hard-mining-seed-replication.md)
+passes all five safeguards: mean over seeds1/2 improves AU-PRO0.717473→0.753323,
+with gains on both categories and regular/shift. Both seed0 heads replay exactly after
+moving to account4. The separately tested F7 supplier replacement fails
+(0.703441→0.679772), so production remains unchanged. The next proposed test isolates
+bonus calibration from supplier quality using cached normal scores.
+
+Earlier bounded research (06 Dec 2026): the [R48 protocol and category-expansion plan](docs/23-calibration-and-category-expansion.md)
+now has a CPU worker, normal-only native-tail calibration, dual historical-control replay and
+three fixed quality contrasts. [R48 results](reports/44-normal-tail-calibration.md) pass all three:
+macro AU-PRO **0.703441 → 0.754847**, with both categories and regular/shift improving over F7.
+All 12 historical metrics replay exactly; 494 CPU tests pass. Worker-active cost is about
+0.047745 USD, and the app is stopped. This is reused two-category development evidence;
+no mask, private or production improvement is claimed.
 
 ## License and attribution
 
@@ -185,3 +335,5 @@ no code was copied.
 ## Citation
 
 See [CITATION.cff](CITATION.cff).
+
+The [earlier sum10 trial archive](reports/50-full-native-submission.md) remains available with all8180 native files, official checking and cloud/local SHA readback. The separate ungated recipe passes [seed1/2 confirmation](reports/53-ungated-seed-confirmation.md), with public macros0.700742/0.700743. Its CPU export reuses the qualified private component caches. [Native7B probes](reports/52-native-mechanism-probe.md) led to a finite matched rank/locality/direction family; [normal-only profiling](reports/54-normal-mechanism-profile.md) and [the public protocol](docs/27-matched-native-ablation.md) document its controls. Each Modal account retains the30 USD cumulative cap and2 USD overhead reserve. The user uploads trial archives manually; no new private quality or web score is established.

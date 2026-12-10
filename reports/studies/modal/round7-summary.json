@@ -1,0 +1,962 @@
+{
+  "scope": "Reused two-category development data, one seed; no independent/private confirmation",
+  "studies": {
+    "round7-nn": {
+      "result": {
+        "status": "completed",
+        "phase": "stopped_smoke_gate",
+        "passed": false,
+        "public_evaluated": false,
+        "production_promotion": false
+      },
+      "receipt": {
+        "root_call": {
+          "status": "completed",
+          "phase": "stopped_smoke_gate",
+          "passed": false
+        },
+        "apps": [
+          {
+            "app_id": "ap-GeXkb233QWQ4dYXjpxbAPd",
+            "description": "mvi-round7-nn",
+            "state": "stopped",
+            "tasks": "0",
+            "created_at": "2026-12-04 13:43:22+07:00",
+            "stopped_at": "2026-12-04 13:45:02+07:00"
+          }
+        ],
+        "source_checks": {
+          "modal_round7_nn.py": true,
+          "modal_round7_common.py": true,
+          "modal_round7_reference.py": true,
+          "modal_fixed_reference_nn.py": true,
+          "modal_directional_residual.py": true,
+          "modal_local_subspaces.py": true,
+          "modal_round4_features.py": true,
+          "modal_dinov3_7b_maps.py": true,
+          "modal_streaming_moments.py": true,
+          "modal_pca_native_fusion.py": true,
+          "modal_pca_native_fusion_report.py": true,
+          "ad2_e21_fusion.py": true
+        },
+        "cap_usd": 5,
+        "held_reservations_usd": 4.141108437499999,
+        "measured_active_usd": {
+          "completed": 0.04949300481834833,
+          "failed": 0
+        },
+        "reservations_without_attempt_receipt": [
+          {
+            "account": 3,
+            "action": "sheet_metal-normal",
+            "hourly_usd": 4.991199999999999,
+            "reserved_usd": 0.8734599999999999,
+            "started_utc": 1796366618.6670525
+          },
+          {
+            "account": 3,
+            "action": "wallplugs-normal",
+            "hourly_usd": 4.991199999999999,
+            "reserved_usd": 0.8734599999999999,
+            "started_utc": 1796366618.6673105
+          },
+          {
+            "account": 3,
+            "action": "sheet_metal-public",
+            "hourly_usd": 4.991199999999999,
+            "reserved_usd": 0.8734599999999999,
+            "started_utc": 1796366618.667584
+          },
+          {
+            "account": 3,
+            "action": "wallplugs-public",
+            "hourly_usd": 4.991199999999999,
+            "reserved_usd": 0.8734599999999999,
+            "started_utc": 1796366618.6678393
+          },
+          {
+            "account": 3,
+            "action": "sheet_metal-score",
+            "hourly_usd": 0.31720000000000004,
+            "reserved_usd": 0.055510000000000004,
+            "started_utc": 1796366618.6680853
+          },
+          {
+            "account": 3,
+            "action": "wallplugs-score",
+            "hourly_usd": 0.31720000000000004,
+            "reserved_usd": 0.055510000000000004,
+            "started_utc": 1796366618.6683545
+          }
+        ],
+        "billing_snapshot": {
+          "start": "2026-12-01 00:00:00+00:00",
+          "end": "2027-01-01 00:00:00+00:00",
+          "metered_cost": "7.18583072",
+          "metered_cost_breakdown": {
+            "Network Egress": "0.00573834",
+            "LLM Tokens": "0E-8",
+            "Ephemeral Apps": "6.62803892",
+            "Volumes": "0.55009238"
+          },
+          "adjustments": {
+            "Credits": "-6.63000000",
+            "Free Storage": "-0.55009238",
+            "Network Egress Allowance": "-0.00573834",
+            "Plan Cost": "0E-8",
+            "Reservation Adjustment": "-0E-8"
+          },
+          "billed_cost": "0E-8"
+        },
+        "cost_scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice.",
+        "result_sha256": "8ef779d67f7835adfd92b2b72c9244acf77369889d375195e62cc60771f74515"
+      },
+      "normal_diagnostics": {},
+      "fits": {},
+      "smoke": {
+        "status": "completed",
+        "backend": {
+          "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+          "configuration": {
+            "gpu": "NVIDIA H100 80GB HBM3",
+            "capability": [
+              9,
+              0
+            ],
+            "torch": "2.14.0+cu126",
+            "timm": "1.0.30",
+            "cuda": "12.6",
+            "encoder_dtype": "bfloat16",
+            "pca_dtype": "float64",
+            "rope": "bf16-rounded-periods-retained-fp32",
+            "deterministic": true,
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "flash_sdp": true,
+            "mem_efficient_sdp": true,
+            "math_sdp": true
+          }
+        },
+        "categories": {
+          "sheet_metal": {
+            "raw_layer_probe_replay_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "full_frame_forward_PCA_NN_seconds": [
+              3.484497632,
+              1.375357109999996
+            ],
+            "passed": false
+          },
+          "wallplugs": {
+            "raw_layer_probe_replay_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "full_frame_forward_PCA_NN_seconds": [
+              1.6219049529999978,
+              1.6388477120000005
+            ],
+            "passed": true
+          }
+        },
+        "peak_vram_gib": 14.995792865753174,
+        "passed": false,
+        "test_images_opened": 0,
+        "scope": "Normal replay, original-reference fixture and full16384-point head profile; self-image probe bank is not an accuracy model"
+      },
+      "raw_normal_replays": {},
+      "known_unstarted_slots": [
+        {
+          "stage": "sheet_metal-normal",
+          "reserved_usd": 0.8734599999999999,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        },
+        {
+          "stage": "wallplugs-normal",
+          "reserved_usd": 0.8734599999999999,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        },
+        {
+          "stage": "sheet_metal-public",
+          "reserved_usd": 0.8734599999999999,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        },
+        {
+          "stage": "wallplugs-public",
+          "reserved_usd": 0.8734599999999999,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        },
+        {
+          "stage": "sheet_metal-score",
+          "reserved_usd": 0.055510000000000004,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        },
+        {
+          "stage": "wallplugs-score",
+          "reserved_usd": 0.055510000000000004,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        }
+      ],
+      "unresolved_started_reservations": [],
+      "public_evaluated": false
+    },
+    "round7-nn-warm": {
+      "result": {
+        "status": "completed",
+        "phase": "stopped_normal_gate",
+        "passed": false,
+        "public_evaluated": false,
+        "production_promotion": false
+      },
+      "receipt": {
+        "root_call": {
+          "status": "completed",
+          "phase": "stopped_normal_gate",
+          "passed": false
+        },
+        "apps": [
+          {
+            "app_id": "ap-Lguw2fzkzK8pr7oU4EdhDq",
+            "description": "mvi-round7-nn-warm",
+            "state": "stopped",
+            "tasks": "0",
+            "created_at": "2026-12-04 13:50:47+07:00",
+            "stopped_at": "2026-12-04 13:59:11+07:00"
+          }
+        ],
+        "source_checks": {
+          "modal_round7_nn.py": true,
+          "modal_round7_common.py": true,
+          "modal_round7_reference.py": true,
+          "modal_fixed_reference_nn.py": true,
+          "modal_directional_residual.py": true,
+          "modal_local_subspaces.py": true,
+          "modal_round4_features.py": true,
+          "modal_dinov3_7b_maps.py": true,
+          "modal_streaming_moments.py": true,
+          "modal_pca_native_fusion.py": true,
+          "modal_pca_native_fusion_report.py": true,
+          "ad2_e21_fusion.py": true,
+          "modal_round7_warm.py": true
+        },
+        "cap_usd": 5,
+        "held_reservations_usd": 4.141108437499999,
+        "measured_active_usd": {
+          "completed": 1.049861109025576,
+          "failed": 0
+        },
+        "reservations_without_attempt_receipt": [
+          {
+            "account": 3,
+            "action": "sheet_metal-public",
+            "hourly_usd": 4.991199999999999,
+            "reserved_usd": 0.8734599999999999,
+            "started_utc": 1796367061.5623357
+          },
+          {
+            "account": 3,
+            "action": "wallplugs-public",
+            "hourly_usd": 4.991199999999999,
+            "reserved_usd": 0.8734599999999999,
+            "started_utc": 1796367061.5625854
+          },
+          {
+            "account": 3,
+            "action": "sheet_metal-score",
+            "hourly_usd": 0.31720000000000004,
+            "reserved_usd": 0.055510000000000004,
+            "started_utc": 1796367061.5628717
+          },
+          {
+            "account": 3,
+            "action": "wallplugs-score",
+            "hourly_usd": 0.31720000000000004,
+            "reserved_usd": 0.055510000000000004,
+            "started_utc": 1796367061.563137
+          }
+        ],
+        "billing_snapshot": {
+          "start": "2026-12-01 00:00:00+00:00",
+          "end": "2027-01-01 00:00:00+00:00",
+          "metered_cost": "8.85585762",
+          "metered_cost_breakdown": {
+            "Network Egress": "0.00576524",
+            "LLM Tokens": "0E-8",
+            "Ephemeral Apps": "8.29556316",
+            "Volumes": "0.55009238"
+          },
+          "adjustments": {
+            "Credits": "-8.30000000",
+            "Free Storage": "-0.55009238",
+            "Network Egress Allowance": "-0.00576524",
+            "Plan Cost": "0E-8",
+            "Reservation Adjustment": "-0E-8"
+          },
+          "billed_cost": "0E-8"
+        },
+        "cost_scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice.",
+        "result_sha256": "6c4b53e71b7694587fb40602531dfde087056eae88cd0ebc12e48ee726fad6b3"
+      },
+      "normal_diagnostics": {
+        "sheet_metal": {
+          "passed": false,
+          "diagnostics": {
+            "records": [
+              {
+                "id": "sheet_metal/validation/good/000_regular.png",
+                "illumination_retained_energy": {
+                  "gain080": 0.5354321426883595,
+                  "gain120": 0.43054725186062565,
+                  "gradient": 0.30707284334714297,
+                  "shadow": 0.4133459575277795
+                },
+                "local_inside_retained_energy": 0.3403140757226314
+              },
+              {
+                "id": "sheet_metal/validation/good/006_regular.png",
+                "illumination_retained_energy": {
+                  "gain080": 0.4503335828685194,
+                  "gain120": 0.37931952489059545,
+                  "gradient": 0.2984537131000809,
+                  "shadow": 0.4042199193522493
+                },
+                "local_inside_retained_energy": 0.37397540551958597
+              },
+              {
+                "id": "sheet_metal/validation/good/012_regular.png",
+                "illumination_retained_energy": {
+                  "gain080": 0.5338792540078774,
+                  "gain120": 0.4562702124929638,
+                  "gradient": 0.3076593632179773,
+                  "shadow": 0.4151046024661076
+                },
+                "local_inside_retained_energy": 0.3665415145040529
+              },
+              {
+                "id": "sheet_metal/validation/good/018_regular.png",
+                "illumination_retained_energy": {
+                  "gain080": 0.49444507476148203,
+                  "gain120": 0.3038885547237843,
+                  "gradient": 0.31434674877662305,
+                  "shadow": 0.41881840207823173
+                },
+                "local_inside_retained_energy": 0.36859160177506295
+              }
+            ],
+            "mean_illumination_retained_energy": 0.40394607176002506,
+            "mean_local_inside_retained_energy": 0.3623556493803333,
+            "passed": false,
+            "scope": "Unit-feature change at a fixed reference; reference cancels from pair differences. Local proxy area4%, no tiny-defect or FPR guarantee"
+          },
+          "nn_p95": 0.3618838883037938,
+          "alpha_squared": 0.487977612148586,
+          "pca_normal_p95_relative_errors": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "peak_vram_gib": 15.423271179199219,
+          "test_images_opened": 0,
+          "normal_records": 19
+        },
+        "wallplugs": {
+          "passed": false,
+          "diagnostics": {
+            "records": [
+              {
+                "id": "wallplugs/validation/good/000_regular.png",
+                "illumination_retained_energy": {
+                  "gain080": 0.5055746500533363,
+                  "gain120": 0.43770094592070846,
+                  "gradient": 0.13293504507899606,
+                  "shadow": 0.248786036143418
+                },
+                "local_inside_retained_energy": 0.4946321805990457
+              },
+              {
+                "id": "wallplugs/validation/good/010_regular.png",
+                "illumination_retained_energy": {
+                  "gain080": 0.46419674683248385,
+                  "gain120": 0.45919369861307724,
+                  "gradient": 0.1524835130863778,
+                  "shadow": 0.23188340901577964
+                },
+                "local_inside_retained_energy": 0.24447025191733662
+              },
+              {
+                "id": "wallplugs/validation/good/021_regular.png",
+                "illumination_retained_energy": {
+                  "gain080": 0.5403419942356122,
+                  "gain120": 0.49255060177566506,
+                  "gradient": 0.13066825239745117,
+                  "shadow": 0.28398919584545806
+                },
+                "local_inside_retained_energy": 0.35501543827657345
+              },
+              {
+                "id": "wallplugs/validation/good/032_regular.png",
+                "illumination_retained_energy": {
+                  "gain080": 0.4865854751040059,
+                  "gain120": 0.47511362267251495,
+                  "gradient": 0.15118987856687444,
+                  "shadow": 0.24854821703385452
+                },
+                "local_inside_retained_energy": 0.2732924086277392
+              }
+            ],
+            "mean_illumination_retained_energy": 0.34010883014847587,
+            "mean_local_inside_retained_energy": 0.34185256985517376,
+            "passed": false,
+            "scope": "Unit-feature change at a fixed reference; reference cancels from pair differences. Local proxy area4%, no tiny-defect or FPR guarantee"
+          },
+          "nn_p95": 0.49306880800406816,
+          "alpha_squared": 0.4991383529806765,
+          "pca_normal_p95_relative_errors": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "peak_vram_gib": 15.73014211654663,
+          "test_images_opened": 0,
+          "normal_records": 33
+        }
+      },
+      "fits": {
+        "sheet_metal": {
+          "status": "completed",
+          "key": "40b46fa26e01d535633ce0d6bb2097b8f145e8ab062d7666cf42952a440637b0",
+          "sha256": "394c63965cae1223cfa28823f8d73115efc8e044f0575b4f4dcfe99cf0e05f17",
+          "backend": {
+            "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+            "configuration": {
+              "gpu": "NVIDIA H100 80GB HBM3",
+              "capability": [
+                9,
+                0
+              ],
+              "torch": "2.14.0+cu126",
+              "timm": "1.0.30",
+              "cuda": "12.6",
+              "encoder_dtype": "bfloat16",
+              "pca_dtype": "float64",
+              "rope": "bf16-rounded-periods-retained-fp32",
+              "deterministic": true,
+              "tf32_matmul": false,
+              "tf32_cudnn": false,
+              "flash_sdp": true,
+              "mem_efficient_sdp": true,
+              "math_sdp": true
+            }
+          },
+          "bank_originals": 64,
+          "bank_points": 16384,
+          "points_per_original": 256,
+          "bank_norm_error": 3.5762786865234375e-07,
+          "response_rank": 64,
+          "response_originals": 16,
+          "response_vectors": 16384,
+          "response_covariance_energy": 0.6677267064836818,
+          "response_orthogonality_error": 4.218847493575595e-15,
+          "normal_ids": [
+            "sheet_metal/train/good/009_regular.png",
+            "sheet_metal/train/good/091_regular.png",
+            "sheet_metal/train/good/098_regular.png",
+            "sheet_metal/train/good/115_regular.png",
+            "sheet_metal/train/good/020_regular.png",
+            "sheet_metal/train/good/088_regular.png",
+            "sheet_metal/train/good/116_regular.png",
+            "sheet_metal/train/good/059_regular.png",
+            "sheet_metal/train/good/074_regular.png",
+            "sheet_metal/train/good/030_regular.png",
+            "sheet_metal/train/good/027_regular.png",
+            "sheet_metal/train/good/008_regular.png",
+            "sheet_metal/train/good/034_regular.png",
+            "sheet_metal/train/good/046_regular.png",
+            "sheet_metal/train/good/053_regular.png",
+            "sheet_metal/train/good/065_regular.png",
+            "sheet_metal/train/good/070_regular.png",
+            "sheet_metal/train/good/035_regular.png",
+            "sheet_metal/train/good/108_regular.png",
+            "sheet_metal/train/good/049_regular.png",
+            "sheet_metal/train/good/128_regular.png",
+            "sheet_metal/train/good/025_regular.png",
+            "sheet_metal/train/good/006_regular.png",
+            "sheet_metal/train/good/012_regular.png",
+            "sheet_metal/train/good/106_regular.png",
+            "sheet_metal/train/good/080_regular.png",
+            "sheet_metal/train/good/066_regular.png",
+            "sheet_metal/train/good/016_regular.png",
+            "sheet_metal/train/good/076_regular.png",
+            "sheet_metal/train/good/133_regular.png",
+            "sheet_metal/train/good/068_regular.png",
+            "sheet_metal/train/good/078_regular.png",
+            "sheet_metal/train/good/071_regular.png",
+            "sheet_metal/train/good/029_regular.png",
+            "sheet_metal/train/good/111_regular.png",
+            "sheet_metal/train/good/033_regular.png",
+            "sheet_metal/train/good/056_regular.png",
+            "sheet_metal/train/good/107_regular.png",
+            "sheet_metal/train/good/017_regular.png",
+            "sheet_metal/train/good/003_regular.png",
+            "sheet_metal/train/good/067_regular.png",
+            "sheet_metal/train/good/041_regular.png",
+            "sheet_metal/train/good/037_regular.png",
+            "sheet_metal/train/good/087_regular.png",
+            "sheet_metal/train/good/043_regular.png",
+            "sheet_metal/train/good/001_regular.png",
+            "sheet_metal/train/good/084_regular.png",
+            "sheet_metal/train/good/122_regular.png",
+            "sheet_metal/train/good/132_regular.png",
+            "sheet_metal/train/good/013_regular.png",
+            "sheet_metal/train/good/105_regular.png",
+            "sheet_metal/train/good/036_regular.png",
+            "sheet_metal/train/good/135_regular.png",
+            "sheet_metal/train/good/127_regular.png",
+            "sheet_metal/train/good/126_regular.png",
+            "sheet_metal/train/good/073_regular.png",
+            "sheet_metal/train/good/050_regular.png",
+            "sheet_metal/train/good/024_regular.png",
+            "sheet_metal/train/good/072_regular.png",
+            "sheet_metal/train/good/002_regular.png",
+            "sheet_metal/train/good/005_regular.png",
+            "sheet_metal/train/good/124_regular.png",
+            "sheet_metal/train/good/060_regular.png",
+            "sheet_metal/train/good/085_regular.png"
+          ],
+          "bank_holdout_images_disjoint": true,
+          "test_images_opened": 0
+        },
+        "wallplugs": {
+          "status": "completed",
+          "key": "64ded9fdb6ca47f8111bceeac4c987b3016b788a6564b78e9997385e0e302535",
+          "sha256": "1a256f2b03d8688538516263ab97159fd2c361ce1929d4ff1bc837ca5c33c33d",
+          "backend": {
+            "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+            "configuration": {
+              "gpu": "NVIDIA H100 80GB HBM3",
+              "capability": [
+                9,
+                0
+              ],
+              "torch": "2.14.0+cu126",
+              "timm": "1.0.30",
+              "cuda": "12.6",
+              "encoder_dtype": "bfloat16",
+              "pca_dtype": "float64",
+              "rope": "bf16-rounded-periods-retained-fp32",
+              "deterministic": true,
+              "tf32_matmul": false,
+              "tf32_cudnn": false,
+              "flash_sdp": true,
+              "mem_efficient_sdp": true,
+              "math_sdp": true
+            }
+          },
+          "bank_originals": 64,
+          "bank_points": 16384,
+          "points_per_original": 256,
+          "bank_norm_error": 4.76837158203125e-07,
+          "response_rank": 64,
+          "response_originals": 16,
+          "response_vectors": 16384,
+          "response_covariance_energy": 0.811332609220948,
+          "response_orthogonality_error": 1.887379141862766e-15,
+          "normal_ids": [
+            "wallplugs/train/good/129_regular.png",
+            "wallplugs/train/good/219_regular.png",
+            "wallplugs/train/good/064_regular.png",
+            "wallplugs/train/good/217_regular.png",
+            "wallplugs/train/good/032_regular.png",
+            "wallplugs/train/good/285_regular.png",
+            "wallplugs/train/good/099_regular.png",
+            "wallplugs/train/good/065_regular.png",
+            "wallplugs/train/good/078_regular.png",
+            "wallplugs/train/good/223_regular.png",
+            "wallplugs/train/good/035_regular.png",
+            "wallplugs/train/good/279_regular.png",
+            "wallplugs/train/good/174_regular.png",
+            "wallplugs/train/good/075_regular.png",
+            "wallplugs/train/good/057_regular.png",
+            "wallplugs/train/good/017_regular.png",
+            "wallplugs/train/good/183_regular.png",
+            "wallplugs/train/good/108_regular.png",
+            "wallplugs/train/good/286_regular.png",
+            "wallplugs/train/good/071_regular.png",
+            "wallplugs/train/good/180_regular.png",
+            "wallplugs/train/good/248_regular.png",
+            "wallplugs/train/good/277_regular.png",
+            "wallplugs/train/good/189_regular.png",
+            "wallplugs/train/good/191_regular.png",
+            "wallplugs/train/good/028_regular.png",
+            "wallplugs/train/good/153_regular.png",
+            "wallplugs/train/good/226_regular.png",
+            "wallplugs/train/good/229_regular.png",
+            "wallplugs/train/good/117_regular.png",
+            "wallplugs/train/good/080_regular.png",
+            "wallplugs/train/good/022_regular.png",
+            "wallplugs/train/good/260_regular.png",
+            "wallplugs/train/good/284_regular.png",
+            "wallplugs/train/good/069_regular.png",
+            "wallplugs/train/good/130_regular.png",
+            "wallplugs/train/good/231_regular.png",
+            "wallplugs/train/good/163_regular.png",
+            "wallplugs/train/good/264_regular.png",
+            "wallplugs/train/good/211_regular.png",
+            "wallplugs/train/good/155_regular.png",
+            "wallplugs/train/good/002_regular.png",
+            "wallplugs/train/good/245_regular.png",
+            "wallplugs/train/good/282_regular.png",
+            "wallplugs/train/good/290_regular.png",
+            "wallplugs/train/good/125_regular.png",
+            "wallplugs/train/good/224_regular.png",
+            "wallplugs/train/good/107_regular.png",
+            "wallplugs/train/good/166_regular.png",
+            "wallplugs/train/good/079_regular.png",
+            "wallplugs/train/good/209_regular.png",
+            "wallplugs/train/good/195_regular.png",
+            "wallplugs/train/good/261_regular.png",
+            "wallplugs/train/good/025_regular.png",
+            "wallplugs/train/good/247_regular.png",
+            "wallplugs/train/good/040_regular.png",
+            "wallplugs/train/good/235_regular.png",
+            "wallplugs/train/good/182_regular.png",
+            "wallplugs/train/good/181_regular.png",
+            "wallplugs/train/good/203_regular.png",
+            "wallplugs/train/good/197_regular.png",
+            "wallplugs/train/good/131_regular.png",
+            "wallplugs/train/good/204_regular.png",
+            "wallplugs/train/good/113_regular.png"
+          ],
+          "bank_holdout_images_disjoint": true,
+          "test_images_opened": 0
+        }
+      },
+      "smoke": {
+        "status": "completed",
+        "backend": {
+          "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+          "configuration": {
+            "gpu": "NVIDIA H100 80GB HBM3",
+            "capability": [
+              9,
+              0
+            ],
+            "torch": "2.14.0+cu126",
+            "timm": "1.0.30",
+            "cuda": "12.6",
+            "encoder_dtype": "bfloat16",
+            "pca_dtype": "float64",
+            "rope": "bf16-rounded-periods-retained-fp32",
+            "deterministic": true,
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "flash_sdp": true,
+            "mem_efficient_sdp": true,
+            "math_sdp": true
+          }
+        },
+        "categories": {
+          "sheet_metal": {
+            "raw_layer_probe_replay_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "full_frame_forward_PCA_NN_seconds": [
+              1.4002515490000036,
+              1.3912979079999985
+            ],
+            "passed": true
+          },
+          "wallplugs": {
+            "raw_layer_probe_replay_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "full_frame_forward_PCA_NN_seconds": [
+              1.6611153460000025,
+              1.6759747479999945
+            ],
+            "passed": true
+          }
+        },
+        "peak_vram_gib": 14.995792865753174,
+        "passed": true,
+        "test_images_opened": 0,
+        "scope": "Normal replay, original-reference fixture and full16384-point head profile; self-image probe bank is not an accuracy model",
+        "warmup_policy": "One complete normal-only warm-up pass; unchanged3.2s maximum over all four measured probes. Cold overhead remains recorded and covered by startup reserve."
+      },
+      "raw_normal_replays": {},
+      "known_unstarted_slots": [
+        {
+          "stage": "sheet_metal-public",
+          "reserved_usd": 0.8734599999999999,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        },
+        {
+          "stage": "wallplugs-public",
+          "reserved_usd": 0.8734599999999999,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        },
+        {
+          "stage": "sheet_metal-score",
+          "reserved_usd": 0.055510000000000004,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        },
+        {
+          "stage": "wallplugs-score",
+          "reserved_usd": 0.055510000000000004,
+          "classification": "Preallocated slot never started; retained, not a failed/paid attempt"
+        }
+      ],
+      "unresolved_started_reservations": [],
+      "public_evaluated": false
+    },
+    "round7-nn-baseline": {
+      "result": {
+        "status": "completed",
+        "public_evaluated": true,
+        "categories": {
+          "sheet_metal": {
+            "aupro_005": {
+              "raw": {
+                "all": 0.4529857893460586,
+                "regular": 0.4491253674957353,
+                "shift": 0.4536553486866435
+              },
+              "pca": {
+                "all": 0.6338509288082169,
+                "regular": 0.6222055530468693,
+                "shift": 0.6360570207328803
+              }
+            },
+            "pca_anchor_replay_passed": true,
+            "reference_indices_verified": true,
+            "public_images": 114,
+            "projection_evaluated": false
+          },
+          "wallplugs": {
+            "aupro_005": {
+              "raw": {
+                "all": 0.602341933127648,
+                "regular": 0.6318872207281507,
+                "shift": 0.5980564324150842
+              },
+              "pca": {
+                "all": 0.6828300065669851,
+                "regular": 0.74959428737298,
+                "shift": 0.6770442624708136
+              }
+            },
+            "pca_anchor_replay_passed": true,
+            "reference_indices_verified": true,
+            "public_images": 150,
+            "projection_evaluated": false
+          }
+        },
+        "primary_gate": {
+          "means": {
+            "all": {
+              "control": 0.658340467687601,
+              "candidate": 0.5276638612368534
+            },
+            "regular": {
+              "control": 0.6858999202099246,
+              "candidate": 0.540506294111943
+            },
+            "shift": {
+              "control": 0.656550641601847,
+              "candidate": 0.5258558905508639
+            }
+          },
+          "macro_deltas": {
+            "all": -0.13067660645074763,
+            "regular": -0.14539362609798168,
+            "shift": -0.13069475105098305
+          },
+          "per_category_deltas": {
+            "sheet_metal": -0.18086513946215832,
+            "wallplugs": -0.08048807343933706
+          },
+          "checks": {
+            "control_replay": true,
+            "all_categories": true,
+            "macro_aupro": false,
+            "worst_category": false,
+            "regular_shift": false
+          },
+          "passes_fusion_pilot": false
+        },
+        "passed": false,
+        "projection_evaluated": false,
+        "fusion_evaluated": false,
+        "production_promotion": false
+      },
+      "receipt": {
+        "root_call": {
+          "status": "completed",
+          "phase": "result",
+          "passed": false
+        },
+        "apps": [
+          {
+            "app_id": "ap-lJlIFnuhHEr3drTwhMhc4B",
+            "description": "mvi-round7-nn-baseline",
+            "state": "stopped",
+            "tasks": "0",
+            "created_at": "2026-12-04 14:03:24+07:00",
+            "stopped_at": "2026-12-04 14:12:55+07:00"
+          }
+        ],
+        "source_checks": {
+          "modal_round7_baseline.py": true,
+          "modal_raw_reference_nn.py": true,
+          "modal_round7_nn.py": true,
+          "modal_round7_common.py": true,
+          "modal_round7_reference.py": true,
+          "modal_fixed_reference_nn.py": true,
+          "modal_directional_residual.py": true,
+          "modal_local_subspaces.py": true,
+          "modal_round4_features.py": true,
+          "modal_dinov3_7b_maps.py": true,
+          "modal_streaming_moments.py": true,
+          "modal_pca_native_fusion.py": true,
+          "modal_pca_native_fusion_report.py": true,
+          "ad2_e21_fusion.py": true,
+          "modal_round7_warm.py": true
+        },
+        "cap_usd": 2.4,
+        "held_reservations_usd": 2.3525951041666664,
+        "measured_active_usd": {
+          "completed": 1.0014314895791923,
+          "failed": 0
+        },
+        "reservations_without_attempt_receipt": [],
+        "billing_snapshot": {
+          "start": "2026-12-01 00:00:00+00:00",
+          "end": "2027-01-01 00:00:00+00:00",
+          "metered_cost": "9.58592566",
+          "metered_cost_breakdown": {
+            "Network Egress": "0.00583328",
+            "LLM Tokens": "0E-8",
+            "Ephemeral Apps": "9.02678561",
+            "Volumes": "0.55009238"
+          },
+          "adjustments": {
+            "Credits": "-9.03000000",
+            "Free Storage": "-0.55009238",
+            "Network Egress Allowance": "-0.00583328",
+            "Plan Cost": "0E-8",
+            "Reservation Adjustment": "-0E-8"
+          },
+          "billed_cost": "0E-8"
+        },
+        "cost_scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice.",
+        "result_sha256": "5d40ecba905f1fe5884bd7763e0dd6be5595c359bf8e4542c6ca52e7a5c4bb82"
+      },
+      "normal_diagnostics": {},
+      "fits": {},
+      "smoke": null,
+      "raw_normal_replays": {
+        "sheet_metal": {
+          "status": "completed",
+          "passed": true,
+          "backend": {
+            "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+            "configuration": {
+              "gpu": "NVIDIA H100 80GB HBM3",
+              "capability": [
+                9,
+                0
+              ],
+              "torch": "2.14.0+cu126",
+              "timm": "1.0.30",
+              "cuda": "12.6",
+              "encoder_dtype": "bfloat16",
+              "pca_dtype": "float64",
+              "rope": "bf16-rounded-periods-retained-fp32",
+              "deterministic": true,
+              "tf32_matmul": false,
+              "tf32_cudnn": false,
+              "flash_sdp": true,
+              "mem_efficient_sdp": true,
+              "math_sdp": true
+            }
+          },
+          "peak_vram_gib": 14.878267765045166,
+          "projection_loaded": false,
+          "nn_p95": 0.3618838883037938,
+          "probes": [
+            {
+              "id": "sheet_metal/validation/good/000_regular.png",
+              "relative_rms": 0.0,
+              "same_indices": true
+            },
+            {
+              "id": "sheet_metal/validation/good/001_regular.png",
+              "relative_rms": 0.0,
+              "same_indices": true
+            }
+          ],
+          "test_images_opened": 0
+        },
+        "wallplugs": {
+          "status": "completed",
+          "passed": true,
+          "backend": {
+            "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+            "configuration": {
+              "gpu": "NVIDIA H100 80GB HBM3",
+              "capability": [
+                9,
+                0
+              ],
+              "torch": "2.14.0+cu126",
+              "timm": "1.0.30",
+              "cuda": "12.6",
+              "encoder_dtype": "bfloat16",
+              "pca_dtype": "float64",
+              "rope": "bf16-rounded-periods-retained-fp32",
+              "deterministic": true,
+              "tf32_matmul": false,
+              "tf32_cudnn": false,
+              "flash_sdp": true,
+              "mem_efficient_sdp": true,
+              "math_sdp": true
+            }
+          },
+          "peak_vram_gib": 15.089312076568604,
+          "projection_loaded": false,
+          "nn_p95": 0.49306880800406816,
+          "probes": [
+            {
+              "id": "wallplugs/validation/good/000_regular.png",
+              "relative_rms": 0.0,
+              "same_indices": true
+            },
+            {
+              "id": "wallplugs/validation/good/001_regular.png",
+              "relative_rms": 0.0,
+              "same_indices": true
+            }
+          ],
+          "test_images_opened": 0
+        }
+      },
+      "known_unstarted_slots": [],
+      "unresolved_started_reservations": [],
+      "public_evaluated": true
+    }
+  },
+  "production_promotion": false,
+  "private_submission": false
+}

@@ -1,0 +1,617 @@
+{
+  "aupro_005": {
+    "mean_std": {
+      "all": 0.7836669674360954,
+      "regular": 0.7869340163843694,
+      "shift": 0.782091533371938
+    },
+    "split_std": {
+      "all": 0.7831957551155222,
+      "regular": 0.7861279248903144,
+      "shift": 0.7816631435270845
+    },
+    "mean_hm": {
+      "all": 0.8108709624436391,
+      "regular": 0.8154551282682543,
+      "shift": 0.8089365658830187
+    },
+    "split_hm": {
+      "all": 0.8109348751352152,
+      "regular": 0.8158780370872756,
+      "shift": 0.8089109112843602
+    },
+    "frozen_cosine": {
+      "all": 0.7836669674360954,
+      "regular": 0.7869340163843694,
+      "shift": 0.782091533371938
+    },
+    "mean": {
+      "all": 0.7012461977143888,
+      "regular": 0.6902244910509994,
+      "shift": 0.703387800342902
+    }
+  },
+  "diagnostics": {
+    "mean_std": {
+      "normal_regular": {
+        "images": 4,
+        "pixels": 17842176,
+        "gt_pixels": 0,
+        "background_pixels": 17842176,
+        "tp": 0,
+        "fp": 833826,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 11517440.681569874,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.04673342534004821,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.6455177149676068,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "normal_shift": {
+        "images": 20,
+        "pixels": 89210880,
+        "gt_pixels": 0,
+        "background_pixels": 89210880,
+        "tp": 0,
+        "fp": 4844118,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 59339016.1702161,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.05429963251119146,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.6651544763398377,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_regular": {
+        "images": 15,
+        "pixels": 66908160,
+        "gt_pixels": 387142,
+        "background_pixels": 66521018,
+        "tp": 239958,
+        "fp": 3368479,
+        "fn": 147184,
+        "gt_score_sum": 469762.9352365732,
+        "background_score_sum": 42492185.2056447,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          114934,
+          234166,
+          183276,
+          2836103
+        ],
+        "background_false_positive_rate": 0.05063781495346328,
+        "positive_pixel_recall": 0.6198190844702978,
+        "mean_gt_score": 1.2134124823361279,
+        "mean_background_score": 0.6387783362792899,
+        "anomalous_fp_fraction_over64px": 0.84195359389208
+      },
+      "anomalous_shift": {
+        "images": 75,
+        "pixels": 334540800,
+        "gt_pixels": 1934684,
+        "background_pixels": 332606116,
+        "tp": 1206477,
+        "fp": 18658174,
+        "fn": 728207,
+        "gt_score_sum": 2386830.583910048,
+        "background_score_sum": 217552971.04273278,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          590695,
+          1182311,
+          918398,
+          15966770
+        ],
+        "background_false_positive_rate": 0.05609690592700947,
+        "positive_pixel_recall": 0.6236041648145123,
+        "mean_gt_score": 1.2337056511089397,
+        "mean_background_score": 0.6540859009421606,
+        "anomalous_fp_fraction_over64px": 0.8557520151757616
+      },
+      "normal_all": {
+        "images": 24,
+        "pixels": 107053056,
+        "gt_pixels": 0,
+        "background_pixels": 107053056,
+        "tp": 0,
+        "fp": 5677944,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 70856456.85178597,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.053038597982667586,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.6618816827777992,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_all": {
+        "images": 90,
+        "pixels": 401448960,
+        "gt_pixels": 2321826,
+        "background_pixels": 399127134,
+        "tp": 1446435,
+        "fp": 22026653,
+        "fn": 875391,
+        "gt_score_sum": 2856593.519146621,
+        "background_score_sum": 260045156.2483775,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          705629,
+          1416477,
+          1101674,
+          18802873
+        ],
+        "background_false_positive_rate": 0.05518705977028362,
+        "positive_pixel_recall": 0.6229730393233601,
+        "mean_gt_score": 1.2303219617433094,
+        "mean_background_score": 0.6515346467233107,
+        "anomalous_fp_fraction_over64px": 0.8536418583431628
+      }
+    },
+    "split_std": {
+      "normal_regular": {
+        "images": 4,
+        "pixels": 17842176,
+        "gt_pixels": 0,
+        "background_pixels": 17842176,
+        "tp": 0,
+        "fp": 832730,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 11512613.580010787,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.04667199785497016,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.6452471705250966,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "normal_shift": {
+        "images": 20,
+        "pixels": 89210880,
+        "gt_pixels": 0,
+        "background_pixels": 89210880,
+        "tp": 0,
+        "fp": 4839644,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 59323062.42375848,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.05424948167757117,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.6649756444926727,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_regular": {
+        "images": 15,
+        "pixels": 66908160,
+        "gt_pixels": 387142,
+        "background_pixels": 66521018,
+        "tp": 240632,
+        "fp": 3367763,
+        "fn": 146510,
+        "gt_score_sum": 473378.0982860625,
+        "background_score_sum": 42459866.2334746,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          114906,
+          234528,
+          184500,
+          2833829
+        ],
+        "background_false_positive_rate": 0.050627051438088336,
+        "positive_pixel_recall": 0.6215600477344231,
+        "mean_gt_score": 1.2227505625482704,
+        "mean_background_score": 0.6382924902543523,
+        "anomalous_fp_fraction_over64px": 0.8414573709610801
+      },
+      "anomalous_shift": {
+        "images": 75,
+        "pixels": 334540800,
+        "gt_pixels": 1934684,
+        "background_pixels": 332606116,
+        "tp": 1210895,
+        "fp": 18672638,
+        "fn": 723789,
+        "gt_score_sum": 2403259.906294197,
+        "background_score_sum": 217458593.39124787,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          590909,
+          1185043,
+          924833,
+          15971853
+        ],
+        "background_false_positive_rate": 0.05614039280023341,
+        "positive_pixel_recall": 0.6258877418741252,
+        "mean_gt_score": 1.242197643798262,
+        "mean_background_score": 0.653802148939582,
+        "anomalous_fp_fraction_over64px": 0.8553613581541076
+      },
+      "normal_all": {
+        "images": 24,
+        "pixels": 107053056,
+        "gt_pixels": 0,
+        "background_pixels": 107053056,
+        "tp": 0,
+        "fp": 5672374,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 70835676.00376926,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.052986567707137666,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.6616875654980766,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_all": {
+        "images": 90,
+        "pixels": 401448960,
+        "gt_pixels": 2321826,
+        "background_pixels": 399127134,
+        "tp": 1451527,
+        "fp": 22040401,
+        "fn": 870299,
+        "gt_score_sum": 2876638.0045802593,
+        "background_score_sum": 259918459.62472242,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          705815,
+          1419571,
+          1109333,
+          18805682
+        ],
+        "background_false_positive_rate": 0.055221504935317176,
+        "positive_pixel_recall": 0.6251661407874665,
+        "mean_gt_score": 1.238955031333209,
+        "mean_background_score": 0.6512172124702562,
+        "anomalous_fp_fraction_over64px": 0.8532368353915157
+      }
+    },
+    "mean_hm": {
+      "normal_regular": {
+        "images": 4,
+        "pixels": 17842176,
+        "gt_pixels": 0,
+        "background_pixels": 17842176,
+        "tp": 0,
+        "fp": 841647,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 12789583.245990336,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.047171768734934574,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.7168174580269994,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "normal_shift": {
+        "images": 20,
+        "pixels": 89210880,
+        "gt_pixels": 0,
+        "background_pixels": 89210880,
+        "tp": 0,
+        "fp": 5269494,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 65920576.50716758,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.05906784015581956,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.7389297864472089,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_regular": {
+        "images": 15,
+        "pixels": 66908160,
+        "gt_pixels": 387142,
+        "background_pixels": 66521018,
+        "tp": 244322,
+        "fp": 3488823,
+        "fn": 142820,
+        "gt_score_sum": 473313.4275546372,
+        "background_score_sum": 47457950.899799615,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          119291,
+          263054,
+          211798,
+          2894680
+        ],
+        "background_false_positive_rate": 0.052446927375645394,
+        "positive_pixel_recall": 0.6310914341507767,
+        "mean_gt_score": 1.2225835160086924,
+        "mean_background_score": 0.7134279108566801,
+        "anomalous_fp_fraction_over64px": 0.8297010195128844
+      },
+      "anomalous_shift": {
+        "images": 75,
+        "pixels": 334540800,
+        "gt_pixels": 1934684,
+        "background_pixels": 332606116,
+        "tp": 1242316,
+        "fp": 20491828,
+        "fn": 692368,
+        "gt_score_sum": 2430545.164054394,
+        "background_score_sum": 243344288.8946236,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          612510,
+          1344925,
+          1104640,
+          17429753
+        ],
+        "background_false_positive_rate": 0.0616098953514132,
+        "positive_pixel_recall": 0.6421286370280624,
+        "mean_gt_score": 1.256300855361596,
+        "mean_background_score": 0.7316290266130392,
+        "anomalous_fp_fraction_over64px": 0.8505709202712418
+      },
+      "normal_all": {
+        "images": 24,
+        "pixels": 107053056,
+        "gt_pixels": 0,
+        "background_pixels": 107053056,
+        "tp": 0,
+        "fp": 6111141,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 78710159.75315791,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.05708516158567206,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.7352443983771739,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_all": {
+        "images": 90,
+        "pixels": 401448960,
+        "gt_pixels": 2321826,
+        "background_pixels": 399127134,
+        "tp": 1486638,
+        "fp": 23980651,
+        "fn": 835188,
+        "gt_score_sum": 2903858.591609031,
+        "background_score_sum": 290802239.7944232,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          731801,
+          1607979,
+          1316438,
+          20324433
+        ],
+        "background_false_positive_rate": 0.06008273794785398,
+        "positive_pixel_recall": 0.640288290337002,
+        "mean_gt_score": 1.2506788155568207,
+        "mean_background_score": 0.7285955151183062,
+        "anomalous_fp_fraction_over64px": 0.8475346645093162
+      }
+    },
+    "split_hm": {
+      "normal_regular": {
+        "images": 4,
+        "pixels": 17842176,
+        "gt_pixels": 0,
+        "background_pixels": 17842176,
+        "tp": 0,
+        "fp": 840383,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 12803292.813390762,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.04710092535798324,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.7175858378143317,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "normal_shift": {
+        "images": 20,
+        "pixels": 89210880,
+        "gt_pixels": 0,
+        "background_pixels": 89210880,
+        "tp": 0,
+        "fp": 5282833,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 65995636.877016366,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.0592173622768882,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.739771167788238,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_regular": {
+        "images": 15,
+        "pixels": 66908160,
+        "gt_pixels": 387142,
+        "background_pixels": 66521018,
+        "tp": 245761,
+        "fp": 3493880,
+        "fn": 141381,
+        "gt_score_sum": 476220.12549844384,
+        "background_score_sum": 47495606.70962703,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          119309,
+          263395,
+          212581,
+          2898595
+        ],
+        "background_false_positive_rate": 0.05252294846119162,
+        "positive_pixel_recall": 0.6348084165499998,
+        "mean_gt_score": 1.2300916085013867,
+        "mean_background_score": 0.7139939847226486,
+        "anomalous_fp_fraction_over64px": 0.8296206509668335
+      },
+      "anomalous_shift": {
+        "images": 75,
+        "pixels": 334540800,
+        "gt_pixels": 1934684,
+        "background_pixels": 332606116,
+        "tp": 1248741,
+        "fp": 20559365,
+        "fn": 685943,
+        "gt_score_sum": 2445520.9263303876,
+        "background_score_sum": 243592641.80300412,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          612711,
+          1346636,
+          1109664,
+          17490354
+        ],
+        "background_false_positive_rate": 0.06181294934456347,
+        "positive_pixel_recall": 0.6454495928017185,
+        "mean_gt_score": 1.2640415315009519,
+        "mean_background_score": 0.7323757143509776,
+        "anomalous_fp_fraction_over64px": 0.8507244265569486
+      },
+      "normal_all": {
+        "images": 24,
+        "pixels": 107053056,
+        "gt_pixels": 0,
+        "background_pixels": 107053056,
+        "tp": 0,
+        "fp": 6123216,
+        "fn": 0,
+        "gt_score_sum": 0.0,
+        "background_score_sum": 78798929.69040713,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "background_false_positive_rate": 0.057197956123737376,
+        "positive_pixel_recall": 0.0,
+        "mean_gt_score": 0.0,
+        "mean_background_score": 0.736073612792587,
+        "anomalous_fp_fraction_over64px": 0.0
+      },
+      "anomalous_all": {
+        "images": 90,
+        "pixels": 401448960,
+        "gt_pixels": 2321826,
+        "background_pixels": 399127134,
+        "tp": 1494502,
+        "fp": 24053245,
+        "fn": 827324,
+        "gt_score_sum": 2921741.0518288314,
+        "background_score_sum": 291088248.5126311,
+        "fp_distance_bands_le4_le16_le64_over64": [
+          732020,
+          1610031,
+          1322245,
+          20388949
+        ],
+        "background_false_positive_rate": 0.06026461984416224,
+        "positive_pixel_recall": 0.6436752797151897,
+        "mean_gt_score": 1.2583807106255298,
+        "mean_background_score": 0.7293121006216308,
+        "anomalous_fp_fraction_over64px": 0.8476589749117011
+      }
+    }
+  },
+  "public_images": 114,
+  "diagnostic_scope": "Native fixed normalized score>=1, label-privileged attribution; no deployed masks or F1/threshold selection",
+  "geometry_exposure": {
+    "groups": {
+      "regular": {
+        "images": 15,
+        "gt_pixels": 387142,
+        "background_pixels": 66521018,
+        "background_distance_bands_le4_le16_le64_over64": [
+          143984,
+          463551,
+          2040781,
+          63872702
+        ]
+      },
+      "shift": {
+        "images": 75,
+        "gt_pixels": 1934684,
+        "background_pixels": 332606116,
+        "background_distance_bands_le4_le16_le64_over64": [
+          719020,
+          2315232,
+          10204973,
+          319366891
+        ]
+      },
+      "all": {
+        "images": 90,
+        "gt_pixels": 2321826,
+        "background_pixels": 399127134,
+        "background_distance_bands_le4_le16_le64_over64": [
+          863004,
+          2778783,
+          12245754,
+          383239593
+        ]
+      }
+    },
+    "scope": "Post-hoc descriptive GT geometry denominators; prevents interpreting FP mass as spatial preference without exposure. No model, metric, threshold or decision change"
+  },
+  "factorial_interaction": {
+    "all": 0.0005351250121493623,
+    "regular": 0.0012290003130763782,
+    "shift": 0.00040273524619505174
+  }
+}

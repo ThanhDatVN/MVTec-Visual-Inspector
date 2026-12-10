@@ -1,0 +1,17 @@
+{
+  "stage": "Verify original per-component arithmetic contexts against all12 frozen raw fixtures",
+  "account": 2,
+  "budget_usd": 0.2,
+  "categories": ["can", "fabric"],
+  "worker_seconds": 360,
+  "controller_seconds": 1800,
+  "raw_float16_bit_equality_required": true,
+  "base_relative_rms_max": 0,
+  "public_mask_unequal_pixels_max": 0,
+  "native_context": {"deterministic_algorithms": true, "tf32_matmul": false, "tf32_cudnn": false},
+  "legacy_context_restored_after_native": true,
+  "private_rgb_opened": 0,
+  "public_gt_opened": 0,
+  "new_fit": false,
+  "retries": 0
+}

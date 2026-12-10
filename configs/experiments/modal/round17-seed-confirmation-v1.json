@@ -1,0 +1,24 @@
+{
+  "stage": "Conditional six-category mining replication after full-eight R53 pass",
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "vial", "walnuts"],
+  "seeds": [1, 2],
+  "steps": 500,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0001,
+  "hard_fraction": 0.8,
+  "easy_gradient": 0.1,
+  "selection": "Independent minimum normal standard cosine loss on selection8 at100/200/300/400/500; audit8 after checkpoint hash",
+  "primary": "Paired standalone mining minus standard on the six extension categories",
+  "decision_per_seed": {
+    "macro_aupro_delta_min": 0.01,
+    "worst_category_aupro_delta_min": -0.02,
+    "regular_shift_macro_delta_min": 0
+  },
+  "selection_from_public": false,
+  "deployment_seed": 0,
+  "best_seed_or_category_switching": false,
+  "fusion": "Frozen R48 normal-tail, weight0.1, clip3, B>=1; no recalibration using public",
+  "execution": "Not allocated until R53 passes and measured timeout/aggregate account envelopes are committed",
+  "private_submission": false,
+  "production_promotion": false
+}

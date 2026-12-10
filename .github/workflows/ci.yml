@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, 'research/**']
   pull_request:
   workflow_dispatch:
 
@@ -107,3 +107,21 @@ jobs:
         run: |
           inspector fixtures --out /tmp/fx2 --overwrite
           diff -r /tmp/fx /tmp/fx2
+
+  research-tools-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install lightweight research tooling without GPU packages
+        run: pip install -e ".[dev,benchmark]" -r requirements-modal.txt
+      - name: Local SDK, archive and recovery behavior with mocked remote calls
+        run: >-
+          pytest -v tests/test_modal_component_context.py tests/test_modal_local_blocks.py
+          tests/test_modal_metadata_collection.py tests/test_modal_original_normalization.py
+          tests/test_modal_output_pack.py tests/test_modal_output_pack_fast.py
+          tests/test_modal_submission_download.py tests/test_support_seed_verdict.py
+          tests/test_ungated_runtime_init.py tests/test_modal_terminal_subtree.py

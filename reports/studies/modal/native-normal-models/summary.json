@@ -1,0 +1,66 @@
+{
+  "macro_aupro_005": {
+    "cnn": {
+      "all": 0.5131767979363412,
+      "regular": 0.591299214132337,
+      "shift": 0.5061974731922507
+    },
+    "control": {
+      "all": 0.6206961148162218,
+      "regular": 0.6835476204445892,
+      "shift": 0.616188680607631
+    },
+    "global": {
+      "all": 0.1133305597918851,
+      "regular": 0.15311176868739962,
+      "shift": 0.11552987127555485
+    },
+    "local": {
+      "all": 0.10445403117528287,
+      "regular": 0.16499844118050616,
+      "shift": 0.10597369447479635
+    },
+    "oas": {
+      "all": 0.06405526550886874,
+      "regular": 0.0821082438887038,
+      "shift": 0.06655559564905411
+    }
+  },
+  "primary_gate": {
+    "means": {
+      "all": {
+        "control": 0.5131767979363412,
+        "candidate": 0.10445403117528287
+      },
+      "regular": {
+        "control": 0.591299214132337,
+        "candidate": 0.16499844118050616
+      },
+      "shift": {
+        "control": 0.5061974731922507,
+        "candidate": 0.10597369447479635
+      }
+    },
+    "macro_deltas": {
+      "all": -0.40872276676105834,
+      "regular": -0.42630077295183083,
+      "shift": -0.4002237787174544
+    },
+    "per_category_deltas": {
+      "sheet_metal": -0.4221185933588065,
+      "wallplugs": -0.39532694016331016
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": false,
+      "worst_category": false,
+      "regular_shift": false
+    },
+    "passes_fusion_pilot": false
+  },
+  "fusion_evaluated": false,
+  "fusion_gate": null,
+  "production_promotion": false,
+  "top100_established": false
+}

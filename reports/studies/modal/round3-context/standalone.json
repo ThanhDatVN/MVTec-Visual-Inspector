@@ -1,0 +1,105 @@
+{
+  "status": "completed",
+  "categories": {
+    "sheet_metal": {
+      "cnn": {
+        "all": 0.554306369578932,
+        "regular": 0.5955467068529376,
+        "shift": 0.5450510745684469
+      },
+      "control": {
+        "all": 0.621099516553395,
+        "regular": 0.6446580879858046,
+        "shift": 0.616091311228943
+      },
+      "f7": {
+        "all": 0.6885049018982384,
+        "regular": 0.6954411294543258,
+        "shift": 0.686655859385685
+      },
+      "global": {
+        "all": 0.538151699583794,
+        "regular": 0.5813303034309336,
+        "shift": 0.528401012544
+      },
+      "spatial": {
+        "all": 0.5157055453708661,
+        "regular": 0.5552243881655594,
+        "shift": 0.5074138085360638
+      },
+      "context": {
+        "all": 0.48261334862143446,
+        "regular": 0.5315401925971517,
+        "shift": 0.472113103647728
+      }
+    },
+    "wallplugs": {
+      "cnn": {
+        "all": 0.4720472262937504,
+        "regular": 0.5870517214117364,
+        "shift": 0.4673438718160545
+      },
+      "control": {
+        "all": 0.6202927130790487,
+        "regular": 0.7224371529033737,
+        "shift": 0.616286049986319
+      },
+      "f7": {
+        "all": 0.7183877028309854,
+        "regular": 0.7832577626658295,
+        "shift": 0.7185625294678261
+      },
+      "global": {
+        "all": 0.49683801176891046,
+        "regular": 0.5949945082787644,
+        "shift": 0.4903611128553448
+      },
+      "spatial": {
+        "all": 0.39584141335491885,
+        "regular": 0.4673275387220203,
+        "shift": 0.39150059435446555
+      },
+      "context": {
+        "all": 0.2379326499917785,
+        "regular": 0.24359089607831969,
+        "shift": 0.2393782672510682
+      }
+    }
+  },
+  "primary_gate": {
+    "means": {
+      "all": {
+        "control": 0.5174948556763522,
+        "candidate": 0.3602729993066065
+      },
+      "regular": {
+        "control": 0.588162405854849,
+        "candidate": 0.3875655443377357
+      },
+      "shift": {
+        "control": 0.5093810626996724,
+        "candidate": 0.3557456854493981
+      }
+    },
+    "macro_deltas": {
+      "all": -0.15722185636974573,
+      "regular": -0.2005968615171133,
+      "shift": -0.15363537725027432
+    },
+    "per_category_deltas": {
+      "sheet_metal": -0.055538350962359595,
+      "wallplugs": -0.25890536177713197
+    },
+    "checks": {
+      "control_replay": true,
+      "all_categories": true,
+      "macro_aupro": false,
+      "worst_category": false,
+      "regular_shift": false,
+      "not_below_original_cnn": false
+    },
+    "passes_fusion_pilot": false
+  },
+  "fusion_evaluated": false,
+  "production_promotion": false
+}

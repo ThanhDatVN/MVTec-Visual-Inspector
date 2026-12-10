@@ -1,0 +1,15 @@
+{
+  "stage": "M02-diagnostic",
+  "account": 1,
+  "category": "rice",
+  "seed": 0,
+  "validation_images": 12,
+  "selection": "lowest SHA256(category, validation image id); normal validation only",
+  "backends": ["default", "math", "efficient"],
+  "label_free_backend_signal": "mean relative RMS map error against historical validation maps improves by at least 25%",
+  "historical_numeric_tolerance": 0.003,
+  "gpu_timeout_seconds": 180,
+  "cpu_timeout_seconds": 600,
+  "stage_cap_usd": 8.0,
+  "purpose": "Explain the failed reproduction gate; do not change its threshold or claim an accuracy gain."
+}

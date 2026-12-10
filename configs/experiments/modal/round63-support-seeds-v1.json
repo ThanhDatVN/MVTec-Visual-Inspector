@@ -1,0 +1,18 @@
+{
+  "stage": "Paired cached seed1/2 confirmation of R61 fixed global winner",
+  "account": 4, "budget_usd": 1.5,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "extension_categories": ["can", "fabric", "fruit_jelly", "rice", "vial", "walnuts"],
+  "mode": "ungated", "seeds": [1, 2], "deployment_seed": 0,
+  "primary_decision": {"macro_aupro_delta_min": 0.003, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0},
+  "incumbent_replay_max_metric_error": 1e-10,
+  "quantization_max_absolute_metric_error": 0.003,
+  "historical_decisions": "Same four R21 contrasts applied to each seed's cached controls; all-eight and six-extension scopes must pass",
+  "candidate_formula": "B+0.1*(clip(PCA-1,0,3)+clip((HM-q95)/width,0,10)), with unchanged independent strong masks",
+  "execution": {"worker_seconds": 900, "controller_seconds": 12000, "max_inflight": 2, "retries": 0},
+  "source": "Closed R26 cached predictions/tails, canonical B/PCA, no new fit or GPU inference",
+  "future_egress_hold_usd": 1.25,
+  "future_followup_hold_usd": 1.5,
+  "overhead_reserve_usd": 2.0,
+  "private_quality_evaluated": false, "production_promotion": false
+}

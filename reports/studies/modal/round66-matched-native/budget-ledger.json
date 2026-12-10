@@ -1,0 +1,48 @@
+{
+  "cap_usd": 2.4,
+  "held_reservations_usd": 2.3881234375,
+  "attempts": [
+    {
+      "stage": "sheet_metal-normal",
+      "status": "completed",
+      "seconds": 387.819735906,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    }
+  ],
+  "reservations_without_attempt_receipt": [
+    {
+      "account": 3,
+      "action": "pack",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.02907666666666667,
+      "started_utc": 1796671940.369103
+    },
+    {
+      "account": 3,
+      "action": "wallplugs-normal",
+      "hourly_usd": 4.991199999999999,
+      "reserved_usd": 0.7070866666666666,
+      "started_utc": 1796671940.3696966
+    },
+    {
+      "account": 3,
+      "action": "sheet_metal-public",
+      "hourly_usd": 4.991199999999999,
+      "reserved_usd": 0.4575266666666666,
+      "started_utc": 1796671940.3699644
+    },
+    {
+      "account": 3,
+      "action": "wallplugs-public",
+      "hourly_usd": 4.991199999999999,
+      "reserved_usd": 0.4575266666666666,
+      "started_utc": 1796671940.3702686
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 0.5376905182927852,
+    "failed": 0
+  },
+  "scope": "Missing started exposure retained in full; terminal failures/timeouts are not silently replayed"
+}

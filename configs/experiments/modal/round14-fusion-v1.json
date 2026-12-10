@@ -1,0 +1,19 @@
+{
+  "stage": "Conditional R47 fixed seed0 mining F7",
+  "account": 3,
+  "budget_usd": 0.25,
+  "categories": [
+    "sheet_metal",
+    "wallplugs"
+  ],
+  "activation": "Only after R46 both new seeds and pooled primary pass all gates, completed/stopped/source-audited",
+  "candidate": "B+0.1*clip(mean_hm_seed0/P95-1,0,3)*(B>=1)",
+  "selection": "Seed0 checkpoint fixed before new seed results; no best seed or ensemble",
+  "decision": {
+    "macro_aupro_delta_min": 0.01,
+    "worst_category_aupro_delta_min": -0.01,
+    "regular_shift_macro_delta_min": 0
+  },
+  "production_promotion": false,
+  "private_submission": false
+}

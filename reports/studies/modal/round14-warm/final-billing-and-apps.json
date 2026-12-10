@@ -1,0 +1,85 @@
+{
+  "captured_at_utc": "2026-12-05T03:04:23.225548+00:00",
+  "account": 4,
+  "root_call_id": "fc-01M922CDZWJEDZFQN7WYE60CBG",
+  "root_call": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-VQKujQyR4NNi3jHfDAEelW",
+      "description": "mvi-round14-warm",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-05 09:58:41+07:00",
+      "stopped_at": "2026-12-05 10:03:34+07:00"
+    }
+  ],
+  "source_checks": {
+    "ad2_e21_fusion.py": true,
+    "modal_baseline.py": true,
+    "modal_context_reconstruction.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_directional_residual.py": true,
+    "modal_fixed_reference_nn.py": true,
+    "modal_head_common.py": true,
+    "modal_layer_diagnostics.py": true,
+    "modal_local_subspaces.py": true,
+    "modal_pca_native_fusion.py": true,
+    "modal_pca_native_fusion_report.py": true,
+    "modal_raw_reference_nn.py": true,
+    "modal_residual_statistics.py": true,
+    "modal_round11_common.py": true,
+    "modal_round11_query.py": true,
+    "modal_round11_scoring.py": true,
+    "modal_round13_cache.py": true,
+    "modal_round13_common.py": true,
+    "modal_round13_fit.py": true,
+    "modal_round13_query.py": true,
+    "modal_round13_screen.py": true,
+    "modal_round13_train.py": true,
+    "modal_round14_assets.py": true,
+    "modal_round14_common.py": true,
+    "modal_round14_warm.py": true,
+    "modal_round2_common.py": true,
+    "modal_round4_features.py": true,
+    "modal_round7_baseline.py": true,
+    "modal_round7_common.py": true,
+    "modal_round7_nn.py": true,
+    "modal_round7_reference.py": true,
+    "modal_round7_warm.py": true,
+    "modal_round8_query.py": true,
+    "modal_round8_reconstruction.py": true,
+    "modal_round8_smoke.py": true,
+    "modal_round8_train.py": true,
+    "modal_round9_score.py": true,
+    "modal_routing_gradient.py": true,
+    "modal_streaming_moments.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-VQKujQyR4NNi3jHfDAEelW",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-05 10:03:34+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "0.98686592",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02545377",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "0.03315874",
+      "Volumes": "0.93141215"
+    },
+    "adjustments": {
+      "Credits": "-0.03000000",
+      "Free Storage": "-0.93141215",
+      "Network Egress Allowance": "-0.02545377",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

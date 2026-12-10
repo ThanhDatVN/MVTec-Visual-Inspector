@@ -1,0 +1,72 @@
+{
+  "aupro_005": {
+    "raw": {
+      "all": 0.7182878528910256,
+      "regular": 0.7831542924289971,
+      "shift": 0.7185347732784971
+    },
+    "directional": {
+      "all": 0.7192146701878445,
+      "regular": 0.7823861988055253,
+      "shift": 0.7193688147593137
+    },
+    "scalar": {
+      "all": 0.7175852587136957,
+      "regular": 0.7820433435018348,
+      "shift": 0.7179388367054906
+    }
+  },
+  "control_replay_passed": true,
+  "corrected_scores_nonincreasing": true,
+  "all_arms_inherit_B_masks": {
+    "all": {
+      "segf1": 0.46556983356589676,
+      "classf1": 0.75,
+      "normal_image_fpr": 1.0,
+      "pixel_counts": [
+        816944,
+        1478368,
+        397181
+      ],
+      "image_counts": [
+        90,
+        60,
+        0,
+        0
+      ]
+    },
+    "regular": {
+      "segf1": 0.7564434456491602,
+      "classf1": 0.75,
+      "normal_image_fpr": 1.0,
+      "pixel_counts": [
+        129592,
+        10728,
+        72723
+      ],
+      "image_counts": [
+        15,
+        10,
+        0,
+        0
+      ]
+    },
+    "shift": {
+      "segf1": 0.4340985006324993,
+      "classf1": 0.75,
+      "normal_image_fpr": 1.0,
+      "pixel_counts": [
+        687352,
+        1467640,
+        324458
+      ],
+      "image_counts": [
+        75,
+        50,
+        0,
+        0
+      ]
+    }
+  },
+  "mask_scope": "Pinned R28 masks unchanged; no new mask scoring"
+}

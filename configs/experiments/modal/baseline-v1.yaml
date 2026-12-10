@@ -1,0 +1,18 @@
+# M02a: full-data components, frozen before any GPU call. No learned-head claim.
+stage: M02a
+role: development_already_used
+account: 1
+seed: 0
+categories: [sheet_metal, walnuts, fruit_jelly, vial, can, fabric, rice, wallplugs]
+splits: [train, validation, test_public]
+gpu: A10
+tile_batch: 2
+cpu: 4
+memory_mib: 32768
+gpu_timeout_seconds: 1800
+cpu_timeout_seconds: 600
+cap_usd: 8.0
+numeric_tolerance: 0.003
+gate_metrics: [aupro_005, segf1_3sigma]
+stop_on_gate_failure: true
+next_gate: Reproduce the legacy learned head only after full-bank components pass.

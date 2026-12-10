@@ -1,0 +1,47 @@
+{
+  "captured_at_utc": "2026-12-03T15:50:00.348863+00:00",
+  "account": 1,
+  "root_call": {
+    "status": "completed",
+    "phase": "profile",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-Y2olGKv359IZpcybOWcKbj",
+      "description": "mvi-round3-eight-preflight",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 22:40:50+07:00",
+      "stopped_at": "2026-12-03 22:48:55+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round3_eight_preflight.py": true,
+    "modal_dinov3_7b_maps.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-Y2olGKv359IZpcybOWcKbj",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-03 22:48:55+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "9.25304749",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.03044740",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "8.88311195",
+      "Volumes": "0.34260009"
+    },
+    "adjustments": {
+      "Credits": "-8.88000000",
+      "Free Storage": "-0.34260009",
+      "Network Egress Allowance": "-0.03044740",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

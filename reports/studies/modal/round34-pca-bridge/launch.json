@@ -1,0 +1,58 @@
+{
+  "remote_directory": "/round34-pca-bridge/8e099eadb0d1b72170ce",
+  "call_id": "fc-01M986NS0KWB2JT6BEGY1ZT5BA",
+  "payload": {
+    "contract": {
+      "stage": "Owner-authorized PCA coefficient and checkpoint copy for original A100 inference on account2",
+      "account": 2,
+      "original_bundle_destination": 5,
+      "budget_usd": 0.3,
+      "checkpoint_source_account": 4,
+      "additional_source_checkpoint_egress_cap_usd": 1.1,
+      "worker_seconds": 2400,
+      "controller_seconds": 5400,
+      "new_fit": false,
+      "private_rgb_opened": 0,
+      "retries": 0
+    },
+    "files": [
+      {
+        "sha256": "2c869142bf2605a617a01474f814f1af9bd4ddb06a41df036b7baffd1f8aa9cc",
+        "bytes": 1605550080,
+        "index_sha256": "dd6c3e4f9b66f9a382fc138cec0765048cdf65ac365cbf1ec7ccec52b621f793",
+        "filename": "pca.tar",
+        "lane": "pca"
+      },
+      {
+        "filename": "15c6c670829bf30ef636d01cf436f00b37c8a1421ddf17aa2af41d6a82b90668",
+        "sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+        "bytes": 26864183416,
+        "lane": "checkpoint"
+      }
+    ],
+    "sources": {
+      "modal_round34_bridge.py": "e99e0a2a4abd5ac4bd64379bb6f68d98fc41ea8dc38e8ab79acce6b44c75d24c",
+      "modal_round24_bridge.py": "fdda8669fbdf91b611d699256cac6e3446eba4a6f8f89e8fdd4a59df0e4833ce",
+      "modal_bundle_io.py": "85f3ca294b1039a8c0a983691b0227b2c5a869773d4c676fb2bc077156db0df6",
+      "modal_full_common.py": "67dcee14b610e9859c90c676f729b2f3bc0708a6ba9547fb0be73f95298ffb6a",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497",
+      "modal_round14_common.py": "21517f96773e7957215de60363b9b925a663ab50b10fea6ca600af8097c555aa",
+      "modal_durable_control.py": "e568a9798daf6725f5ae368eca8a5187b2e01ca683a9a4a26d69045c660af46b",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b"
+    },
+    "protocol_commit": "e730ffabba25f098b284090963240d547fa1ea8e",
+    "identity": "8e099eadb0d1b72170ce3f637289eea9361f7f832186cbbb059c04fdb276c01c"
+  },
+  "rates": {
+    "cpu": 0.2532,
+    "controller": 0.009912500000000001
+  },
+  "planned_usd": 0.18586135416666666,
+  "budget_guard": {
+    "gross_before_usd": 3.28160667,
+    "new_cap_usd": 0.3,
+    "reserve_usd": 2,
+    "main_cap_usd": 30
+  }
+}

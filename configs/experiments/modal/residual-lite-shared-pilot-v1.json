@@ -1,0 +1,98 @@
+{
+  "stage": "R2-lite-shared-projection",
+  "role": "second and final compression pilot configuration; registered after observing the independent-projection negative result",
+  "account": 2,
+  "categories": [
+    "fruit_jelly",
+    "vial"
+  ],
+  "seed": 0,
+  "normal_images": 96,
+  "normal_selection": "first 96 original training IDs by SHA256(category, seed, ID)",
+  "holdout_fraction": 0.2,
+  "features": {
+    "backbone": "M01 pinned timm DINOv3 H+",
+    "layers": [
+      7,
+      15,
+      23,
+      31
+    ],
+    "scale": 0.625,
+    "tile": 640,
+    "overlap": 128,
+    "tile_batch": 2,
+    "compute": "bf16",
+    "projection_dimensions": 128,
+    "projection_seed": 192,
+    "projection": "one shared fixed Gaussian matrix for all four layers divided by sqrt(128)",
+    "stored_dtype": "float16",
+    "variants": 3,
+    "generator": "stable-v2",
+    "mask_resize": "binary any positive coverage at four times the feature grid"
+  },
+  "reconstruction": {
+    "source": "ISVL119/isvl-plusplus@ba197c84a09b7acba4a47f0a6f5a424d6a05a6eb/models/vision_transformer.py",
+    "dimensions": 128,
+    "prototypes": 6,
+    "aggregation_blocks": 1,
+    "decoder_blocks": 2,
+    "attention_heads": 4,
+    "bottleneck_dropout": 0.2,
+    "steps": 1000,
+    "batch_size": 4,
+    "crop_tokens": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "coherence_weight": 0.2,
+    "selection": "minimum normal-holdout cosine reconstruction plus coherence loss",
+    "statistics_tokens_per_image": 128
+  },
+  "heads": {
+    "control": "residual_lr: four scalar features (two absolute residual means and two cosine residuals), Conv(4,1,1)",
+    "candidate": "residual_cnn: full 258-channel residual, Conv(258,64,1)-GroupNorm-ReLU-Conv(64,32,3)-GroupNorm-ReLU-Conv(32,1,1), bilinear x4",
+    "steps": 800,
+    "batch_size": 4,
+    "crop_tokens": 16,
+    "statistics_crops": 64,
+    "validation_crops": 64,
+    "validation_every": 50,
+    "lr": {
+      "residual_lr": 0.01,
+      "residual_cnn": 0.003
+    },
+    "loss": "weighted BCE + soft Dice; max positive weight 10",
+    "positive_center_probability": 0.5,
+    "selection": "minimum frozen synthetic-holdout BCE plus Dice",
+    "primary_threshold": "maximum pooled F1 on synthetic-holdout crops over 101 thresholds [0,1]",
+    "secondary_threshold": "normal-validation 3sigma; diagnostic only"
+  },
+  "test_access": "training reads only head/synthetic shards; fitted reconstruction and head weights saved before loading test shards",
+  "evaluation": {
+    "all_public_images": true,
+    "subsets": [
+      "all",
+      "regular",
+      "shift"
+    ],
+    "native_maps": true,
+    "native_masks": true,
+    "oracle": false,
+    "primary": "native pooled SegF1 at frozen synthetic threshold",
+    "secondary": "AU-PRO@0.05 and calibrated image counts"
+  },
+  "budget": {
+    "total_usd": 6.0,
+    "account_main_usd": 25.0,
+    "round2_account_usd": 24.0,
+    "family_total_usd": 12.0
+  },
+  "timeouts": {
+    "prepare": 1200,
+    "features_each": 1800,
+    "training_each": 900,
+    "smoke": 180
+  },
+  "production_promotion": false,
+  "known_before_registration": "first independent-layer projection pilot failed on fruit_jelly and vial; shared projection is an architectural hypothesis, not an established fix"
+}

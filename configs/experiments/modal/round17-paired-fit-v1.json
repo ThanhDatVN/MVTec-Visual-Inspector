@@ -1,0 +1,47 @@
+{
+  "stage": "R55 conditional paired seed1/seed2 fit on six extension categories",
+  "account": 4,
+  "budget_usd": 4.5,
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "vial",
+    "walnuts"
+  ],
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0001,
+  "steps": 500,
+  "design": {
+    "seeds": [
+      1,
+      2
+    ],
+    "hard_fraction": 0.8,
+    "easy_gradient": 0.1
+  },
+  "derived_timeout_seconds": {
+    "can": 240,
+    "fabric": 420,
+    "fruit_jelly": 300,
+    "rice": 420,
+    "vial": 240,
+    "walnuts": 420
+  },
+  "execution": {
+    "worker_seconds": 420,
+    "controller_seconds": 10800,
+    "retries": 0
+  },
+  "normal_gate": {
+    "selected_initial_loss_ratio_max": 0.6,
+    "audit_loss_max": 0.6,
+    "spatial_std_ratio_min": 0.05,
+    "host_rss_gib_max": 56,
+    "vram_gib_max": 60
+  },
+  "selection": "Minimum standard global cosine on selection8 at100/200/300/400/500; audit8 only after weights locked",
+  "production_promotion": false,
+  "private_submission": false
+}

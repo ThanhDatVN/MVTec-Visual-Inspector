@@ -1,0 +1,11 @@
+# Image-decision control for later candidates; fixed before reading its results.
+role: development_already_used
+seed: 0
+components: [candidate-v5-component-dinov3hplus, candidate-v3-patchcore-1280]
+component_normalization: validation_pixel_p95
+fusion: max
+image_score: maximum_of_fused_quarter_map
+threshold_target_fpr: 0.01
+threshold_policy: relax
+guards: disabled_for_model_comparison
+category_selection: all_eight_ad2_categories

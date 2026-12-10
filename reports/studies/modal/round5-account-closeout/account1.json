@@ -1,0 +1,66 @@
+{
+  "captured_at_utc": "2026-12-04T04:46:06.067450+00:00",
+  "account": 1,
+  "visible_mvi_apps": [
+    {
+      "app_id": "ap-5AGflAbfMjK9QQcL8co9bk",
+      "description": "mvi-round5-outputsplit",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 11:29:36+07:00",
+      "stopped_at": "2026-12-04 11:33:22+07:00"
+    },
+    {
+      "app_id": "ap-q6RjL0ayj0t73s9qHUbB4c",
+      "description": "mvi-round5-local",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 11:24:46+07:00",
+      "stopped_at": "2026-12-04 11:44:20+07:00"
+    }
+  ],
+  "visible_active_mvi_tasks": 0,
+  "owned_apps_verified_by_final_receipts": {
+    "round5-local": [
+      {
+        "app_id": "ap-q6RjL0ayj0t73s9qHUbB4c",
+        "description": "mvi-round5-local",
+        "state": "stopped",
+        "tasks": "0",
+        "created_at": "2026-12-04 11:24:46+07:00",
+        "stopped_at": "2026-12-04 11:44:20+07:00"
+      }
+    ],
+    "round5-outputsplit": [
+      {
+        "app_id": "ap-5AGflAbfMjK9QQcL8co9bk",
+        "description": "mvi-round5-outputsplit",
+        "state": "stopped",
+        "tasks": "0",
+        "created_at": "2026-12-04 11:29:36+07:00",
+        "stopped_at": "2026-12-04 11:33:22+07:00"
+      }
+    ]
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "20.47525298",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.03265289",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "20.10039750",
+      "Volumes": "0.34260009"
+    },
+    "adjustments": {
+      "Credits": "-20.10000000",
+      "Free Storage": "-0.34260009",
+      "Network Egress Allowance": "-0.03265289",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "scope": "Cumulative workspace meter may lag or be revised; not this round cost alone. Stopped app visibility may expire; owned-app shutdown uses final receipts."
+}

@@ -1,0 +1,18 @@
+{
+  "stage": "Complete all-eight seed replication using cached seed1/2 maps for the two earlier categories",
+  "account": 4,
+  "budget_usd": 0.5,
+  "categories": ["sheet_metal", "wallplugs"],
+  "required_recipe": {"operation": "sum", "tail_clip": 10},
+  "seeds": [1, 2],
+  "deployment_seed": 0,
+  "execution": {"normal_seconds": 300, "score_seconds": 900, "controller_seconds": 7200, "max_inflight": 2, "retries": 0},
+  "normal_fit": "Own validation/good q95/q99 for each previously frozen seed; original P95 retained",
+  "replay": "All24 historical paired-head metrics and current/PCA controls replay to1e-10",
+  "aggregation": "Merge with round19 six-category rows for each seed, then apply the unchanged five contrasts on all8; no best seed or category selection",
+  "allowed_overlap": "Only the already allocated round19 confirmation; include its10 USD cap if not closed",
+  "new_gpu_inference": false,
+  "mask_changes": false,
+  "private_submission": false,
+  "production_promotion": false
+}

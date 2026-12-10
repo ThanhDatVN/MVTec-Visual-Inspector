@@ -1,0 +1,64 @@
+{
+  "captured_at_utc": "2026-12-07T21:46:50.982715+00:00",
+  "account": 5,
+  "root_call_id": "fc-01M9941FACGFJQSBHSPX0N1SY7",
+  "root_call": {
+    "status": "completed",
+    "phase": "official_finalize",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-btDDOBs9FPLrurOU1odhQA",
+      "description": "mvi-round72-ungated-finish",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-08 03:44:51+07:00",
+      "stopped_at": "2026-12-08 04:40:28+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round69_ungated_recovery.py": true,
+    "server_render_ungated_chunks.py": true,
+    "server_render_ungated.py": true,
+    "server_ungated_recipe.py": true,
+    "research_support_gates.py": true,
+    "server_selected_recipe.py": true,
+    "server_validate_bundle.py": true,
+    "server_finalize_bundle.py": true,
+    "modal_stage_audit.py": true,
+    "modal_export_context.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true,
+    "modal_durable_control.py": true,
+    "server_verify_ungated_chunks_provenance.py": true,
+    "modal_round72_ungated_finish.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-btDDOBs9FPLrurOU1odhQA",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-08 04:40:28+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "18.53839938",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02503587",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "17.80221059",
+      "Volumes": "0.71336351"
+    },
+    "adjustments": {
+      "Credits": "-17.80000000",
+      "Free Storage": "-0.71336351",
+      "Network Egress Allowance": "-0.02503587",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

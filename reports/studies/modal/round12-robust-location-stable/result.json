@@ -1,0 +1,520 @@
+{
+  "status": "completed",
+  "passed": false,
+  "categories": {
+    "sheet_metal": {
+      "aupro_005": {
+        "robust_location": {
+          "all": 0.6286170311551522,
+          "regular": 0.6330958680170956,
+          "shift": 0.6269891742927288
+        },
+        "residual_z": {
+          "all": 0.6231842407663936,
+          "regular": 0.6249729278354077,
+          "shift": 0.6220907979986314
+        },
+        "cosine": {
+          "all": 0.7836669674360954,
+          "regular": 0.7869340163843694,
+          "shift": 0.782091533371938
+        },
+        "mean": {
+          "all": 0.7012461977143888,
+          "regular": 0.6902244910509994,
+          "shift": 0.703387800342902
+        },
+        "anchor64_s0": {
+          "all": 0.6338509288082169,
+          "regular": 0.6222055530468693,
+          "shift": 0.6360570207328803
+        }
+      },
+      "diagnostics": {
+        "robust_location": {
+          "normal_regular": {
+            "images": 4,
+            "pixels": 17842176,
+            "gt_pixels": 0,
+            "background_pixels": 17842176,
+            "tp": 0,
+            "fp": 791464,
+            "fn": 0,
+            "gt_score_sum": 0.0,
+            "background_score_sum": 11833648.454778552,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "background_false_positive_rate": 0.044359163366620755,
+            "positive_pixel_recall": 0.0,
+            "mean_gt_score": 0.0,
+            "mean_background_score": 0.6632402042653627,
+            "anomalous_fp_fraction_over64px": 0.0
+          },
+          "normal_shift": {
+            "images": 20,
+            "pixels": 89210880,
+            "gt_pixels": 0,
+            "background_pixels": 89210880,
+            "tp": 0,
+            "fp": 3924916,
+            "fn": 0,
+            "gt_score_sum": 0.0,
+            "background_score_sum": 59055821.39627677,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "background_false_positive_rate": 0.04399593412821396,
+            "positive_pixel_recall": 0.0,
+            "mean_gt_score": 0.0,
+            "mean_background_score": 0.6619800342321113,
+            "anomalous_fp_fraction_over64px": 0.0
+          },
+          "anomalous_regular": {
+            "images": 15,
+            "pixels": 66908160,
+            "gt_pixels": 387142,
+            "background_pixels": 66521018,
+            "tp": 212595,
+            "fp": 3287691,
+            "fn": 174547,
+            "gt_score_sum": 395391.8252438605,
+            "background_score_sum": 43621420.97340986,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              90387,
+              135974,
+              127230,
+              2934100
+            ],
+            "background_false_positive_rate": 0.049423341657218775,
+            "positive_pixel_recall": 0.5491395921909791,
+            "mean_gt_score": 1.0213095588798438,
+            "mean_background_score": 0.6557539599500697,
+            "anomalous_fp_fraction_over64px": 0.8924500508107361
+          },
+          "anomalous_shift": {
+            "images": 75,
+            "pixels": 334540800,
+            "gt_pixels": 1934684,
+            "background_pixels": 332606116,
+            "tp": 1052649,
+            "fp": 14934815,
+            "fn": 882035,
+            "gt_score_sum": 1950683.579699397,
+            "background_score_sum": 215695459.6071475,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              439362,
+              623852,
+              541590,
+              13330011
+            ],
+            "background_false_positive_rate": 0.04490240642478144,
+            "positive_pixel_recall": 0.5440935057094596,
+            "mean_gt_score": 1.0082698671717951,
+            "mean_background_score": 0.6485011827237341,
+            "anomalous_fp_fraction_over64px": 0.8925461078694312
+          },
+          "normal_all": {
+            "images": 24,
+            "pixels": 107053056,
+            "gt_pixels": 0,
+            "background_pixels": 107053056,
+            "tp": 0,
+            "fp": 4716380,
+            "fn": 0,
+            "gt_score_sum": 0.0,
+            "background_score_sum": 70889469.85105532,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "background_false_positive_rate": 0.04405647233461509,
+            "positive_pixel_recall": 0.0,
+            "mean_gt_score": 0.0,
+            "mean_background_score": 0.6621900625709866,
+            "anomalous_fp_fraction_over64px": 0.0
+          },
+          "anomalous_all": {
+            "images": 90,
+            "pixels": 401448960,
+            "gt_pixels": 2321826,
+            "background_pixels": 399127134,
+            "tp": 1265244,
+            "fp": 18222506,
+            "fn": 1056582,
+            "gt_score_sum": 2346075.4049432576,
+            "background_score_sum": 259316880.58055735,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              529749,
+              759826,
+              668820,
+              16264111
+            ],
+            "background_false_positive_rate": 0.04565589369326115,
+            "positive_pixel_recall": 0.544934891761915,
+            "mean_gt_score": 1.0104441094824752,
+            "mean_background_score": 0.6497099758207803,
+            "anomalous_fp_fraction_over64px": 0.892528777326236
+          }
+        }
+      },
+      "public_images": 114,
+      "diagnostic_scope": "Native fixed normalized score>=1, label-privileged attribution; no deployed masks or F1/threshold selection",
+      "geometry_exposure": {
+        "groups": {
+          "regular": {
+            "images": 15,
+            "gt_pixels": 387142,
+            "background_pixels": 66521018,
+            "background_distance_bands_le4_le16_le64_over64": [
+              143984,
+              463551,
+              2040781,
+              63872702
+            ]
+          },
+          "shift": {
+            "images": 75,
+            "gt_pixels": 1934684,
+            "background_pixels": 332606116,
+            "background_distance_bands_le4_le16_le64_over64": [
+              719020,
+              2315232,
+              10204973,
+              319366891
+            ]
+          },
+          "all": {
+            "images": 90,
+            "gt_pixels": 2321826,
+            "background_pixels": 399127134,
+            "background_distance_bands_le4_le16_le64_over64": [
+              863004,
+              2778783,
+              12245754,
+              383239593
+            ]
+          }
+        },
+        "scope": "Post-hoc descriptive GT geometry denominators; prevents interpreting FP mass as spatial preference without exposure. No model, metric, threshold or decision change"
+      }
+    },
+    "wallplugs": {
+      "aupro_005": {
+        "robust_location": {
+          "all": 0.4776789018165095,
+          "regular": 0.486714969353033,
+          "shift": 0.47712442017478623
+        },
+        "residual_z": {
+          "all": 0.4726267279556627,
+          "regular": 0.4834593518765716,
+          "shift": 0.472020987287149
+        },
+        "cosine": {
+          "all": 0.654032493825917,
+          "regular": 0.6757966387888792,
+          "shift": 0.6529979420568678
+        },
+        "mean": {
+          "all": 0.7071347309894475,
+          "regular": 0.7966598622341161,
+          "shift": 0.7037713568716836
+        },
+        "anchor64_s0": {
+          "all": 0.6828300065669851,
+          "regular": 0.74959428737298,
+          "shift": 0.6770442624708136
+        }
+      },
+      "diagnostics": {
+        "robust_location": {
+          "normal_regular": {
+            "images": 10,
+            "pixels": 50135040,
+            "gt_pixels": 0,
+            "background_pixels": 50135040,
+            "tp": 0,
+            "fp": 2495887,
+            "fn": 0,
+            "gt_score_sum": 0.0,
+            "background_score_sum": 29233648.017509937,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "background_false_positive_rate": 0.049783285303053516,
+            "positive_pixel_recall": 0.0,
+            "mean_gt_score": 0.0,
+            "mean_background_score": 0.5830981289236019,
+            "anomalous_fp_fraction_over64px": 0.0
+          },
+          "normal_shift": {
+            "images": 50,
+            "pixels": 250675200,
+            "gt_pixels": 0,
+            "background_pixels": 250675200,
+            "tp": 0,
+            "fp": 14755524,
+            "fn": 0,
+            "gt_score_sum": 0.0,
+            "background_score_sum": 149263787.74839666,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "background_false_positive_rate": 0.05886311848958333,
+            "positive_pixel_recall": 0.0,
+            "mean_gt_score": 0.0,
+            "mean_background_score": 0.5954469678228906,
+            "anomalous_fp_fraction_over64px": 0.0
+          },
+          "anomalous_regular": {
+            "images": 15,
+            "pixels": 75202560,
+            "gt_pixels": 202315,
+            "background_pixels": 75000245,
+            "tp": 128266,
+            "fp": 3576428,
+            "fn": 74049,
+            "gt_score_sum": 209552.59345632792,
+            "background_score_sum": 44396793.581156045,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              5917,
+              9730,
+              26814,
+              3533967
+            ],
+            "background_false_positive_rate": 0.04768555089386708,
+            "positive_pixel_recall": 0.6339915478338235,
+            "mean_gt_score": 1.0357738845677678,
+            "mean_background_score": 0.5919553140280548,
+            "anomalous_fp_fraction_over64px": 0.9881275395450433
+          },
+          "anomalous_shift": {
+            "images": 75,
+            "pixels": 376012800,
+            "gt_pixels": 1011810,
+            "background_pixels": 375000990,
+            "tp": 657531,
+            "fp": 21544595,
+            "fn": 354279,
+            "gt_score_sum": 1057337.1170492172,
+            "background_score_sum": 228184049.18383026,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              32027,
+              57115,
+              160084,
+              21295369
+            ],
+            "background_false_positive_rate": 0.057452101659784954,
+            "positive_pixel_recall": 0.6498561982980995,
+            "mean_gt_score": 1.044995717624077,
+            "mean_background_score": 0.608489191412082,
+            "anomalous_fp_fraction_over64px": 0.9884320870269319
+          },
+          "normal_all": {
+            "images": 60,
+            "pixels": 300810240,
+            "gt_pixels": 0,
+            "background_pixels": 300810240,
+            "tp": 0,
+            "fp": 17251411,
+            "fn": 0,
+            "gt_score_sum": 0.0,
+            "background_score_sum": 178497435.7659066,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "background_false_positive_rate": 0.05734981295849503,
+            "positive_pixel_recall": 0.0,
+            "mean_gt_score": 0.0,
+            "mean_background_score": 0.5933888280063425,
+            "anomalous_fp_fraction_over64px": 0.0
+          },
+          "anomalous_all": {
+            "images": 90,
+            "pixels": 451215360,
+            "gt_pixels": 1214125,
+            "background_pixels": 450001235,
+            "tp": 785797,
+            "fp": 25121023,
+            "fn": 428328,
+            "gt_score_sum": 1266889.7105055451,
+            "background_score_sum": 272580842.7649863,
+            "fp_distance_bands_le4_le16_le64_over64": [
+              37944,
+              66845,
+              186898,
+              24829336
+            ],
+            "background_false_positive_rate": 0.055824342348749334,
+            "positive_pixel_recall": 0.6472126016678678,
+            "mean_gt_score": 1.0434590429367199,
+            "mean_background_score": 0.605733543742355,
+            "anomalous_fp_fraction_over64px": 0.9883887292328819
+          }
+        }
+      },
+      "public_images": 150,
+      "diagnostic_scope": "Native fixed normalized score>=1, label-privileged attribution; no deployed masks or F1/threshold selection",
+      "geometry_exposure": {
+        "groups": {
+          "regular": {
+            "images": 15,
+            "gt_pixels": 202315,
+            "background_pixels": 75000245,
+            "background_distance_bands_le4_le16_le64_over64": [
+              24855,
+              86932,
+              471631,
+              74416827
+            ]
+          },
+          "shift": {
+            "images": 75,
+            "gt_pixels": 1011810,
+            "background_pixels": 375000990,
+            "background_distance_bands_le4_le16_le64_over64": [
+              124058,
+              434671,
+              2358355,
+              372083906
+            ]
+          },
+          "all": {
+            "images": 90,
+            "gt_pixels": 1214125,
+            "background_pixels": 450001235,
+            "background_distance_bands_le4_le16_le64_over64": [
+              148913,
+              521603,
+              2829986,
+              446500733
+            ]
+          }
+        },
+        "scope": "Post-hoc descriptive GT geometry denominators; prevents interpreting FP mass as spatial preference without exposure. No model, metric, threshold or decision change"
+      }
+    }
+  },
+  "gates": {
+    "primary": {
+      "means": {
+        "all": {
+          "control": 0.5479054843610281,
+          "candidate": 0.5531479664858309
+        },
+        "regular": {
+          "control": 0.5542161398559896,
+          "candidate": 0.5599054186850643
+        },
+        "shift": {
+          "control": 0.5470558926428902,
+          "candidate": 0.5520567972337576
+        }
+      },
+      "macro_deltas": {
+        "all": 0.0052424821248027165,
+        "regular": 0.005689278829074662,
+        "shift": 0.005000904590867328
+      },
+      "per_category_deltas": {
+        "sheet_metal": 0.005432790388758657,
+        "wallplugs": 0.005052173860846831
+      },
+      "checks": {
+        "control_replay": true,
+        "all_categories": true,
+        "macro_aupro": false,
+        "worst_category": true,
+        "regular_shift": true
+      },
+      "passes_fusion_pilot": false
+    },
+    "cosine": {
+      "means": {
+        "all": {
+          "control": 0.7188497306310062,
+          "candidate": 0.5531479664858309
+        },
+        "regular": {
+          "control": 0.7313653275866243,
+          "candidate": 0.5599054186850643
+        },
+        "shift": {
+          "control": 0.7175447377144029,
+          "candidate": 0.5520567972337576
+        }
+      },
+      "macro_deltas": {
+        "all": -0.16570176414517535,
+        "regular": -0.17145990890156004,
+        "shift": -0.1654879404806453
+      },
+      "per_category_deltas": {
+        "sheet_metal": -0.1550499362809432,
+        "wallplugs": -0.17635359200940748
+      },
+      "checks": {
+        "control_replay": true,
+        "all_categories": true,
+        "macro_aupro": false,
+        "worst_category": false,
+        "regular_shift": false
+      },
+      "passes_fusion_pilot": false
+    },
+    "balanced_mean": {
+      "means": {
+        "all": {
+          "control": 0.7041904643519181,
+          "candidate": 0.5531479664858309
+        },
+        "regular": {
+          "control": 0.7434421766425577,
+          "candidate": 0.5599054186850643
+        },
+        "shift": {
+          "control": 0.7035795786072928,
+          "candidate": 0.5520567972337576
+        }
+      },
+      "macro_deltas": {
+        "all": -0.15104249786608726,
+        "regular": -0.18353675795749347,
+        "shift": -0.15152278137353525
+      },
+      "per_category_deltas": {
+        "sheet_metal": -0.07262916655923657,
+        "wallplugs": -0.22945582917293794
+      },
+      "checks": {
+        "control_replay": true,
+        "all_categories": true,
+        "macro_aupro": false,
+        "worst_category": false,
+        "regular_shift": false
+      },
+      "passes_fusion_pilot": false
+    }
+  },
+  "public_evaluated": true,
+  "production_promotion": false,
+  "new_masks_scored": false
+}

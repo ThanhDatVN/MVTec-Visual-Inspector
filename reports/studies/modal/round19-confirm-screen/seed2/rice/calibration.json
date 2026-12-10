@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "tails": {
+    "pca": {
+      "q95": 0.9999999790256879,
+      "q99": 1.6862011217372128,
+      "width": 0.6862011427115249,
+      "range": [
+        0.13546183705329895,
+        13.121565818786621
+      ],
+      "bins": 65536,
+      "native_pixels": 175472640,
+      "originals": 35,
+      "source_split": "validation",
+      "image_fpr_claim": false
+    },
+    "mean_std": {
+      "q95": 0.9999999491381004,
+      "q99": 1.2001521111133115,
+      "width": 0.20015216197521113,
+      "range": [
+        0.22861795127391815,
+        2.8705458641052246
+      ],
+      "bins": 65536,
+      "native_pixels": 175472640,
+      "originals": 35,
+      "source_split": "validation",
+      "image_fpr_claim": false
+    },
+    "mean_hm": {
+      "q95": 0.9999999779665814,
+      "q99": 1.148057930482537,
+      "width": 0.14805795251595555,
+      "range": [
+        0.3230234384536743,
+        2.895432233810425
+      ],
+      "bins": 65536,
+      "native_pixels": 175472640,
+      "originals": 35,
+      "source_split": "validation",
+      "image_fpr_claim": false
+    }
+  },
+  "public_gt_opened": 0
+}

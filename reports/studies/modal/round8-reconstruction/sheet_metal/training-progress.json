@@ -1,0 +1,80 @@
+{
+  "status": "running",
+  "step": 500,
+  "history": [
+    {
+      "step": 100,
+      "lr": 0.000189152637608584,
+      "train_loss": {
+        "pointwise": 0.16001689434051514,
+        "contextual": 0.2095179259777069
+      },
+      "selection_loss": {
+        "pointwise": 0.15801427885890007,
+        "contextual": 0.20368478819727898
+      },
+      "elapsed_train_seconds": 131.163833278
+    },
+    {
+      "step": 200,
+      "lr": 0.00014615258821876727,
+      "train_loss": {
+        "pointwise": 0.11296004056930542,
+        "contextual": 0.12557607889175415
+      },
+      "selection_loss": {
+        "pointwise": 0.10968588665127754,
+        "contextual": 0.11988130956888199
+      },
+      "elapsed_train_seconds": 266.057106419
+    },
+    {
+      "step": 300,
+      "lr": 8.79063061573281e-05,
+      "train_loss": {
+        "pointwise": 0.09638780355453491,
+        "contextual": 0.10455119609832764
+      },
+      "selection_loss": {
+        "pointwise": 0.09870489686727524,
+        "contextual": 0.10531790181994438
+      },
+      "elapsed_train_seconds": 398.346865359
+    },
+    {
+      "step": 400,
+      "lr": 3.897735415432459e-05,
+      "train_loss": {
+        "pointwise": 0.10019686818122864,
+        "contextual": 0.10825943946838379
+      },
+      "selection_loss": {
+        "pointwise": 0.09379049763083458,
+        "contextual": 0.10068830102682114
+      },
+      "elapsed_train_seconds": 530.403864073
+    },
+    {
+      "step": 500,
+      "lr": 2e-05,
+      "train_loss": {
+        "pointwise": 0.09427064657211304,
+        "contextual": 0.10189610719680786
+      },
+      "selection_loss": {
+        "pointwise": 0.09197227656841278,
+        "contextual": 0.09846394136548042
+      },
+      "elapsed_train_seconds": 662.5010727150001
+    }
+  ],
+  "selected_loss": {
+    "pointwise": 0.09197227656841278,
+    "contextual": 0.09846394136548042
+  },
+  "selected_step": {
+    "pointwise": 500,
+    "contextual": 500
+  },
+  "test_images_opened": 0
+}

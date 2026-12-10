@@ -1,0 +1,60 @@
+{
+  "account": 2,
+  "captured_at_utc": "2026-12-07T14:51:41.822732+00:00",
+  "owned_app_info": {
+    "description": "mvi-round44-output-pack",
+    "app_id": "ap-bmraY9DPjoThGuyrSZn8sO",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-07 21:28:01+07:00",
+      "created_by": "thnhdt04",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-07 21:37:05+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "run": {
+        "id": "fu-aZayZAkZscLpKwUdlXYLUE",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "owned_active_tasks": 0,
+  "other_active_mvi_apps": [
+    {
+      "app_id": "ap-Z92TxARpQsoQM3jmsEeQXn",
+      "description": "mvi-round41-private-components",
+      "state": "ephemeral (detached)",
+      "tasks": "3",
+      "created_at": "2026-12-07 21:01:47+07:00",
+      "stopped_at": null
+    }
+  ],
+  "gross_usd": 13.73942771,
+  "cumulative_envelope": {
+    "gross_usd": 13.73942771,
+    "anchor_study": "round41-pca-private",
+    "anchor_upper_bound_usd": 26.296707209166666,
+    "additional_registered_compute_caps": [
+      {
+        "study": "round44-base-public-pack",
+        "cap_usd": 0.2
+      },
+      {
+        "study": "round44-pca-public-pack",
+        "cap_usd": 0.2
+      }
+    ],
+    "new_compute_cap_usd": 0.0,
+    "compute_upper_bound_usd": 26.696707209166664,
+    "egress_hold_usd": 1.0,
+    "reserve_usd": 2,
+    "projected_upper_bound_usd": 29.696707209166664
+  },
+  "launch_sha256": "d9d28fd3de52c95af57e0ffaf908173d9b93abebc2529852b7ccf680b578c11f",
+  "final_receipt_sha256": "fbde58d63689ae8593948a03ce0a981d2d9c596d72cb5338807743dab83ca381",
+  "scope": "Owned stage terminal and stopped; independent explicitly reserved private component calls may continue"
+}

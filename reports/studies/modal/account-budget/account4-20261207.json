@@ -1,0 +1,63 @@
+{
+  "account": 4,
+  "captured_at_utc": "2026-12-07T15:57:09.646102+00:00",
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "21.68280561",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02242185",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "19.68611675",
+      "Volumes": "1.97038376"
+    },
+    "adjustments": {
+      "Credits": "-19.69000000",
+      "Free Storage": "-1.97038376",
+      "Network Egress Allowance": "-0.02242185",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "rates": "CPU:                                             $0.0473 / core / hour\nCPU (Sandbox):                                   $0.1419 / core / hour\nCPU (Windows Sandbox):                          $0.21285 / vCPU / hour\nMemory:                                            $0.008 / GiB / hour\nMemory (Sandbox):                                  $0.024 / GiB / hour\nMemory (Windows Sandbox):                          $0.024 / GiB / hour\nGPUs:                                                                 \n  Nvidia A100 (40 GB):                                    $2.19 / hour\n  Nvidia A100 (80 GB):                                    $2.69 / hour\n  Nvidia A10G:                                            $0.99 / hour\n  Nvidia B200:                                            $7.49 / hour\n  Nvidia B300:                                            $8.99 / hour\n  Nvidia H100:                                            $4.29 / hour\n  Nvidia H200:                                            $4.99 / hour\n  Nvidia L4:                                              $0.74 / hour\n  Nvidia L40S:                                            $1.99 / hour\n  Nvidia RTX PRO 6000:                                    $3.39 / hour\n  Nvidia T4:                                              $0.54 / hour\nVolumes:                                           $0.09 / GiB / month\nNetwork Egress:                                            $0.04 / GiB\nLLM Tokens:                                                           \n  deepseek-ai/DeepSeek-V4.1-Flash-1017:                               \n    Prompt:                                               $0.25 / MTok\n    Prompt (Cached):                                     $0.005 / MTok\n    Completion:                                           $1.00 / MTok\n    Reasoning:                                            $1.00 / MTok\n  deepseek-ai/DeepSeek-V4.1-Flash-1017-EU:                            \n    Prompt:                                              $0.375 / MTok\n    Prompt (Cached):                                    $0.0075 / MTok\n    Completion:                                           $1.50 / MTok\n    Reasoning:                                            $1.50 / MTok\n  deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast:                          \n    Prompt:                                               $0.50 / MTok\n    Prompt (Cached):                                      $0.01 / MTok\n    Completion:                                           $2.00 / MTok\n    Reasoning:                                            $2.00 / MTok\n  moonshotai/Kimi-K3:                                                 \n    Prompt:                                               $3.00 / MTok\n    Prompt (Cached):                                      $0.30 / MTok\n    Completion:                                          $15.00 / MTok\n    Reasoning:                                           $15.00 / MTok\n  moonshotai/Kimi-K3.1-Pro:                                           \n    Prompt:                                               $2.00 / MTok\n    Prompt (Cached):                                      $0.20 / MTok\n    Completion:                                          $10.00 / MTok\n    Reasoning:                                           $10.00 / MTok\n  nvidia/GLM-5.2-NVFP4:                                               \n    Prompt:                                               $1.00 / MTok\n    Prompt (Cached):                                      $1.00 / MTok\n    Completion:                                           $1.00 / MTok\n    Reasoning:                                            $1.00 / MTok\n  Qwen/Qwen3.8-2.4T-A95B:                                             \n    Prompt:                                               $2.00 / MTok\n    Prompt (Cached):                                      $0.25 / MTok\n    Completion:                                           $6.00 / MTok\n    Reasoning:                                            $6.00 / MTok\n  Qwen/Qwen4-35B-A3B:                                                 \n    Prompt:                                               $0.06 / MTok\n    Prompt (Cached):                                     $0.003 / MTok\n    Completion:                                           $0.36 / MTok\n    Reasoning:                                            $0.36 / MTok\n  thinkingmachines/inkling-2-small:                                   \n    Prompt:                                               $0.30 / MTok\n    Prompt (Cached):                                      $0.03 / MTok\n    Completion:                                           $1.00 / MTok\n    Reasoning:                                            $1.00 / MTok\n  thinkingmachines/Inkling-NVFP4:                                     \n    Prompt:                                               $1.20 / MTok\n    Prompt (Cached):                                      $0.27 / MTok\n    Completion:                                           $5.00 / MTok\n    Reasoning:                                            $5.00 / MTok\n  zai-org/GLM-5.3:                                                    \n    Prompt:                                               $1.40 / MTok\n    Prompt (Cached):                                      $0.26 / MTok\n    Completion:                                           $4.40 / MTok\n    Reasoning:                                            $4.40 / MTok\n  zai-org/GLM-5.3-Flash:                                              \n    Prompt:                                               $0.45 / MTok\n    Prompt (Cached):                                      $0.09 / MTok\n    Completion:                                           $1.50 / MTok\n    Reasoning:                                            $1.50 / MTok\n  zai-org/GLM-5.4:                                                    \n    Prompt:                                               $1.40 / MTok\n    Prompt (Cached):                                      $0.26 / MTok\n    Completion:                                           $4.40 / MTok\n    Reasoning:                                            $4.40 / MTok",
+  "owned_apps": [
+    {
+      "app_id": "ap-acqlYfYL36oGC7EqZWkgAo",
+      "description": "mvi-round51-proxy-private",
+      "state": "ephemeral (detached)",
+      "tasks": "5",
+      "created_at": "2026-12-07 22:26:50+07:00",
+      "stopped_at": null
+    },
+    {
+      "app_id": "ap-YODv1HH7XwN07eURGVA6cD",
+      "description": "mvi-round54-classic-owner-portability",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 22:10:49+07:00",
+      "stopped_at": "2026-12-07 22:15:47+07:00"
+    },
+    {
+      "app_id": "ap-ykExvCSM1rjfuMYmv6gps8",
+      "description": "mvi-round57-classic-account4",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 21:45:59+07:00",
+      "stopped_at": "2026-12-07 21:59:09+07:00"
+    },
+    {
+      "app_id": "ap-IigQhNcrLDjm2phyeQ0BgT",
+      "description": "mvi-round53-classic-account4",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 21:32:06+07:00",
+      "stopped_at": "2026-12-07 21:35:31+07:00"
+    }
+  ],
+  "active_owned_tasks": 5,
+  "user_account_limit_usd": 30,
+  "future_overhead_reserve_usd": 2,
+  "new_allocation_room_after_reserve_usd": 6.317194390000001,
+  "scope": "Cumulative account meter; not per-study invoice or authorization to spend more than30"
+}

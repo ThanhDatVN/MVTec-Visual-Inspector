@@ -1,0 +1,48 @@
+{
+  "captured_at_utc": "2026-12-02T22:51:06.917581+00:00",
+  "summary": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "0.63449598",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00109564",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "0.31143013",
+      "Volumes": "0.32340034"
+    },
+    "adjustments": {
+      "Credits": "-0.31000000",
+      "Free Storage": "-0.32340034",
+      "Network Egress Allowance": "-0.00109564",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "apps": [
+    {
+      "app_id": "ap-96YsbAhnfaStM5k5NjQSzR",
+      "description": "mvi-native-cnn-pilot",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 05:33:46+07:00",
+      "stopped_at": "2026-12-03 05:47:10+07:00"
+    },
+    {
+      "app_id": "ap-GQm2JMm9KS7QhdVs3mdgLq",
+      "description": "mvi-native-cnn-pilot",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 05:26:36+07:00",
+      "stopped_at": "2026-12-03 05:30:14+07:00"
+    },
+    {
+      "app_id": "ap-SsPGLxV6i4zTwuUHPAc4nj",
+      "description": "mvi-native-cnn-pilot",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 05:17:49+07:00",
+      "stopped_at": "2026-12-03 05:24:32+07:00"
+    }
+  ]
+}

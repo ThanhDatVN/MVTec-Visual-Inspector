@@ -1,0 +1,103 @@
+{
+  "status": "completed",
+  "key": "e0838f51167d050bef697caa3a37b4175612409d84ae4f903f82dc3452bd6049",
+  "sha256": "20e22b5ad1f9de6e5872735d361aeca8f972ba343d8d8f52d5e4fc3fe164742e",
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "checks": [
+    [
+      {
+        "normal_tokens": 292189,
+        "rank": 1305,
+        "orthogonality_error": 5.662137425588298e-15,
+        "probe_expected_025": 0.24999999999999997,
+        "energy_relative_error": 2.0446570729478012e-14
+      },
+      {
+        "normal_tokens": 765544,
+        "rank": 610,
+        "orthogonality_error": 5.10702591327572e-15,
+        "probe_expected_025": 0.24999999999999994,
+        "energy_relative_error": 6.672170115718412e-14
+      },
+      {
+        "normal_tokens": 150297,
+        "rank": 1537,
+        "orthogonality_error": 5.10702591327572e-15,
+        "probe_expected_025": 0.2500000000000001,
+        "energy_relative_error": 5.740401098549329e-14
+      },
+      {
+        "normal_tokens": 45346,
+        "rank": 1426,
+        "orthogonality_error": 5.551115123125783e-15,
+        "probe_expected_025": 0.2500000000000001,
+        "energy_relative_error": 3.711128123633637e-14
+      }
+    ],
+    [
+      {
+        "normal_tokens": 292189,
+        "rank": 1141,
+        "orthogonality_error": 5.10702591327572e-15,
+        "probe_expected_025": 0.2499999999999998,
+        "energy_relative_error": 3.31899735009631e-14
+      },
+      {
+        "normal_tokens": 765544,
+        "rank": 483,
+        "orthogonality_error": 6.661338147750939e-15,
+        "probe_expected_025": 0.2500000000000001,
+        "energy_relative_error": 8.618523954373822e-16
+      },
+      {
+        "normal_tokens": 150297,
+        "rank": 1420,
+        "orthogonality_error": 5.329070518200751e-15,
+        "probe_expected_025": 0.24999999999999953,
+        "energy_relative_error": 4.49004733958339e-16
+      },
+      {
+        "normal_tokens": 45346,
+        "rank": 1307,
+        "orthogonality_error": 6.217248937900877e-15,
+        "probe_expected_025": 0.2499999999999999,
+        "energy_relative_error": 8.721128412943335e-15
+      }
+    ]
+  ],
+  "sampled_counts": [
+    3878,
+    9960,
+    1945,
+    601
+  ],
+  "original_image_coverage": [
+    64,
+    64,
+    64,
+    64
+  ],
+  "normal_originals": 64,
+  "test_images_opened": 0
+}

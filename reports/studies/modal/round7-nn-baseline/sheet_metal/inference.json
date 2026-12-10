@@ -1,0 +1,1513 @@
+{
+  "status": "completed",
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "peak_vram_gib": 14.878265857696533,
+  "projection_loaded": false,
+  "nn_p95": 0.3618838883037938,
+  "records": [
+    {
+      "id": "sheet_metal/test_public/bad/000_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/000_overexposed_mask.png",
+      "path": "sheet_metal/test_public/6fac1e0b4cfd22eab723af3c.npz",
+      "key": "e6867c92662ef0cd243399a1bfd341e0fe6341f4b6575ab7298b5d6541f617dd",
+      "sha256": "dc241f3acc084013f2d12e42cc7190baafb6bd0e829f6d6f48f41e0f89bd3b58",
+      "reference_indices_sha256": "2078f04c3bcb98d3e6c7b19a7a16647c78463fc7b1f8e2b83d439ad85936676f"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/000_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/000_regular_mask.png",
+      "path": "sheet_metal/test_public/1c32e43c10908ef5b9ab55ef.npz",
+      "key": "1eb47eff26720a7bda03c9dbbcd02ec45c19c1eb2243dda458eadc14daa5fe14",
+      "sha256": "deb2d525ef8e7c83b1712646567ae54da9809cd7cc67b0a6248b334e919cd93c",
+      "reference_indices_sha256": "c54cd8e25bd21997f4f25b08d66960db4137f8f9b4a7c011119a33b20828d5bb"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/000_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/000_shift_1_mask.png",
+      "path": "sheet_metal/test_public/d09ef0fdf0a2a4358b16781d.npz",
+      "key": "09fb11802c48f8486df6d18d7c55094658eb20297d50d20a5e61b8bd3346178f",
+      "sha256": "617670ccdd99273b6a3573862b470ae2e964e196e8ff53e980bac79f4f47e3e6",
+      "reference_indices_sha256": "46e4b666baae8d7f9aaeb3c69ce11f832f424afde7c988d53eb8c6c273696232"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/000_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/000_shift_2_mask.png",
+      "path": "sheet_metal/test_public/11f8e5b7db84914410866e84.npz",
+      "key": "5559bf77820f812e945726cba0138000a9171128b1e2f4f4356579ac473ad80e",
+      "sha256": "a657d5915f9dd8915f5e91cc9d0f3b437f402c080822a2a5e280bcef9ff0c530",
+      "reference_indices_sha256": "9ae843cd60e62c99de08a8e4ffd8516f1c65f0566fe90d854403de67025839a9"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/000_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/000_shift_3_mask.png",
+      "path": "sheet_metal/test_public/8b7c770f8e071e07fc19724a.npz",
+      "key": "cf0a4e84c63ec87221bc95a4f93ed5866cf0fe824c48cb753782523e042d9acb",
+      "sha256": "afad5028c282d69a9bece1d65ea90dd9290d69c063cb6e5c9f203cc937f48321",
+      "reference_indices_sha256": "6223553867e8a85da7352d2c7e9eb8cbc591eb1ade900f6cb661c4fdd2791824"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/000_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/000_underexposed_mask.png",
+      "path": "sheet_metal/test_public/7d14fd1288bfb5f4f13cdcf6.npz",
+      "key": "bb075a7e81ee82552de2501ef98b289ad3fd14af76a8255fc24f210209604216",
+      "sha256": "9c629423e5547a48573bec2811aca205358a07260fe1e7357332c53bb8aea46d",
+      "reference_indices_sha256": "f477c4a89446aaa4c88875aad561b6415a46f95cb98129c8abf4ff379fbbf710"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/001_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/001_overexposed_mask.png",
+      "path": "sheet_metal/test_public/ae3080e4cd4821221505780f.npz",
+      "key": "573f62e89f87d86d14cc0b467b7ae1961ce64616b8adbbad854761acb194d091",
+      "sha256": "29f7e34098c9c02d60895d897d112eb4e52dbaf113931a52351be067b70154d8",
+      "reference_indices_sha256": "32750c2080f3451be10bb171f753ecc90b07c05a5e159ddac218a4287efaf8db"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/001_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/001_regular_mask.png",
+      "path": "sheet_metal/test_public/bb750c5fd28952eab1567f4b.npz",
+      "key": "58da9e862d3a77bd0cf2f36985357f34a23647c24c5a25af739bdecaaba81cfb",
+      "sha256": "c499ce506bb90790dfa757177d40688fcf1a76fa0e462b80e2628777dbb805ff",
+      "reference_indices_sha256": "8ff458918a13020c91ac574be0e1350b2b9acd4e54b6ed1b1405f621b88b40de"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/001_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/001_shift_1_mask.png",
+      "path": "sheet_metal/test_public/6710fd6e376ffaec0635138d.npz",
+      "key": "1b726a9f8ead99856e75e33fa9b170d4b5994a8c25e6ef9068c983bd243be5ef",
+      "sha256": "e88e59ebc6064b934be95eb76e5a096d466a36a1ee47aaf60376f9d7d0ffb1bc",
+      "reference_indices_sha256": "f7179016cd6e19f7d369c9ec3ba23ad8e94e892c2ac4c4f0bfb375087299b03d"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/001_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/001_shift_2_mask.png",
+      "path": "sheet_metal/test_public/843ac3513ca8c7ff858c1fc6.npz",
+      "key": "9e11b9a4877f4de69ff999bd80daecdb416c8592904fc2cd9017751b170062dd",
+      "sha256": "890eed17ee908ef4020cb0f4ce17bd44c3a775935ffe0d933ca76baf5a4493e4",
+      "reference_indices_sha256": "d58d0f3db423d9f6c1e3954197a7238d1df4ffc59a8efda913e7bd2cd503c789"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/001_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/001_shift_3_mask.png",
+      "path": "sheet_metal/test_public/691761116a1418a6a0dc7432.npz",
+      "key": "f03c2feb3370cef48c8ab7c542bdd9e0f0e21e365d01c2cab12debf8afe5c0d2",
+      "sha256": "9095c835eb33824fc44c449ce5c937695b2d09c8b317eb9d4470a1018afaef96",
+      "reference_indices_sha256": "adfb9f25df551305b3ab8edff2291f5b2f9a7c47fee8804a8fe83b93a59ff53b"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/001_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/001_underexposed_mask.png",
+      "path": "sheet_metal/test_public/7ef4b0e40caa71de7fa55c62.npz",
+      "key": "b827d4116b868c2ab621473d027c6023028d84584d8175f5e5193c6f56bda66f",
+      "sha256": "2cb19d18dc6ba3f17e6ad68921ee0466dea02eadc54da9c8a3cd0d8c6331a87f",
+      "reference_indices_sha256": "390f5176b8d0c104fd77cfa514b7099598b4479328eb2afd4c6e306178c13b08"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/002_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/002_overexposed_mask.png",
+      "path": "sheet_metal/test_public/1713f9371cdafbe2d9bc43bf.npz",
+      "key": "c18c1bda52fe5f440b7e21473fd22528f46d39b8a44fed7fafc7b24b2ec3a188",
+      "sha256": "4f35d40051fa48046d48fc7beae6e195da7caa94b24d6a1495aaa3f3cc65d343",
+      "reference_indices_sha256": "fd725931b9cf439f38457903112535754184ca57887d27cabf2a6888cffc9039"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/002_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/002_regular_mask.png",
+      "path": "sheet_metal/test_public/f9febb91ba4137c2e1ed0449.npz",
+      "key": "fb4e08102260a888a97310be3c2bda3a8b99802d4c1ae5be0b17a488a018f5f1",
+      "sha256": "9bf7ce9a0e41ffd7455c9a8a48dd167c66b09e68dace2aeab72575a5bc920631",
+      "reference_indices_sha256": "ebad5f705a58ff7d586e8b381c32c91b21cd6075def0b369054e4fc5f1f12770"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/002_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/002_shift_1_mask.png",
+      "path": "sheet_metal/test_public/1eabdeddbfaea7cd9b6fa0b7.npz",
+      "key": "53e686ccd1382d5f2218ef3d948e4dd5c1594b4fc3c3a67074c1ab6333e0b95f",
+      "sha256": "a8d822626a5bdcdce0db04fcdb0c0028a7abb9ef3989f83f7c52de1cfa45a909",
+      "reference_indices_sha256": "d5ba92ed3e70884c793f0c0851c1208c6a736386d1afa31745be825c07c46159"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/002_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/002_shift_2_mask.png",
+      "path": "sheet_metal/test_public/9b5c2da01688f08e41fa69eb.npz",
+      "key": "7dae77822e5694a0c6bddd5f0badba362e3c81b247f56c41a76a8d23d94b110b",
+      "sha256": "066728cf1135cdcf88f894c2a6df7fb34d00b24741d6aa75976df3281b99186f",
+      "reference_indices_sha256": "a739ee214dabf629f4e52215663ca07b747ad7dc77a53b02cc920bfb5c99e043"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/002_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/002_shift_3_mask.png",
+      "path": "sheet_metal/test_public/be48e4524224d2b48ad3c869.npz",
+      "key": "1e205d1c1d65961a1887b1dec524cfacfaa81c2a6efb766b0d4012435d59a9e8",
+      "sha256": "3a0b9561b991fa1a7ff3121523879690e1af5c6dfdf79ad9484c4413e91aed2f",
+      "reference_indices_sha256": "52ca368790f911a723b5191d937bb786a6b5f48e282df191ca2d8fb10a634ed5"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/002_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/002_underexposed_mask.png",
+      "path": "sheet_metal/test_public/bbc2bee33a3154bec552d5aa.npz",
+      "key": "7f47eda360a1c814d0efa85b6fe7074ece8b1e6057962ecaf12f21d909f9ed0c",
+      "sha256": "fd4f0d1a3e570f121d1b5ba6417f5f166750d70d564280d0da46bc91929ab537",
+      "reference_indices_sha256": "d0e0c10de251fcfa51648e61d4d798c4b4800719ce64a01f43e0abee978efb3b"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/003_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/003_overexposed_mask.png",
+      "path": "sheet_metal/test_public/2479a983b0ed87413272b085.npz",
+      "key": "bbd38a314ca9e2059848c853f02ae69d2ccd312dd7ef209953b77cda00b96b13",
+      "sha256": "686570e94f2accb2afb0ad87f99e9154a08fd148e934785b94c20d701800c474",
+      "reference_indices_sha256": "9f1367c53412c57e21bbeb3ee229e722661481a05ea350083d8c440345e042f4"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/003_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/003_regular_mask.png",
+      "path": "sheet_metal/test_public/b64e155bed7235ca10eb6d9c.npz",
+      "key": "7d6095e38ad0ea95ebe8348e9273428556ca248738cee2b7d040a9c42bfa400c",
+      "sha256": "ffdbfee55eccd4ebe6427677da8c37e25a2d3e78ba13f1b4aae6d0d9e09104a0",
+      "reference_indices_sha256": "b258d0c729a00b8aedec7072c93803e8080b04a8bc8b4316536a0a868b7c8259"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/003_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/003_shift_1_mask.png",
+      "path": "sheet_metal/test_public/5018def41cb07ca699821e14.npz",
+      "key": "c8613ef3728d3f4b8ad8aff4fa920bd99dee1b2f9780e287b29a7c7e62d2b661",
+      "sha256": "cfb5b36572d134374c8e2d1e14c3b294dea55b9ff433a953aa6edd3db1cd78c3",
+      "reference_indices_sha256": "0b68402e17ca829d7a6fcecd91317a2b8d9285b5611a97bdc7fb3c32b3e3dfb1"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/003_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/003_shift_2_mask.png",
+      "path": "sheet_metal/test_public/844745347b3dd42c32eb70e7.npz",
+      "key": "e0bbb8e5f14ff9170355cb96754ca25944da55f0f2dcd2654b28d02c1a278fb7",
+      "sha256": "8ca3bc03eeaaddcc5b5a84ccd0d10329d5d38fb1d0a0327dbf924a687b87e870",
+      "reference_indices_sha256": "d4e26aa4645fd0aa79fb8f6a75b07f451e8538af1d5641d879fa1ede898c8357"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/003_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/003_shift_3_mask.png",
+      "path": "sheet_metal/test_public/960889ccf4e492e4d8f41ce6.npz",
+      "key": "06cf89f5c76d7968a80f51c59f2fa260781283bc8c64cfc4800e6f0d8784f8c1",
+      "sha256": "8656efd0ada2fc006b05c1df8c0a3a3e12a05392d3ff372954131f766f1aa3c9",
+      "reference_indices_sha256": "fd3e60c9610a6013566968572f78c6157c5a1fb7d190f94f881eb91c19370ab2"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/003_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/003_underexposed_mask.png",
+      "path": "sheet_metal/test_public/e2867ac70bd4a3c714cf51c3.npz",
+      "key": "93b447f66abb427e67d8cbd9be1ba053831ae63eb59c55649796c5d9be65fb98",
+      "sha256": "377fd599195f8c20f0446fc3fa878833fc6cf21fbfab11bda00047f1d7d74c49",
+      "reference_indices_sha256": "8bffc19eed9194140248045301623fdedff15a1b483fe28aea3f2f6c2ac8e3e6"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/004_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/004_overexposed_mask.png",
+      "path": "sheet_metal/test_public/8cba9102ad561cb49a6d887f.npz",
+      "key": "ffa69093ac7eb28720349564b142352c691c2ea9c4b979f80dbe26208b8dc856",
+      "sha256": "e73174436809c2ef735dfa55552546e29f6e8e679c516bcb816119370cb28bb1",
+      "reference_indices_sha256": "b64604dcf332018af4b58dd85e99361bbe0176bffb47314aaf76239b44d473b2"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/004_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/004_regular_mask.png",
+      "path": "sheet_metal/test_public/1a751e38898d5d51410cdf1b.npz",
+      "key": "b2c6ced74e022c57c8876e8732d2fc47eb54e5c4b593d7540c518b4152598ade",
+      "sha256": "da0ef5fadef85b823dd421033a6eda1ecc1bcc42649e455e9e031f252285738a",
+      "reference_indices_sha256": "2aa66ffe7eb3ad7697ba4d8d1374dc88e6400ab130e73bc4311db4d23bff33b3"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/004_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/004_shift_1_mask.png",
+      "path": "sheet_metal/test_public/8c2491bc34d5d282862ea8ba.npz",
+      "key": "4cf7752ae37b9ab29f3f2cb6db1247b4369b068a92752a45eac149a93aa1db96",
+      "sha256": "2243164e2d3032137b0512fcf4e093e78f67c3ad515d0082023cc156f52c7105",
+      "reference_indices_sha256": "c7d6eacae10b7617311ffa18910342e404d3cfd38a2f56a2b5bbbf15c6ae36e5"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/004_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/004_shift_2_mask.png",
+      "path": "sheet_metal/test_public/a4d077de5b0668ce979a487a.npz",
+      "key": "817b5eb96d9d1e71ef5a0365af1c456383662cd1a6353138bbc57eb3904270de",
+      "sha256": "c4bc13e2e8cd8faab7fd123c74e125b8a66ee17e11eb70de3b7313c1ec30859f",
+      "reference_indices_sha256": "f262a61496fd8df31f075f90535b260208538c536ea5a81f672513bb2f051c00"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/004_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/004_shift_3_mask.png",
+      "path": "sheet_metal/test_public/ebd7a920f301fc91b1a4117c.npz",
+      "key": "17d42b2856a68b0e71c540518bd0fa5f7b1224f4251d446bf21382ebc691e556",
+      "sha256": "846419544cdd8660341295b60f1e9059e63589efd2079fc39d0bb54746c8cd8f",
+      "reference_indices_sha256": "1dcec1a93417cdaa249d105ffbafb3f7c43d5d1d4016ac4a7ccee8055376e9d7"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/004_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/004_underexposed_mask.png",
+      "path": "sheet_metal/test_public/4c31d9668a1478a7e29b0886.npz",
+      "key": "f3323b2987bc61421fc2823c0f8a1da4f9d791ef863dd390c2cb559d4f3d852a",
+      "sha256": "b6579e77e2e68072d93c126f9288bd46f472f206751abe1aac2350bc9df3f946",
+      "reference_indices_sha256": "4af7892d0624e009a2f150069d774acb8e34a22b6e300ba10a2e36bf50861f4a"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/005_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/005_overexposed_mask.png",
+      "path": "sheet_metal/test_public/6b83f68630a72a4c9d6bbea7.npz",
+      "key": "d3139ff239f19fd0f16894ba67db0e94e069282f5d5a46aa90599bbe2a28f5fb",
+      "sha256": "ac0ca7f1ad12483b7acea9609f27261f53e5862b1f8a81e914f610d45fd3c3ce",
+      "reference_indices_sha256": "798047bb03d725a6534f40bf78233985d6e4784c2da8db1d8a2b2dc163c7228e"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/005_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/005_regular_mask.png",
+      "path": "sheet_metal/test_public/1ffebe530f874cb99cf68cc9.npz",
+      "key": "757c9b9d1596a9d4f79b592fd77fa27172475182b4f2112996342e579664150f",
+      "sha256": "bc52e6fe545c866836ec3a8f9298e03383c682df7aad7a338340800cd899bf81",
+      "reference_indices_sha256": "e008897fee13c8ed386397ecba9a45342d262271560136ee0936f9a65927c05c"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/005_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/005_shift_1_mask.png",
+      "path": "sheet_metal/test_public/663ff309ddda32d78bf19fe1.npz",
+      "key": "115d53ac42d1f7e888a0c845530cc619a16fc8ab6eba66de8d10e0c40bc577ea",
+      "sha256": "75cb12132eb8970da8058bf5f670b46b6bb8a4e2f8c1c5383b7524ddde628194",
+      "reference_indices_sha256": "d95531c6806934058e9c82dd66407111d8f681f1e206449fd8facfca715789c8"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/005_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/005_shift_2_mask.png",
+      "path": "sheet_metal/test_public/bea80d693b32e3c3064e3e93.npz",
+      "key": "9bd5276e048f9d3b51588c66d48db25ab4c8cccbf0d4b67435d55c6607164759",
+      "sha256": "0534ef0d5f8545cd2c63043d1bc523d45d4955032e64b4968ddfdb2f04b1b026",
+      "reference_indices_sha256": "cbb726b9cc66d1691c6bcd7afc894f3029a9e4ea1ed062dde096fc8b883cada8"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/005_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/005_shift_3_mask.png",
+      "path": "sheet_metal/test_public/f3a47ee2605fa10e5ec3f93c.npz",
+      "key": "a25dfd14cdee8392a6db9706dd807b38a8117980e4fa6241c02b3eb0387a2c81",
+      "sha256": "8a4b73e23dae6a2fb4db6e910767deab55d0901aa645006e76dfe554cc96143c",
+      "reference_indices_sha256": "b6708f49e7718b35b9dc76bc11dde73470aa50530fcfcd35ec763deeb5e0a654"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/005_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/005_underexposed_mask.png",
+      "path": "sheet_metal/test_public/2bc3e461861346012c65fa13.npz",
+      "key": "77161b99df6343394deaddff167964c4e3ca749e1b0cbcd626f14cf09425e9f0",
+      "sha256": "bb5956109d9796b46f88f259aa78f390823c75d0fc8a59a23c76678ebb92d7c2",
+      "reference_indices_sha256": "c27e9f7435a4a09f5b55ac8f37594c72c5ff952060dbf249a9062b433784a909"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/006_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/006_overexposed_mask.png",
+      "path": "sheet_metal/test_public/f79e33c10cbf9c6d546198d9.npz",
+      "key": "dd587ee234b88d9299868e9c0210f79b621116ec8b7445a0d48b9894061d09d7",
+      "sha256": "4e245a1f50bb6f0ee98365333abe87c6472e995cb3e4e25375a6851865ac4537",
+      "reference_indices_sha256": "1168f2a09ef6e574bf1b2b4a49b91fb376d4d21dfeb716023c3747cd92436521"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/006_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/006_regular_mask.png",
+      "path": "sheet_metal/test_public/cf63102fbb6d6805f9c8147f.npz",
+      "key": "abbf152caab34cd3b5d805df11dc174134b59728efed978652ce899e7612d2bd",
+      "sha256": "f047ebed1e67fc082203eb6b50a8738f02a35956410d7443642bcd1bc5b48a9f",
+      "reference_indices_sha256": "fe01acee1e7d959ccfc0010a3e634801db2910b9299f6d55fc9ad4886223048c"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/006_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/006_shift_1_mask.png",
+      "path": "sheet_metal/test_public/9ad2c097d258ae63e1491e87.npz",
+      "key": "4b3f3fe723a7a848ee5dfb28b0ffa794be7f59631f7bf16d0fdb2a482ba7d6e3",
+      "sha256": "1c75a66b9689025a195e52905b73bacdf17fdaee47a21e2d97ce5dd84e7f7c8f",
+      "reference_indices_sha256": "ffbfa450c0ed0d7c58b6f3c83975801fac63134eded7634d6958339fe2f2d96a"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/006_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/006_shift_2_mask.png",
+      "path": "sheet_metal/test_public/94677fc3a889080aa0cfd6bf.npz",
+      "key": "ad1377ce789ba98697bc376d6465b85ee5823fa80388d69a604bc92cd16cd658",
+      "sha256": "87d980362670b4b74ead430777b611a5168d56f4cd7c8e91af304e9c47e2bbd8",
+      "reference_indices_sha256": "5c67aa7bd29de9d1bd9f62ac94110b83444ef7b61f6db3f073c2f1a96ad85be3"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/006_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/006_shift_3_mask.png",
+      "path": "sheet_metal/test_public/a5b3cb486439b51d1e3ae479.npz",
+      "key": "ff711dcc9b3677aea825a0b6dbbacd879c5cdd7bf6a71d52c6698db6734e404c",
+      "sha256": "1052d430fab2b94f42bc9007b016747a2a499c0a4b338975294b75b10ed2d615",
+      "reference_indices_sha256": "2609b4f59ae44f3e00a2581c305fb601ab2122154b64aea45accd9686bbc5aa7"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/006_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/006_underexposed_mask.png",
+      "path": "sheet_metal/test_public/74f14453b1057461adca6738.npz",
+      "key": "33877e5b317ce9ed534339f0ff1afd05534a3b4585dd0264e0b90d36e657eb18",
+      "sha256": "215843e61cf50194a008306790f9fc1aa62056c3041c07190edeb2393054ef47",
+      "reference_indices_sha256": "5a62a1dfa09d9e6f7d7aa52fc592c5cca657dec3574526bafde40c8dd073cb59"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/007_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/007_overexposed_mask.png",
+      "path": "sheet_metal/test_public/8ce978ffbae73554db24fa95.npz",
+      "key": "e27c4ed620ab182ba87db499161172b219b1cea9c3e99cf9a1ee381f9aba5936",
+      "sha256": "c639eba4d4c859322b26dd714f5772ca81c4477c026ceb26721169301b35ba58",
+      "reference_indices_sha256": "2fce66956ef12e014f39dd176bbd582643b88ad065b65bcb4bd130c400459d9e"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/007_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/007_regular_mask.png",
+      "path": "sheet_metal/test_public/081670755d5fa90720b1b731.npz",
+      "key": "fa4f717e55c467210bb4c5a12f6e142404544587c308d3ada97719a08a080ccd",
+      "sha256": "5af0df6f790e9f2e0ef016d2fc7e08c008494a780dce820aa418e6e93e3192ff",
+      "reference_indices_sha256": "9c6cab4eaa10cc4214b32c6393092e1001384252a2601f3bbc027cbc0e117e5b"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/007_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/007_shift_1_mask.png",
+      "path": "sheet_metal/test_public/598567bbcc596e085e7dd718.npz",
+      "key": "34d7c88de10c23afb78eff1aedca10e13d3412778fd3c6c02b0b4e1acbdcbf3d",
+      "sha256": "d6bf5ffa1d734e93eebb06751eb76f5a22949527b1b39b16c491c4ac40ba93c3",
+      "reference_indices_sha256": "faa605f6745357f39adb7173a1879b8fa7ae8d472a3b8a2968a5cf84ed689752"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/007_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/007_shift_2_mask.png",
+      "path": "sheet_metal/test_public/b91acf0c5f236df05851198c.npz",
+      "key": "ba3d9c3061884c8c7118911ba33ea81d3f6c9ad1fdaeab271a61d1b4f2e6c848",
+      "sha256": "4f9acdc86002ac16d7f75e1dec714cb7a967829ce94eae7901f51735807fb49d",
+      "reference_indices_sha256": "1d3d9ff30d5bf54cdde442f2be59e69a9fa7539085d268bbafa7656c8548612e"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/007_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/007_shift_3_mask.png",
+      "path": "sheet_metal/test_public/154916e80588df59cd6096eb.npz",
+      "key": "688828eaffc5b2c3a78fb2f47f528d6be68738bc5e41cb2795768484050318c3",
+      "sha256": "f052f4e031ee48579a5134d813cfaf4bacd9fbf7e9d60c7fe64f6343baa6992b",
+      "reference_indices_sha256": "86a3e76b8669e2190bcaa163046ade8adcbd2e94714258dbfa0c55c16d6ddddb"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/007_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/007_underexposed_mask.png",
+      "path": "sheet_metal/test_public/c8e917840ef398ec9eb0f7cf.npz",
+      "key": "97142f4f32a6105c75e2a4b1e54e5c189db0b82835e80ac7810db44a05eb98b3",
+      "sha256": "638937519432258541006d6d8d3745c79cef6335111573757154db4b609256d3",
+      "reference_indices_sha256": "9f417e3ef090335811d3360475baede1d6fd4b128c491e5672f6671d9c7be2f7"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/008_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/008_overexposed_mask.png",
+      "path": "sheet_metal/test_public/8a2e1f2fd03f02343e133c6b.npz",
+      "key": "a4d798b0e094f6a8bf475651fca4f62a98e0eb6be93fc7b5e11b648e7feff280",
+      "sha256": "47ff68943d3d6e805a55d1b913d183517b13b2b78fb81a04867b160788746853",
+      "reference_indices_sha256": "c5cdf0c5bfeb4e3e3fbaad27d377a5c295795678f842f0c7f98ea0002634da3d"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/008_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/008_regular_mask.png",
+      "path": "sheet_metal/test_public/6af02e07c569accea22da899.npz",
+      "key": "43549847edcb512252dfe65d2e9ab690276f89462e84a78d23d31009d25730f0",
+      "sha256": "59fd29a7745965d6fa8fec8ca85784a5f333080956d53dcd98a398b35d67a748",
+      "reference_indices_sha256": "9817e458c35daea9a770c0631d6a5fffca4e4a80f6496990bee99d2b54f1033f"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/008_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/008_shift_1_mask.png",
+      "path": "sheet_metal/test_public/a632b605c092f1e5f8a86b1e.npz",
+      "key": "540a03b0ba28f901aa0110f8ba79ba172a46f2d1a427f18b927f5e0c5198ca01",
+      "sha256": "d74ef33dcb8a75c6622bc3e5aff70164857ff028089bc224842699ce14a098f0",
+      "reference_indices_sha256": "c421d2e1d88307e42d562c2dcccf855a156d676724c31443732b8cc234058ce8"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/008_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/008_shift_2_mask.png",
+      "path": "sheet_metal/test_public/52a874fc5005500b1bc96059.npz",
+      "key": "38a6602f0bba6687bb44e54e5a81b15535ae53fccb253740b7011779fd5d3da1",
+      "sha256": "1ffe32c4021f607e1345b96f49fd09ad955216445b04a7ad83fae974eb9bc17b",
+      "reference_indices_sha256": "399b48fb61c45ae4396dacecc6f53e0aabd217927839afd2296b082e5295e448"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/008_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/008_shift_3_mask.png",
+      "path": "sheet_metal/test_public/efb2d5693427a99db229d264.npz",
+      "key": "a3d27cfca46ff2bf87c67bd8e5c80ca1d175dbbbc1e840264b5573aa4d2b109b",
+      "sha256": "23703ccdc794b4ee86876e6820a1a7948d4b0c8577d34ec3975ecdaf3897bbc2",
+      "reference_indices_sha256": "a99e6c5466e447e5cc107c0da079145bed7a05ed2ad1735a80b0e43f6d7d3b15"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/008_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/008_underexposed_mask.png",
+      "path": "sheet_metal/test_public/09351ff2d10dbccf9a50f074.npz",
+      "key": "830f677c3ea17af8aab00c9c371ce100cbe3e45cfbd297842764ce6643ae596f",
+      "sha256": "920bd47871cacd8e86472721b96725ee300f5a77316502eb0eaeb4145f85705f",
+      "reference_indices_sha256": "e0e38d312d54ed7c79ae5de5cc911a0c9faf72e82a9085cc887bb17fcc6a43e2"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/009_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/009_overexposed_mask.png",
+      "path": "sheet_metal/test_public/315f502147f6b17434106f03.npz",
+      "key": "3f6423c1995541b5ddfbbddcdfb995c687dcd1165a9a87d58135d23c69ec4bd1",
+      "sha256": "45f69a3e7dd3fe37c8838baae7003afa745f20ba53bc65ba56ea11cf04f7d46f",
+      "reference_indices_sha256": "95f5426a7c3219f361b18f9f45dd8bbbb1ee21bd8aa916909257042068cfe307"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/009_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/009_regular_mask.png",
+      "path": "sheet_metal/test_public/56f5f4d8378280e13a30feb0.npz",
+      "key": "5e64dc792b406f02ed0d6b19612230bd095641594370e2324b7c45d56d51e34c",
+      "sha256": "da521c1f520fcf3b2a32c7898416d1ee3c445a287db86b5f7e5d53ae7645e545",
+      "reference_indices_sha256": "f21dd5aa1d0fe54d8d1cdc85314cef58d24bb579260a420a877b44f55faeaba6"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/009_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/009_shift_1_mask.png",
+      "path": "sheet_metal/test_public/d357f4414685388fb1aa66aa.npz",
+      "key": "e3da1cd9d8dabb2586326e46209fbeb3ad54c9bd65159b97d790889919e89f19",
+      "sha256": "d75f94282e157c6ea63eaada014b982b0ed34a65152aa36e90ee715dcf5b62aa",
+      "reference_indices_sha256": "bed41780e34e95062613c63d92cfb3ba23f1b3739fac6b44e164761301ae0e25"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/009_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/009_shift_2_mask.png",
+      "path": "sheet_metal/test_public/71736042ab81f8bf53aeac06.npz",
+      "key": "896d0b3d4a549c77c41bfc42ff36033696ee29d6054daa15aa1bde8fb1e50edd",
+      "sha256": "58281a1fe77cf44efaae0b6b2ec606108e16d18526991694b5d142adf9e39fc2",
+      "reference_indices_sha256": "217b4a974b5381910a68b631fd186696db9102da064f407dca130a2e48d3d076"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/009_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/009_shift_3_mask.png",
+      "path": "sheet_metal/test_public/c295f8f638ce048e5d59bdcb.npz",
+      "key": "348b490f9c6103a7d1bc7a9fbd160e66a9f9e6760a5cd13ddf1bf9e398a7732e",
+      "sha256": "050c7f38fc8143f29f604fdcf3095d0f2fd5c6fcbaac39d2755f1322a9e454c4",
+      "reference_indices_sha256": "2d64d9076ae32feba1cb2c84fc63bc7cc1fc4f69385be4c57f02ca89cbac25c2"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/009_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/009_underexposed_mask.png",
+      "path": "sheet_metal/test_public/013d498e31710df63a359296.npz",
+      "key": "2300799c1783bc3585fb90cee9c16e09eb68c50cd6c58702bcae357ceb748f63",
+      "sha256": "2a1165286452b8e2b1ea3ac15f412538bb626ca0193d59f9aedfa6415d7e87dc",
+      "reference_indices_sha256": "92b0edd2b466d5d5b51c575a2f6315fcad9920297ebeb7f355595b4b9db1552b"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/010_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/010_overexposed_mask.png",
+      "path": "sheet_metal/test_public/3c7a13fa9b630a9557ef31fd.npz",
+      "key": "94e44c2229dbcd4276ee0d3d1e62df16a5e955d3c04e99adf031543ba5b469ad",
+      "sha256": "1186ac576b413638e4b951cd9695063944362dfcca4fffb4ba59cfae75d8ce96",
+      "reference_indices_sha256": "d861d5033d5dc6e221b10d94caf3040981b83c41fa01d7b024d5cd51e67bfe99"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/010_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/010_regular_mask.png",
+      "path": "sheet_metal/test_public/527466b13948a0bb9eeb2525.npz",
+      "key": "56fb00bcd9c01ce9475d9ecc97606082e5e3bebb8c60220f68d0f52c4283c59e",
+      "sha256": "f9ebc7a6b9742d3ca2ab357ca9ab5a4619f099972f7eef1f2af959fbc62a641d",
+      "reference_indices_sha256": "f06befae1487fb8cee0e77adfe7eedccdbc924bffcae9a01c99f0bb5470c79f2"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/010_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/010_shift_1_mask.png",
+      "path": "sheet_metal/test_public/4a5cb363ab32795deffc4631.npz",
+      "key": "c13bc698fdb189146118973796d2c94820091c969ca7891892baf49935d6f36f",
+      "sha256": "50cebdabf0778987de172a1919e12b236ce2530280e1e536257ebb2afa428548",
+      "reference_indices_sha256": "b5cf62e45c0531c115940014cf0c4b20de0d954618d345f3b9e78fafd5b3415e"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/010_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/010_shift_2_mask.png",
+      "path": "sheet_metal/test_public/854b7d88883b1b80a87d2e7d.npz",
+      "key": "2c16ce351fe6f705b217c04d59909754b6e28374e996a2af1cf68691a0f57b83",
+      "sha256": "46757fc708df2c59ef8bba45d8d7077715862400b0a0631802e1354929fae9ec",
+      "reference_indices_sha256": "7a0d823cbe61d6b807ae3c5860ba956d005a328694de51af1697db1240fe21c9"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/010_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/010_shift_3_mask.png",
+      "path": "sheet_metal/test_public/4574755d3e8085a24d3c1afb.npz",
+      "key": "9f26d451cf94c5ceed741824e5113501f1c4a80f12b77e071b1122062500abc6",
+      "sha256": "e64653504d04810f5a29e5501a989c78e43d79369fe2bce62a378733dc22ce74",
+      "reference_indices_sha256": "549631f41ed45928411ff111a5ce198c66af5baf6a1323a01ecfc36124b24ef2"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/010_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/010_underexposed_mask.png",
+      "path": "sheet_metal/test_public/f54eb943b8787b3427ea5784.npz",
+      "key": "22175bf3b8c1519f47f9842bcd249c5cbdec36285c5e926011156ba60c21bc99",
+      "sha256": "3ca017defbd0e625eccbdd789ddde291a3a7137a77d48a507223a614757c7396",
+      "reference_indices_sha256": "7faa03438e1312180875f05c114a10e4b82605a9597fbfb516b9907f315051ed"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/011_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/011_overexposed_mask.png",
+      "path": "sheet_metal/test_public/19ad7354a8c1d0457fe4e799.npz",
+      "key": "bed5bdabfc47fe015758f8ea8f5968d87c4db4f5bee98479ecdc056ee20e9efd",
+      "sha256": "61cdf34360df3cc6d74422d1ddf0e0d97dafe4b90039e707c5a55cccf758c906",
+      "reference_indices_sha256": "3ac6d42a17584abcc186ce9c37c3604a9633b05b8e18be0774d95ec8fdcf75ef"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/011_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/011_regular_mask.png",
+      "path": "sheet_metal/test_public/9a87bc2d8439566448e444f2.npz",
+      "key": "05c568d96dc1852d41c3d9c276b61ce95a8119499653564a6a1e0e0f9221b984",
+      "sha256": "dc59a1224bc4915c727a89733e1140d7e82ff1d468648c8af1f5e15228047715",
+      "reference_indices_sha256": "3797fc7d651422027d7ff7a8092db2863f5754e61a08b03c95b6cbcdf5978904"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/011_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/011_shift_1_mask.png",
+      "path": "sheet_metal/test_public/a88c50918e6979d52b5502e2.npz",
+      "key": "dbcf5bd609ac8dd45c4220a4a8d58ee75ee431f81199faeae22879e03e222014",
+      "sha256": "d2fc456f42ba193e5a030dde9a9589b561cb3a0f21f05bd043cceb8f54c081fa",
+      "reference_indices_sha256": "5ba83722dd553d5ec6e98622c11dd7b7349f96c1b2bee3000226ecb5a82de2b7"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/011_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/011_shift_2_mask.png",
+      "path": "sheet_metal/test_public/1dfdd26d828c6b5e7ec48791.npz",
+      "key": "524187b661021ad93e5a53a2c059ba9fae374bce334fc7067575a8bc6924db7a",
+      "sha256": "b9a78e76d7aefa6b3fa84ec6efd40e3e2e42cd473f0192b1ebf0bdd82137e1e8",
+      "reference_indices_sha256": "30a6799d4889e1f5e743866ea4a1d08f0daac592ceb5258c037c9cead76012fb"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/011_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/011_shift_3_mask.png",
+      "path": "sheet_metal/test_public/9294e150ff4fc47b61d29dee.npz",
+      "key": "ce2cec567fb25ad098ed4a1b8b923361457049f323223b0e5f24173b6826dcda",
+      "sha256": "a4b9a0bbb7b98d16214e0ce352d63242bdf0ca68b501c4747e0c3920dda869fe",
+      "reference_indices_sha256": "378b43ea6092b987595f8758293dc1240967ce24200496718138f27e39f80d75"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/011_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/011_underexposed_mask.png",
+      "path": "sheet_metal/test_public/a40b901a79e680a7664ed7ed.npz",
+      "key": "92a66abf9c30c00af7c85fa096787a0188597afc0a5dd96c30ecc94973ca83fa",
+      "sha256": "8a93bc8e2a6ad08bb2f23729c5f92f315ea891b0bdae5abb034abbd8522c675e",
+      "reference_indices_sha256": "55b8e6f9227b78edb57575a4d1a757a25522031d84e561d7b7e6ec92ef206324"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/012_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/012_overexposed_mask.png",
+      "path": "sheet_metal/test_public/9a84d44f057da915d3aabb6a.npz",
+      "key": "9407fbf34031861bd49eaaa022edb4879a9d98705beb56533e073d7bc764334a",
+      "sha256": "cf0b9ffc5e7bbe4c464d59cac448cf69521a52da0da4052ee3efed97440b8dea",
+      "reference_indices_sha256": "724521acfe22a862837319a4bbeb52522a4255ffa334adeaddc612b65cb7359e"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/012_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/012_regular_mask.png",
+      "path": "sheet_metal/test_public/3468725b5fe02c8968ea3bd9.npz",
+      "key": "a7dc6d3ec9a33e7a240e4727f67b730d835a11fd389e05938a6a2f8434934958",
+      "sha256": "450a537528895cf466463f4afab5d9b235f68255341082767d9f83bec86635ba",
+      "reference_indices_sha256": "c9c5f118a7bc0dd205f1b63a5e5e1693b7e097a7b5886e8b9be15acf1e843c14"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/012_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/012_shift_1_mask.png",
+      "path": "sheet_metal/test_public/7a18fbae38b340af983df84f.npz",
+      "key": "e41c3041b7daae75658aee4721f930ccd4ddc1b57680031277ac5001528f9493",
+      "sha256": "50f466cfaa1d9fabc4c988cf12b7b83aaa2967b065b78da3b0ce59758f929c94",
+      "reference_indices_sha256": "3346033e33fe69d1f09748c88f090cfb7c34bdc3f6ec5b005066aa1d41884d63"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/012_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/012_shift_2_mask.png",
+      "path": "sheet_metal/test_public/36dc10e5658e40d8f337f133.npz",
+      "key": "5bd8cf2d4e294b0d1d6db639ff018fd599710269149baf44a46f66a4ad09581d",
+      "sha256": "38e48121d8d0ffe4a923eb6e1d4ca44b32cdbc56c6e6bba0cbdb46758e9ce370",
+      "reference_indices_sha256": "374e4c1fc113b1e39267a9e7819954150263c1fea21121f95e44e5e019b0f1b4"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/012_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/012_shift_3_mask.png",
+      "path": "sheet_metal/test_public/66577fb31509a7216ab6ff9f.npz",
+      "key": "7ab600c6367c338e50e7fa04ea26a96b5d55d8f4b4b109d2071085485cec9b16",
+      "sha256": "eaea6819b7e9b20387245e244390516c639c4f67c1f850250e110e4fa6e7129b",
+      "reference_indices_sha256": "43c53a51c7f964c3b2985bd98d7d1ee3924498fe48b8d7237aeceabe485336c1"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/012_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/012_underexposed_mask.png",
+      "path": "sheet_metal/test_public/1f81dc8a44998e5403f4a9bd.npz",
+      "key": "481f7484733af5027bbaf8125227c27fabf2966086303f7ff7fbfdedff2ed96a",
+      "sha256": "2b70398608c9b54afc2faab24870d379fd43e328cb63e242dea2ab25f723a7b9",
+      "reference_indices_sha256": "8aa08e94224604e46305c7bf2b6be6f39702f995791624241c015df56f250749"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/013_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/013_overexposed_mask.png",
+      "path": "sheet_metal/test_public/aaded197caf6a99e9f7eded4.npz",
+      "key": "2986ff2e87bf7cc44311c0a8a22f84b1d8f1eb406b1eb12f7e60a6728b275f2f",
+      "sha256": "4b299bc49eb9828d46cbfa8f48b628e035a3b8df4ecbb57aacea3a8790819b91",
+      "reference_indices_sha256": "9421cb5e87243da7b0251fb05801a9deb7cad2560d9c77d0472c3c798007f61d"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/013_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/013_regular_mask.png",
+      "path": "sheet_metal/test_public/2531eb2296f98b0f75690425.npz",
+      "key": "cd1fcdec46b788ec37f766ce0eeafc2d58f51c5c565bb5b08794cb4b00268e9b",
+      "sha256": "f7e8121750731ef73077b8921b1b70adc22070192faf750c7416f8b0827d6b83",
+      "reference_indices_sha256": "2a815afe76260560bf659daf8fa8b445f58097efd2c77f83248a8b9dac4b9e82"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/013_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/013_shift_1_mask.png",
+      "path": "sheet_metal/test_public/6afcec4f4695d195e1b37acb.npz",
+      "key": "7216cb26f7b36edefc8e59085f35c29f85187c7894abf9eb603783c17b4f289d",
+      "sha256": "dc5b3abc8d089e0813e87a63f9d9b8e3dfb5a7c43b937192e1da00e6aec02494",
+      "reference_indices_sha256": "b334a6fa6ee0c15dc0297886cf04d2f3bf62601242e18754cf5134710da4ca67"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/013_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/013_shift_2_mask.png",
+      "path": "sheet_metal/test_public/9a30d74ce0ed4bf628e141b6.npz",
+      "key": "a4807786667cd5607d1e1287f36043ed82021fce6e450e51895a9e2cf02806a8",
+      "sha256": "b4f74650038d4d3903f01cd1f64e17b44675ab6482fa2bc9c3fcccecd1cd6718",
+      "reference_indices_sha256": "e729a8620388f548cc39f5bbfe5113e752f4e75ca452b7cdcc98fb54699b8169"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/013_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/013_shift_3_mask.png",
+      "path": "sheet_metal/test_public/4cd45c7393386ed62d643dff.npz",
+      "key": "3d2dcc048248f7072776b8da1b6efab9b185ee5e4b8a04ae8e259f52b64b378e",
+      "sha256": "f402748785d8b4c201304444ce3ee0fc8d4541de693f7b9f6120de34ca11e3ee",
+      "reference_indices_sha256": "fdedf7f678d8c9bf35704fea4b283b40df765e02b5d7c5a76cf3c06dc25db90b"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/013_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/013_underexposed_mask.png",
+      "path": "sheet_metal/test_public/713f9b9d252e7d4c85d59674.npz",
+      "key": "cb65647aaebaa65adc5d48724515d6f30f47da6574ae084a67473db2b8ba8fa2",
+      "sha256": "8792ecfe2577d86899860626e9165938ef2daddf176a07f8e381a93de199ae7a",
+      "reference_indices_sha256": "f03de0a88463a7b9afe94adc3741e80311f3b2794f852f16524cd3a9600b87f3"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/014_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/014_overexposed_mask.png",
+      "path": "sheet_metal/test_public/5098a73eb3d726aecef85329.npz",
+      "key": "6a1270b191b406689523eb0ef52cce18ce37c54bd0b5532bc7629ee662345091",
+      "sha256": "f68f82c54b3245d0e07c92596042108d7b2d7772b5ae4144b458ba813b142b58",
+      "reference_indices_sha256": "b6426dc85a7f67a55ed9195d7989cf0cedb80f92f3b486aee762308a02ff8cfa"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/014_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/014_regular_mask.png",
+      "path": "sheet_metal/test_public/f6261550135fb5147770679b.npz",
+      "key": "d10fd7ff6e43ac884407b95ab495e998663b5a6a9822506857eb885534a46037",
+      "sha256": "4b0d1bcb4122441133c54756b2ddd9fcac4d5ed2ef12d323c820812deaac8c53",
+      "reference_indices_sha256": "11ba9bc6524013057f160ce1d23316527bf8e96f932dfe4cb468012848489a56"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/014_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/014_shift_1_mask.png",
+      "path": "sheet_metal/test_public/fb98dc7c6b8b55d358291715.npz",
+      "key": "e966736b53d08bcc6e3352d1db97d9547e3be82aa953b577e01caaa558f670b7",
+      "sha256": "6e84af30baee614bfd234a57ce38dddd9027016812e0462654f0d33859b341d3",
+      "reference_indices_sha256": "479ea8a4414300cafc13acb381b879c48ed09e3ccb5112e89f16a9b17decee40"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/014_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/014_shift_2_mask.png",
+      "path": "sheet_metal/test_public/9f9318caa4df08b48e553e9a.npz",
+      "key": "4a826b04d626114fb8b18f8cc8470c137377babadb4695e0c944443c2cdb3083",
+      "sha256": "d2acf6d019fb5aded009c4cbb7bdf6c8c0c8865af42f3af04aeefcf442ed281b",
+      "reference_indices_sha256": "c0eee80f8f485bc25c3484e8fd4b4c8024866b38aa347b07c6cde4593dd9bea1"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/014_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/014_shift_3_mask.png",
+      "path": "sheet_metal/test_public/7a3ab4fb98060ebfe5375616.npz",
+      "key": "9c6b6d7c1d4cbae5cf887d4975af3ff9c3b62a3d7fe37885060608b6d455863f",
+      "sha256": "18d959cceb4caa161efe2b44c1f4c0b5e94960b486e6c6ec81423721dd4c0dfb",
+      "reference_indices_sha256": "3345ca796dae56908aea45f838a7c80bd731788af17a197a64f384e8ad2634a5"
+    },
+    {
+      "id": "sheet_metal/test_public/bad/014_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 1,
+      "mask": "/data/native-cnn/sheet_metal/data/sheet_metal/test_public/ground_truth/bad/014_underexposed_mask.png",
+      "path": "sheet_metal/test_public/1884f0dee8b72b93f0142d10.npz",
+      "key": "c549f61a57d7c7e8e40efb2aaecf5fcccb05bce0e7200dc680e2f9cac72889dc",
+      "sha256": "9e8930a34ef7b8a44c7bd1c8f6a646c7650e3ae0cd1f215e67c978dbd7c4d8aa",
+      "reference_indices_sha256": "31f49b2dfccd8aa1f1abcfc41fd62811bad88eebf1c00fe19b39f74ce7cd10b6"
+    },
+    {
+      "id": "sheet_metal/test_public/good/000_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/41b0422f8f1d63ad779ccb36.npz",
+      "key": "b94f34d9ded26b87e904702b9d855789a71556971b1654b67585dcb55c9f098c",
+      "sha256": "9b28dfb4c006cd3454d4fdb2e690c800520a67b209aabf99d27e230fb6a3d91f",
+      "reference_indices_sha256": "d2fb0a993c10403e91251a3907340ad4a337dfbaf4c91da65351fe2ffb73d658"
+    },
+    {
+      "id": "sheet_metal/test_public/good/000_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/262612beedccd0df8b6615b8.npz",
+      "key": "5c155a090e231fec288742c550619cffc47b2d10b165404e203e427dc3789b02",
+      "sha256": "3fc18459f7d227cad3a78d5620086d206eb8b0e44c49d0b1d3ba8d0968f3fa3f",
+      "reference_indices_sha256": "1e4346dda273377ef9637252aba1aba5af29d83585edfd4fba33f6825b8b2e49"
+    },
+    {
+      "id": "sheet_metal/test_public/good/000_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/0c24075b1b782443bfa83526.npz",
+      "key": "6b7c9a2115a427b2570ce24a48ea2ac0c464a5b7d6a9196c32d87305ea950d44",
+      "sha256": "f8844fe9d75351e874704118402e3b2606ffb59da3899afd0203a2cb20b18bd9",
+      "reference_indices_sha256": "9fa3085d92948453751061fd8aefed720858c5f2fa102431ffe37028b098ae6d"
+    },
+    {
+      "id": "sheet_metal/test_public/good/000_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/af91867d81b3c18b3ed7dc30.npz",
+      "key": "953b430c09aa1e1a52dc99cf7248cf61f78b2e16b3fbb6f82a4d34c48e588d28",
+      "sha256": "1626a74911e3b32d09a45bd20ea2548085e5994262f963e45f3601dc3a63b9ee",
+      "reference_indices_sha256": "89a4799e133bf8145892c9a56bcbb1ef8b14d0ca457db1a17ce7b639f328fa50"
+    },
+    {
+      "id": "sheet_metal/test_public/good/000_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/3adb04ccb9edcf53ceab063b.npz",
+      "key": "855c600f7dedbefa1bc6113bfdac96fc1e1c0c5cc8b86621f479501ac107dddf",
+      "sha256": "2094e498943c401a8c0a0b08a5d7d50d62b0d185a42d37d2b5c9155ec9e4d07d",
+      "reference_indices_sha256": "22a16ead2a61a1c84656cbbab1ca545a2c3d8a29e1a5d6bddfb6a562756cd1d2"
+    },
+    {
+      "id": "sheet_metal/test_public/good/000_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/7069bea8a085ab2c80173d3c.npz",
+      "key": "a45c91ff4553e9c3b9a5ae9c201e53efbffbfb18cdb0346d5d39f54b9f556b0c",
+      "sha256": "b9d88e348f69efa9538d23333ce02b773db9dc9c1bd32e5ffd989b826cf14364",
+      "reference_indices_sha256": "5431b893918c8d75a5380659c3b650eb6deb4d8357eb14f359ecab6253e19ba0"
+    },
+    {
+      "id": "sheet_metal/test_public/good/001_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/7082b613e9ebebc92e5b7b20.npz",
+      "key": "73410d4c5fba08b3ae9ab744b38a719f2ab90565bb3ac48e87bd8fadcf12182a",
+      "sha256": "a192dc5fa179ca56613d2cd2d8db3376c2c14032659e8ed229dbbcb4eb0ae577",
+      "reference_indices_sha256": "37270bc35f4323f13560fd24cb2af22b2cad11adb35908c6ab0ffa8e49cfc62f"
+    },
+    {
+      "id": "sheet_metal/test_public/good/001_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/15a3022a17be7ee49476c7e5.npz",
+      "key": "81fbac3fa4b84a1d677e568a59ba5c95f5a5ddd72e093f47b46f3a90dffe10dc",
+      "sha256": "3e96ed962d4b7a32ae9721685120ce40164988b5a313fcfdf77895e56496c086",
+      "reference_indices_sha256": "a15aedad28de97175efde7d1e4bbdb796846a27cacb8812ebee71a0904346613"
+    },
+    {
+      "id": "sheet_metal/test_public/good/001_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/f19c6646817cc1b7b6889e9a.npz",
+      "key": "c8c273f2472257716f2bb14048a5f90623784eefc89956d1b5b81c1ee35b1c64",
+      "sha256": "2d0d7969afb17d1a3a907d325b502e21cfeac3988caef318d2b77b890e2cb592",
+      "reference_indices_sha256": "26dc80c26dc56646b1792575a6d5d86c19eeb68f34d2e3907ff5a05e35b2d408"
+    },
+    {
+      "id": "sheet_metal/test_public/good/001_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/971b0a5ccfa766d9bc1dec3a.npz",
+      "key": "d31da4554bc9674d4767270754363a7d19326f0b8314c275304531b5251a7892",
+      "sha256": "0d15c191224bf7d3fe337497fdd034c5ef9fca3916d005e25f316e528491c6f9",
+      "reference_indices_sha256": "1cab9ffdd82acf3dab20e5c1f0ee8d9d5faebb61c14cf331c808d9753d48087e"
+    },
+    {
+      "id": "sheet_metal/test_public/good/001_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/12d03667ee3d71400d61c745.npz",
+      "key": "63cf963f0a7be4a11d481a10d7cfe4c1e8ff0bf6fa74249a5025ae5355d3223e",
+      "sha256": "ca3f7953eec41482553f04fc76ab89b1dd3b78738b1f30096a1d15c2cd9dc272",
+      "reference_indices_sha256": "212d659f63b2987e50bf7973d40cfc3a710a38fe07284f3506f327e94208ffd2"
+    },
+    {
+      "id": "sheet_metal/test_public/good/001_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/0357efca4a8bf29e128fb523.npz",
+      "key": "575d5a6399eba5374dc3048cef79cc0dbc1dc9b2dae3b52c2dab90ccf7e25041",
+      "sha256": "e77fa271884bb612f92081b0f71fea3b170ea79f3040a8cb0696b9cfcde0eab9",
+      "reference_indices_sha256": "e750acd92861db66a5e856b20ba5a8fd9202a7cce03e04392604b618ff0e0d34"
+    },
+    {
+      "id": "sheet_metal/test_public/good/002_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/247de2b16601baed07de0f5d.npz",
+      "key": "141491474bbf993bb4be9df2ffbac30e9bdc48aaf8373f3cb3047c60b5bc10f7",
+      "sha256": "260afff54ba0b2a7956c45ef62a8c71f31b79b5c48fb5d5a6f3ad178c47e3f81",
+      "reference_indices_sha256": "b38faa4cc72746c71e21e868fc772b720e1a627a406f5171ae13aa9c3d6175e5"
+    },
+    {
+      "id": "sheet_metal/test_public/good/002_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/43e23f8c0423e4b4b157c960.npz",
+      "key": "c38386d332fef322376585e1cf375003adc4bfbfb9c71b6c4cb713eb0a2adf8d",
+      "sha256": "8abe805f9ea502420b700ec01ac66062e64adea42490a6dbff0b5353fc7c53d0",
+      "reference_indices_sha256": "45e70d7cf6a7664df0e5a56cd303442251171a7457ef8040cad17ace53f62b51"
+    },
+    {
+      "id": "sheet_metal/test_public/good/002_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/078644693523d3fe03069eec.npz",
+      "key": "cc8341c8000f87a5f5db54230afc625bd1309b3665fbaef5439ba3fd48fc2044",
+      "sha256": "717f239bcfecdb66c6734fdc882b9f61dd38209c7416346b49097394d95b1e05",
+      "reference_indices_sha256": "ef0c51cfbe0987ed0efc8a4ae7bcffc905878a54d7a15adc1c4cb60afdb87081"
+    },
+    {
+      "id": "sheet_metal/test_public/good/002_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/e5e51c4872e3162a2d2c63c7.npz",
+      "key": "1323171add473c9904c5ba246e16caa898c53bf508e6b0f35449b094ffb09868",
+      "sha256": "72470c9a72fff4fb52348c325975c11853286dc923d59b79590eda54d1dcfcf0",
+      "reference_indices_sha256": "e4a595a1c2176e2e25ab72114725cfb793626ad0792e901ea0ebd8c69611b043"
+    },
+    {
+      "id": "sheet_metal/test_public/good/002_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/8f96e635ec8c279f1ec4cd48.npz",
+      "key": "ae4e1f1ae14c7e6bdced74b1db2b069847a394efc12c71575a95af7661c48494",
+      "sha256": "29050fffbe407967f44b8a8d668a8ee654b0926d9458465f959a0eedbf2770e1",
+      "reference_indices_sha256": "fe34318c75efe8b7849f7fb04b7798f800ea13b889810495c9a5ca2648a5a8aa"
+    },
+    {
+      "id": "sheet_metal/test_public/good/002_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/43fcd090c93f062d79c1db8d.npz",
+      "key": "6fbfac60b09fae6e8ef66f719dab9b6ded5cee6bd2a5b14f0569affc36fa11a8",
+      "sha256": "d01a4a6836b3da049d132ed63ab15e6b3957def4fba7cb19ee0c58dae3a91829",
+      "reference_indices_sha256": "ff61386977e34d5af46da02e4e7a95b54f96f7e72cf9d626b6444b1c395a7cbc"
+    },
+    {
+      "id": "sheet_metal/test_public/good/003_overexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/c4eff7fa2a77f594772d1925.npz",
+      "key": "9cad6a739721607cef866ad7038611f77f1a0972d1ae7a362648b7dd196a50cb",
+      "sha256": "718ae259de31ec815fcfd86fe08f4df20116d2a06ea591e6232edc2585d6508b",
+      "reference_indices_sha256": "a7cf8fa5ebe2ff9ebade6c32e646baa7e0a139447ac823e708fffe5c12ae25b1"
+    },
+    {
+      "id": "sheet_metal/test_public/good/003_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/605df1ad4a3ea77879d7f9cd.npz",
+      "key": "55460669d5af0dec52f24634a1eef47f706dcc7e6a0639b1ff09e33aec71aa7d",
+      "sha256": "aa634f79ee534c8f54d08d4705df26a763676006572d8c25cff007064f085623",
+      "reference_indices_sha256": "953326a86dede81c76b777147f0725e4c0faf397254ae01c83185d356bd828b1"
+    },
+    {
+      "id": "sheet_metal/test_public/good/003_shift_1.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/5623596a341dea816e65b4f5.npz",
+      "key": "b296027fcc648caa3dc067356190279466213d9ef8b2f702138b24ed6a1f2ec3",
+      "sha256": "68a93615211404331abc6f6fe8a0f64634d5e3da539a6e36be917cd2e750afe8",
+      "reference_indices_sha256": "6d3a9fb66bae00629debc9c43b8000a462d18bf5de1331eb22da7c1370fffada"
+    },
+    {
+      "id": "sheet_metal/test_public/good/003_shift_2.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/aec80e4fb36a443585448d39.npz",
+      "key": "bb8f921436a73d51b8b92bd809593dea933f53ffd3f53c69be68ad1f50625d2e",
+      "sha256": "1c7539b9a0b60b8820f0171ec12fb0f1c1f3c998054f64bd2b142d4bdc870e1b",
+      "reference_indices_sha256": "e4bb73f0c92b4ffefb7fca5c92b9411e4e134c2bc3b2c6fa8e1372b4faad381b"
+    },
+    {
+      "id": "sheet_metal/test_public/good/003_shift_3.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/8022c4c1076ca7e459660531.npz",
+      "key": "115f9a1ec32d298f5c9c25cb313aa7b1687e3b4689aedc63bc3b6967ad3cf03a",
+      "sha256": "469fad44e91d80325c6920e336191083afd00947aee54a69614ac78bb6d22ccc",
+      "reference_indices_sha256": "dbbc52ec7df421c5fe07a4311798e626835bc81f6504b54a19cd8abdf5b9a093"
+    },
+    {
+      "id": "sheet_metal/test_public/good/003_underexposed.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "sheet_metal/test_public/ed64ee17684e4ce77c22dc81.npz",
+      "key": "bbb151cf9f551b8ff886b1ff7a71213bacb8b21e9627a8252e5ffdf730f4ba72",
+      "sha256": "32946c4a7b057eebbe482ba70e221d4b80fef4c4788040d69798c9e0b4231a93",
+      "reference_indices_sha256": "f3018c846db7d6ebb89ebf4116f24e052e39c6d1c1ed1de655c4f06ea8bc5a52"
+    }
+  ]
+}

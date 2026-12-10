@@ -99,6 +99,28 @@ the same licence, so the reference pipeline can run as a comparator (`anomalib_p
 
 ---
 
+## External sources used by the Modal R1/R2 research pilots
+
+`scripts/modal_round2_sources.py` downloads and verifies these pinned source archives into
+ignored research artifacts. Their license files are retained in the private runtime image.
+
+- [SuperADD](https://github.com/LukasRoom/SuperADD), commit
+  `44cf25144442fbbc1334ea59d1632327a4376d1a`, CC BY-NC 4.0. R1 runs its released inference,
+  tiling, scoring and morphology with an adapted checkpoint loader and the authors' released
+  category banks. This is distinct from the paper-based reimplementation in `src` above.
+- [ISVL++](https://github.com/ISVL119/isvl-plusplus), commit
+  `ba197c84a09b7acba4a47f0a6f5a424d6a05a6eb`, CC BY-NC 4.0. R2 imports its aggregation,
+  prototype-attention and MLP components for the compressed reconstruction pilot.
+- [Meta DINOv3](https://github.com/facebookresearch/dinov3), commit
+  `6876159a11b4df116f30f667f8c9888617df0751`, DINOv3 License. R1 uses its native model
+  implementation to load inference parameters converted from the pinned timm H+ checkpoint.
+
+Code archives, released banks, converted checkpoints, data pixels and prediction arrays are
+not committed here. Pin receipts, modifications, parity checks and measurements are documented
+in [report 18](reports/18-modal-reference-and-residual-pilot.md).
+
+---
+
 > ⚠ **Verification pending (Gate P1).** The MVTec AD 2 author list and page numbers above were
 > taken from the official dataset page and secondary sources. Confirm them against the published
 > IJCV article before this file is published anywhere. An attribution block with the wrong authors

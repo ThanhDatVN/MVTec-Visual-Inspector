@@ -1,0 +1,82 @@
+{
+  "captured_at_utc": "2026-12-05T17:41:12.502595+00:00",
+  "account": 3,
+  "root_call_id": "fc-01M93M02Q5BPYJ69Q45MTGEGH1",
+  "root_call": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-83yLFLfa6a8Z8hDQ6zo3dt",
+      "description": "mvi-round15-tail-calibration",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-06 00:28:07+07:00",
+      "stopped_at": "2026-12-06 00:34:02+07:00"
+    }
+  ],
+  "source_checks": {
+    "ad2_e21_fusion.py": true,
+    "modal_baseline.py": true,
+    "modal_context_reconstruction.py": true,
+    "modal_dinov3_7b_maps.py": true,
+    "modal_directional_residual.py": true,
+    "modal_fixed_reference_nn.py": true,
+    "modal_head_common.py": true,
+    "modal_layer_diagnostics.py": true,
+    "modal_layer_geometry.py": true,
+    "modal_local_subspaces.py": true,
+    "modal_pca_native_fusion.py": true,
+    "modal_pca_native_fusion_report.py": true,
+    "modal_raw_reference_nn.py": true,
+    "modal_round10_fusion.py": true,
+    "modal_round14_common.py": true,
+    "modal_round14_fusion.py": true,
+    "modal_round15_calibration.py": true,
+    "modal_round2_common.py": true,
+    "modal_round4_features.py": true,
+    "modal_round7_baseline.py": true,
+    "modal_round7_common.py": true,
+    "modal_round7_nn.py": true,
+    "modal_round7_reference.py": true,
+    "modal_round7_warm.py": true,
+    "modal_round8_query.py": true,
+    "modal_round8_reconstruction.py": true,
+    "modal_round8_smoke.py": true,
+    "modal_round8_train.py": true,
+    "modal_round9_common.py": true,
+    "modal_round9_layers.py": true,
+    "modal_round9_mean.py": true,
+    "modal_round9_pca.py": true,
+    "modal_round9_probe.py": true,
+    "modal_round9_score.py": true,
+    "modal_streaming_moments.py": true,
+    "modal_tail_calibration.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-83yLFLfa6a8Z8hDQ6zo3dt",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-06 00:34:02+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "21.51265986",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00645945",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "20.25883408",
+      "Volumes": "1.24620041"
+    },
+    "adjustments": {
+      "Credits": "-20.26000000",
+      "Free Storage": "-1.24620041",
+      "Network Egress Allowance": "-0.00645945",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

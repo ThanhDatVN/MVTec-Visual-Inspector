@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "fixture_only": true,
+  "real_submission": false,
+  "native_geometry_verified": false,
+  "images": 4090,
+  "files": 8180,
+  "official_checker_passed": true,
+  "archive_members_readback": true,
+  "archive_bytes": 173968,
+  "archive_sha256": "c68e8d813d124f8d5f814a87ad317c16ef6a2ff0c255bb682395336c70c63a32",
+  "official_sources_sha256": {
+    "check_and_prepare_data_for_upload.py": "c02518512219bf4844a119c6f4f7776716149c3cd932f8bc38cd8fb9d4cbc0f9",
+    "utils.py": "11a3db48bc1e8a3777af3786f9611941c19584e87877211ca77470650325f849"
+  },
+  "fixture": "Independent copied 10x12 float16 TIFFs and zero uint8 masks; synthetic values only.",
+  "negative_control": "Prior hard-linked fixture was rejected by archive regular-file gate; production renderer uses copyfile and independent TIFF writes.",
+  "scope": "Official count/name/encoding/archive integration only. Does not qualify private maps, native geometry, or actual submission readiness."
+}

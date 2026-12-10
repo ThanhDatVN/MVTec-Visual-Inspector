@@ -1,0 +1,51 @@
+{
+  "remote_directory": "/round24-classic-bridge/3e7510fd28c5ab1aa06e",
+  "call_id": "fc-01M983ZKFDGA9DJQSCZHVS4A81",
+  "payload": {
+    "contract": {
+      "stage": "Owner-only fitted classic bundle transfer and exact indexed extraction",
+      "account": 2,
+      "budget_usd": 0.3,
+      "lane": "classic",
+      "worker_seconds": 2400,
+      "controller_seconds": 5400,
+      "retries": 0,
+      "private_rgb_opened": 0,
+      "new_fit": false,
+      "parent_full_envelope_usd": 10
+    },
+    "files": [
+      {
+        "sha256": "266b1f0c411a3cace41f79e13bc7e360a74f4e2e2d1674bc5ef7eab6bed09175",
+        "bytes": 13042759680,
+        "index_sha256": "3355cbbd7482bb1cb6f53dee3688cd42713545539868f2fffa4684f84cea0d9a",
+        "filename": "classic.tar",
+        "lane": "classic"
+      }
+    ],
+    "sources": {
+      "modal_round24_bridge.py": "fdda8669fbdf91b611d699256cac6e3446eba4a6f8f89e8fdd4a59df0e4833ce",
+      "modal_bundle_io.py": "85f3ca294b1039a8c0a983691b0227b2c5a869773d4c676fb2bc077156db0df6",
+      "modal_durable_control.py": "e568a9798daf6725f5ae368eca8a5187b2e01ca683a9a4a26d69045c660af46b",
+      "modal_full_common.py": "67dcee14b610e9859c90c676f729b2f3bc0708a6ba9547fb0be73f95298ffb6a",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497",
+      "modal_round14_common.py": "21517f96773e7957215de60363b9b925a663ab50b10fea6ca600af8097c555aa",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b"
+    },
+    "protocol_commit": "72b25aee79d3fda86fdbb636d9735e36ac4a7dfb",
+    "identity": "3e7510fd28c5ab1aa06e9a05de30c32cb1c692ba2008b13951e14f00a6a4bb90"
+  },
+  "rates": {
+    "cpu": 0.2532,
+    "controller": 0.009912500000000001
+  },
+  "planned_usd": 0.18586135416666666,
+  "budget_guard": {
+    "gross_before_usd": 3.07505531,
+    "new_cap_usd": 0.3,
+    "full_envelope_usd": 10,
+    "reserve_usd": 2,
+    "main_cap_usd": 30
+  }
+}

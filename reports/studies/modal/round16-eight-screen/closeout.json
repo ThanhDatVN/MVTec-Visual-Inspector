@@ -1,0 +1,83 @@
+{
+  "account": 4,
+  "captured_at_utc": "2026-12-07T09:07:15.716618+00:00",
+  "owned_app_info": {
+    "description": "mvi-round16-eight-screen",
+    "app_id": "ap-qeO0oos4pruGoTpBTSNa8T",
+    "lifecycle": {
+      "state": "stopped",
+      "created_at": "2026-12-06 02:25:36+07:00",
+      "created_by": "thnhdataivn",
+      "deployed_at": null,
+      "deployed_by": null,
+      "version": null,
+      "stopped_at": "2026-12-06 03:05:02+07:00",
+      "stopped_by": null
+    },
+    "functions": {
+      "calibration_worker": {
+        "id": "fu-bwyvZEsqPgmV6hsZmse7Ku",
+        "summary": {}
+      },
+      "normal_worker": {
+        "id": "fu-kTs59iL6YVA8OTxRgytfeK",
+        "summary": {
+          "gpu_config": [
+            {
+              "count": 1,
+              "gpu_type": "H100!"
+            }
+          ]
+        }
+      },
+      "pipeline": {
+        "id": "fu-kTnKNxK1UQ4U1LSrAqS6W2",
+        "summary": {}
+      },
+      "public_worker": {
+        "id": "fu-FXXBdb3QsRsKaophUmmhic",
+        "summary": {
+          "gpu_config": [
+            {
+              "count": 1,
+              "gpu_type": "H100!"
+            }
+          ]
+        }
+      },
+      "replay_worker": {
+        "id": "fu-6vMBO4M4UUFgrQuCJ6JDzK",
+        "summary": {}
+      },
+      "score_worker": {
+        "id": "fu-V3TiSOQp3Y6WAcmGZc2Nun",
+        "summary": {}
+      }
+    },
+    "servers": {}
+  },
+  "visible_mvi_apps": [],
+  "visible_active_mvi_tasks": 0,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "11.29355441",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.01317064",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "9.30798661",
+      "Volumes": "1.97038376"
+    },
+    "adjustments": {
+      "Credits": "-9.31000000",
+      "Free Storage": "-1.97038376",
+      "Network Egress Allowance": "-0.01317064",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "main_cap_usd": 25,
+  "legacy_and_overhead_reserve_usd": 2,
+  "scope": "Cumulative meter, not study invoice"
+}

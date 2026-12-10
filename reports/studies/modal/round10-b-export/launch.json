@@ -1,0 +1,41 @@
+{
+  "remote_directory": "/round10-b-export/0b5f06bab39a5935631d",
+  "call_id": "fc-01M9074YBZD0780Y5E5DC91CC7",
+  "payload": {
+    "contract": {
+      "account": 1,
+      "budget_usd": 0.1,
+      "categories": [
+        "sheet_metal",
+        "wallplugs"
+      ],
+      "purpose": "Copy only frozen R20 B control arrays, preserve dtype/order/bytes; no RGB/GT/model inference",
+      "production_promotion": false
+    },
+    "reference_directory": "/round3-eight/3790b013a0011263b9ba",
+    "reference_sha256": "22d1ac5bbe046c0eb7397a72e46312cdc394483e58903faed0b6a55a749d4f2e",
+    "evaluation_sha256": {
+      "sheet_metal": "9b638a45f3b08616204baf9b2347e71727779027c47e1128ed307e2ba33126f1",
+      "wallplugs": "b21d481aac220ae41e88784829ae4d36d283e96fc0158ddd9056981e2aab326d"
+    },
+    "sources": {
+      "modal_round10_export.py": "b1cd110ba664dca2629fff3f315f674cd811aa59fb00901a50e7ac018ea75ea2",
+      "modal_round4_common.py": "864bc51a4681a4ad841189a4d512803b2b233805fd8c926d110f743e8f508926",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b"
+    },
+    "identity": "0b5f06bab39a5935631d7d7d73f515e5e4f83f447735ed0a5d56972526399c02"
+  },
+  "rates": {
+    "cpu": 0.31720000000000004,
+    "controller": 0.009912500000000001
+  },
+  "planned_usd": 0.06054885416666667,
+  "budget_guard": {
+    "gross_before_usd": 22.33427853,
+    "new_cap_usd": 0.1,
+    "legacy_and_unmetered_reserve_usd": 2,
+    "main_cap_usd": 25
+  }
+}

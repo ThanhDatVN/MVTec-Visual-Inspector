@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "operational_only": true,
+  "records": [
+    {
+      "id": "can/validation/good/000_regular.png",
+      "native": [
+        2232,
+        1024
+      ],
+      "label": 0,
+      "path": "can/validation/415472a0a46d86d496f75066.npz",
+      "key": "1f303dade5a3ae32e4f2c91e6da4cca61832dab6930187c80870fa9c57932d90",
+      "sha256": "87c46fbff869eed72d69aaadecefbd4b42ab338449389be0100bffe7d1420716",
+      "input_sha256": "5c215f8ff9a18313affe3d012fdc23363d2673a3bb3eebf6ef916bd23ebd5ea1"
+    },
+    {
+      "id": "can/validation/good/001_regular.png",
+      "native": [
+        2232,
+        1024
+      ],
+      "label": 0,
+      "path": "can/validation/bf70cbab2686d83513a4c14e.npz",
+      "key": "68d5b1c1e301b06e852879f81118b2772b3d914f56d3901305b7b1e72704f545",
+      "sha256": "3df171198e0c8d17c185bc624d22d6bc36c4e804d5f61f75bb3e509f24976848",
+      "input_sha256": "8bc56413eb841e4dd964371410fd1423488b7d0659b652aa85df0a63858885ed"
+    },
+    {
+      "id": "can/validation/good/002_regular.png",
+      "native": [
+        2232,
+        1024
+      ],
+      "label": 0,
+      "path": "can/validation/4a811b1741fb39ee3d55a696.npz",
+      "key": "e944069fb4884c5709088cd4735d28febdc841b4e41fe85ed041cc46444ff8a3",
+      "sha256": "3d75dad3ad4dcd1e219fc5a495ed5c4bf4344a1665423e2f1b0355f5e7a0167b",
+      "input_sha256": "a6bfac465d91f881bdcb850ecf8978dad1ecad09b16113b9856acd3d2113dce3"
+    }
+  ],
+  "images": 3,
+  "load_seconds": 2.7083428959999996,
+  "query_seconds": [
+    3.361809174000001,
+    0.545734178,
+    0.6144307990000009,
+    0.3461637510000024
+  ],
+  "maximum_observed_rss_gib": 5.91912841796875,
+  "peak_vram_gib": 0.7789244651794434,
+  "warm_repeat_bit_equal": true,
+  "backend": {
+    "gpu": "NVIDIA A10",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6",
+    "cublas_workspace": ":4096:8",
+    "deterministic_algorithms": true,
+    "tf32_matmul": false,
+    "tf32_cudnn": false
+  },
+  "private_rgb_opened": 0,
+  "public_gt_opened": 0,
+  "optimizer_steps": 0,
+  "reused_component_images": 0,
+  "model_identity": "3b42ab4fe078cded6dddf83aae845851c0243e17f25c2688590528e5b051d229"
+}

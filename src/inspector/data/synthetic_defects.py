@@ -16,7 +16,19 @@ Everything is drawn from the generator passed in, so a defect is reproducible fr
 
 from __future__ import annotations
 
+import hashlib
+import json
+
 import numpy as np
+
+
+def synthetic_rng(seed: int, category: str, image_id: str, variant: int,
+                  version: str = "2") -> np.random.Generator:
+    """Stable across category ordering, sharding, hosts and Python hash randomization."""
+    identity = json.dumps([version, seed, category, image_id.replace("\\", "/"), variant],
+                          ensure_ascii=False, separators=(",", ":"))
+    entropy = int.from_bytes(hashlib.sha256(identity.encode("utf-8")).digest()[:16], "little")
+    return np.random.default_rng(entropy)
 
 
 def value_noise(h: int, w: int, rng: np.random.Generator, octaves: int = 3) -> np.ndarray:

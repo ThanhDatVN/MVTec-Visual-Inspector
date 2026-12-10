@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "study": "round71-public-completion",
+  "public_originals": 264,
+  "rows": [
+    {
+      "arm": "raw_expanded",
+      "component_macro_delta": 0.0035689478696727672,
+      "component_worst_category_delta": -0.002561194064879535,
+      "utility_macro": 0.7762136085159969,
+      "utility_macro_delta": -0.0005783047243647088,
+      "utility_worst_category_delta": -0.000604122130015039,
+      "eligible_pilot": false,
+      "quantization_error": 3.272777482454803e-05,
+      "all_gates": {
+        "component": false,
+        "utility": false
+      }
+    },
+    {
+      "arm": "global_debiased_fixed",
+      "component_macro_delta": 0.0002607290401892559,
+      "component_worst_category_delta": 4.319290436971546e-05,
+      "utility_macro": 0.7768278076221554,
+      "utility_macro_delta": 3.589438179385507e-05,
+      "utility_worst_category_delta": -3.2292177754023044e-05,
+      "eligible_pilot": false,
+      "quantization_error": 1.7231220757918386e-05,
+      "all_gates": {
+        "component": false,
+        "utility": false
+      }
+    },
+    {
+      "arm": "global_debiased_ev99",
+      "component_macro_delta": 0.0038085393136959578,
+      "component_worst_category_delta": -0.001835033621626292,
+      "utility_macro": 0.7762531323780419,
+      "utility_macro_delta": -0.0005387808623196211,
+      "utility_worst_category_delta": -0.0006126214339494673,
+      "eligible_pilot": false,
+      "quantization_error": 2.801747226843787e-05,
+      "all_gates": {
+        "component": false,
+        "utility": false,
+        "matched_raw_expanded": true
+      }
+    },
+    {
+      "arm": "local_raw",
+      "component_macro_delta": -0.022797375973785172,
+      "component_worst_category_delta": -0.035497254159260416,
+      "utility_macro": 0.773680017316085,
+      "utility_macro_delta": -0.00311189592427652,
+      "utility_worst_category_delta": -0.006449264282775702,
+      "eligible_pilot": false,
+      "quantization_error": 1.7803456985876487e-05,
+      "all_gates": {
+        "component": false,
+        "utility": false
+      }
+    },
+    {
+      "arm": "local_debiased",
+      "component_macro_delta": -0.013968102305258134,
+      "component_worst_category_delta": -0.024220063181586315,
+      "utility_macro": 0.7763341635547328,
+      "utility_macro_delta": -0.00045774968562872775,
+      "utility_worst_category_delta": -0.0028044372089005565,
+      "eligible_pilot": false,
+      "quantization_error": 1.4668264551431776e-05,
+      "all_gates": {
+        "component": false,
+        "utility": false,
+        "matched_local_raw": true,
+        "matched_global_debiased_fixed": false
+      }
+    },
+    {
+      "arm": "self",
+      "component_macro_delta": -0.09555325493557387,
+      "component_worst_category_delta": -0.27826952966437346,
+      "utility_macro": 0.7743878635205629,
+      "utility_macro_delta": -0.0024040497197986843,
+      "utility_worst_category_delta": -0.0216326009003589,
+      "eligible_pilot": false,
+      "quantization_error": 2.339958992303437e-05,
+      "all_gates": {
+        "component": false,
+        "utility": false
+      }
+    },
+    {
+      "arm": "directed",
+      "component_macro_delta": 0.05369272883357379,
+      "component_worst_category_delta": -0.01609239818609076,
+      "utility_macro": 0.7818082173384369,
+      "utility_macro_delta": 0.005016304098075297,
+      "utility_worst_category_delta": -0.012998757554745777,
+      "eligible_pilot": false,
+      "quantization_error": 2.2921043619006376e-05,
+      "all_gates": {
+        "component": false,
+        "utility": false,
+        "matched_self": true
+      }
+    }
+  ],
+  "incumbent_macro": 0.7767919132403616,
+  "pilot_winner": null,
+  "additive_status": "not_opened_no_component_qualified_supplier",
+  "private_eligible": false,
+  "source_sha256": {
+    "candidate_result": "ab564408768315e8c2a00cefd7943e5cc6bbeae03627350a53990a2d0008158d",
+    "additive_result": "ba2611c399351e69dae84bbb2f5f420d34be2b06ab0aeeb593ce73ba654a9b8f",
+    "family_config": "5bd31ec5a9d37e70c7006e90e0783083fce9cd01d1e9c19c23700b6aba8880c1"
+  },
+  "legacy_raw_metric_max_error": 5.808273375484951e-06,
+  "maximum_quantization_error": 3.272777482454803e-05,
+  "quality_gate_unchanged": true,
+  "private_quality_evaluated": false
+}

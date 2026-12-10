@@ -1,0 +1,20 @@
+{
+  "stage": "R16 normal-only paired full-frame CNN features",
+  "account": 3,
+  "budget_usd": 0.7,
+  "categories": ["sheet_metal", "wallplugs"],
+  "seed": 0,
+  "gains": [0.75, 1.25],
+  "gain_arithmetic": "rint(clip(uint8_RGB_float32 * gain, 0, 255)).uint8",
+  "normal_originals": 64,
+  "fit_originals": 48,
+  "holdout_originals": 16,
+  "split": "first48/last16 in frozen R3 bank normal_ids order; all gains share original role",
+  "patches_per_original": 1024,
+  "geometry": "full native frame, frozen R3 layer2 16x64 lattice; no crops",
+  "gate": {"relative_feature_rms_max": 0.0001, "maximum_vram_gib": 20},
+  "test_images_opened": 0,
+  "optimizer_steps": 0,
+  "production_promotion": false,
+  "private_submission": false
+}

@@ -1,0 +1,64 @@
+{
+  "remote_directory": "/round24-teacher-bridge/b727d70b7b9afe150f3a",
+  "call_id": "fc-01M984CRQ0BK92PR6FED7THKJ2",
+  "payload": {
+    "contract": {
+      "stage": "Owner-only frozen PCA and mining bundle plus teacher checkpoint transfer",
+      "account": 5,
+      "budget_usd": 0.3,
+      "lane": "teacher",
+      "worker_seconds": 2400,
+      "controller_seconds": 5400,
+      "retries": 0,
+      "private_rgb_opened": 0,
+      "new_fit": false,
+      "parent_full_envelope_usd": 24
+    },
+    "files": [
+      {
+        "sha256": "2c869142bf2605a617a01474f814f1af9bd4ddb06a41df036b7baffd1f8aa9cc",
+        "bytes": 1605550080,
+        "index_sha256": "dd6c3e4f9b66f9a382fc138cec0765048cdf65ac365cbf1ec7ccec52b621f793",
+        "filename": "pca.tar",
+        "lane": "pca"
+      },
+      {
+        "sha256": "16c4ed28245d86c3547b8e11516ec24ff97e140fb66c85b4f598a7e897b198e7",
+        "bytes": 1425960960,
+        "index_sha256": "fdef59f87dbc4c613d484e7e43b75d8aa21899657b50094a3a9da0772046617c",
+        "filename": "hm.tar",
+        "lane": "hm"
+      },
+      {
+        "filename": "15c6c670829bf30ef636d01cf436f00b37c8a1421ddf17aa2af41d6a82b90668",
+        "sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56",
+        "bytes": 26864183416,
+        "lane": "checkpoint"
+      }
+    ],
+    "sources": {
+      "modal_round24_bridge.py": "fdda8669fbdf91b611d699256cac6e3446eba4a6f8f89e8fdd4a59df0e4833ce",
+      "modal_bundle_io.py": "85f3ca294b1039a8c0a983691b0227b2c5a869773d4c676fb2bc077156db0df6",
+      "modal_durable_control.py": "e568a9798daf6725f5ae368eca8a5187b2e01ca683a9a4a26d69045c660af46b",
+      "modal_full_common.py": "67dcee14b610e9859c90c676f729b2f3bc0708a6ba9547fb0be73f95298ffb6a",
+      "modal_round2_common.py": "5221157f1a78f05999dc8ccd670b3ff7c496bc38246fdd7f2de62e65b1e89497",
+      "modal_round14_common.py": "21517f96773e7957215de60363b9b925a663ab50b10fea6ca600af8097c555aa",
+      "modal_head_common.py": "f7c17367d7c674b7695adfd58d6a15acfe114ab562946e753d830a14c4255b2e",
+      "modal_baseline.py": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b"
+    },
+    "protocol_commit": "859474b0121585d6e0a09d395517881e22550870",
+    "identity": "b727d70b7b9afe150f3a3906a209142e581613e81b1811309b44aa15fc446bf2"
+  },
+  "rates": {
+    "cpu": 0.2532,
+    "controller": 0.009912500000000001
+  },
+  "planned_usd": 0.18586135416666666,
+  "budget_guard": {
+    "gross_before_usd": 0.72457339,
+    "new_cap_usd": 0.3,
+    "full_envelope_usd": 24,
+    "reserve_usd": 2,
+    "main_cap_usd": 30
+  }
+}

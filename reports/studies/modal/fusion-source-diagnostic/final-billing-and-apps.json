@@ -1,0 +1,45 @@
+{
+  "account": 3,
+  "captured_at_utc": "2026-12-03T13:03:29.084188+00:00",
+  "apps": [
+    {
+      "app_id": "ap-S6dqCIAuITx94DFWHXMog9",
+      "description": "mvi-fusion-source-diagnostic",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 18:01:33+07:00",
+      "stopped_at": "2026-12-03 18:08:43+07:00"
+    }
+  ],
+  "root_call_status": {
+    "status": "completed",
+    "categories": [
+      "sheet_metal",
+      "wallplugs"
+    ]
+  },
+  "shutdown": {
+    "app_id": "ap-S6dqCIAuITx94DFWHXMog9",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-03 18:08:43+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "3.86195013",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00185775",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "3.31246024",
+      "Volumes": "0.55009238"
+    },
+    "adjustments": {
+      "Credits": "-3.31000000",
+      "Free Storage": "-0.55009238",
+      "Network Egress Allowance": "-0.00185775",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

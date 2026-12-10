@@ -1,0 +1,19 @@
+{
+  "cap_usd": 0.15,
+  "held_reservations_usd": 0.12828427083333335,
+  "attempts": [
+    {
+      "stage": "bridge",
+      "status": "failed",
+      "seconds": 0.40032950499999975,
+      "hourly_usd": 0.31720000000000004,
+      "error": "RuntimeError: Scoped block download failed: HTTPError"
+    }
+  ],
+  "reservations_without_attempt_receipt": [],
+  "measured_active_usd": {
+    "completed": 0,
+    "failed": 3.527347749611109e-05
+  },
+  "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+}

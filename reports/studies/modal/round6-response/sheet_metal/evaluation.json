@@ -1,0 +1,72 @@
+{
+  "aupro_005": {
+    "raw": {
+      "all": 0.6885943386948797,
+      "regular": 0.6952018483923101,
+      "shift": 0.686791613075125
+    },
+    "directional": {
+      "all": 0.6895195019932859,
+      "regular": 0.6956899341903211,
+      "shift": 0.6877811171710096
+    },
+    "scalar": {
+      "all": 0.6887991965291886,
+      "regular": 0.6954119978825466,
+      "shift": 0.6869937809660915
+    }
+  },
+  "control_replay_passed": true,
+  "corrected_scores_nonincreasing": true,
+  "all_arms_inherit_B_masks": {
+    "all": {
+      "segf1": 0.5611360096171476,
+      "classf1": 0.8823529411764706,
+      "normal_image_fpr": 1.0,
+      "pixel_counts": [
+        1759759,
+        2190545,
+        562067
+      ],
+      "image_counts": [
+        90,
+        24,
+        0,
+        0
+      ]
+    },
+    "regular": {
+      "segf1": 0.5178897363112202,
+      "classf1": 0.8823529411764706,
+      "normal_image_fpr": 1.0,
+      "pixel_counts": [
+        274943,
+        399697,
+        112199
+      ],
+      "image_counts": [
+        15,
+        4,
+        0,
+        0
+      ]
+    },
+    "shift": {
+      "segf1": 0.5699488786545543,
+      "classf1": 0.8823529411764706,
+      "normal_image_fpr": 1.0,
+      "pixel_counts": [
+        1484816,
+        1790848,
+        449868
+      ],
+      "image_counts": [
+        75,
+        20,
+        0,
+        0
+      ]
+    }
+  },
+  "mask_scope": "Pinned R28 masks unchanged; no new mask scoring"
+}

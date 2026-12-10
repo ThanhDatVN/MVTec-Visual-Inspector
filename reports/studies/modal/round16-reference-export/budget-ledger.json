@@ -1,0 +1,19 @@
+{
+  "cap_usd": 0.15,
+  "held_reservations_usd": 0.08863427083333333,
+  "attempts": [
+    {
+      "stage": "export",
+      "status": "failed",
+      "seconds": 239.34937242,
+      "hourly_usd": 0.31720000000000004,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/results/round2-mask-composition/9765d12f609aa33a8f49/fruit_jelly/category-complete.json'"
+    }
+  ],
+  "reservations_without_attempt_receipt": [],
+  "measured_active_usd": {
+    "completed": 0,
+    "failed": 0.021089339147673334
+  },
+  "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+}

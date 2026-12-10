@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "passed": true,
+  "device": "NVIDIA A10",
+  "native": [
+    2448,
+    2048
+  ],
+  "padded": [
+    2448,
+    2048
+  ],
+  "grid": [
+    153,
+    128
+  ],
+  "model_loading_seconds": 18.229686982,
+  "forward_seconds": [
+    8.223873490000003,
+    8.217640766999999,
+    8.232556896999995
+  ],
+  "median_forward_seconds": 8.223873490000003,
+  "one_normal_pca_probe_seconds": 5.724085516000002,
+  "peak_allocated_vram_gib": 14.53291368484497,
+  "pca_checks": [
+    {
+      "normal_tokens": 19584,
+      "rank": 340,
+      "orthogonality_error": 2.220446049250313e-15,
+      "probe_expected_025": 0.2500000000000001
+    },
+    {
+      "normal_tokens": 19584,
+      "rank": 217,
+      "orthogonality_error": 2.4424906541753444e-15,
+      "probe_expected_025": 0.24999999999999967
+    }
+  ],
+  "hourly_usd": 1.8012000000000001,
+  "steady_forward_usd_per_image": 0.004114678036163335,
+  "test_images_opened": 0,
+  "accuracy_evaluated": false,
+  "optimizer_steps": 0,
+  "scope": "Three repeated forwards of one normal frame; includes no storage/build/controller in per-image estimate; PCA probe fits one image only"
+}

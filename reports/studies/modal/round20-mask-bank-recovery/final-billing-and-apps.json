@@ -1,0 +1,89 @@
+{
+  "captured_at_utc": "2026-12-07T10:13:17.445639+00:00",
+  "account": 1,
+  "root_call_id": "fc-01M97Y4JNTXKBY6RRSFZJC5K8K",
+  "root_call": {
+    "status": "failed",
+    "phase": "root_exception",
+    "error_type": "ValueError",
+    "error": "existing ledger; inspect before explicit recovery",
+    "passed": false
+  },
+  "apps": [
+    {
+      "app_id": "ap-LxDxUXdjr2Auk2XCgotSwY",
+      "description": "mvi-round20-mask-bank-recovery",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 16:42:27+07:00",
+      "stopped_at": "2026-12-07 16:51:12+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round20_mask_banks.py": true,
+    "modal_round4_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true,
+    "modal_pilot.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-LxDxUXdjr2Auk2XCgotSwY",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-07 16:51:12+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "23.74392880",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.03269978",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "22.08929646",
+      "Volumes": "1.62122902"
+    },
+    "adjustments": {
+      "Credits": "-22.09000000",
+      "Free Storage": "-1.62122902",
+      "Network Egress Allowance": "-0.03269978",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "remote_status_file_preserved": {
+    "status": "running",
+    "phase": "rebuild_and_raw_replay"
+  },
+  "terminal_call_graph": [
+    {
+      "input_id": "in-01M97Y4JP0VKX7A7VW65K6A289",
+      "function_call_id": "fc-01M97Y4JNTXKBY6RRSFZJC5K8K",
+      "task_id": "",
+      "status": 2,
+      "function_name": "pipeline",
+      "module_name": "modal_round20_mask_banks",
+      "children": [
+        {
+          "input_id": "in-01M97Y4SD9VCQX0B0MC94YN34K",
+          "function_call_id": "fc-01M97Y4SD2J0RT466NA4VC0GG9",
+          "task_id": "",
+          "status": 1,
+          "function_name": "worker",
+          "module_name": "modal_round20_mask_banks",
+          "children": []
+        },
+        {
+          "input_id": "in-01M97Y4SWYRK9WZV0G7W7AV4JQ",
+          "function_call_id": "fc-01M97Y4SWKWTMHK0AMZ1CZC489",
+          "task_id": "",
+          "status": 1,
+          "function_name": "worker",
+          "module_name": "modal_round20_mask_banks",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

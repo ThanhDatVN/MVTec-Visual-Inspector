@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "passed": true,
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "categories": {
+    "sheet_metal": {
+      "id": "sheet_metal/validation/good/000_regular.png",
+      "native": [
+        4224,
+        1056
+      ],
+      "grid": [
+        264,
+        66
+      ],
+      "global_layer_replay_rms": [
+        0.0,
+        0.0
+      ],
+      "forward_seconds": 1.6297801649999997,
+      "K1_plus_duplicate_K4_head_seconds": 0.07931217500000187,
+      "passed": true
+    },
+    "wallplugs": {
+      "id": "wallplugs/validation/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "grid": [
+        153,
+        128
+      ],
+      "global_layer_replay_rms": [
+        0.0,
+        0.0
+      ],
+      "forward_seconds": 1.5550272859999978,
+      "K1_plus_duplicate_K4_head_seconds": 0.11379849500000105,
+      "passed": true
+    }
+  },
+  "peak_vram_gib": 14.592051029205322,
+  "test_images_opened": 0,
+  "scope": "Backend/geometry/replay and scoring-cost gate; duplicate subspaces do not test anomaly quality"
+}

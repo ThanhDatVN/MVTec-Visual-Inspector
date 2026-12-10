@@ -1,0 +1,67 @@
+{
+  "date_local": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "ast_parse_passed": true,
+  "ruff_checked_files": [
+    "scripts/modal_context_reconstruction.py",
+    "scripts/modal_round8_smoke.py",
+    "scripts/modal_round8_train.py",
+    "scripts/modal_round8_query.py",
+    "scripts/modal_round8_reconstruction.py",
+    "scripts/report_round8.py",
+    "scripts/validate_round8.py"
+  ],
+  "file_sha256": {
+    "scripts/modal_context_reconstruction.py": "dd9c8ea853b11da38bed1483c78d3ad869b50695321f3f731f0c71dc8ee57421",
+    "scripts/modal_round8_smoke.py": "dd9267eba24c1357914afdcce07c92a634d913f7528db97884bc9b0b4be91ac0",
+    "scripts/modal_round8_train.py": "eb483a4378b0ef2ec149056b5ba340d45d6a8156e08c487bd5d05d81aede9c14",
+    "scripts/modal_round8_query.py": "54581f62aa77ae56245e80fe458d2a5173102d351c011bf1b41fc71f8b186653",
+    "scripts/modal_round8_reconstruction.py": "8a60526bfe9b6d888e6205830827553fc92238cc490c3ffd6821e01461c4b461",
+    "scripts/report_round8.py": "53a973f50a9ede3b340a16d21f558cc9545d462e767cdf1ef1a5aad07b1492ea",
+    "scripts/validate_round8.py": "9dc1c81215af7807601e7b9bc2b1a8f03ceea626b813cfd0c3b4096e76acd3a7"
+  },
+  "local_torch_executed": false,
+  "cloud_checks": [
+    "F64 positive-kernel versus dense attention",
+    "remote gradient pointwise zero versus contextual nonzero",
+    "full-frame frozen-teacher forward/backward and optimizer updates",
+    "12 frozen normal map replay RMS zero",
+    "6 PCA all/regular/shift AU-PRO replay errors zero"
+  ],
+  "scope": "Static local verification and separately recorded cloud numerical evidence; no pytest count or local Torch claim",
+  "observed_successful_ruff_batches": [
+    {
+      "files": [
+        "scripts/modal_context_reconstruction.py",
+        "scripts/modal_round8_smoke.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "files": [
+        "scripts/modal_round8_train.py",
+        "scripts/modal_round8_query.py",
+        "scripts/modal_round8_reconstruction.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "files": [
+        "scripts/report_round8.py",
+        "scripts/validate_round8.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "files": [
+        "scripts/validate_round8.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "license_guard_pytest": {
+    "command": "python -m pytest tests/test_license_guard.py -q",
+    "passed": 6,
+    "exit_code": 0
+  }
+}

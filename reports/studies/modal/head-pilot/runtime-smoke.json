@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "category": "synthetic_fixture",
+  "seconds": 12.664547119,
+  "heads": {
+    "lr2": {
+      "best_step": 2,
+      "validation_bce": 1.5225805342197418,
+      "parameters": 5,
+      "weights_sha256": "a0c3a03ac3102b21f8f75f1fef6eb4c93882d6108175e57a20992cbf6e1c3d9c",
+      "synthetic_threshold": 0.0
+    },
+    "cnn5": {
+      "best_step": 2,
+      "validation_bce": 0.98557976881663,
+      "parameters": 3073,
+      "weights_sha256": "1b59f6b7e8721457fd3136bc78b3c6e2a482bcac25d0ced0395e49e465011ccb",
+      "synthetic_threshold": 0.61
+    }
+  },
+  "checks": "training, synthetic selection, full inference, masks and grouped evaluation"
+}

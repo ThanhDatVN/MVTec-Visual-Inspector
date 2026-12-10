@@ -1,0 +1,104 @@
+{
+  "status": "completed",
+  "category": "can",
+  "rows": {
+    "all": {
+      "segf1": 0.0,
+      "classf1": 0.5487804878048781,
+      "normal_image_fpr": 0.4027777777777778,
+      "pixel_counts": [
+        0,
+        1725136,
+        15348
+      ],
+      "image_counts": [
+        45,
+        29,
+        45,
+        43
+      ],
+      "aupro_005": 0.05263979725308445
+    },
+    "regular": {
+      "segf1": 0.0,
+      "classf1": 0.4,
+      "normal_image_fpr": 0.08333333333333333,
+      "pixel_counts": [
+        0,
+        2640,
+        2558
+      ],
+      "image_counts": [
+        4,
+        1,
+        11,
+        11
+      ],
+      "aupro_005": 0.05123285202395565
+    },
+    "shift": {
+      "segf1": 0.0,
+      "classf1": 0.5694444444444444,
+      "normal_image_fpr": 0.4666666666666667,
+      "pixel_counts": [
+        0,
+        1722496,
+        12790
+      ],
+      "image_counts": [
+        41,
+        28,
+        34,
+        32
+      ],
+      "aupro_005": 0.05218591042099596
+    }
+  },
+  "calibrated_image_score_metrics": {
+    "image_auroc": 0.549074074074074,
+    "image_aupr": 0.6260706252889112,
+    "f1max_oracle": NaN,
+    "fpr_at_op1": 0.3333333333333333,
+    "recall_at_op1": 0.3,
+    "tp": 27,
+    "fp": 24,
+    "tn": 48,
+    "fn": 63,
+    "threshold_op1": 1.0674458742141724,
+    "threshold_method": "conformal",
+    "threshold_comparator": ">",
+    "threshold_source": "validation",
+    "requested_fpr": 0.01,
+    "effective_fpr": 0.02127659574468085,
+    "calibration_count": 46,
+    "threshold_rank": 1,
+    "target_met": false,
+    "escape_by_defect": {
+      "bad": 0.7
+    },
+    "pixel_auroc": 0.7547508075078334,
+    "pixel_tp": 515,
+    "pixel_fp": 5390664,
+    "pixel_fn": 14833,
+    "negative_sample_rate": 0.005401580269038453,
+    "pixel_fpr_requested": 0.001,
+    "validation_pixel_fpr_valq": 0.0009999702480958782,
+    "threshold_3sigma": 0.6566549495989377,
+    "segf1_3sigma": 0.0001905104700300211,
+    "iou_3sigma": 9.526430943919473e-05,
+    "pixel_fpr_3sigma": 0.014559655672579882,
+    "threshold_valq": 0.6774572022259235,
+    "segf1_valq": 0.00012114069907747106,
+    "iou_valq": 6.057401852821076e-05,
+    "pixel_fpr_valq": 0.010124715018367161,
+    "aupro_005": 0.05263656178016905,
+    "aupro_030": 0.3221838134265916,
+    "n_regions": 96,
+    "n_negatives_sampled": 1998797,
+    "metrics_version": "2",
+    "smoothing_sigma": 0.0,
+    "smoothing_units": "input_px"
+  },
+  "seconds": 64.805879127,
+  "promotion": false
+}

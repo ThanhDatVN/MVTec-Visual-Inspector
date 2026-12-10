@@ -1,0 +1,26 @@
+{
+  "reviewed_on": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "purpose": "Primary-source follow-up after R25/R26 registration; these sources did not select the launched studies' parameters.",
+  "sources": [
+    {
+      "title": "TRAC-AD: Transformation-Response-Aware Correction for Anomaly Detection",
+      "url": "https://www.mdpi.com/2079-9292/15/23/5488",
+      "published": "2026-11-24",
+      "mechanism": "Fit a response subspace from spatially paired photometric changes on normal DINOv2 features. Keep nearest references selected in the original fused feature space; project only the deepest-layer matching residual away from response directions.",
+      "reported_evidence": "Original-resolution AD2 TESTpub mean AucPro@0.05 gain 0.896 percentage points, with category and AP/F1 regressions including can/sheet_metal/wallplugs tradeoffs.",
+      "implementation": "Authors offer implementation on request; no public code verified. No contact sent.",
+      "project_decision": "A new residual-scoring hypothesis, not evidence that R18 gain adapter works; require matched original retrieval, normal-only fitting and local-defect retention checks. Not launched."
+    },
+    {
+      "title": "HiFRA-AD: High-Frequency Residual-Aware Sparse Refinement for Unsupervised Industrial Anomaly Detection",
+      "url": "https://www.mdpi.com/2073-8994/18/11/1922",
+      "published": "2026-11-17",
+      "mechanism": "Token-grid residual enhancement and four peak-suppressed local regions, re-evaluated with a shared reconstruction model and calibrated nonnegative evidence updates.",
+      "metric_limit": "AD2 reported results use TESTpriv AU-PRO@0.30, not the project's AU-PRO@0.05; not a comparable score target.",
+      "project_decision": "Motivates a separate bounded high-resolution refinement experiment. Must compare equal crop budgets, preserve native coordinates and calibrate full-frame false positives. Not a reproduction and not launched."
+    }
+  ],
+  "no_private_submission": true,
+  "no_new_compute_reservation": true
+}

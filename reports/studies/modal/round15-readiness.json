@@ -1,0 +1,74 @@
+{
+  "date_local": "2026-12-06",
+  "timezone": "Asia/Saigon",
+  "status": "completed_passed_closed",
+  "remote_compute_launched": true,
+  "reservation_created": true,
+  "new_quality_metrics": {
+    "primary": {
+      "all": 0.05140618458768742,
+      "regular": 0.04099244807672786,
+      "shift": 0.05003353243802078
+    },
+    "within_mining": {
+      "all": 0.07507493753489625,
+      "regular": 0.05139002836039663,
+      "shift": 0.0766472150821147
+    },
+    "supplier_at_tail": {
+      "all": 0.05141894984017137,
+      "regular": 0.03768650291454434,
+      "shift": 0.05127425944995201
+    }
+  },
+  "account": 3,
+  "budget_usd": 0.5,
+  "sdk_read_only_prelaunch_snapshot": {
+    "gross_usd": 21.44258621,
+    "planned_timeout_bound_usd": 0.33534538194444447,
+    "reserve_usd": 2,
+    "main_cap_usd": 25,
+    "must_refresh_before_execution": true
+  },
+  "protocol_commits": [
+    "9af1014",
+    "6c83445"
+  ],
+  "sources": {
+    "modal_tail_calibration.py": "e19ea23611eb0cd334715e74c271bc39af2f84692388f7b80ebf86163855c9ea",
+    "modal_round15_calibration.py": "1d619cd9d821988f3c82f6a0104b51ab00ad5f0f97183e0527f12745512db8be",
+    "report_round15.py": "da0ca5400b8a723e47e261897ce34b0a122ae7851daa543dd2045241abd43371"
+  },
+  "validation": {
+    "cpu_suite": {
+      "command": "pytest --ignore=tests/models -q",
+      "passed": 494,
+      "warnings": 3
+    },
+    "targeted_suite": {
+      "passed": 75
+    },
+    "ruff": "passed",
+    "full_suite": "collection blocked by Torch c10.dll/dependency load failure in 5 model modules",
+    "production_diff_from_e067270_empty": true
+  },
+  "approval_review": {
+    "action": "Modal detached R48 CPU launch",
+    "outcome": "rejected before process creation",
+    "reason": "Specific trusted authorization for billable external destination and payload required",
+    "user_approval_requested": true,
+    "user_explicit_approval_received": true,
+    "execution_after_approval_only": true
+  },
+  "production_promotion": false,
+  "private_submission": false,
+  "new_masks_scored": false,
+  "user_approved_budget_usd": 0.5,
+  "worker_active_estimate_usd": {
+    "completed": 0.047744721181714564,
+    "failed": 0
+  },
+  "owned_app_state": "stopped",
+  "visible_active_tasks": 0,
+  "unresolved_started_reservations": []
+}

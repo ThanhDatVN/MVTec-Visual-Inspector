@@ -1,0 +1,30 @@
+{
+  "stage": "R48 cached supplier x normal-tail mapping factorial",
+  "account": 3,
+  "budget_usd": 0.5,
+  "categories": ["sheet_metal", "wallplugs"],
+  "arms": ["pca_current", "mining_current", "pca_tail", "mining_tail"],
+  "primary": "mining_tail versus pca_current; no best-arm or seed selection",
+  "supplier": "Frozen R42 mean_hm seed0; PCA anchor64_s0 from R34",
+  "mapping": {
+    "current": "s-1 in historical P95-normalized units, unchanged float32 arithmetic",
+    "tail": "(s-q95)/(q99-q95), quantiles from validation native-pixel histogram only",
+    "bins": 65536,
+    "degenerate_tail": "stop; no epsilon, alternate quantile or fallback",
+    "weight": 0.1,
+    "clip": 3,
+    "support": "B>=1, unchanged"
+  },
+  "normal_gate": {"q95_absolute_error_from_one_max": 0.001},
+  "replay_metric_absolute_error_max": 1e-10,
+  "decisions": {
+    "primary": {"macro_aupro_delta_min": 0.01, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0},
+    "within_mining": {"macro_aupro_delta_min": 0.01, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0},
+    "supplier_at_tail": {"macro_aupro_delta_min": 0, "worst_category_aupro_delta_min": -0.01, "regular_shift_macro_delta_min": 0}
+  },
+  "execution": {"normal_seconds": 200, "replay_seconds": 500, "score_seconds": 1000, "controller_seconds": 7200, "retries": 0},
+  "activation": "R42/R47 completed, stopped and source-audited; protocol committed before launch; both-category normal barrier then both historical F7 replays before new tail scoring",
+  "production_promotion": false,
+  "private_submission": false,
+  "new_masks_scored": false
+}

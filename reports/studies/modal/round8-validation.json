@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "smoke": {
+      "source_checks_passed": 17,
+      "zero_tasks": true,
+      "unstarted_slots": 0,
+      "unresolved_started_reservations": 0
+    },
+    "training": {
+      "source_checks_passed": 20,
+      "zero_tasks": true,
+      "unstarted_slots": 0,
+      "unresolved_started_reservations": 0
+    }
+  },
+  "fit_checks": {
+    "sheet_metal": {
+      "completed_fit_receipt": true,
+      "original_roles_disjoint": true,
+      "selection_minimum_recomputed": true,
+      "audit_originals_after_lock": true,
+      "full_frame_fit_exposure_min_max": [
+        10,
+        11
+      ],
+      "normal_fit_gate_passed": true,
+      "calibration_passed": true
+    },
+    "wallplugs": {
+      "completed_fit_receipt": true,
+      "original_roles_disjoint": true,
+      "selection_minimum_recomputed": true,
+      "audit_originals_after_lock": true,
+      "full_frame_fit_exposure_min_max": [
+        10,
+        11
+      ],
+      "normal_fit_gate_passed": true,
+      "calibration_passed": true
+    }
+  },
+  "public_checks": {
+    "public_evaluated": true,
+    "frozen_weight_ids_and_maps_replay": true,
+    "pca_all_regular_shift_replay": true,
+    "primary_and_anchor_decisions_recomputed": true,
+    "maximum_normal_map_replay_rms": 0.0,
+    "maximum_pca_metric_replay_error": 0.0
+  },
+  "registered_sources_unchanged": true,
+  "production_diff_from_d1d0b76_empty": true,
+  "baseline_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+  "scope": "Cross-artifact metadata and cloud numerical receipts; no local Torch, private upload or rank claim"
+}

@@ -1,0 +1,53 @@
+{
+  "stage": "All-public restored-model shadow inference, no private inputs",
+  "account": 2,
+  "lane": "pca",
+  "phase": "test_public",
+  "categories": [
+    "can",
+    "fabric",
+    "fruit_jelly",
+    "rice",
+    "sheet_metal",
+    "vial",
+    "wallplugs",
+    "walnuts"
+  ],
+  "images": {
+    "can": 162,
+    "fabric": 156,
+    "fruit_jelly": 80,
+    "rice": 132,
+    "sheet_metal": 114,
+    "vial": 140,
+    "wallplugs": 150,
+    "walnuts": 150
+  },
+  "seconds": {
+    "can": 750,
+    "fabric": 1320,
+    "fruit_jelly": 750,
+    "rice": 1200,
+    "sheet_metal": 540,
+    "vial": 390,
+    "wallplugs": 780,
+    "walnuts": 750
+  },
+  "controller_seconds": 7080,
+  "budget_usd": 6.35,
+  "profile_study": "round35-pca-profile",
+  "profile_result_sha256": "27865344fee393c2fa4f033d821cdab031e2321a9c798bfab48c526637b27ccc",
+  "normal_timing_safety": 1.5,
+  "maximum_relative_rms": {
+    "base": 1e-07,
+    "pca": 1e-07,
+    "hm": 1e-05
+  },
+  "strong_masks": "Every classic public output must match its frozen native mask pixel for pixel",
+  "combined_native_float16_metric_tolerance": 0.003,
+  "combined_scoring_still_required": true,
+  "new_fit": false,
+  "optimizer_steps": 0,
+  "private_rgb_opened": 0,
+  "retries": 0
+}

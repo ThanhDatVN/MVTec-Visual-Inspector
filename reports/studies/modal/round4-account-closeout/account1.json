@@ -1,0 +1,44 @@
+{
+  "captured_at_utc": "2026-12-04T02:24:45.378418+00:00",
+  "account": 1,
+  "apps": [
+    {
+      "app_id": "ap-XNwyrtFG9EOW2zPhai1PU8",
+      "description": "mvi-round4-cls",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 09:00:01+07:00",
+      "stopped_at": "2026-12-04 09:22:29+07:00"
+    },
+    {
+      "app_id": "ap-CWGTmWHWzrjdDZeRB1rnTb",
+      "description": "mvi-round4-component-mass",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-04 08:54:03+07:00",
+      "stopped_at": "2026-12-04 08:59:47+07:00"
+    }
+  ],
+  "zero_active_mvi_tasks": true,
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "18.43503386",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.03243377",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "18.05930630",
+      "Volumes": "0.34260009"
+    },
+    "adjustments": {
+      "Credits": "-18.06000000",
+      "Free Storage": "-0.34260009",
+      "Network Egress Allowance": "-0.03243377",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "scope": "Cumulative workspace billing, may lag; not Round 4 cost alone.",
+  "main_cap_usd": 25
+}

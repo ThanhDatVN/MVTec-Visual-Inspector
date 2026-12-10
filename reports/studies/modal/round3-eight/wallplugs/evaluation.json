@@ -1,0 +1,1949 @@
+{
+  "aupro_005": {
+    "cnn": {
+      "all": 0.4720472262937504,
+      "regular": 0.5870517214117364,
+      "shift": 0.4673438718160545
+    },
+    "control": {
+      "all": 0.6202927130790487,
+      "regular": 0.7224371529033737,
+      "shift": 0.616286049986319
+    },
+    "pca": {
+      "all": 0.6829856075871594,
+      "regular": 0.7495680426381535,
+      "shift": 0.6771050570551076
+    },
+    "replacement": {
+      "all": 0.6832462607842108,
+      "regular": 0.7609966262707465,
+      "shift": 0.6772848102501674
+    },
+    "bounded": {
+      "all": 0.7183877028309854,
+      "regular": 0.7832577626658295,
+      "shift": 0.7185625294678261
+    }
+  },
+  "masks": {
+    "control": {
+      "all": {
+        "segf1": 0.46556983356589676,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          816944,
+          1478368,
+          397181
+        ],
+        "image_counts": [
+          90,
+          60,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.7564434456491602,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          129592,
+          10728,
+          72723
+        ],
+        "image_counts": [
+          15,
+          10,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.4340985006324993,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          687352,
+          1467640,
+          324458
+        ],
+        "image_counts": [
+          75,
+          50,
+          0,
+          0
+        ]
+      }
+    },
+    "bounded": {
+      "all": {
+        "segf1": 0.21203278236858575,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          990454,
+          7137882,
+          223671
+        ],
+        "image_counts": [
+          90,
+          60,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.7319725230623007,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          160956,
+          76516,
+          41359
+        ],
+        "image_counts": [
+          15,
+          10,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.18634805677485214,
+        "classf1": 0.75,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          829498,
+          7061366,
+          182312
+        ],
+        "image_counts": [
+          75,
+          50,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "control_replay": {
+    "errors": {
+      "cnn": {
+        "all": 0.0,
+        "regular": 0.0,
+        "shift": 0.0
+      },
+      "control": {
+        "all": 0.0,
+        "regular": 0.0,
+        "shift": 0.0
+      }
+    },
+    "passed": true
+  },
+  "records": [
+    {
+      "id": "wallplugs/test_public/bad/000_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/000_overexposed_mask.png",
+      "path": "wallplugs/maps/cd047555936546a59b138c67.npz",
+      "key": "ef40bdf181b7b6ba1bb497cb7d0d44cfee58e1d44f21a208808b9c9f693be96b",
+      "sha256": "5855b51e4f4348cb3510f2ef4a40ff4423bb6e2d657465b9f05b67b817b160d2"
+    },
+    {
+      "id": "wallplugs/test_public/bad/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/000_regular_mask.png",
+      "path": "wallplugs/maps/f80973c5d56582724f5182b8.npz",
+      "key": "1a4a94da1a0540b7600d22db68c53ea4520ae034d82142997110da4d50a444e4",
+      "sha256": "e92ab24b781ec76b239c65f1584ac8aa5081a60b323bcf0e3e27f1e470614364"
+    },
+    {
+      "id": "wallplugs/test_public/bad/000_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/000_shift_1_mask.png",
+      "path": "wallplugs/maps/f57d37ddf0d7953efdddf053.npz",
+      "key": "a6e3bc9da843ae0089eec44536efa9db3c0c336641c7f806082f274a12cf2306",
+      "sha256": "ae4125079372c0a95488d50e079f71efea1df7c125d5eefe09093b8e1cea003e"
+    },
+    {
+      "id": "wallplugs/test_public/bad/000_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/000_shift_2_mask.png",
+      "path": "wallplugs/maps/9e27023419edc4e6ff5c7ea0.npz",
+      "key": "d0c71a61cba8b38ac359e5b35229ef88da6b73434d3be05c6dc4cf9b4b7d60f0",
+      "sha256": "e6e342cd0ac9eb97792b1f37bf330240e38969b49da4f89b3d2f9da77d85c3bd"
+    },
+    {
+      "id": "wallplugs/test_public/bad/000_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/000_shift_3_mask.png",
+      "path": "wallplugs/maps/deb5caba43df5e4bf4f6c784.npz",
+      "key": "3dd0681aa217dab5da111e4ecdd0158e39a159394a961e91a27126e3bdcf40a8",
+      "sha256": "635746215ce9bf0c1e1e7bd12be96da31a03dadfe5f5be85b31bf5647f0a71b3"
+    },
+    {
+      "id": "wallplugs/test_public/bad/000_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/000_underexposed_mask.png",
+      "path": "wallplugs/maps/cde47b68feb483218eda7432.npz",
+      "key": "83d5c625cbc5457ac72ecb77284a9d85a3065ff08f2ec086310ee82ef81ac779",
+      "sha256": "2ddff9275ea75649c77b711220cdb89ed9638313fe9f26bb0c41e05cbe400968"
+    },
+    {
+      "id": "wallplugs/test_public/bad/001_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/001_overexposed_mask.png",
+      "path": "wallplugs/maps/6b433d7f331452d91914bde8.npz",
+      "key": "d1fb10e0e1914beaecfa608d50cd17bf353e91d90c5a2fa9c1a1ab6f6a155ec8",
+      "sha256": "a57193569e89337505827deeddfc0692b7837766ebbf63329ed19e5caf57736c"
+    },
+    {
+      "id": "wallplugs/test_public/bad/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/001_regular_mask.png",
+      "path": "wallplugs/maps/54f149b159f5bb5a90d721bf.npz",
+      "key": "dade0a07a4464c79ae125c3f586925517dafc0cb275ddfaa0ad986acc0f1493b",
+      "sha256": "d88de4e913207bd9a551af3e7e5d76f70659c20ad01fd066ababb429ed4238fb"
+    },
+    {
+      "id": "wallplugs/test_public/bad/001_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/001_shift_1_mask.png",
+      "path": "wallplugs/maps/d4dbe841c86ba14d5d84d103.npz",
+      "key": "880aa630c66ad5d718627a9059a452b20a9f41dd6692320b8c7945d539bf1d96",
+      "sha256": "2ffe7cc17a991bbc2e1a1c538655e5abc661c74cb57fb9cbc1149bb9c2b082a9"
+    },
+    {
+      "id": "wallplugs/test_public/bad/001_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/001_shift_2_mask.png",
+      "path": "wallplugs/maps/e1760e8e22d6beded95a4b91.npz",
+      "key": "65e04072b322e6bec8a5765c71d5163169386d08ae627c1835fa4734b88ddf68",
+      "sha256": "3e488cf36efc7e110725e197cc1b8836f442013cc102d2beedbd735d691ca008"
+    },
+    {
+      "id": "wallplugs/test_public/bad/001_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/001_shift_3_mask.png",
+      "path": "wallplugs/maps/ea9b6df73772721bad02b959.npz",
+      "key": "de7c34559b78929072409b4c274df8ce328e7a21212f50b17189fbb7f864043d",
+      "sha256": "4663f9be1397838815dc6a4932450b86947cd926b9869c97cb9b9b0c8e5fb28a"
+    },
+    {
+      "id": "wallplugs/test_public/bad/001_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/001_underexposed_mask.png",
+      "path": "wallplugs/maps/74e7c4b128af4155ff8298e4.npz",
+      "key": "1902c92a5b915ba68d81fba85138c3c06c85f339f2d763a2ec3baf7c5b4f4020",
+      "sha256": "8b92710a8ff083a6b723b5b6c12372896c0e5813ae26b71a465d25d0b3d1a4cd"
+    },
+    {
+      "id": "wallplugs/test_public/bad/002_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/002_overexposed_mask.png",
+      "path": "wallplugs/maps/14edbe814852ba16bccd09fb.npz",
+      "key": "5d46a0f8975392edb36b75be42f29740ecad25564fce3034856fa53eb8f1ecb6",
+      "sha256": "4e728028bb6ef1bac5490e0489434d44fcac7b8fc91a93b2bd30c0ed61a981a2"
+    },
+    {
+      "id": "wallplugs/test_public/bad/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/002_regular_mask.png",
+      "path": "wallplugs/maps/c973392554fde039e2f2d650.npz",
+      "key": "4553216e51c36a478755e59bc39037a3349494de44d9a0071fd7297f3828f811",
+      "sha256": "01e088a740c898ba0cec5bbd48d945966e7328034ae22b0f6d4fa54805e7b1d9"
+    },
+    {
+      "id": "wallplugs/test_public/bad/002_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/002_shift_1_mask.png",
+      "path": "wallplugs/maps/2940a7c19044c51564b19ed3.npz",
+      "key": "946669d47967e13351b756ce6dc3a1e71062175bce90333637d52c4a5243107a",
+      "sha256": "f413e73d4bbff7f09972d08c32a5b2fcb279dfad818916ec8eda0921ca48f54b"
+    },
+    {
+      "id": "wallplugs/test_public/bad/002_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/002_shift_2_mask.png",
+      "path": "wallplugs/maps/c62418ec4ec627f26408bf30.npz",
+      "key": "e81320b78ae19c0dedf1f0e684c84988f2fc09fdb3172bed3d0e026860296a82",
+      "sha256": "2f9a77035327095d6f9f4a37feec8eafb4bb5de4c2421c59acb367d8c6fcf791"
+    },
+    {
+      "id": "wallplugs/test_public/bad/002_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/002_shift_3_mask.png",
+      "path": "wallplugs/maps/e6b145da71a32c9ac9aecfee.npz",
+      "key": "4f1366a7ea1466d4f95371c95957a523e1521a4f1951626b81b7947e0a285037",
+      "sha256": "d11a300b61d6104b360c0d6b7d291a3e96af30570c7a9e505725ea0e6477b717"
+    },
+    {
+      "id": "wallplugs/test_public/bad/002_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/002_underexposed_mask.png",
+      "path": "wallplugs/maps/a3a4066f13862a2a4ce0c2ee.npz",
+      "key": "f3196839d59dbc0d4d9f6075266d31112ce0fc3f1ade81bb24b0fead8c9e257c",
+      "sha256": "c8c3ca6e1e7e67469cefb58c0377d4afe4d4934ec1a0ddacf03d10d091b61625"
+    },
+    {
+      "id": "wallplugs/test_public/bad/003_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/003_overexposed_mask.png",
+      "path": "wallplugs/maps/7e3e562b564863b52066ce97.npz",
+      "key": "910d9ec66daaee5041bef7e04d37d8d0979f5cb067e1cfdb9140543674a7dd3c",
+      "sha256": "14da8a06aeea9d481494679a5a15294e6c8c11a2940a42018eca493f0875495d"
+    },
+    {
+      "id": "wallplugs/test_public/bad/003_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/003_regular_mask.png",
+      "path": "wallplugs/maps/e7b9048bb52785acd7911f84.npz",
+      "key": "af554161ac0ba8e5d681ce589eade8a42f1ff4fded66e7275b9e4df2f60c1ea9",
+      "sha256": "3b516b4f94f3b5c7bc9b90a58b0a7d822d3a7c604021bbd8093b032f73bed9af"
+    },
+    {
+      "id": "wallplugs/test_public/bad/003_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/003_shift_1_mask.png",
+      "path": "wallplugs/maps/82111d7e798cddc8e20c648e.npz",
+      "key": "1a4a7ef8395b0bc4953f88fb87f3c649c2874811af59b2d6a1292b4a30542a71",
+      "sha256": "1f4cd1be60d8184dff70008eb1600b56deee109e9d87a80f70ea040be431dbef"
+    },
+    {
+      "id": "wallplugs/test_public/bad/003_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/003_shift_2_mask.png",
+      "path": "wallplugs/maps/51b3b0c07334d9c9350104d2.npz",
+      "key": "b36e2c2589fbc0e0201770faa77af7cbf06f711821930391c91dbaf1e9043b03",
+      "sha256": "d045ae6d399f6cd1fa4a89310e9ff69ebe55d03bedb3fe5e1e26243c00427cd9"
+    },
+    {
+      "id": "wallplugs/test_public/bad/003_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/003_shift_3_mask.png",
+      "path": "wallplugs/maps/d2a31a4f50fb6fbf94f39648.npz",
+      "key": "fd7f2d025633bebc4c849903c4005ff6e969140506e8854bf5b750bbc78ccb5e",
+      "sha256": "db0d6b38ebcb79ea30308339ed6b29200d3ec53e1a8ade1dff45b9fd8e63aad9"
+    },
+    {
+      "id": "wallplugs/test_public/bad/003_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/003_underexposed_mask.png",
+      "path": "wallplugs/maps/3fbe738864dd7c72bc6c5139.npz",
+      "key": "20cb84f3b96339ee745dd0f42dbfe12110d5bedfaf21c5fbbe457c2b0c065cda",
+      "sha256": "4fa1da39be12da72b23c93c5bb0832996ad00ac45d06280e05b2ed2e2b063288"
+    },
+    {
+      "id": "wallplugs/test_public/bad/004_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/004_overexposed_mask.png",
+      "path": "wallplugs/maps/912e8f75561524a2eaa0d396.npz",
+      "key": "827c3092e766851097f107cb05e4fe7d8f1b7e798691410866077d3d9df10c97",
+      "sha256": "574313d3e40e6bdf3778e3364db81597a19f146bf70db0bf3b4e39919527cc95"
+    },
+    {
+      "id": "wallplugs/test_public/bad/004_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/004_regular_mask.png",
+      "path": "wallplugs/maps/a81c704487dc3ff5364fe198.npz",
+      "key": "e8ef196190717d6c2c4bcf162bf02eccdb2753a700c0e163511969f6ae50ca0b",
+      "sha256": "704b2dea9d277e9a9bc453848368aa2b70eeb6ab0e37e7e240bc9603f19f0ccd"
+    },
+    {
+      "id": "wallplugs/test_public/bad/004_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/004_shift_1_mask.png",
+      "path": "wallplugs/maps/e231120997e70609e2abccf9.npz",
+      "key": "d91f8e01995bc30f5285ab548d10cb92c945959900ccec60b4afb310dc493fbe",
+      "sha256": "1f20d6bbd38d64f35c81cc6b87b42e87364898e82845d0bcd2ab0c2b24015fb7"
+    },
+    {
+      "id": "wallplugs/test_public/bad/004_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/004_shift_2_mask.png",
+      "path": "wallplugs/maps/6d033e80bd7ff6c84c48abee.npz",
+      "key": "e0cdb3a515d3a4f5e82d751aaf05ae172ba8d506c08bfc6c68cf5505955f6a3e",
+      "sha256": "c98143f0ac4387334151092e1fc58f8adc75f137b224b37f097aca90d62825a5"
+    },
+    {
+      "id": "wallplugs/test_public/bad/004_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/004_shift_3_mask.png",
+      "path": "wallplugs/maps/b2eadc7ee6ebbadb701cc421.npz",
+      "key": "722ae1a2870ab22c3f493757c890ed1014a5a7f4b208735305949994e9ea1de8",
+      "sha256": "5aec8801911b03ea2c29bfacbfc86f56c659e4534c3cb08282e3db69e5e91fdb"
+    },
+    {
+      "id": "wallplugs/test_public/bad/004_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/004_underexposed_mask.png",
+      "path": "wallplugs/maps/b884cc94c6793802dac046e2.npz",
+      "key": "9ca2f13d981d8dac5b3f0800d322afa8208ab5236961fe3136a0b20b413b0dcb",
+      "sha256": "d69525b892685d1c178d7e4a1d2f6d49be2ea943efe7ddd5a6c9b5d1e35fcbd8"
+    },
+    {
+      "id": "wallplugs/test_public/bad/005_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/005_overexposed_mask.png",
+      "path": "wallplugs/maps/4c6de8d85e907367360d7c47.npz",
+      "key": "3569fdf667f5a83e4d27fe13159a2534c968e09ca4324ec78e791d5e12275328",
+      "sha256": "8ed5f61e72a68fe2143822aa12d386e3ad0076987c1dc48fc934a419a2003621"
+    },
+    {
+      "id": "wallplugs/test_public/bad/005_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/005_regular_mask.png",
+      "path": "wallplugs/maps/e6b26d77c111c9c4139be917.npz",
+      "key": "8b500882cd8ca63284134760ad093ba28ac5be3dfd11de0e6a3e015826c69d57",
+      "sha256": "4304838a6914a9ca78ca02c87a987cdfdef85ccc6f61182687f14a70e51c24ab"
+    },
+    {
+      "id": "wallplugs/test_public/bad/005_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/005_shift_1_mask.png",
+      "path": "wallplugs/maps/2d14e3f7804c97725992e22b.npz",
+      "key": "660bd120084d683d202e926badf34664ec448e1a63561b0cb6e32c927174cb22",
+      "sha256": "cb7a664a31f0269772958e5d6a7e0390574a8785601194a8d0bc761e4b1573f3"
+    },
+    {
+      "id": "wallplugs/test_public/bad/005_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/005_shift_2_mask.png",
+      "path": "wallplugs/maps/89652cc04d677567137a538a.npz",
+      "key": "82f270bda41b791b3d88fe3dc1ee3105e864059936e005abdadeb1822bc6af2d",
+      "sha256": "26ce043fd027d0febddba2297fd02bbb724e4f8321800d7b6a320efefe50265b"
+    },
+    {
+      "id": "wallplugs/test_public/bad/005_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/005_shift_3_mask.png",
+      "path": "wallplugs/maps/d89eaf6bff906a2c3d8314fd.npz",
+      "key": "68a991f3c7742dd780f665b768c0478d2b7644fcf7b2e54cdbd5f3545395eddf",
+      "sha256": "141fe9ab5d087840cb49528b84610e8f642bfc44abb92d82a1c6de602e9cb33b"
+    },
+    {
+      "id": "wallplugs/test_public/bad/005_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/005_underexposed_mask.png",
+      "path": "wallplugs/maps/f66ec26fc9783e8bccca790f.npz",
+      "key": "26f4b25daa9880e8af17dffa21cdb81fae9bffef77da2f09d73a9d4c67fc707c",
+      "sha256": "13fc63c1e25889566cb6fa4a1abb279575a2a8d5f8c22b9b4fda0874bac3b388"
+    },
+    {
+      "id": "wallplugs/test_public/bad/006_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/006_overexposed_mask.png",
+      "path": "wallplugs/maps/213daef40f5b081b5caa787d.npz",
+      "key": "d6f57d8501f278f12f8e644207fb8e2fa167c39bcf440297e1a94570f74e92c4",
+      "sha256": "4f974d7c3009c84b3fa530a7712db20937657ead54f7a8baf0fcc76b3f27ec86"
+    },
+    {
+      "id": "wallplugs/test_public/bad/006_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/006_regular_mask.png",
+      "path": "wallplugs/maps/405e76b25d85b75934919ebd.npz",
+      "key": "5ab6ff2fb43cba686f82435cf1bc205d57ed5712128cf67a80af1ff044ae85ae",
+      "sha256": "41481800c597c7f61f4a9c83486573c47bf07317799cab28c8b9e95e2fb02b8b"
+    },
+    {
+      "id": "wallplugs/test_public/bad/006_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/006_shift_1_mask.png",
+      "path": "wallplugs/maps/84811c9c4dc107bda033d94f.npz",
+      "key": "07250f90d98a018264ca64e8b9a1e45a5ca59c57ca81cb23b58fc400337313c7",
+      "sha256": "2a882f158739f1d8a0c48ac81fb3d300e561efc488b1e96a623c6ca96b26c168"
+    },
+    {
+      "id": "wallplugs/test_public/bad/006_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/006_shift_2_mask.png",
+      "path": "wallplugs/maps/dd22942135908227ee6e0334.npz",
+      "key": "feb77f228364d92b90e7b04cebe2dff191bcd717fa1de16c0c6879540409922f",
+      "sha256": "5e534a61cfe8a4c7fec2778c157f5610900a256367fa318a39768f021de3790a"
+    },
+    {
+      "id": "wallplugs/test_public/bad/006_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/006_shift_3_mask.png",
+      "path": "wallplugs/maps/8c46ea94be37e30981634bbb.npz",
+      "key": "04161963e2614e210e8734f9834504db94e518173238673d3fa0fa7b8b6b255f",
+      "sha256": "ff9b5e7b2f9696da7333704cdc170ad9b90bdadcbdd85483887e79db9fb6cdd0"
+    },
+    {
+      "id": "wallplugs/test_public/bad/006_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/006_underexposed_mask.png",
+      "path": "wallplugs/maps/c6eb8597ef52ccc782df757f.npz",
+      "key": "0437c5d06ff0eb464bc77448d405948a698bcfd04cdc0ac954dccb9c723ba1e2",
+      "sha256": "d6ab2038a1c3a3b3e3a9f3a86f8bc0b37d36b40858efd02a95da3a39d26fd15b"
+    },
+    {
+      "id": "wallplugs/test_public/bad/007_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/007_overexposed_mask.png",
+      "path": "wallplugs/maps/27b7534bb491423ca92efdd0.npz",
+      "key": "4b1697ad003e611fb4c8d262ce7de6d226dc6c341b4da4c3359826b87dbef062",
+      "sha256": "dbe856228e588c46a3f5ff7f357b39aeb5dd486f7c94cfde73481eb075f4c5ea"
+    },
+    {
+      "id": "wallplugs/test_public/bad/007_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/007_regular_mask.png",
+      "path": "wallplugs/maps/a230daadfd9ec0cbf8db04eb.npz",
+      "key": "d43a54da95b573cbded5118f23d6197b3a68eac0825077d887ef81db93f80144",
+      "sha256": "3329a798ed9b5898650f335fa00d69b0d90ef6c38d1414edd263d99688c404fa"
+    },
+    {
+      "id": "wallplugs/test_public/bad/007_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/007_shift_1_mask.png",
+      "path": "wallplugs/maps/116b3cba14751b0340cccd0b.npz",
+      "key": "79349cacd1ff699d85fb4f1200fcd3529126ad09a6dff8aa16cd94b550243fd6",
+      "sha256": "17e518202cb754eb9fe844ad01bfe7ca5928174fee30ec28b7733dd490b32084"
+    },
+    {
+      "id": "wallplugs/test_public/bad/007_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/007_shift_2_mask.png",
+      "path": "wallplugs/maps/e7d5f6cb91ba29bb09a2d4fe.npz",
+      "key": "42d1d0d83abfb1ac5ff15a9be09cbcd47ded5c42ff0f471e368a7cb82e99d227",
+      "sha256": "ae5817e157bee748d88ef6807cdd5269b696a9f304a65e7d6f1eb853696aefcf"
+    },
+    {
+      "id": "wallplugs/test_public/bad/007_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/007_shift_3_mask.png",
+      "path": "wallplugs/maps/b7b2bf09dd10f78905f66e71.npz",
+      "key": "301dc14fad9d19e036576e829e674c5e96a18079cdb0f8ae411d49f4344a10b5",
+      "sha256": "4ae3c237fc19527c0e1104af2b9f3b9b06345f396b411790ad31665a34918bf0"
+    },
+    {
+      "id": "wallplugs/test_public/bad/007_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/007_underexposed_mask.png",
+      "path": "wallplugs/maps/1a1f67148b860a5ebcbc7166.npz",
+      "key": "b70ced6167006158212a5bea5990f01e6b2c771c11cce0fdd86bbc96fa08b297",
+      "sha256": "35149e7563725db1b8030c42e381c937b1d6db47c77a4d4578470347596c1e53"
+    },
+    {
+      "id": "wallplugs/test_public/bad/008_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/008_overexposed_mask.png",
+      "path": "wallplugs/maps/fa6517ff56da158beac25c71.npz",
+      "key": "3144c7068da99a6cb6dca3d6fa9bb7a7b648a72ec79f4118b5e5eb6d318d4d1c",
+      "sha256": "b11027b74e589b4782b3696972c4a9117096deea9e04fc6f5eeef491dc3d26cc"
+    },
+    {
+      "id": "wallplugs/test_public/bad/008_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/008_regular_mask.png",
+      "path": "wallplugs/maps/817082da65dd472ba605f3b8.npz",
+      "key": "5b38f9c3934affa8a8ea9de454ce4a68b2845ef76f3db0e190fc9d6868e139e7",
+      "sha256": "fbfb4c3042fe10719fb29c52fee47d5c52af7051a32de8df6cbec28666701554"
+    },
+    {
+      "id": "wallplugs/test_public/bad/008_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/008_shift_1_mask.png",
+      "path": "wallplugs/maps/4a8e7e81cb83149348ed6073.npz",
+      "key": "d245cf0d52e32e283500f8e0b085ad1a4191be973e297860afaf6fbab8878ef6",
+      "sha256": "eb90abf2ce9bf05f0c023d04b3d6599f01bfb3062664fc287457e749efa35a04"
+    },
+    {
+      "id": "wallplugs/test_public/bad/008_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/008_shift_2_mask.png",
+      "path": "wallplugs/maps/7e0d8e5b368692bd84a95b27.npz",
+      "key": "6fe5d9c9450393299697bd77584865c1148ffad62c589efc1178aa6e14531f96",
+      "sha256": "902beda347d12817e71bd48032f775f4a29bb5cae6bb1379f6e382622ac36a26"
+    },
+    {
+      "id": "wallplugs/test_public/bad/008_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/008_shift_3_mask.png",
+      "path": "wallplugs/maps/9d070b54bae449e9f028888d.npz",
+      "key": "fba9e1daf101434213d0cb3e321bbdb20c60ec5d60aa17f6809bb00527016770",
+      "sha256": "40be866e854723eae794b5be368c685fab2d2798bc50cdd80401a3627a42430d"
+    },
+    {
+      "id": "wallplugs/test_public/bad/008_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/008_underexposed_mask.png",
+      "path": "wallplugs/maps/447f43cc07e0991505368fb2.npz",
+      "key": "917dc10fa7d815e61253d52009be63f9e70bed778aafa72bce3cc76da75082cf",
+      "sha256": "20e31e0cc5ea6c791b41fe1a7774de0c217cea4e5f66253516a1423bd71a0b08"
+    },
+    {
+      "id": "wallplugs/test_public/bad/009_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/009_overexposed_mask.png",
+      "path": "wallplugs/maps/11c1806b14f6bf4dba094e1a.npz",
+      "key": "99fe84ee51a17719e40561579ea085a50b48078f4857d6380770575f5875ca30",
+      "sha256": "63896149a36d997581edf6606e544df2670748d55538907880c1ab0061c7816b"
+    },
+    {
+      "id": "wallplugs/test_public/bad/009_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/009_regular_mask.png",
+      "path": "wallplugs/maps/43662486b709a66cdaa98e9c.npz",
+      "key": "3e9e556b1cf8e7a5cdeeef757833a445c0fd6463b2727bdb6d2e39c9afa0e128",
+      "sha256": "d9249082eaa1f921e4c2a17004a0799d98e7ec793b19af92c3720deb662e7b65"
+    },
+    {
+      "id": "wallplugs/test_public/bad/009_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/009_shift_1_mask.png",
+      "path": "wallplugs/maps/16c079e54fe1ead4243baf4d.npz",
+      "key": "79f05b2361169f155233fb2781d055de11fcf992cf24b1ffa975391537696c60",
+      "sha256": "fff50cd2c5e8ec17f1ec73e0da17448787559fc305542e127960e05c6b7e20e4"
+    },
+    {
+      "id": "wallplugs/test_public/bad/009_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/009_shift_2_mask.png",
+      "path": "wallplugs/maps/d12ccb65e6c971e3c8b73329.npz",
+      "key": "b60a1dd91900e78a39aec14459f580a7a7ec1d5020e3b677bb25c651329c51a0",
+      "sha256": "e13f887bad0b97f8d4d83430d5f31b819dee7b68ce500e972d64efe1d2137758"
+    },
+    {
+      "id": "wallplugs/test_public/bad/009_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/009_shift_3_mask.png",
+      "path": "wallplugs/maps/b1bd0497180cf3da53efa7e9.npz",
+      "key": "9a0ec87cc345154341dffb657cf0821fc3bf8622197d05484c76b03a77100de7",
+      "sha256": "723634c0c4431b9062e46ee548e098ec769562a8119d48422f98fbfdfb96d5b7"
+    },
+    {
+      "id": "wallplugs/test_public/bad/009_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/009_underexposed_mask.png",
+      "path": "wallplugs/maps/802ef95b811e18e4071473fa.npz",
+      "key": "5402df83349af037bc8bc398bce414ba8e33517b91caae2ba530cdd6c00d4996",
+      "sha256": "2913bee6a8d27cdc8fa9ac48e04b576d481088c36e7b12ecda18aa79561da9c7"
+    },
+    {
+      "id": "wallplugs/test_public/bad/010_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/010_overexposed_mask.png",
+      "path": "wallplugs/maps/123822531268f327d5f4cd90.npz",
+      "key": "3d85cb966509a860d8be1a4ea7faf5a732633c74505e80bb2127d9ca21b4ac36",
+      "sha256": "42e0d0bbf6783c7aef3c90c801f715f9f5b572759d029d04036a6a7a3faae864"
+    },
+    {
+      "id": "wallplugs/test_public/bad/010_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/010_regular_mask.png",
+      "path": "wallplugs/maps/bd3996f67e85f7d300773f38.npz",
+      "key": "ccd27dfbf5729ae4e0386b749634c1c7622f880bdc207484b9758623f000bbb8",
+      "sha256": "66ff5668c6855ee58041c98c8e6680a2e5a1c0b52383af0b98fa7f028e9f87cb"
+    },
+    {
+      "id": "wallplugs/test_public/bad/010_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/010_shift_1_mask.png",
+      "path": "wallplugs/maps/270b16d0dbbbf29a09a65f62.npz",
+      "key": "9edee164723f6834c5b85ccba107f473190250c0af662fc9877e42a67265825e",
+      "sha256": "a740ecae5e7835a1443d4d903e2db606ec63632d11dd59c5f772fa7a2f1291f2"
+    },
+    {
+      "id": "wallplugs/test_public/bad/010_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/010_shift_2_mask.png",
+      "path": "wallplugs/maps/8b576e52eaf170023b7477f6.npz",
+      "key": "2fc7167dae6deed141b2f536d39204585b9db4bd5f1d72d0f4a77d69cfb6f244",
+      "sha256": "afc6b6af630526a71923a0ebf0e936c241db0d31167bfb68f71b917d87a5fd15"
+    },
+    {
+      "id": "wallplugs/test_public/bad/010_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/010_shift_3_mask.png",
+      "path": "wallplugs/maps/765452ffe09514dc1b700706.npz",
+      "key": "4ce20a8726ef0680121aabffe73a497b5cf378cdbb6a0362f85d108ea8ed0206",
+      "sha256": "be378cd55ed424bf278def575cd720ad91d978281d83c71e291aecb4464af9d6"
+    },
+    {
+      "id": "wallplugs/test_public/bad/010_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/010_underexposed_mask.png",
+      "path": "wallplugs/maps/b1a2860329fce6f02007d559.npz",
+      "key": "32e6eb5f18a867801a1f37655e3494a409a3ffd9a861b3056c033b651d35b7f2",
+      "sha256": "1723c2f7c6d129776621da6a6042867d12cc2b4b8c8ef8d975fe98588c4a2d20"
+    },
+    {
+      "id": "wallplugs/test_public/bad/011_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/011_overexposed_mask.png",
+      "path": "wallplugs/maps/17efa37f55019257c77e2ee9.npz",
+      "key": "79190c0e97ec78a06ab6445a251d79d939171f00c0a5ed140c3ea2443119e28d",
+      "sha256": "71a4f423ab7f4d932bdcf810833ca7d95147290b8a6a36cdb2e3568c8420fdb5"
+    },
+    {
+      "id": "wallplugs/test_public/bad/011_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/011_regular_mask.png",
+      "path": "wallplugs/maps/45e62251a238e5ab3d41317f.npz",
+      "key": "39ee57215684851fa0b014f105a2d25112c97a87d6ddb9541cc91121c4c12256",
+      "sha256": "2f82a5dd02017435a53ed2298b3f7b220a4d3d9cc94031cd643f476cf8fdd944"
+    },
+    {
+      "id": "wallplugs/test_public/bad/011_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/011_shift_1_mask.png",
+      "path": "wallplugs/maps/1cebbcbf543f83b65b394d97.npz",
+      "key": "c6e6a70412730d2e42bd77f9c02e50ed0c148ab6e49d224a629a3f26fcb1d023",
+      "sha256": "88c1f6c142c1b06aa0d003da82097701c3d36ca01b603a07b09176bd0aacba75"
+    },
+    {
+      "id": "wallplugs/test_public/bad/011_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/011_shift_2_mask.png",
+      "path": "wallplugs/maps/61156fb36d2cce8d3a5e08f1.npz",
+      "key": "b1b644020eff4e387591021239a26acd291938f1119d1dad783da147df4c18b3",
+      "sha256": "63edb77d5cf500dcfffcb2180dd9cb768e620d0d75f1e3e79ffbc0ff1be57aa0"
+    },
+    {
+      "id": "wallplugs/test_public/bad/011_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/011_shift_3_mask.png",
+      "path": "wallplugs/maps/78740fdb8021b8dfb4537501.npz",
+      "key": "195c9527588fba38a4a9a1a93524954864b30d2941d2708f52e1d7a13f6df581",
+      "sha256": "53275cfcba5c97a844c707e36cf3c297afcdb761ef0c085b246bb468f83bbe9c"
+    },
+    {
+      "id": "wallplugs/test_public/bad/011_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/011_underexposed_mask.png",
+      "path": "wallplugs/maps/1e34a6abc0a1c34ff5e0dbba.npz",
+      "key": "f14365bacecf9aee6d4c883e96d7df8b44b1f246a36d131d3602c8494e3394ba",
+      "sha256": "213375f89462f60889f2cc975aa8f34887f152f8335ab6ad0b3c1208b88c655b"
+    },
+    {
+      "id": "wallplugs/test_public/bad/012_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/012_overexposed_mask.png",
+      "path": "wallplugs/maps/9b70ccdd289363cfadce08d1.npz",
+      "key": "3926866d1e8915a11c98a5f1611285d4e5b306026b755bd5eca889f557ed9daa",
+      "sha256": "4cc646f3cffe42197823bc41032c52641fb51d56c872415f6f26a220b7676f25"
+    },
+    {
+      "id": "wallplugs/test_public/bad/012_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/012_regular_mask.png",
+      "path": "wallplugs/maps/84b7d73498a381015c4ba824.npz",
+      "key": "735359a99420801f65df86ca8f9aeef3a3d5a8eab2e5342c72b2edd1dde9f99e",
+      "sha256": "8e4883ab740853a508d3d7bc9c87733ba1f5675da3917f8d830713aab5fc0666"
+    },
+    {
+      "id": "wallplugs/test_public/bad/012_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/012_shift_1_mask.png",
+      "path": "wallplugs/maps/9c221ff8c03d4fb310682659.npz",
+      "key": "e59280c6873d7e7ae9c4fae05c734e3978910ce6cdd2ec154338f549559b6ad8",
+      "sha256": "210796ae382fd0191d9faf9465d0a29597389182cd169ce3c65fdd3bc4cd42a2"
+    },
+    {
+      "id": "wallplugs/test_public/bad/012_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/012_shift_2_mask.png",
+      "path": "wallplugs/maps/a398b69b9d01983e2d6504ff.npz",
+      "key": "8456f922bfbbd1165fe715925a0215d6aac47f23a39dc57e57d0748ea49bea90",
+      "sha256": "1a07c9e5fb65ace0f38a9e98745bef39c4531e401ede692730fc33d4a0499f4b"
+    },
+    {
+      "id": "wallplugs/test_public/bad/012_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/012_shift_3_mask.png",
+      "path": "wallplugs/maps/35dff21c6fc9f995fac61363.npz",
+      "key": "df38d7898859be4ba7ab8899a49269d00fb252736319671d783fdaac9523c65e",
+      "sha256": "932f82acce123d65543d9a251ec7588860d71cf63665517bde246312bad6404f"
+    },
+    {
+      "id": "wallplugs/test_public/bad/012_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/012_underexposed_mask.png",
+      "path": "wallplugs/maps/97a4bc1546cd50c3d0754d50.npz",
+      "key": "d0fc207ea51d11e93b2e4cdf88c62b08528fc43766b8a39fc3b262a6dd713894",
+      "sha256": "f2aea17e1800dd05acd8ff08eb8f89ecddb85fc31b01d0120f87ad7f462e27f7"
+    },
+    {
+      "id": "wallplugs/test_public/bad/013_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/013_overexposed_mask.png",
+      "path": "wallplugs/maps/f976f2786cedfef68def9f9b.npz",
+      "key": "a2198892e30c0042d42cb52362cb256cc3e2dac0b9c47e786bcc4112a2de7a2e",
+      "sha256": "23c6efdd4b20499020c796e1ee0340e685a76d07388a1f1a847acfede5d05c48"
+    },
+    {
+      "id": "wallplugs/test_public/bad/013_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/013_regular_mask.png",
+      "path": "wallplugs/maps/22e8b7678085f6ffd579055d.npz",
+      "key": "0f954bae04c2b0aab6c90877b516f9bd152ab47af9aa1cefdf2c204f87da655e",
+      "sha256": "f13db2c49a191025d91654696dee33199b52734e1d46d398acd62f309da30082"
+    },
+    {
+      "id": "wallplugs/test_public/bad/013_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/013_shift_1_mask.png",
+      "path": "wallplugs/maps/af858467f48ca98c271804bf.npz",
+      "key": "5269c4882dc30f2b188eb0b8d97c8f1bb2b4da9354f681a0010e734909849fcd",
+      "sha256": "36bd41cc1301201f79098896f644b3df831be54f5f32e0ecde10657cc1fe0e1d"
+    },
+    {
+      "id": "wallplugs/test_public/bad/013_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/013_shift_2_mask.png",
+      "path": "wallplugs/maps/52fc4cae56fd1c99373a1f1e.npz",
+      "key": "8d7339d913a666a6a95255923f10385c9eac0eb04a8c299c5ac68e12721bef61",
+      "sha256": "d06f9e8a61c492c28d1d141a130d377f3aa5c60b8424d14d1f6c7e29245c0d12"
+    },
+    {
+      "id": "wallplugs/test_public/bad/013_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/013_shift_3_mask.png",
+      "path": "wallplugs/maps/336005028c2ede0b39636256.npz",
+      "key": "277db009a50cc96bb14585fb72a9d50884c052124eb89834873bc5e3f5ddbf85",
+      "sha256": "a6a53de1cbfa871e6d0bf35b8e181527865998e96404f75b41b1ffee702fc52b"
+    },
+    {
+      "id": "wallplugs/test_public/bad/013_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/013_underexposed_mask.png",
+      "path": "wallplugs/maps/f42274a2cfd007579d4edfcd.npz",
+      "key": "9950e35e22c7d4989fc41a042470417a435497fd9773901b8767eb0f2632a9ec",
+      "sha256": "2640f6455136e10b697e7da0fe6b057c34e9d98bd71e46b971dd20e65ea9c094"
+    },
+    {
+      "id": "wallplugs/test_public/bad/014_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/014_overexposed_mask.png",
+      "path": "wallplugs/maps/f0e4a3fd194fb2639b41954d.npz",
+      "key": "3f0a39a5e21c79aa67d859fdf1f2430a10cee4eafc2c76969c7885393ef519c5",
+      "sha256": "3b329801eb17fc0eceb4466d3ed36f577ccbe328b7dd0b64f08964c16de8a5ce"
+    },
+    {
+      "id": "wallplugs/test_public/bad/014_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/014_regular_mask.png",
+      "path": "wallplugs/maps/52c09421ee0a3eaa8e1b4c4f.npz",
+      "key": "06796011dc5f47f212a6f5cb044a6064fe11c3b707528a08d1fc22832723f02a",
+      "sha256": "45d4bffc72ad26affd4036c77b7d6f076af06ee158285b35bb8490d06c23cdee"
+    },
+    {
+      "id": "wallplugs/test_public/bad/014_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/014_shift_1_mask.png",
+      "path": "wallplugs/maps/c65eb6a4d653f5cadaff0058.npz",
+      "key": "be70c8e1d593d524e4d13f55c5247093ab507f85c607931b9e262c4bceaab966",
+      "sha256": "0ed3ce0ac5be2c4033f568b395df80c7affa5a80d04fb685bed8dd410df45097"
+    },
+    {
+      "id": "wallplugs/test_public/bad/014_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/014_shift_2_mask.png",
+      "path": "wallplugs/maps/7600ec1b36dad2645a0df36c.npz",
+      "key": "96e02f331a5da731a21250e9d09d06a3c0b18c075a2385636fed5bd3f0ad9097",
+      "sha256": "73b3c8c75164a6f2858604151768f9ee998c766bb466244d8dacc92f554903d3"
+    },
+    {
+      "id": "wallplugs/test_public/bad/014_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/014_shift_3_mask.png",
+      "path": "wallplugs/maps/26b053ae74eeccbdd5cc5307.npz",
+      "key": "8a228a48bc2ec62aa5056f4647f00ac6229bb9d505507556903bc5b3db82ac57",
+      "sha256": "881a67140a0559118a85dfa02e85758d3d4f50a0e7aa795e0be2ef94442f2e3c"
+    },
+    {
+      "id": "wallplugs/test_public/bad/014_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 1,
+      "mask": "/data/baseline/wallplugs/data/wallplugs/test_public/ground_truth/bad/014_underexposed_mask.png",
+      "path": "wallplugs/maps/81f9e14520ba93ea4402f3b3.npz",
+      "key": "39a285c518e23a73ffa5671c4597d558f3e6143e129c0bb69f7e7212e19bb291",
+      "sha256": "409c7340c080a26369fcda333d4dd71a4a0ffcecf98efeafe496cd7abd9bf7a5"
+    },
+    {
+      "id": "wallplugs/test_public/good/000_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/6bcf3cf8f11447905d436214.npz",
+      "key": "b14883359cbbfb6a0f7472cf96f8aebba50adb0e433134c2cfb3fb56e2a90560",
+      "sha256": "7675887b9545983eeb1a8956926917155f42c7cd81e4365ccef40b8065a40a2c"
+    },
+    {
+      "id": "wallplugs/test_public/good/000_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/594b09b8b3a7945c24286d00.npz",
+      "key": "5d3a4c1d50b2d12f1d3ccb0e281c457f2c1292c95b3d78dc451270d37e736784",
+      "sha256": "34d36650e5506a0f0cc1ad38a9b7878192ed73f072951262d2b363ba6ee437b4"
+    },
+    {
+      "id": "wallplugs/test_public/good/000_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/5908bdb852c3583b2ba5ae42.npz",
+      "key": "1507807846b3aa7b6ef38dbe7f603c71457832c36712f7858fbc51deee25922b",
+      "sha256": "cf1967594891afd6fd364c19a14b9fb33a9def582a592a163c5cd778af5c59ee"
+    },
+    {
+      "id": "wallplugs/test_public/good/000_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/f7401e3e5350e659ffc721ea.npz",
+      "key": "752bb18dc5009c74a74276a7cd3f19116209cdd07ebba16478039e1c77508444",
+      "sha256": "98e11dea5770ddfd5731d2184e5960127042ecefa2791138cba8bb7abcfb9462"
+    },
+    {
+      "id": "wallplugs/test_public/good/000_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/f76a021406acd89d0bdb3ed1.npz",
+      "key": "1713fcca988d198ad242991aa5d660214e8cd0e9731f9d0509fdb2315d244c1c",
+      "sha256": "a0adceb32ba3bf5cfd8d9bc69d9cdde13cdd917ec8d874ebea92f4d91ff19d32"
+    },
+    {
+      "id": "wallplugs/test_public/good/000_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/cb8eee99f63a0114e5e32f21.npz",
+      "key": "eaa917b51d0b34f0b88d28d5d118e949ff198cf43d3c45bb505791f5758d1f21",
+      "sha256": "9b2a013658f3c4e988cc529adb6685def94720938212fcd766d9592c4c90c702"
+    },
+    {
+      "id": "wallplugs/test_public/good/001_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/5d83b0e17127b41c4581c0a8.npz",
+      "key": "4d28a85048ff242ba0d94469842ff780a1936b41b5e228096bf41ef36ab4b80d",
+      "sha256": "16f4744f44086e4c8de76de33e9206f4be6aa6d60b8ca95db25f0a3518b5658e"
+    },
+    {
+      "id": "wallplugs/test_public/good/001_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/79e53446052454eba0ac5efc.npz",
+      "key": "796902480c41c5e0866e8fc19851c586afbec3d63e5a96bcf1ffb4358b956e6d",
+      "sha256": "1c1817b97105cffe6759445f228eb92f96be7e81209cc03064a19622d3430a9b"
+    },
+    {
+      "id": "wallplugs/test_public/good/001_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/16a8a2eb4e069d56135cd4bc.npz",
+      "key": "1f1be4e9d3a9cbee85a05b49a356efb206c5d868292ad8519ac88345e2eda4dc",
+      "sha256": "dd2890fc5c3a4abb8c8e584e393276259de0e736b1903511ffba8fe886cdce7b"
+    },
+    {
+      "id": "wallplugs/test_public/good/001_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/05e13ad75307307bc843d23a.npz",
+      "key": "ffda40d1c6a47794205cf91e513b9efda8ac68ff2653751a32f5ff9a4d8ed3cd",
+      "sha256": "bd4d79c2a8e47c14cfb56506fe06868f3990ab8d544078213c36a16fd60e03bf"
+    },
+    {
+      "id": "wallplugs/test_public/good/001_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/2b96959a9497a3add89876bc.npz",
+      "key": "960e439c6f4dcee45fb75906bc4d4e4923e3377431cda2e8f049d6821d014d90",
+      "sha256": "5d30deb808bce5bf0262ea7b3cbd8785cee41b8076eade47272f2c9e09e6bc8b"
+    },
+    {
+      "id": "wallplugs/test_public/good/001_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/67abb6508e758334f0925fe0.npz",
+      "key": "e366bf021b6e9e6ccef59041cbe6028592d9e8cfb784c3a1ac555d720adb688f",
+      "sha256": "49e8cb72b98137e69b85c5f0b1593bda7dd7bdecc74361c817c2b15aca4f93e6"
+    },
+    {
+      "id": "wallplugs/test_public/good/002_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/a560a560b4662339f7f8a57c.npz",
+      "key": "d32a32f2c7676466d1f6cf1a387cbefb1664a681fa97b3a2cda56c2d333d2953",
+      "sha256": "ca15ba7e8ae83ce868b257c7ca31f4394771fe600e487c51ea989960744c720f"
+    },
+    {
+      "id": "wallplugs/test_public/good/002_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/df48ea409695344fc7d4bff4.npz",
+      "key": "0c622674e26b904afbabae3c65013b1e6e14de8b1851a09ef462d11c50eb143e",
+      "sha256": "667a927489ee444bab60c8f23bf3ec0b90e3d6709d4ea1714a86154ad8a72e01"
+    },
+    {
+      "id": "wallplugs/test_public/good/002_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/a9ff19ac9566d71c9be04024.npz",
+      "key": "1fb716299f42b15c87fc506129f8fac978943df1835d196cfaa5dcd1041b18dc",
+      "sha256": "e4a73b3ff55a185ff08e5b8bd342b2ca77191a0b68dbb7fe19766db713ec5af1"
+    },
+    {
+      "id": "wallplugs/test_public/good/002_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/d2cbede61cda1e93f22d8b3d.npz",
+      "key": "ed7f7b6ae7e3bdc3c03fda9edf48fe517ccf2e2a66cab5059886afbf363a05fd",
+      "sha256": "fa4b5498e04ac98a1ba8e4c73fc1edc7d62a6def0c055b49764b8b9054c4c185"
+    },
+    {
+      "id": "wallplugs/test_public/good/002_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/71ad2bf4404bfba67c299e59.npz",
+      "key": "3f0c1e4b51ffc7d9c31a726ec47168238479f827c4e84c9e07a02b710a6af855",
+      "sha256": "768d7f01dccc1aa2ddeaa8f16c53afe829b5f36b69ca22e04eb2ac69de2227a7"
+    },
+    {
+      "id": "wallplugs/test_public/good/002_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/bd3c6179c919bbca34cd650c.npz",
+      "key": "8ba37bd26171ebad9840c2651cc12f0ae36ed69813d3f350de053c7f27a42c96",
+      "sha256": "615e1e4e63a33bca88956e8c179c56791a71f92bf22c0f419ce6fb7486de8182"
+    },
+    {
+      "id": "wallplugs/test_public/good/003_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/9fa3a5e4ba816d69b2f6e785.npz",
+      "key": "04cb05e1fdcc7f4ffbdec90a4d996f3a8050cb3dff5e475f3a1fa1915635d844",
+      "sha256": "35c2d966b6d125f6733aa08b53be4f1629ed2127b27b9d93b82fd4c78dd854c6"
+    },
+    {
+      "id": "wallplugs/test_public/good/003_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/a695c2f548efdb8c5b6b7e52.npz",
+      "key": "52dc7c0a979e777838597dce69499ca67cf5bfb5a46611598d4006f48c67870a",
+      "sha256": "f9f2256cbd4ebdde1fef2846c8e24e2c1affe2013770e02506ceb001186e33f8"
+    },
+    {
+      "id": "wallplugs/test_public/good/003_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/bfecdc24f9063205643a0b18.npz",
+      "key": "244eb077db91aa6940a439f34ef5df499e0d4ea71b05995ecd548766a15b4be1",
+      "sha256": "59930b0cf8e6529810b2917333b8f1f3711f8563c48ff79bd671af3c05ba8659"
+    },
+    {
+      "id": "wallplugs/test_public/good/003_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/874344e1f4afb56c0c7214d1.npz",
+      "key": "c87fdadd1b17b41c3042ef633613dfc1d75c62f45cc61beaf93dd8e115c32302",
+      "sha256": "84613f8018d614bc8ece26d7cbd1223d91ed59659779a886dd3b1eb5b460be95"
+    },
+    {
+      "id": "wallplugs/test_public/good/003_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/72d1db2f628dac2c4134934b.npz",
+      "key": "3d0bb23c3fee73c3ba47965e94eaebb32b6080543d111485951baadf9b9af213",
+      "sha256": "4618df35eb4d4de8e11454c0a77ca317591b832f5dde1535a798a3bbe901cdcf"
+    },
+    {
+      "id": "wallplugs/test_public/good/003_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/c0b89c9e47dd5b8e505586b5.npz",
+      "key": "1fbf82d484b68b93e7d3d2cbc435fecd34a4e5a496614344d536ebd00e3ed3f5",
+      "sha256": "922e50dc4d575d5afc59368110606417b63d582e591d8904f08e3ca14b9b0c6a"
+    },
+    {
+      "id": "wallplugs/test_public/good/004_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/70e7119a88c5b6e13ef8c184.npz",
+      "key": "f315ff625d9fd6b02c8e1510eef6029f4a0e51b3142b869cc28d7eff019cfeb0",
+      "sha256": "495e3193b63f42f45e26cf6426162ea732182618f58a596b4e44a0dc018b8f8d"
+    },
+    {
+      "id": "wallplugs/test_public/good/004_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/d64062c74e8c30fbb1f0f469.npz",
+      "key": "f405e2775ec44d2605af4bb9f111972ab293d8fb74459bbbe795bdb2f3eda188",
+      "sha256": "11a5f82f2d03ee5971209834d5daa258c4c2ae38a877ebf2d478b315a3a6682b"
+    },
+    {
+      "id": "wallplugs/test_public/good/004_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/fc0e5b4144d780b87864c0fa.npz",
+      "key": "023a528bde4293f97ca0798e36d6648b3202f8e764c362318d0b8e68923fa024",
+      "sha256": "c8b50a9b6ce122a22997ac08f873a4beb791b48f1b4a81c64b6559b7d48d11d0"
+    },
+    {
+      "id": "wallplugs/test_public/good/004_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/554397e010d49410cf98ed7a.npz",
+      "key": "68813748c79bb8b9181baa844c20d7578cb2b509cbc2950ed560916370570575",
+      "sha256": "f73808731b2da7d5eb3e4b15bcbd65af38268978b36346f59374304b96f5c976"
+    },
+    {
+      "id": "wallplugs/test_public/good/004_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/b2de5e5ab24664c5eee07eaf.npz",
+      "key": "f79bb0bb736a03b0c0fa50438d1c2536d415efed7d68a1425c663b0b38459a82",
+      "sha256": "04664a037132053aae152ef5bad37282272f0b660e00c8576caf36673752c7bf"
+    },
+    {
+      "id": "wallplugs/test_public/good/004_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/ff6274a5da79df0cbd5bebc6.npz",
+      "key": "fe02ea43e4620721c90bdf4d2d575c68c9862c762e3b5884ef98f0a6c5e9fb44",
+      "sha256": "1041dd07efa09caf407bee66bf65fbbcd50a60a499319523cf094f8f227140f2"
+    },
+    {
+      "id": "wallplugs/test_public/good/005_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/c2af6b9ed54b3d952885a2c7.npz",
+      "key": "cd1b8dbc86209fbfe1f0353abe95d0e2f0fdd7074a8fa4821d85373189494ab1",
+      "sha256": "227118e25bde579ea0072538e44499e3de4e36f202b63bae15fa356cbaac56aa"
+    },
+    {
+      "id": "wallplugs/test_public/good/005_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/fd98c86274ea6b182037f6b2.npz",
+      "key": "bbe1c49df32a70d35998762753fb2780cda6d63d5f4b6885d51327b227c00bec",
+      "sha256": "b90226b3b4b29d05e82b69a99a1145b9d3769fc25bd2b084fb9f675c09212c5a"
+    },
+    {
+      "id": "wallplugs/test_public/good/005_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/0142a41563cebdfe74b9842c.npz",
+      "key": "147eff4ec64dbabb506cf6f17f531a6614a0b01b7d3aa86d8c3d6487ea610ab8",
+      "sha256": "7b6e31e1ba43662d004b67a3e75704f756a30d91fd96826c13ce3567b4160afd"
+    },
+    {
+      "id": "wallplugs/test_public/good/005_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/08587a2a0168c96f4169d794.npz",
+      "key": "95aa2c949825b53f818852f5b45db89f0317aee195fda33ddba3c263bdf6c28e",
+      "sha256": "5996b8db263dd24587e6ba1c61356d5d991698caf2f549a4ec4e15da5319a178"
+    },
+    {
+      "id": "wallplugs/test_public/good/005_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/ddeaeaf4b206d61f8636655f.npz",
+      "key": "b3869770f048b28f8f1f9878fc24b668764b53c1659cd6c955b75d2576e63df2",
+      "sha256": "ac246ac179cdc847a59974927945e670c10df5ad70a4ee434b26d245a1105493"
+    },
+    {
+      "id": "wallplugs/test_public/good/005_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/340de92ede67fcccc372ae2a.npz",
+      "key": "300e3779e06117bdbb6c185c50ec34b2d47cde63b7dc0839ebbd32fb737fe825",
+      "sha256": "960de49ce2000d3e9dee5fb5554b445bb9185005049d7859d1385c55f2e37673"
+    },
+    {
+      "id": "wallplugs/test_public/good/006_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/784bbdd65da7d8f2a78a2549.npz",
+      "key": "7dbe5ff605f594bb1f11b6199ac38e657c73b49eb0a6a2b7296aed9644d6e123",
+      "sha256": "f7633713dc2947e65040c2463e04b23c4c3b9d2bbf9d63483dfedd08bda9adad"
+    },
+    {
+      "id": "wallplugs/test_public/good/006_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/2dc5223776a266160e0a065c.npz",
+      "key": "3b3e9be1020e698e4bf746ce93504f64c90be1f387474171a837a7983ddf457a",
+      "sha256": "45dec2cd2d13502d61d5e8fdfbf876795d342b8412ddcf55cdb0d5ec670d5a48"
+    },
+    {
+      "id": "wallplugs/test_public/good/006_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/a39521a161ec35bbd3a7ae31.npz",
+      "key": "b432d6101d8c7f069383d2294c146f99a13db407d6ba4e5a019edca7e0d48cc5",
+      "sha256": "17dc5b2aea945a60bc99f6bc3ad0c896157b234b1665b2a98a445455026159db"
+    },
+    {
+      "id": "wallplugs/test_public/good/006_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/dba4f39bfaa04a79664f78fe.npz",
+      "key": "99ab2155d4919e6230b5031a0748e541eb8631b25b8fb4fd41f8259ac156df01",
+      "sha256": "8d2b15b6f667eeb3a30b6eab7d4cde4c904141934775fb314c6eaa8b3544bf0d"
+    },
+    {
+      "id": "wallplugs/test_public/good/006_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/6cae10da7dde29fc53570b3b.npz",
+      "key": "bfc63d0bc80bba8c4e180a11696426b443423e37dab1af0510164fdabb3ca104",
+      "sha256": "94b9977733a8dc409d565e3c6e71b81788012c13eef2e932a59a29da39a9e0da"
+    },
+    {
+      "id": "wallplugs/test_public/good/006_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/265517d572502b4272195944.npz",
+      "key": "4ed53d134c6b70e7cea95616b09c44b564a389831bc5f4d75218560bcd833ebf",
+      "sha256": "f6d1019c4d476ac5f49c83042060ab8919acba70370bcfcd395f604319914301"
+    },
+    {
+      "id": "wallplugs/test_public/good/007_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/0fe51fe1e92a75f70638fe90.npz",
+      "key": "392ce6c92ca9f8a1b99d374216c2be272a49c14e1dba29497ed2f997591ff5cb",
+      "sha256": "d69f886959ba9e91b5c0c37c87422edb906aabd8a98cb7f0c51a9d76e36cad8e"
+    },
+    {
+      "id": "wallplugs/test_public/good/007_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/3cb2a7e4e1e7ed903b0add65.npz",
+      "key": "99bd41e658b98a1d71d8ebaa4d91f107ce8087abdd30e9840de8ff716fb169dc",
+      "sha256": "5d19b7f9ebeed8b093e8918d95b314f75c68348815751d872d1fa967223746da"
+    },
+    {
+      "id": "wallplugs/test_public/good/007_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/0b965b78ff9518095900dfc3.npz",
+      "key": "1b51775768dbfbe93332bc47b4912638ab2a930e488fd7dd07ff5d2a281cfc36",
+      "sha256": "6ed29de3abd7b7a5ea26f69d39093efa2b1157a7840e076b9ff99b057af8d816"
+    },
+    {
+      "id": "wallplugs/test_public/good/007_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/fe02fb7569f8b9e7f1838eb2.npz",
+      "key": "c26d6d1f7fe6fb07ca6892585c6d4f72b44188a0e8da1887498e18ecf1f1364b",
+      "sha256": "0e0ffa1b010a30e9889d1ee7882898685072c460773fdf4e2f8bdfd0f7dc45c5"
+    },
+    {
+      "id": "wallplugs/test_public/good/007_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/03d877433bd5eea7cfed75d1.npz",
+      "key": "bee3a689fe465de9f631e860df05d7b6a37ec503082d67f345fcc9d9de3b7041",
+      "sha256": "49926b1c2cb323a71002f7b4e84a9fb188e83ada272353fd345023df35f7afac"
+    },
+    {
+      "id": "wallplugs/test_public/good/007_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/52ca8ab43b494eaafdb56b53.npz",
+      "key": "e7038da24d63e5ae6416cd16dd7840ae4b9eab01bd96dc137cad7d8437a66020",
+      "sha256": "17698a1e852f146b74f2165b601a1cded8979017843adba2962f71a5afad0161"
+    },
+    {
+      "id": "wallplugs/test_public/good/008_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/13bd6e2efb1c1be9d796c725.npz",
+      "key": "a594c72441b73c0b03f45ccc15a4ce38c98fd7ba7c9a0949e5689472f9801ae5",
+      "sha256": "78310cee3e9d465c3ddb6c3cc097cc612994ddd84f2647b947ec05de204c3847"
+    },
+    {
+      "id": "wallplugs/test_public/good/008_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/db5d4907df5a6353a55259aa.npz",
+      "key": "47cdb8b31a38ef897b843b830273fb1d02d2ef53861bf074a72cec3ac215e714",
+      "sha256": "daa40bee709ec1cfd7a33ef319ca1a7896e9d2159efc6befb79057d4f39986e7"
+    },
+    {
+      "id": "wallplugs/test_public/good/008_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/5562487cd0a4c1f4bb50aae0.npz",
+      "key": "9a2ada85fde5035680119d152e0ed5e490cce9b139dce88f03f88201f478e629",
+      "sha256": "a589c4e039697442a4fe1e182f34d88678d58def2918f17ed22ba1d415f7766e"
+    },
+    {
+      "id": "wallplugs/test_public/good/008_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/c34992727d77e2a82f71c725.npz",
+      "key": "296bca6051511ad1d5951df1634ec1e9e8653ca9a103705555f76b333ba67f08",
+      "sha256": "3b8c12ec46ce9331455143c64c9df6d0ebe5e59d7042027e57a606b099e4f9ef"
+    },
+    {
+      "id": "wallplugs/test_public/good/008_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/30131f71009c1ce061b3d622.npz",
+      "key": "6f2fde237fd98ad827da0c79bd29959afaf0a2b5a650c67b87fe1fd9767c10e4",
+      "sha256": "b2debf78c937a25694a53f9e62bc9be746fddfe55c37d0fca3b0a92180fc0b9e"
+    },
+    {
+      "id": "wallplugs/test_public/good/008_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/67b4b1b712bea94e20c5c35d.npz",
+      "key": "4d1c1b76924095893c3d71831701337642fd64152f4f17dc8688d277988e4686",
+      "sha256": "3faa61c4da5384143a7a4953622f321bc9627483f0b27088deccbf0874eb30be"
+    },
+    {
+      "id": "wallplugs/test_public/good/009_overexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/1931c5d8781c7f8d1b53eea8.npz",
+      "key": "ea869ac3de3620562f9e28906bd429a65314c9176f9be42583101cbf22d465a9",
+      "sha256": "888264e9a9a0b6ee468922c1399a0d103b95d20bb872763eba13bd085f469d8f"
+    },
+    {
+      "id": "wallplugs/test_public/good/009_regular.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/22253a59cf8b53d03c6c8ab2.npz",
+      "key": "df8197ab83542861b13c4dbc73d1a93811a62cef9744d6821b6bed3656278f39",
+      "sha256": "d7d1eca1dfd2eb53cd1317d5cee44497004a7259f6387a9015815eb4ff1c49ff"
+    },
+    {
+      "id": "wallplugs/test_public/good/009_shift_1.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/a8fd7009e195bbd55925a5ac.npz",
+      "key": "edfd345e6a578df99d1fe18b12ff77118f2c0f3af8cc356d5e755eb4efd86788",
+      "sha256": "9375d13175d98a8832b1dade3f6b29fbca2bf09793d37f972187f1e6a51895a8"
+    },
+    {
+      "id": "wallplugs/test_public/good/009_shift_2.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/23f38a4400561d55915b8cda.npz",
+      "key": "f0ab4cc7f0661da60878f3feb9ad4d378dd5ecd8b4a81d4f82f4935035357215",
+      "sha256": "f4b091f7d172e7ad818c126c12c6d9fd66a2114016d1f499d31ceaf480f604d6"
+    },
+    {
+      "id": "wallplugs/test_public/good/009_shift_3.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/fed4fabe4282aff03d001906.npz",
+      "key": "20716de36a99e9bce7b3120f442739956836814a443c5ed6189042f332ec49fe",
+      "sha256": "74dc93a71a11cdc4f3ddfbb54b30aa951ea1d5cd5eb645ac86eafa4e8adb0b62"
+    },
+    {
+      "id": "wallplugs/test_public/good/009_underexposed.png",
+      "native": [
+        2448,
+        2048
+      ],
+      "label": 0,
+      "mask": null,
+      "path": "wallplugs/maps/7bb24cdacc555537662ed10b.npz",
+      "key": "6632f5c336b3ff38449bd1abd073f945b259858d2e84298990702e4e0391a9e4",
+      "sha256": "5f1e2004d2bc841f9c38f6a36d39a46d529e76e301a4e7d7e38fdc9ad67f2b32"
+    }
+  ],
+  "production_promotion": false
+}

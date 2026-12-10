@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "local_tests": {
+    "passed": 13,
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_modal_component_mass.py tests/test_modal_mask_statistics.py tests/test_modal_streaming_moments.py tests/test_modal_numeric_checks.py tests/test_modal_native_cnn_geometry.py tests/test_modal_pca_native_fusion_report.py -q"
+  },
+  "ruff": "PASS on all five Round 4 worker/helper files, report generator and component-mass tests",
+  "report_generator": "PASS; verifies final receipts, map/control replay, and matched smoke/fit/calibration/query backend",
+  "figure": "PNG visually inspected; SVG parsed as XML; trailing whitespace stripped",
+  "registered_source_checks": {
+    "round4-cls": {
+      "modal_round4_cls.py": true,
+      "modal_round4_features.py": true,
+      "modal_round4_common.py": true,
+      "modal_dinov3_7b_maps.py": true,
+      "modal_streaming_moments.py": true,
+      "modal_pca_native_fusion.py": true,
+      "modal_pca_native_fusion_report.py": true,
+      "modal_mask_statistics.py": true,
+      "ad2_e21_fusion.py": true
+    },
+    "round4-component-mass": {
+      "modal_round4_component_mass.py": true,
+      "modal_component_mass.py": true,
+      "modal_round4_common.py": true,
+      "modal_mask_statistics.py": true,
+      "ad2_e21_fusion.py": true
+    }
+  },
+  "root_calls_completed": true,
+  "both_apps_zero_tasks": true,
+  "production_unchanged": true,
+  "private_submission": false,
+  "scope": "Development evidence; no private rank inference. Source/receipt audit is distinct from accuracy gates."
+}

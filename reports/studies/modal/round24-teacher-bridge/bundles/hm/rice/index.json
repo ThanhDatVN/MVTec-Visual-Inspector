@@ -1,0 +1,3754 @@
+{
+  "category": "rice",
+  "deployment_seed": 0,
+  "source_weights_sha256": "1280eccdf33a3360262e55bff603eb013ff871a0d7cf4395a37bc8838dda0786",
+  "weights": {
+    "path": "rice/weights.npz",
+    "sha256": "61de4151dd04ca0fec6325828fc56e08c8bd4d03ecc87f78b618644d17253df0",
+    "bytes": 25382169,
+    "key": "866ad9df13cf87b2a368ac44ae5771f36de83059b9bbef253916cbd73b72d7ea"
+  },
+  "decoder": {
+    "width": 256,
+    "heads": 8,
+    "blocks": 4,
+    "mlp_ratio": 4,
+    "dropout": 0.2,
+    "attention_eps": 1e-08
+  },
+  "teacher_layers": [
+    9,
+    17,
+    25,
+    33
+  ],
+  "p95": 0.10539515375830888,
+  "tail": {
+    "q95": 0.9999999944534466,
+    "q99": 1.1472056554871415,
+    "width": 0.14720566103369492,
+    "range": [
+      0.3287593424320221,
+      2.885004758834839
+    ],
+    "bins": 65536,
+    "native_pixels": 175472640,
+    "originals": 35,
+    "source_split": "validation",
+    "image_fpr_claim": false
+  },
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "records": {
+    "validation": [
+      {
+        "id": "rice/validation/good/000_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/049158f1535257b62a2b9a44.npz",
+        "sha256": "62a9255872cbb4eee530eac8cb69ede4de4a3fc6affa5f60e01061f3fefd5b81",
+        "bytes": 1063386,
+        "key": "9ed4c1ce354744a69e4411a01a570e5fbe643d1b30bf1c836a2c343e0f03f630"
+      },
+      {
+        "id": "rice/validation/good/001_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/6ebbc9f037e5b882d96a2530.npz",
+        "sha256": "f7ac426822b698e0d9317a3357335e1ffef98b7ac837a873ca88f4317495a7b2",
+        "bytes": 1063700,
+        "key": "411f26f35db220cf7788e0237c931e4536909a159c55962b5363202216f2edbf"
+      },
+      {
+        "id": "rice/validation/good/002_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/615b15c00352922b7b510fdf.npz",
+        "sha256": "6db8300113494a93c33b234f090f84e1ce41be4cd5bfbbda2d831abced151857",
+        "bytes": 1063779,
+        "key": "3914959442e18b79101a50b77126e20c38742601f6d77fe481f527e34cc07065"
+      },
+      {
+        "id": "rice/validation/good/003_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/4a68b71fd836679a38687927.npz",
+        "sha256": "56f08205db154454bce38fa11c977d72dbb4e61b9f592734e593d30658fb2dc6",
+        "bytes": 1062201,
+        "key": "c41575291ebd1b58b898f282599fff1d3dcfd8b4b340a1b808c56d5713888153"
+      },
+      {
+        "id": "rice/validation/good/004_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/d93ac282120d03c1014c0348.npz",
+        "sha256": "65076e8d5f75ae597343689596655584ba10ad0736ddde4ff8887e136a6f8574",
+        "bytes": 1065035,
+        "key": "bd3f5baf3799d7e781c2d8644222badbdf774cd03862a5632f5d290be21fb150"
+      },
+      {
+        "id": "rice/validation/good/005_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/ff86569d1539f61fcfa570e1.npz",
+        "sha256": "fe1112e6dca5a577eaa2955b9140dc07eada9fcf5838b257128c016ef2c6f322",
+        "bytes": 1063136,
+        "key": "f79c956e5d9a8a5fa279a61374d6d0ef30852c81d980e8c8509548529f7cad18"
+      },
+      {
+        "id": "rice/validation/good/006_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/e6ebdfd48ec102c59d3111e5.npz",
+        "sha256": "61c56847018d9e0a7327fbbe16d07435beed362e99219423734d188860f6228d",
+        "bytes": 1063304,
+        "key": "0e45728e580f74619dc7099844788426d8befdb9a5d0935398e65dc81aa8a2be"
+      },
+      {
+        "id": "rice/validation/good/007_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/9ce95a142ccbee4d2c36cf94.npz",
+        "sha256": "ac5cc0a08e47d7f498c50ddeb9b8802759dcc6b0b86d439afea0dac183e61f3a",
+        "bytes": 1063078,
+        "key": "7d80359fed074f8d3fc54e34474a6127ae15eb70b46dc1a5dd02378f08172601"
+      },
+      {
+        "id": "rice/validation/good/008_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/e4dfcda972fa3da35b9a14d0.npz",
+        "sha256": "6987d897f245ee7cf4aeee6dc6a3fabc14333a84cf52d857621c03735090dab2",
+        "bytes": 1063947,
+        "key": "93364f20627a5c42462e13a18ab1c800aa85956cd25a6f97c2a8c5647323bbd0"
+      },
+      {
+        "id": "rice/validation/good/009_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/474cfd3526b5bd348c8f778d.npz",
+        "sha256": "2d51d8bc0e9e39b76f619056df36a3fdb0c6a18e9498f531944bd0bdec210a3a",
+        "bytes": 1064434,
+        "key": "ff600029bc43fd554da698ce9beb626ee1bb7f20e4ab68bafce1ed2662857123"
+      },
+      {
+        "id": "rice/validation/good/010_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/4b7988c06517625e2caf1c17.npz",
+        "sha256": "2c74428fe02c21772136ceda096fd2525af987f9148fc75502a48aace0e610ef",
+        "bytes": 1064120,
+        "key": "d562053201c90415ab1bb51479eff5d0a25d4d26670030f54191e882e3af1810"
+      },
+      {
+        "id": "rice/validation/good/011_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/430e483d054e7f9618258c4b.npz",
+        "sha256": "a2740bcf6f5cca280698fa1ee9228e53da650fce44c864cb3593ea56c34a9c05",
+        "bytes": 1062776,
+        "key": "28bf029b80e3480a6468b34f92f91b14b988d56a99db25be43c3fe4d43f1fc8f"
+      },
+      {
+        "id": "rice/validation/good/012_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/d54189de7ba653fe3e1f5e6c.npz",
+        "sha256": "9a4674b7dc3ca5b26f6b615ad28f384e9c7086d727f5df0f5928f05b979a53c5",
+        "bytes": 1061667,
+        "key": "42c4a02c05394d78d0b5fa96eb77c11ed6c9924553117ed36b6c6aec8d99d826"
+      },
+      {
+        "id": "rice/validation/good/013_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/f814d80b8860b5a6ea983c84.npz",
+        "sha256": "7bbeb5c6aa9ac8df40f1b94973fdc8f82e111fc2b33eefe141ff3eda05c8425c",
+        "bytes": 1063978,
+        "key": "ba61d0eb0f15ff70b9c8be4b02edd0c9630866ce6c72bf8acf3d2b94c97b245c"
+      },
+      {
+        "id": "rice/validation/good/014_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/57a151a70658ab8e6b43826e.npz",
+        "sha256": "447b68853f62631c9aeba0890a57bf8d0df8c9db63387a8784289ff72b7bae87",
+        "bytes": 1065007,
+        "key": "ec4565e9dcd31a3ee9a448198890992670fa146ec66ced5b240e843afc2cc3d6"
+      },
+      {
+        "id": "rice/validation/good/015_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/0dafb121c9c802d608332d5b.npz",
+        "sha256": "b943d99a811ece62d1e23785030d100d09ad0d562ed978a3b560c11c3d1f1090",
+        "bytes": 1064104,
+        "key": "e5f3d753cd3f7e7cbadfedb21064aec39f1ed8f41fcc61b3067b2e6464c4e653"
+      },
+      {
+        "id": "rice/validation/good/016_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/1db2dac643c27b05869d1855.npz",
+        "sha256": "257c8b26a2303457fbba2f13fb2cc571d2ec56f6c03a1cd34a097467d1e636e8",
+        "bytes": 1061214,
+        "key": "0029599792f30a92c50e94e4f3e54450412268af51571f9ad22d2d096bfb6979"
+      },
+      {
+        "id": "rice/validation/good/017_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/605aaa4dfe62ced468294d8d.npz",
+        "sha256": "44f246e7072fe60d11a44348e830a94e91ff1901517a23723b8210f04dd405b1",
+        "bytes": 1064842,
+        "key": "d7411769f9687d3572c17fcb33ac05408081d525f12ee1b3932275e0e05c26e3"
+      },
+      {
+        "id": "rice/validation/good/018_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/484448779b75dd9b0247d83b.npz",
+        "sha256": "28d9ef94e539993412661f9932f28d85f60f671b918d502b8c153a255b825d3f",
+        "bytes": 1062708,
+        "key": "3d4892f684640b01f9d08b22c766913d773b80c73cd251e725349dd1dbc64649"
+      },
+      {
+        "id": "rice/validation/good/019_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/9123a4988807dc7d6eab6755.npz",
+        "sha256": "20c896775f551c6da0ffc84d58760f303a4a318f8877f135f57f939668f4e7b7",
+        "bytes": 1063174,
+        "key": "e609a01d7ad957ae0d4989aab57147c5ddcf823ef94878438c0feeafdf53f34a"
+      },
+      {
+        "id": "rice/validation/good/020_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/e7536969e3076fa43100eb59.npz",
+        "sha256": "43bfcd49d64d5611e867ce4ec913b94536803f7f6b60725c21f2a788b25c9516",
+        "bytes": 1063673,
+        "key": "012403456db655c6a0004b7b4f47b1914d2ea773c1e7fb7e7340e955c0a9c80d"
+      },
+      {
+        "id": "rice/validation/good/021_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/880c77696675e1e5ad8aeca8.npz",
+        "sha256": "47ed68733aedf2683d6b7d5c52c765e54a28a77711ff548ef1cd8183ebc251a4",
+        "bytes": 1064466,
+        "key": "dfac2e6e3f4f364df61c4afb3c306aea3b446eaa944e1dbcb64843028342f9b7"
+      },
+      {
+        "id": "rice/validation/good/022_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/ae1eb4c6dabe5412ea8fe992.npz",
+        "sha256": "51a32b1e1d06b8d34dbe25b4b96efee302a63b7365145b65399d89019487c169",
+        "bytes": 1064036,
+        "key": "bb1128697724875e43a384394dedd71d5cfc4f18fa7ca3bba782ea7c6c5300ac"
+      },
+      {
+        "id": "rice/validation/good/023_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/cf857351f6a4e21a3277f55e.npz",
+        "sha256": "5a3344284d74c756cc3800240e18c19a8a3ed78bd453c71a1a5dca347bbf151e",
+        "bytes": 1062050,
+        "key": "80e223ed86c0f8d8c6a11eeb2429e93b8c1832a0bd9c2caba50eca5242e94224"
+      },
+      {
+        "id": "rice/validation/good/024_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/e2ea9866747e1c301707e62b.npz",
+        "sha256": "49bac32eb77b85dcc2e51e2db3880ee36df36ed4647832f68cb8664ede9e4d53",
+        "bytes": 1063252,
+        "key": "7f2e5f53f34378fc8483ec30790ad7dd4222ece3d42d5f6622789ee4eec86954"
+      },
+      {
+        "id": "rice/validation/good/025_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/9f501a7bae0dc1f070bf4cd8.npz",
+        "sha256": "5f0dbe7c86eef7921bced4fae8689eec3cb7ab6e79012c331c73a275530f9340",
+        "bytes": 1064983,
+        "key": "3a03fa86847739e380e56bceb999c4c920973e81dba5a6a1f658488437ae1873"
+      },
+      {
+        "id": "rice/validation/good/026_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/49cb35cbcd1d069c94b8dc33.npz",
+        "sha256": "5407241409c35737b8f3b73078ae2053ed8b08b3cfd496f7c71c27c503a2e645",
+        "bytes": 1064184,
+        "key": "5382b2b242d8e869aa3e36a035c150f5a487fa3c7c0d937e3794316559bd3fe9"
+      },
+      {
+        "id": "rice/validation/good/027_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/9f117a9a64d5cf4596682364.npz",
+        "sha256": "95b0a7587677820dfeb2775c03d3c45b732a0261d8ed5254b062911701c0de50",
+        "bytes": 1063103,
+        "key": "923b1630309fc4195792a568a2889f09b366f000a174e723b97d94a16f6d1789"
+      },
+      {
+        "id": "rice/validation/good/028_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/7e4e66c8bb3004e88b792407.npz",
+        "sha256": "ccf68c04403c9191b638a8c23e47dad11c57b5109a741bd242fe396260d81490",
+        "bytes": 1062854,
+        "key": "6700fa22bd1c6dc1e6fd822585520c851c9cdfeb0cdfee3a984b5ec533eebdf0"
+      },
+      {
+        "id": "rice/validation/good/029_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/4b83d8346b9d870a015011ed.npz",
+        "sha256": "1c9f3b61e1f9741c35dd2e8bc080dc4df5caaf55f4ad43c22c71cfce33672790",
+        "bytes": 1062176,
+        "key": "da9b29e25f9bf0bf4bd3e74351ca8492cfc15b68505450adcccdb4bde35fdf76"
+      },
+      {
+        "id": "rice/validation/good/030_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/bd25a31ee2bcf71154aeaa1a.npz",
+        "sha256": "f5b2cdddca9592082e1fc5710fe75f0e4877eeaa35a32b1585d0fc47288b704b",
+        "bytes": 1064554,
+        "key": "dec9f38d86143e3f374bcdd0e195818d75b2624c9bbfc7eb9a95948b6925ea35"
+      },
+      {
+        "id": "rice/validation/good/031_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/052fa42c873ad5e530417edc.npz",
+        "sha256": "987372cf34b7e0a36fc293c70c31f8c58a907bea3cc12cb8df2556850b9f7bec",
+        "bytes": 1062934,
+        "key": "0c49e3e1ec740be4279390e5fdd4fa88eddcfb1f8e0a34b623710aa02e0b7914"
+      },
+      {
+        "id": "rice/validation/good/032_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/7816120c54f4c7ec3b18f6e3.npz",
+        "sha256": "5ca16e11b7ae5fab14f9a63903ee0a692a93717b3b5fdb3176f560c08997985c",
+        "bytes": 1063953,
+        "key": "cbccaa8ab8efc0a5506f89f3821393c7fe4957704d356a674c5302224c8392f2"
+      },
+      {
+        "id": "rice/validation/good/033_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/86fdd8f9e4efdd3ac1af2ef9.npz",
+        "sha256": "4293b8caaa9871a943c3c0fe8727c0c27ccfdd246469454e80d88f361f2a4922",
+        "bytes": 1062938,
+        "key": "24adc447a44c5c63729b2d691125259eec7ce0f2f1fd8a2d92fd7df365091c6f"
+      },
+      {
+        "id": "rice/validation/good/034_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/validation/8056abdb174602c48174f3cd.npz",
+        "sha256": "4d9f18350a58cbe21dbf9c487c1f9be90c2732eb476639492b273cc46a05bdd1",
+        "bytes": 1063975,
+        "key": "c0f5eab8ab09ffc99e77a0029645c5826d7cd70917910d4420415b3e7028bccb"
+      }
+    ],
+    "test_public": [
+      {
+        "id": "rice/test_public/bad/000_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/92b2c226254c7d274fe52922.npz",
+        "sha256": "d42b44793a5e117b9b2df0c51dd3d4f8eb61e81cee25237658a73b6ad42b7a20",
+        "bytes": 1062943,
+        "key": "5f9f8a17a454dbc7d3b637cca3934c98471651f5a8bca59e09e65329bdd2b92a"
+      },
+      {
+        "id": "rice/test_public/bad/000_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/130f28331a4573cfc8c6b6e7.npz",
+        "sha256": "1969a46ae3199156770ee4b5bd7eee980462054d15a2bf10ff9cfba7540b69f6",
+        "bytes": 1063099,
+        "key": "d5c0e19184542575be23a4d34a94c7f7c9483ae57c5e369ce47d2cba0acc48f5"
+      },
+      {
+        "id": "rice/test_public/bad/000_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/7198acaac313947613d42ca6.npz",
+        "sha256": "6bea4513db36547bad60aff84394a2600f225fc58e53f64e82bf9ba3af0c995f",
+        "bytes": 1062141,
+        "key": "3c1cda389bb07cc9ea65f54fefe0898b1d686c21a0852c2000d92d15d505400d"
+      },
+      {
+        "id": "rice/test_public/bad/000_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/3435a1bb870f592563616889.npz",
+        "sha256": "dd80cdb0e6260d4769ee71d235818239bfafbfbabba2ab95b2649cd18cab7c15",
+        "bytes": 1059311,
+        "key": "97a72f7ea4e939142a397c36a23dca9db2920c1f21fa52cc921e22eb09d23e89"
+      },
+      {
+        "id": "rice/test_public/bad/000_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/cb0b12692dacbcfee3622887.npz",
+        "sha256": "7036f42c4cd1cbbec0a124d92371a0058ff2f38dc654b1437982a71ad0270389",
+        "bytes": 1059623,
+        "key": "9bb7221b0f03db1ef22a00dc8c10c51d5c4e1c6ea0f9aae116e93399bfcdeb0b"
+      },
+      {
+        "id": "rice/test_public/bad/000_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/ae226ccf032abef1e3bc579b.npz",
+        "sha256": "d58d9efd669546cc3f7176d951dc580048b5ba988f349eb428ec2dc736f8b727",
+        "bytes": 1063119,
+        "key": "3f6c5454f4eb759b4970e538ad0e9df7c752a8afcbf8af25b5b834634ce6613f"
+      },
+      {
+        "id": "rice/test_public/bad/001_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/6a1f49ee78a60bd210620e1d.npz",
+        "sha256": "34e08f22b91b00cee98f3bd1b188a9e7c83e4de36b162e4704d17f87aedc6b82",
+        "bytes": 1063947,
+        "key": "4abe331eaae893043690a283a23c18918108f261399dbfac609b0526b0eff94e"
+      },
+      {
+        "id": "rice/test_public/bad/001_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/67005d9a2c7f7f5868c30e60.npz",
+        "sha256": "5bb8234cf7a1b54358799ff7c9a9cd189fb8f6e6558a558fc7bf8944e0b4df9f",
+        "bytes": 1064213,
+        "key": "d56202209bf6e214a5442fa0c2ffb70da1aad54b9145fabb7ed39bbfd4328a3e"
+      },
+      {
+        "id": "rice/test_public/bad/001_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/ecd73a0ba9011bd47f173724.npz",
+        "sha256": "b435e100127c41e647f3ec00b5ae286f067a527902699ffd9d512a5f8bc8276e",
+        "bytes": 1062936,
+        "key": "6cda5dcdc36983df81dc5e93d708fe7881fa1cfd07e8244fcbf64f8e96e8dd15"
+      },
+      {
+        "id": "rice/test_public/bad/001_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/0cebab951c89d36c3976cf47.npz",
+        "sha256": "c3afaace67555da2fc2f77032a20d47a8b80acae4a5a22cca04fbab8c0ab83be",
+        "bytes": 1060351,
+        "key": "9008a096b66799736db188f440e2dcdf5af27c35fad7475a450cae9f38ae630d"
+      },
+      {
+        "id": "rice/test_public/bad/001_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/ee6d8260f2a1876280c5e35b.npz",
+        "sha256": "37b6b41e166ed2cc64a28d811d73247da4c12ebb09db3d6e94482d5782c6f79a",
+        "bytes": 1060436,
+        "key": "410521c8934b04d778f7199845fb92de4cba264976f5efe9fd0270e9b2f17ab1"
+      },
+      {
+        "id": "rice/test_public/bad/001_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/be35d7e2b5633f39d7ac59a6.npz",
+        "sha256": "a445b63f37e3a2465f23d2a071aba441c0554c603297d0fbbc83605477554e5c",
+        "bytes": 1064305,
+        "key": "4a30b7f1226c22e9b045c98dd7299942f9ab8b58b38a73379658e68b94c3049b"
+      },
+      {
+        "id": "rice/test_public/bad/002_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/1e45e74d9a09d33868a79bbf.npz",
+        "sha256": "393d122a5856b7a14c6cd892c25d3f76d628733101511d9881eefc829d20f2f8",
+        "bytes": 1063505,
+        "key": "65536669f9f4cb2bc9113f23074dac3073fcc04d84da037044fc062f08b3621c"
+      },
+      {
+        "id": "rice/test_public/bad/002_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/626d691baf609492af6c411a.npz",
+        "sha256": "39629639693cbd70d47a62f230e0f664e5696262b8bad95aa65439c5e2deb85c",
+        "bytes": 1063818,
+        "key": "f86efad99686c55a66262254a14fc3bfede216bd0d59c8e6e182841ef80aee31"
+      },
+      {
+        "id": "rice/test_public/bad/002_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/32577f0ac0a222065171be7f.npz",
+        "sha256": "f9c525c2312580a3e306ad55acceabc247ea6a2f06645f85f44cb2d186d61df2",
+        "bytes": 1062399,
+        "key": "bf388f050e5766bc3f6c8a4b24c141c233184abc815752e9a1315ee74b4c0542"
+      },
+      {
+        "id": "rice/test_public/bad/002_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/9ad6e4b6ffdd013e7f5135f7.npz",
+        "sha256": "1743e6ba995f427b9831ccb02004e74a1ad8d9a8e92ae60b5329eb2610c2d185",
+        "bytes": 1061203,
+        "key": "6242ba866b2ecc10d558ee6d53a6dd7eefa3a13a75ace02a8999c4de2e3d7dca"
+      },
+      {
+        "id": "rice/test_public/bad/002_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/02b489b7c6b20590ed7587bc.npz",
+        "sha256": "f6fbb8a63fa6275f12ff6c9514a54bdbb3ae953889dafe6f7337af684ed1636d",
+        "bytes": 1061490,
+        "key": "4ffcf2279157ec931db5561c6f0f60d480c54bc9bd00fc276eda511b4ab515be"
+      },
+      {
+        "id": "rice/test_public/bad/002_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/2801094ec9e7f44f5fe6e1f5.npz",
+        "sha256": "1d6f65950906fe100c9b12e2353eeaf366c679e6f6f104e4e9820dba9c9747e1",
+        "bytes": 1063758,
+        "key": "381570a10675bf74cb0b69a73aa4ae292f267bf016094962386498766d561e17"
+      },
+      {
+        "id": "rice/test_public/bad/003_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/963e240f93eaf929e9c4fe18.npz",
+        "sha256": "0ced57883b5ece8d3f0df9c60d1b2c44626562a53b4aa3dcd75d510531d2cfa7",
+        "bytes": 1062926,
+        "key": "6210529ddbc940d5174eb8f81e3b75dbe8d71606495ab4d414ff8dd625c26ee2"
+      },
+      {
+        "id": "rice/test_public/bad/003_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/f32ee8b8142e469efa804925.npz",
+        "sha256": "545a4439b87768b71922c700e739ee7e49f425d8f6c62214c32ab812f6b9962c",
+        "bytes": 1062883,
+        "key": "69c34a9658746db98c21262c38543167adbf40c9ced8305c2e13b9770c509911"
+      },
+      {
+        "id": "rice/test_public/bad/003_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/1090f65525d5cd59171ab098.npz",
+        "sha256": "0da5fda44bc7313ac3a861663e5125f2de70c34919bcdfaab1d19f66a1e9757a",
+        "bytes": 1062100,
+        "key": "3d3031e8c3fb88cfb731f2d2cc2fe3553bafb56084024dc1726dd8412eccfba8"
+      },
+      {
+        "id": "rice/test_public/bad/003_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/586e1ae8fef1abf6fc400ed8.npz",
+        "sha256": "131622f4f2299c6fd6cc7016cab2285552e64125159f1b2595b44f80bf1f8b90",
+        "bytes": 1059156,
+        "key": "7fe2b810b13af470f71196c643007baab2b9fcdc9a2e77c3bb099ff7d5f880cf"
+      },
+      {
+        "id": "rice/test_public/bad/003_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/992109881cedc3e4376bb853.npz",
+        "sha256": "7e88a026ecfcb6bd18ef4bea88ef563ae7b6bbc9b3d74ae4878490a695d32fb8",
+        "bytes": 1059652,
+        "key": "e76809291384e8d333294fde51d28712e779b233244cd2620a10a86286545e1e"
+      },
+      {
+        "id": "rice/test_public/bad/003_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/b7110c1f055c7e4b2502488f.npz",
+        "sha256": "99f9c1fe0fa754a170b6bb0cdd39f07280f3bc70258ae96e528e60cf6695df3b",
+        "bytes": 1062848,
+        "key": "d1551633264eed7608dd9e491dbaced5781e7af91e3bf1cbef4b476b81a81164"
+      },
+      {
+        "id": "rice/test_public/bad/004_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/810a6215c1a5ad4ad083eded.npz",
+        "sha256": "c974c89ef68abebced488dd4352dccfc9dc2e310659c9a0478e5c75eea8eaaee",
+        "bytes": 1063189,
+        "key": "f3a625df9a877f3f007547ea34572e354103a5ce13b5c1d4840100e6016d03c6"
+      },
+      {
+        "id": "rice/test_public/bad/004_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/9e4759ff1dded8ed43d21c1e.npz",
+        "sha256": "14a161227b83a3b095bdb405f84c4a01357941f1e702e5699306bdc9fad054ea",
+        "bytes": 1063425,
+        "key": "70c4746be1efa0a05eedd0f89447f83cd02692daf7002bd19274bda70a5d0e4d"
+      },
+      {
+        "id": "rice/test_public/bad/004_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/ad3e9cdf8beb2433e1573eef.npz",
+        "sha256": "d0dca48e6a970eafa79f4886a5d59b025803f2c6102d6d030684232e114e8849",
+        "bytes": 1062459,
+        "key": "685cd08bc2864b0f8048bfa707d2ac6ca8b25a71ddd9e65d180bb70f67e0d8a0"
+      },
+      {
+        "id": "rice/test_public/bad/004_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/50adc34bb1a57cd4635ff1da.npz",
+        "sha256": "0bcfbb6de16ce342088b054cb776249e942417361f25825123df13673b1aa3b0",
+        "bytes": 1060300,
+        "key": "3af555c29e20e798bbba45ed88da245735c5c240c129e82a8d1fdd9f4fdf3c83"
+      },
+      {
+        "id": "rice/test_public/bad/004_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/24e366d0edde8ffb7b0c56e1.npz",
+        "sha256": "581480cb381210837857977d94a5d720c19e800031b77a5dbf3de80b6bd35d2d",
+        "bytes": 1060137,
+        "key": "859bd801aa9b6e597b0a5dc29fdb0f0dc596c4b9bc59a393d3553cc8f4ff7c61"
+      },
+      {
+        "id": "rice/test_public/bad/004_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/64923608ce801c6d2f4cee63.npz",
+        "sha256": "8937761768bc7e9c08770d53db292d020210b2e36d4eb12c83c1a11d4b10ce9c",
+        "bytes": 1063235,
+        "key": "b547052a0940a1090d8e0a58515fa6f448ee35cdeaeb0e37818cee5fba7611a7"
+      },
+      {
+        "id": "rice/test_public/bad/005_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/1b7860cd01d906b09f3e7ef6.npz",
+        "sha256": "70159464881b740e278c19fb265de184010eee185f05b0a34fd2e5cd8842833c",
+        "bytes": 1063701,
+        "key": "e2352dbb0d5a446480ba2e741a21b65ec508b94cb617cbbad2ab009575404b00"
+      },
+      {
+        "id": "rice/test_public/bad/005_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/67f96d634faaa80a3463d711.npz",
+        "sha256": "bfe2b88f61847d05250ac1e36945b291d8227b10ef38248a9be1524687c4b72a",
+        "bytes": 1064145,
+        "key": "3cfc73191738ad941b15a0f08b2117d45493b59709de4fe8dff96a25bd96450d"
+      },
+      {
+        "id": "rice/test_public/bad/005_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/44417c963671f1a8fab77374.npz",
+        "sha256": "a7e978a55c5fac8424f62ef7b76851996cf27374636b1873fc632095d35417cd",
+        "bytes": 1062978,
+        "key": "6eade85a6dc0dedb59750ab744a9a66710a62225de5bbf6fe37bee65f7e3fba0"
+      },
+      {
+        "id": "rice/test_public/bad/005_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/43a396c8108fac982307f7ca.npz",
+        "sha256": "949f2fdc95302ff8499f037f8f55b8299603da3ff6ba51cc9c2adc2976d68e0c",
+        "bytes": 1060155,
+        "key": "8f64c4f08c7e63da163edbabda3598da4f7de64466cb583d640b3fc879d6a3f3"
+      },
+      {
+        "id": "rice/test_public/bad/005_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/1bfcf010ced39c982b36752c.npz",
+        "sha256": "96650c823d1e2d88ff58116f7c1a597bff262fa1c1ee3e61ff6f056e968e940a",
+        "bytes": 1060523,
+        "key": "28bb239aa67134506f8210c0646e77a47c23d96cc8a685c036d5f7d19a1fa6f6"
+      },
+      {
+        "id": "rice/test_public/bad/005_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/d2a10c77d22cab211a60287b.npz",
+        "sha256": "432f5bf4d8e4e4fbc50fd1f4644840e84b83f9ea25f352fff29de501b9336f90",
+        "bytes": 1063835,
+        "key": "adefb6da6d968f240352d7aebf6c30002e746f25c6a18af2fb90ed2b0a610fd1"
+      },
+      {
+        "id": "rice/test_public/bad/006_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/c196dde68df7c9748760f1eb.npz",
+        "sha256": "6c655c4699dc2effe7df1db93d37b7b869df7432c584762fd867649fe7cdae09",
+        "bytes": 1063926,
+        "key": "f18539e1c640cf9613c42f9475d0195661aaa2a3427a735c268634c584e6f7be"
+      },
+      {
+        "id": "rice/test_public/bad/006_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/6a5d6e11a7e127b9ca96f4f0.npz",
+        "sha256": "836a902f43eb12b91d86879882a78ac3c38c7bcf25f8e517ff6302c300903add",
+        "bytes": 1063992,
+        "key": "440afcb87ac0ba098a44e187f5e754a1bfe40f8a62c3459361e3feb5948deab9"
+      },
+      {
+        "id": "rice/test_public/bad/006_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/960daee784367b69e6a9cfd0.npz",
+        "sha256": "9e61bf9c221c6511b0d217a4496ea2ba95188d468a864b79222973fe0d8c6875",
+        "bytes": 1062989,
+        "key": "2a1eb8b8dbe46f502c67c527bf1fe8e8df9e34904e5731c1a979839bf7034e6a"
+      },
+      {
+        "id": "rice/test_public/bad/006_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/a4b6b870ec1330e26a7960cd.npz",
+        "sha256": "a3faf9885c14797ebc2a009a9b3872a3e134b18b2ae4fa562889382b03c5f64c",
+        "bytes": 1061795,
+        "key": "3f47aa9487fe7e2e036757bd6afee411bc95bf9eeb98ce31a6410f23a61d2fd8"
+      },
+      {
+        "id": "rice/test_public/bad/006_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/52dd3bebec749cee52f1f8b9.npz",
+        "sha256": "93694589bfbc30b4a1590115276e13128846a73aee70f59d2f3da5258137d755",
+        "bytes": 1062094,
+        "key": "6c641597316abd61fba1def0785a1e0f411dfab5002f55deb9eda34396bfddcf"
+      },
+      {
+        "id": "rice/test_public/bad/006_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/448ee5ef37f926d0aa67da94.npz",
+        "sha256": "57551da75ba61976f6b07001f7614fdbaeeab9f9991feaf42fd7602801e3abf3",
+        "bytes": 1064021,
+        "key": "56f0b847ec1c409bfdf0ba1edf30ee16b283aa0a0ac4a0764cde4ed872882ec2"
+      },
+      {
+        "id": "rice/test_public/bad/007_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/acedc92e8ba8c617cd574a27.npz",
+        "sha256": "1516ca9e521b39c2a6710054e28f04eca3fefae879b6055dcd7d239d0b6f8189",
+        "bytes": 1063980,
+        "key": "a17e0bb24109f56c00fd600e256bfb2ac6f584920cd55f39ccdd0bf60179fb86"
+      },
+      {
+        "id": "rice/test_public/bad/007_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/b5f205630493f22cffc538e4.npz",
+        "sha256": "6647df48d73e4212d7f88125e4076381b3ef69f63c1d04c005caad552d2d355d",
+        "bytes": 1064301,
+        "key": "b8ebcdfb204d3bd076f16c76b36541b676e694c681f5ced61437a98c2f96f972"
+      },
+      {
+        "id": "rice/test_public/bad/007_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/b0b70c6efa93b109a897d320.npz",
+        "sha256": "52cd5a77eaaf9e5dcbfa6d7571904e51b89d703bbebe4dafc8c9052ff2907e6c",
+        "bytes": 1062961,
+        "key": "7b08f67714dfeffb4de7e1cb4cb6a32f3eef775576bc58e56f80d68fdb8d8b3e"
+      },
+      {
+        "id": "rice/test_public/bad/007_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/6745f8a8683b2593784923e2.npz",
+        "sha256": "09d8c1cdc4277c22d48dbe3a5c93a044ac34d80cc50a7e460cb30d5b1442f8ca",
+        "bytes": 1060942,
+        "key": "79d15c378145b36370def63ff0205d9d243fb1431bbb00df398c9e046359b9e5"
+      },
+      {
+        "id": "rice/test_public/bad/007_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/15e208fa6683086ad745a022.npz",
+        "sha256": "33d7e736637e8e9635191e8a46b1cb7583630c295337ff2e191853da286b8b84",
+        "bytes": 1061177,
+        "key": "fedb651f5816011253b5412bb8a6b9c09b941650a234680d73a9b4d8bd7d7ad0"
+      },
+      {
+        "id": "rice/test_public/bad/007_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/e143580cef5623359dc6ffef.npz",
+        "sha256": "34d6336d64387c9b77e4b7b320f53ba107e4ee5445b47ee61340e157a9faac91",
+        "bytes": 1064514,
+        "key": "c8f1f677965686733173ebf811ad2600c64daa0d8b9e4a885355ccc843a8bd9e"
+      },
+      {
+        "id": "rice/test_public/bad/008_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/772890f5b3ef048fb4b74eda.npz",
+        "sha256": "728968e766a03b0328656f9c56f42e4ed8732c842294cae1c16dc46dd405a81d",
+        "bytes": 1062923,
+        "key": "95ef730b64519697350b7d2bb37999288d90d5695ee29f1af345048834b4e7c2"
+      },
+      {
+        "id": "rice/test_public/bad/008_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/edb992f9b03bfaeb56b48136.npz",
+        "sha256": "7d575a8b8b9deee3bbe7921da01fba74c45aefbb229525b82d3516e4399256a8",
+        "bytes": 1063171,
+        "key": "170a9ed4b2709a085b3576799820ad69845b09a6d3fdf1300468c751a2b3e0bd"
+      },
+      {
+        "id": "rice/test_public/bad/008_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/c6416be9e316dfbd2060a6c0.npz",
+        "sha256": "cf160b51d3a8da3f1f0d1677847796c47331c01d011fdced03f1cd6783369b46",
+        "bytes": 1062377,
+        "key": "bd4896741b9f1f687600e26c8c8a753948492ac919bddb759338b26933ba0a35"
+      },
+      {
+        "id": "rice/test_public/bad/008_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/49e55702f7bd1cc685db5a42.npz",
+        "sha256": "3e4098081c1e585dbe586e9ed612242e04a530046db77686b065e995f09d930c",
+        "bytes": 1060227,
+        "key": "17bcd0e48f17997c2897b654e1b7ae42016f5856d77a1205a9fc7c0a223dd367"
+      },
+      {
+        "id": "rice/test_public/bad/008_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/356bfc39342608ac28c6fc36.npz",
+        "sha256": "8fbc2bbc64b8e5fe328d22da6a2de05946de44c80139ea50892b1ff3b2c8e2fc",
+        "bytes": 1060354,
+        "key": "be34498cf783c0faa467c352939e618261f6e7a0311ef18aed0442b3234308b2"
+      },
+      {
+        "id": "rice/test_public/bad/008_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/8fe1e670b54a9c590576f130.npz",
+        "sha256": "095222aa49629f9f390afaf35b655323d91ee0a8081613c7542e96126f6ec457",
+        "bytes": 1063062,
+        "key": "ece12d3b3c951b349c5fbbd383a56eedbd139e315f9849c5a6f7b7d84d4f0bc2"
+      },
+      {
+        "id": "rice/test_public/bad/009_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/80b7d66db836ad6bedd26cbb.npz",
+        "sha256": "62be88803ac31a750b2628b490ad1d4bebb40c103406e5ee1381873f7f439250",
+        "bytes": 1063113,
+        "key": "a1d1ab0c3329872c51240dfe38b2785bbd6fc900e37e32c4aeec22789b453447"
+      },
+      {
+        "id": "rice/test_public/bad/009_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/0ba41977ac24a4ef9857b203.npz",
+        "sha256": "c259a44c425f2fe8eff247af258cd2b0c69f9264f01b9c987889ee65e939eeee",
+        "bytes": 1062915,
+        "key": "908e9f030fdae7dcc69a8a94e1b368e5d5442382431fc49da3fc84ca9ce7a525"
+      },
+      {
+        "id": "rice/test_public/bad/009_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/aa0b4c6d3d51820f2694ebb0.npz",
+        "sha256": "ba48ff068fec097c18809d6c7a05625f8b9bcbb29a6150295d1e906e5b452917",
+        "bytes": 1061889,
+        "key": "a55350aea9b12b8bdd3e585f92ac0bd824906478d8877f67eb3bcb1b454cfa12"
+      },
+      {
+        "id": "rice/test_public/bad/009_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/d902721734401036aed4cc16.npz",
+        "sha256": "1bf40a5b83252c1a06e5dcd21ad6f5217cf99be14eaa4a614bb686190f6e2783",
+        "bytes": 1059353,
+        "key": "aca546677d1e118b242ed99eb104c000d9692982b132041c383cda91d556a7ce"
+      },
+      {
+        "id": "rice/test_public/bad/009_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/cbf82f12d9abf1a2c017f24e.npz",
+        "sha256": "f6c098c035ad9994c660865640c54106e223329dd39d2e48c582684693511a1f",
+        "bytes": 1059364,
+        "key": "6ac6b82d57e9837125e669a1b74a4be69b505fff828405f828c70f7f389daedb"
+      },
+      {
+        "id": "rice/test_public/bad/009_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/790d160da7f66eb77966726a.npz",
+        "sha256": "f58500b8119ae823c3ae4a1164d37081e45a26571418495bcddc4a97969fa21f",
+        "bytes": 1062787,
+        "key": "ca4210b22f763be724fef058a36eabbaf5c2be764d963f7a3ff70e7f65dc65c7"
+      },
+      {
+        "id": "rice/test_public/bad/010_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/7cf30cbbbf4ece8b555160b3.npz",
+        "sha256": "703853ef0fa2a83b5ca052994fae45fc00c2f7cddaa5d0734f48122947444966",
+        "bytes": 1063212,
+        "key": "5b1b17c2f09af812cb91dca7ca6dd321411b2d4faa716d0496da7b1402ecab03"
+      },
+      {
+        "id": "rice/test_public/bad/010_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/ecde02b5b2d6e85e394c0030.npz",
+        "sha256": "ed4adf76d55702b051d17768168b91b2db0658b5c2584c0f511b7e95d15a248c",
+        "bytes": 1063334,
+        "key": "42d9a8001962f7b07d4ab260f48ee20408cce8a6574417ea9f97f72ab3adc404"
+      },
+      {
+        "id": "rice/test_public/bad/010_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/5a8774ea0ea74e1658571911.npz",
+        "sha256": "6e85f56bca5328ee1d2620fc4a298bf263090cb70366685dfca8f3bcfded450a",
+        "bytes": 1062183,
+        "key": "884941dcceed98ad72d2942c0309533807711df0b1f8a1b91330125e7e6b4752"
+      },
+      {
+        "id": "rice/test_public/bad/010_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/de400227898f378d2b3e2294.npz",
+        "sha256": "1c6002116cdcfcebb1450fbbe2374114007d26d003975de92b51e9c58da9f3c1",
+        "bytes": 1060324,
+        "key": "b74e6f413259e502911c74126a9325b2904cd4be307666d9dec71911c0719482"
+      },
+      {
+        "id": "rice/test_public/bad/010_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/3c164cb00f8ca279d60551ba.npz",
+        "sha256": "86d3e8e5d7f79673625ada8191336cd67960818f6e7e7fa9d00bec88bd9a4213",
+        "bytes": 1060326,
+        "key": "b4d657467c40b8a91e0d440193b7422dc247e857e5ff22189df86747cb20d485"
+      },
+      {
+        "id": "rice/test_public/bad/010_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/426a5df78996f53515911843.npz",
+        "sha256": "0613f698e7124bc0ad7e4d1e2e08487202fb3781037334534741379843bf5b9a",
+        "bytes": 1063413,
+        "key": "e89ec10c6be9b3e1d15dded04fa89db5610e5967f3d70d1b94216a19ea355048"
+      },
+      {
+        "id": "rice/test_public/bad/011_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/329e5f50bd3a919af90702d3.npz",
+        "sha256": "9af1a616524b658f5ac10a6dcf4588a725cec4e4df82e5fb46eccb16bab59f76",
+        "bytes": 1062556,
+        "key": "4a02a7f56bab6261611701bce5704a189db10606bac5c5e8fd9a90102a99751a"
+      },
+      {
+        "id": "rice/test_public/bad/011_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/9d2aa6282e29fba55817c227.npz",
+        "sha256": "900cbf1e61f93498051f8d2b5b56069f4d23e8b12ac77e966dad3619e2a67207",
+        "bytes": 1062539,
+        "key": "a0c863e4c3b689b9a782073a342f873982bf1818f62d74b6f481b07d1a679de6"
+      },
+      {
+        "id": "rice/test_public/bad/011_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/4b652d811a86995a316c20fb.npz",
+        "sha256": "baa69ff641a3bc86fd5cdcc6fae7aa58b71e70ee8e79defd397f3eda4f7ea8bb",
+        "bytes": 1062824,
+        "key": "fdefef31b8f8282e6793f2a8ace98cb9390d4dee426244da0ae06597ee98cda4"
+      },
+      {
+        "id": "rice/test_public/bad/011_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/db372702290698916d033a4a.npz",
+        "sha256": "48fe7d11be3ebae7ceeb633a4cb50f0d4e69e3da6238e9f123e8a338dc72d401",
+        "bytes": 1058765,
+        "key": "4a56da4bfa0062a22e6df54ab5f4ccacb5187abff86ab4e6c1efe4f39dc80099"
+      },
+      {
+        "id": "rice/test_public/bad/011_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/87bcac5f8fd687e1c63593c5.npz",
+        "sha256": "62517ff72ff9fffd633a9adc97a1c587107d93f4a44383c7a69a057c8e13dac3",
+        "bytes": 1059379,
+        "key": "7dc61000ee5cdb4eaf53d75957ef8decb13b390d26f8cda9d0daf192d440ce6a"
+      },
+      {
+        "id": "rice/test_public/bad/011_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/9a22bccfaba5a90c855f30e8.npz",
+        "sha256": "5e8e0d68328195578dd57403cd4657cb9eac07ba3e2570e482fb643c906e7ddb",
+        "bytes": 1063017,
+        "key": "29f44708004d7caf88748d6f1972ba90a8cfa815a82a277b1992905835013449"
+      },
+      {
+        "id": "rice/test_public/bad/012_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/c0549e32a779f129eb86c636.npz",
+        "sha256": "3cf1f57f8a3c1d922ee52814900c36fc9d2446976772bd527a642a91e18ee9ac",
+        "bytes": 1063541,
+        "key": "ee0362e39062c6b4da8f496119c6cac81a68c36ec3f69a47f1ea715664d98877"
+      },
+      {
+        "id": "rice/test_public/bad/012_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/7509e9d9805143946b211d8c.npz",
+        "sha256": "c70cc69946540304bc6f425e532dff1395dcf789ddbb7f10f916f9f2a7eca8d1",
+        "bytes": 1063535,
+        "key": "d104d92a73fffe2053e07546973897398a0d4766bc8d4fdc180c65bfe4e3078c"
+      },
+      {
+        "id": "rice/test_public/bad/012_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/9ac5f6f6a0ea5fd2da2f33fa.npz",
+        "sha256": "a50b3a535d0cd8043e5104b27884e8f29940b2fab062f196acf283e9460f30bb",
+        "bytes": 1062776,
+        "key": "9da29add089a3a87436e3bff8f61bb1dbb257ee746a1672b5be7b21ef8341564"
+      },
+      {
+        "id": "rice/test_public/bad/012_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/9c7615a8fc85d4d17a02ccb6.npz",
+        "sha256": "38cf2873c128dc9824a14f287cf6e50e46d1b1e91021a5d431e780a4444b8ef5",
+        "bytes": 1060989,
+        "key": "b40130a044ddab2c21d11af2ae65afaabd88d07c52e64eb9d9f79c195bed6c62"
+      },
+      {
+        "id": "rice/test_public/bad/012_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/9f7f8c429146c252ed1ac7e1.npz",
+        "sha256": "6ba1fe1cabf7d3688739dc434e5e42f2a5458a7f6f2043270427f3c8a5c0d061",
+        "bytes": 1060989,
+        "key": "58a15eafd53417f64b7216cf439e3d15e3b4a63dda2cfbf8ff6c59efba11d7cd"
+      },
+      {
+        "id": "rice/test_public/bad/012_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/b96b01565c6b86a8cfd775f8.npz",
+        "sha256": "1311b77d97bfac3d87e524bf2e0dac31dacf09751ac4b1b5d2f85d33873a321b",
+        "bytes": 1063790,
+        "key": "069377489eef8ba5fddc0ee445639ffccce5fe17ae89642522e678b23f6b9630"
+      },
+      {
+        "id": "rice/test_public/bad/013_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/e439531d5833577d221c8f66.npz",
+        "sha256": "5b7abaec8c513f87df7eccef6ad5057ac884b4fc9a42a79e1f282ef37bd4289f",
+        "bytes": 1062384,
+        "key": "00f3239e85f9de7f8601fbef98d61bec61bbe87631f2592b50a1f8c951d601d0"
+      },
+      {
+        "id": "rice/test_public/bad/013_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/b9c280b1d130db9472c51dd1.npz",
+        "sha256": "d2cb0ac35cc947e704970b52ff425b1a0edf64972aef04810f07ebe5e388ac17",
+        "bytes": 1062463,
+        "key": "f28b6af99fe276c6296626628a209d4a9eeb9bc51a0a772c58ab9c76460917e0"
+      },
+      {
+        "id": "rice/test_public/bad/013_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/324958a2e4e125647d65028d.npz",
+        "sha256": "92860bec4769d0c836710ffbb11cecf5b2ba4d0eb7f5c43bfa43eff4e9fd3abe",
+        "bytes": 1061370,
+        "key": "fe578610aa5b208fc69cb5d67d4a4b54d828b97ed278b8e562dfd05a8cdda386"
+      },
+      {
+        "id": "rice/test_public/bad/013_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/0c40274fc600211210f903e3.npz",
+        "sha256": "23505f0863fb0554e22c7cc5e7d4aa25f8d3a50d06d9ef481c20fd513968f901",
+        "bytes": 1058830,
+        "key": "77befbb10dc3f71e398d1a13ca8a9a821ac4deba778d131cf5f9f09ed64db106"
+      },
+      {
+        "id": "rice/test_public/bad/013_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/18e02b3bd39ab34b153954c5.npz",
+        "sha256": "61a6a55dc84350985e54e485249be2d9f5a94089e2f8ab5db21a0dfa9a019608",
+        "bytes": 1059442,
+        "key": "a1f3beca62cf89c89de71ff85a468329c143f420dc29528c59a145e34b81913f"
+      },
+      {
+        "id": "rice/test_public/bad/013_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/8e3a97e3b27f0d0c6410d138.npz",
+        "sha256": "327ff3a01cccd32c5e8937ccd0a8ef36373fb87677f4a2f0ad8be8f223f02683",
+        "bytes": 1062180,
+        "key": "d52f796c7546bfb4c560b966acf756e10eb1a3e8ec801b472556edaa46e9c925"
+      },
+      {
+        "id": "rice/test_public/bad/014_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/de67928be23ccd6c246aa9be.npz",
+        "sha256": "7eba8204c78dcc9dad98d5effcda377e09007e69aba05ee10974d1055dbf3209",
+        "bytes": 1063372,
+        "key": "40dbe82edeab95c7eabbc67d0060c11404a8e14cc507499bd9bd3e84714b651d"
+      },
+      {
+        "id": "rice/test_public/bad/014_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/9f4e9513eeb1c6dbdb4578da.npz",
+        "sha256": "f6bddb223f334e5f45599cefda293dac35312de18cd120184d642134e13748da",
+        "bytes": 1063428,
+        "key": "64bab3d7904753e145b43ebacf0abe75a82cb1be56ce6212cd909df416a3cdd5"
+      },
+      {
+        "id": "rice/test_public/bad/014_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/2bb5d566f5b18154c587b37f.npz",
+        "sha256": "8376e27dbfaf27bc05043ddc4b28d2ef62c9329ac18738f40ed8358421c58ee0",
+        "bytes": 1062562,
+        "key": "f0d13da527bc8e29fb02a6e30c5335c71e1d3f3ee93ec2177e223a2b803ac27f"
+      },
+      {
+        "id": "rice/test_public/bad/014_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/5f9ac91a93de9a655622484e.npz",
+        "sha256": "3a0b60888b3c123bd48c47ef94b149a695daa9c28b01372af4674960294c4efb",
+        "bytes": 1059617,
+        "key": "eac7dcad0647f8bda7a9291203eade122c30cf5806103f5e05d90a43cec17a7b"
+      },
+      {
+        "id": "rice/test_public/bad/014_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/7fd065e48949e30ee331201f.npz",
+        "sha256": "898f9bbabe81b43c8d43809a13299b3129889c95252a671748b07f609936d8d2",
+        "bytes": 1060029,
+        "key": "7e4f37f10194ba22194255b16fa40d14d70b5a28a8022085f4a2151a8f5993bf"
+      },
+      {
+        "id": "rice/test_public/bad/014_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 1,
+        "path": "rice/golden/test_public/31ac70e7664d2cc39c4df817.npz",
+        "sha256": "37a91e51c29bbe846308effa4f766de87c1db959c08827089b5029481312e5ff",
+        "bytes": 1063228,
+        "key": "5ad818babdb32b0d04c59f1eab3113498b94abfc9cc56649ec6ea011d7407da9"
+      },
+      {
+        "id": "rice/test_public/good/000_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/d0e024fab0a8159570feadee.npz",
+        "sha256": "e7280cec7a2af1c4b92fea2a7cdc59fd82c4195a8d64a0cd6d67d141fd550b45",
+        "bytes": 1062481,
+        "key": "cb9f347d3bb029385fc8e22447922ad5550458ac4a0240682a00435a981dbc29"
+      },
+      {
+        "id": "rice/test_public/good/000_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/272b1ed70970f2180a713246.npz",
+        "sha256": "72db445f27008624adf407d433a40670d64c11d2e309d4fe1ce70a004f4bcaf7",
+        "bytes": 1062808,
+        "key": "3a2a3537479e483dcc63399b0e43d4a0f6799aea2e46ed4300817e8b3538ff82"
+      },
+      {
+        "id": "rice/test_public/good/000_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/cdff355e53405a8e69a0b456.npz",
+        "sha256": "ee11c444bb4ec52f9c8d53d113527628ede8620fc92ad913d664008f937ce868",
+        "bytes": 1061919,
+        "key": "fba443cee1b7e985c1aeb1c886d7a7bdf44f092c1099a74c81e0e2dcf1133882"
+      },
+      {
+        "id": "rice/test_public/good/000_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/b7882af83f0c5cf9c4d2b8c2.npz",
+        "sha256": "1b35f5699419bc068dd38a5028c53268efbef98dc65bba5b32bfee8dc12001a8",
+        "bytes": 1058510,
+        "key": "5d80c262e1f6c68bfe1a3eaa308e43b6a24cd85e36b60ae1c121d4628a9d1b49"
+      },
+      {
+        "id": "rice/test_public/good/000_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/da8f9f19464baee314d66b42.npz",
+        "sha256": "3f496251230059d1fa7296dab05fd43c5192184be19042e3e5ab8a1762c6f90a",
+        "bytes": 1058762,
+        "key": "efad620781fc9c8aba11dc21ecf082f109f248ad5e15928bc42b33b93aec2514"
+      },
+      {
+        "id": "rice/test_public/good/000_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/6615c4d3f857bf76ee274835.npz",
+        "sha256": "9d9c799a423242fa9bb99d6db976672095ac1d74218a7ffbcb0f16e84d480611",
+        "bytes": 1062778,
+        "key": "7b46c607f8e9ef1a4ec70848f5e2cfa92eba25f0eecf4ea7c38197b5a95d0920"
+      },
+      {
+        "id": "rice/test_public/good/001_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/a574bed14c903bb2f8b70dd9.npz",
+        "sha256": "726ef62645456bdb48e2af58d7a8d407245815665eb2280348c38047e0ab8309",
+        "bytes": 1063845,
+        "key": "e5276f5351e1954327f5b5e4579da7e5608f1330756b10c69c74c72a3e6cd384"
+      },
+      {
+        "id": "rice/test_public/good/001_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/4b0d45e12f7530ed36f5dbdd.npz",
+        "sha256": "c182520d4e45142061eedf06a33340e973f026ebd5e61de13aa713b0e3d8626f",
+        "bytes": 1063762,
+        "key": "9ec9d21dece63829d47183f41b7503e32a44c6cf4092c6d33d8c6e1621d7abfd"
+      },
+      {
+        "id": "rice/test_public/good/001_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/2fdc2853b08f7b7578839347.npz",
+        "sha256": "b2f163d3efd87e6d45115ffb74060e476978900c83a48efd4cddfa0328dd26a0",
+        "bytes": 1063170,
+        "key": "8949bd51663796f19d80be5979f851743556763a8ce59d275ba77c23e4630d92"
+      },
+      {
+        "id": "rice/test_public/good/001_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/b309de2420c4221fcf2e648b.npz",
+        "sha256": "1e7fcea6fce3584dbbb2e5577839d11776615c8422f026349b5abfead31be5d4",
+        "bytes": 1059833,
+        "key": "f3dfffd86205220c42b18a11291eb9330a5903bba33326e198ac72a5b002a1b3"
+      },
+      {
+        "id": "rice/test_public/good/001_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/07f3b13eb0ad45fc4f36dd40.npz",
+        "sha256": "12a5466cfbb3a989cf308d7d518e454a0ca60758b716df5885fdafa3178e1061",
+        "bytes": 1060533,
+        "key": "cab13b34bdcf0d5f68d1414122de856ba4a5ef66d78525536304c4ff9b5b7cb3"
+      },
+      {
+        "id": "rice/test_public/good/001_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/c43bad00fe3e1c0cadbcc6f5.npz",
+        "sha256": "857e4827ddae410399eea51e63e578949ff279b018120f8b470de18efacb9b5f",
+        "bytes": 1063926,
+        "key": "d31b17b31482d4571840a9c03a9977ebf3e0d134ba702e97c4e9f92e7a63925a"
+      },
+      {
+        "id": "rice/test_public/good/002_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/de0ba64fef605ac17d0cbbc3.npz",
+        "sha256": "19f89d02775c6c2e62b9dab4e108e988e95a3a4f7b228c2c10a2f221679542a5",
+        "bytes": 1062503,
+        "key": "18c8df1125251303baba9a0c930b4b0a2ae7af75a758e06213971cbc602655ca"
+      },
+      {
+        "id": "rice/test_public/good/002_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/491d544f192361f2549303b7.npz",
+        "sha256": "caabd80f303f090969447fc207a4b51c1c2bf189fbe16bfe77d523a0795c114d",
+        "bytes": 1062968,
+        "key": "183ebd1f05ebf5080f90490816550f5bd223e6ee89dbab2918eefbeeb78c56c9"
+      },
+      {
+        "id": "rice/test_public/good/002_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/87b4a0c80b6868c359035cb8.npz",
+        "sha256": "cd9c9bd50fc928da40c6a54b3c3e833c5b2c97fa7253e2da00f47e1cc100a9b2",
+        "bytes": 1062156,
+        "key": "41c7a94b66620aaf7439bc1af029ce64fe3175182d18b0b106b543c1425af0c9"
+      },
+      {
+        "id": "rice/test_public/good/002_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/8efb8b1c353bb307deaa718a.npz",
+        "sha256": "4926d96bafc6e047d308bdeaa000e13ef9f983c6f2f7109b5c5f8c8a0e145274",
+        "bytes": 1059309,
+        "key": "977ac85793827d1ca7cadf5fc953ccba282f51b14b7b391aac3c329c8a4474a7"
+      },
+      {
+        "id": "rice/test_public/good/002_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/efa79d5a308a48a283394915.npz",
+        "sha256": "acd4b0518032bb9ec314565f96ad67d17cdf2f26f1a7d494fc39c24bafad064c",
+        "bytes": 1059528,
+        "key": "dd744aee210418b7c55f3a0f6c94bebed07439bafd760728c0e15ec8d68fbb79"
+      },
+      {
+        "id": "rice/test_public/good/002_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/a18f4efd9a18c3c8af0c112a.npz",
+        "sha256": "463688443c69ee2d4b98334bd25d5bec471c6910c4e40a4392a7f9a1c6b900a4",
+        "bytes": 1063302,
+        "key": "1d00d95f6e294156abd0b4954f56a8f4ff3397c3fddc29fd3932a5fd265bd6da"
+      },
+      {
+        "id": "rice/test_public/good/003_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/1b7035749f65115828212314.npz",
+        "sha256": "63ef9c57066dbb41ce7b46dc3abfaf8a1a1db45693aad662aa72d3adbc2f1030",
+        "bytes": 1061899,
+        "key": "e61499787d7ffa6f1a2665429c2d39c2ddba5b9ab14f481971a63b45cefa5381"
+      },
+      {
+        "id": "rice/test_public/good/003_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/731f01ddfc17615e9b60c515.npz",
+        "sha256": "d653a867feac1e8511f96bf6c5f860e23843950d19f8092354fa688d86ccf926",
+        "bytes": 1061982,
+        "key": "6c38a7c2007fcef54963e7fdaa9d00bce7a8f9b9abcdc7b05076f1fa55c36e32"
+      },
+      {
+        "id": "rice/test_public/good/003_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/c40919dbad28b931972eb3b4.npz",
+        "sha256": "96793ec956a55433079384cca66b487da3c7a94338975dc280b89a66ba3793cc",
+        "bytes": 1061576,
+        "key": "096881d0d805983a8bad139cd18cfc59724bded0ef2f99d7943807c993fd03d3"
+      },
+      {
+        "id": "rice/test_public/good/003_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/f23e830dcca071dcfb2710b8.npz",
+        "sha256": "e8718a7047a763e6ab4e15ab49e5f28b06fff6bdfe25985df97201c84ddcfd19",
+        "bytes": 1058824,
+        "key": "725f6df8eebccb137468efcb951b1331578bac5a77fcfe293ed7a9a108ed047d"
+      },
+      {
+        "id": "rice/test_public/good/003_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/eef5129ea907098ce65eebc1.npz",
+        "sha256": "3fae8b470669822851cc648fb51e78be656178fd6745bbedc26345c8c542cab2",
+        "bytes": 1059074,
+        "key": "94a5d4051a7bf969ce0d955c5eff3d83901fb881bdb25696371a06681c7f81eb"
+      },
+      {
+        "id": "rice/test_public/good/003_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/d5f978a8fadf11892215ab7b.npz",
+        "sha256": "0a85c2aae6e9e29ffdff9428d6ea07fdd262ae26913f61b92bad6b3e9a5012b1",
+        "bytes": 1062114,
+        "key": "fde4adf58316df6f2f5d0ce801421b9cfd44d19875a44fda363aced020c91e0f"
+      },
+      {
+        "id": "rice/test_public/good/004_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/025fc4d675006c5c4e214f87.npz",
+        "sha256": "2b6cd738d7b36d686f3c94b2a5b35c36389f9735d226c3021042a3c1f775f5ea",
+        "bytes": 1062537,
+        "key": "23d7601497af8b1b0cf6ee30901123dadb00d100dc95f9ce8773e8b8803cde22"
+      },
+      {
+        "id": "rice/test_public/good/004_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/c906117ed74b47c2da1887ce.npz",
+        "sha256": "4bd201f122c6ba5bf0244a35207ac1717caf8546fb26cdf904615cf680587060",
+        "bytes": 1062830,
+        "key": "3ab1bef7be0acef35131cfbcade1bafb0f74bda9c89746cbd0deb426b1a4557d"
+      },
+      {
+        "id": "rice/test_public/good/004_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/6fa3f8d191c266ec47448abd.npz",
+        "sha256": "2c69c3be5465ec3ca9d03b0d96a4dceb9b2306773fdc009fd71d49fe51c30ff8",
+        "bytes": 1062069,
+        "key": "81bfd53fc18a81221763e141419ca28a9d430a3de060f65c9a68e4089b8d1aba"
+      },
+      {
+        "id": "rice/test_public/good/004_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/6f2723a258bc9cdaa2a069f9.npz",
+        "sha256": "a9ac86eedce420e0ba1aaf6ec9c8f60d880fab7510c4c45b8e53b70ab94700d7",
+        "bytes": 1059320,
+        "key": "4d7848da42d1bb02788aedcf9c3f1f810356957c39e1961d12a9b15b82b97b2f"
+      },
+      {
+        "id": "rice/test_public/good/004_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/95893170597a67a8049cd129.npz",
+        "sha256": "e4e54c0af0bde86d0be0d19ea23da7947769eb83130e52e27fddd6c786f2949b",
+        "bytes": 1059543,
+        "key": "4cfb7780994c4d00099a195ebdba4ff8e9b053334328574b86d98a7608f7eec8"
+      },
+      {
+        "id": "rice/test_public/good/004_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/766a0aa6eda82f9a6f3031e3.npz",
+        "sha256": "955c94419470c206707a1b78c2ea6caf9083bf3175c4159025c9d4b13d869621",
+        "bytes": 1062719,
+        "key": "d9143436f9ae755423fd46783441b9361de48350f445c898f26dd7eaa190abcd"
+      },
+      {
+        "id": "rice/test_public/good/005_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/546a42a38fb22941f20cb7e3.npz",
+        "sha256": "889707c8c158b401b60049ccf63471d4562ac3fb28d4ebe88b36fafe65d5bb5a",
+        "bytes": 1062832,
+        "key": "165030b13310927b6b11e6e9018a45776731467de3e666f3b8c8d41cdb7a8eb6"
+      },
+      {
+        "id": "rice/test_public/good/005_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/9dcc132cc2454c819516b6af.npz",
+        "sha256": "78de62bb884c357ae73d14bbca12597e3fa6982941ce571b3cc97900acebcacc",
+        "bytes": 1063021,
+        "key": "237a321efde106bed0450d5d45952de64270bbfec59c13e5331a2e263bbfb7de"
+      },
+      {
+        "id": "rice/test_public/good/005_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/eb3a62304bfde7460b13d3b6.npz",
+        "sha256": "7255eb17c2e4a46e6b0ce398b4b3be3a9f9ac8082829ea3e6e686efdd33de54a",
+        "bytes": 1062366,
+        "key": "3cd7522af6a9fcf850a7e7bcaa66b121fa9d7920cc87b9d0cd52db9733040f52"
+      },
+      {
+        "id": "rice/test_public/good/005_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/24290cb58b8ebe3ffc70bded.npz",
+        "sha256": "5e74f3486dd52357d3e0572b4b8ccf5f7b4e62f5513391302097a2faa4bd3cba",
+        "bytes": 1059325,
+        "key": "e35d6017bf283c1b86aa80e0b7c39bac2b6b2c3a3d78024d19f0c9a03707e83d"
+      },
+      {
+        "id": "rice/test_public/good/005_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/5b754e7dd8c966b2361364d7.npz",
+        "sha256": "bf8a4d718c07424f96bae17e40a170dcae9987135b489c7013be095f2a87be90",
+        "bytes": 1059880,
+        "key": "5dc926b3de2857fb8192fa67b997c0de0bd275d4290727bdd7df1fe67f38f0fb"
+      },
+      {
+        "id": "rice/test_public/good/005_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/5a931599419f00ea95da2fc7.npz",
+        "sha256": "da58f64b001f9a92e55dd426e402fe72f5a15b65d63f0590c1e279c6030bf63a",
+        "bytes": 1062808,
+        "key": "f00edbdbc189cdd8e2ab7bdbc20ec11468cb64dfd19b1cd55e976afcd46336e4"
+      },
+      {
+        "id": "rice/test_public/good/006_overexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/3418fa0e2421c125cf00732f.npz",
+        "sha256": "aef69c57002f4d94217ef86964c68ed60a92eb4e3497ba98aa5e306a2df68834",
+        "bytes": 1062712,
+        "key": "df620c60797acd5847e67ad7ea6b0248a96037afe851ba14611df34bf31dede8"
+      },
+      {
+        "id": "rice/test_public/good/006_regular.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/16a5b833d37427a116b0790e.npz",
+        "sha256": "d56ba13a57ed6df4a9f9f53967f5723662a3979af66f7d2c3f3b31745d7a81ab",
+        "bytes": 1062890,
+        "key": "74548192f050d16b7c489783ab6e98cedc510e2a10baa7f19b123d66ffdaa258"
+      },
+      {
+        "id": "rice/test_public/good/006_shift_1.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/e1101ce47d57c9914b1ce88b.npz",
+        "sha256": "42888a02bb38ea08890ca04a2fb356bd3bdd389058733e35d2cd82657e83e0cc",
+        "bytes": 1062325,
+        "key": "3dffc841786f463c1a7b7e0bb6644bbf2ea716d2a3d5578b75ba3e8970af94d9"
+      },
+      {
+        "id": "rice/test_public/good/006_shift_2.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/16724e531f4fb1f1c77bb6c6.npz",
+        "sha256": "b57bc68bad17fa256666fdf3c94a4d1c974a838f11f78271a8449565500040b2",
+        "bytes": 1059548,
+        "key": "6de77e32556c07156b2bc51b4af7c7322eaf87407ca468aec2730819567bc26d"
+      },
+      {
+        "id": "rice/test_public/good/006_shift_3.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/68c0b2ffdf91e0b7bd20bebb.npz",
+        "sha256": "92bece129ba9f65b8eff068780c5c177a2e179857dce23f44b933f62ba1dc755",
+        "bytes": 1059992,
+        "key": "400e345f4343ec4aa31aba4e291180479949f2060db7ef04637012e1569821fb"
+      },
+      {
+        "id": "rice/test_public/good/006_underexposed.png",
+        "native": [
+          2448,
+          2048
+        ],
+        "label": 0,
+        "path": "rice/golden/test_public/7354a4b9d8640c19d87fc3e1.npz",
+        "sha256": "09a427045509da4cca896c9426848a6eeee35fa7a6da84cc27470e4a044b0e24",
+        "bytes": 1062842,
+        "key": "5c23e2db47db9a0852108654d1b3c24c4f775eb64ed8a75458c1ca31fc6f8bdc"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "rice/weights.npz",
+      "sha256": "61de4151dd04ca0fec6325828fc56e08c8bd4d03ecc87f78b618644d17253df0",
+      "bytes": 25382169
+    },
+    {
+      "path": "rice/weights.json",
+      "sha256": "fffa14cc04d12b674396a08519f4f15650b8ccbc32afd1ce77b0523ba6e8c6af",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/049158f1535257b62a2b9a44.npz",
+      "sha256": "62a9255872cbb4eee530eac8cb69ede4de4a3fc6affa5f60e01061f3fefd5b81",
+      "bytes": 1063386
+    },
+    {
+      "path": "rice/golden/validation/049158f1535257b62a2b9a44.json",
+      "sha256": "d499adacd98458ad2f2033dc767d2cc6985b6de5816ed37a7ff854f96895c614",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/6ebbc9f037e5b882d96a2530.npz",
+      "sha256": "f7ac426822b698e0d9317a3357335e1ffef98b7ac837a873ca88f4317495a7b2",
+      "bytes": 1063700
+    },
+    {
+      "path": "rice/golden/validation/6ebbc9f037e5b882d96a2530.json",
+      "sha256": "26390f9a015191d345ff69ce3d933c27c674be2470e8cb4a91a1d7e0f33a831b",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/615b15c00352922b7b510fdf.npz",
+      "sha256": "6db8300113494a93c33b234f090f84e1ce41be4cd5bfbbda2d831abced151857",
+      "bytes": 1063779
+    },
+    {
+      "path": "rice/golden/validation/615b15c00352922b7b510fdf.json",
+      "sha256": "dd1bc70f531c4afdcaa9bdd85c2a3af3ab20e70987adcd492a29cf7bfc95ea40",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/4a68b71fd836679a38687927.npz",
+      "sha256": "56f08205db154454bce38fa11c977d72dbb4e61b9f592734e593d30658fb2dc6",
+      "bytes": 1062201
+    },
+    {
+      "path": "rice/golden/validation/4a68b71fd836679a38687927.json",
+      "sha256": "3c9f58cd6425b42cec84847b700a25e52a366b8867258bc81e94b7b357bdc29c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/d93ac282120d03c1014c0348.npz",
+      "sha256": "65076e8d5f75ae597343689596655584ba10ad0736ddde4ff8887e136a6f8574",
+      "bytes": 1065035
+    },
+    {
+      "path": "rice/golden/validation/d93ac282120d03c1014c0348.json",
+      "sha256": "d5f5b06bc2016ea11b44118d410e98f6cd38933c556de71b639a9d93ec97117c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/ff86569d1539f61fcfa570e1.npz",
+      "sha256": "fe1112e6dca5a577eaa2955b9140dc07eada9fcf5838b257128c016ef2c6f322",
+      "bytes": 1063136
+    },
+    {
+      "path": "rice/golden/validation/ff86569d1539f61fcfa570e1.json",
+      "sha256": "e46b59320ad76844604d4eb38e41d281a248a8bc99b27345a3744f5bf1a57cfd",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/e6ebdfd48ec102c59d3111e5.npz",
+      "sha256": "61c56847018d9e0a7327fbbe16d07435beed362e99219423734d188860f6228d",
+      "bytes": 1063304
+    },
+    {
+      "path": "rice/golden/validation/e6ebdfd48ec102c59d3111e5.json",
+      "sha256": "bae74eedfab16d6ebc9dc67d428c51d7ce04054ba7811493e423284f23cf1a20",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/9ce95a142ccbee4d2c36cf94.npz",
+      "sha256": "ac5cc0a08e47d7f498c50ddeb9b8802759dcc6b0b86d439afea0dac183e61f3a",
+      "bytes": 1063078
+    },
+    {
+      "path": "rice/golden/validation/9ce95a142ccbee4d2c36cf94.json",
+      "sha256": "ad47099c3dc60e66fa22c4320c6072c6b85d7bd210d3525a522ec9622df74843",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/e4dfcda972fa3da35b9a14d0.npz",
+      "sha256": "6987d897f245ee7cf4aeee6dc6a3fabc14333a84cf52d857621c03735090dab2",
+      "bytes": 1063947
+    },
+    {
+      "path": "rice/golden/validation/e4dfcda972fa3da35b9a14d0.json",
+      "sha256": "4708a7576accc0aaf4e29ddc8ae557fa18f63b65eb21705eed32259ebd68db5e",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/474cfd3526b5bd348c8f778d.npz",
+      "sha256": "2d51d8bc0e9e39b76f619056df36a3fdb0c6a18e9498f531944bd0bdec210a3a",
+      "bytes": 1064434
+    },
+    {
+      "path": "rice/golden/validation/474cfd3526b5bd348c8f778d.json",
+      "sha256": "23409440aab5a06b641d1175d82dee8f4a2f5f46067e93eaf3814c71548dfe0c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/4b7988c06517625e2caf1c17.npz",
+      "sha256": "2c74428fe02c21772136ceda096fd2525af987f9148fc75502a48aace0e610ef",
+      "bytes": 1064120
+    },
+    {
+      "path": "rice/golden/validation/4b7988c06517625e2caf1c17.json",
+      "sha256": "e24213c6e18d19b93218b17fdf94d63d4513ebf44a2dc4244199d89630449ddf",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/430e483d054e7f9618258c4b.npz",
+      "sha256": "a2740bcf6f5cca280698fa1ee9228e53da650fce44c864cb3593ea56c34a9c05",
+      "bytes": 1062776
+    },
+    {
+      "path": "rice/golden/validation/430e483d054e7f9618258c4b.json",
+      "sha256": "01ffcb53096b51b97307737cb39b75bb8ce18aa1cc2f685f33aecea099b2b812",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/d54189de7ba653fe3e1f5e6c.npz",
+      "sha256": "9a4674b7dc3ca5b26f6b615ad28f384e9c7086d727f5df0f5928f05b979a53c5",
+      "bytes": 1061667
+    },
+    {
+      "path": "rice/golden/validation/d54189de7ba653fe3e1f5e6c.json",
+      "sha256": "548e60d444e794c5291714375202b082d7f9167e4005f67c3623538ad87888c6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/f814d80b8860b5a6ea983c84.npz",
+      "sha256": "7bbeb5c6aa9ac8df40f1b94973fdc8f82e111fc2b33eefe141ff3eda05c8425c",
+      "bytes": 1063978
+    },
+    {
+      "path": "rice/golden/validation/f814d80b8860b5a6ea983c84.json",
+      "sha256": "0b1898150a472d7e23b184408688cfb434d73dd678a91e41b66f7dd66e6ef8d7",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/57a151a70658ab8e6b43826e.npz",
+      "sha256": "447b68853f62631c9aeba0890a57bf8d0df8c9db63387a8784289ff72b7bae87",
+      "bytes": 1065007
+    },
+    {
+      "path": "rice/golden/validation/57a151a70658ab8e6b43826e.json",
+      "sha256": "4585a902fd0e9df107d004df3215c043c63b0376c56a629abd1c1f86ed61a9cf",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/0dafb121c9c802d608332d5b.npz",
+      "sha256": "b943d99a811ece62d1e23785030d100d09ad0d562ed978a3b560c11c3d1f1090",
+      "bytes": 1064104
+    },
+    {
+      "path": "rice/golden/validation/0dafb121c9c802d608332d5b.json",
+      "sha256": "f7743076c282c5577492056eb96ae67de0343d86affacd3fba50ef5716f949c5",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/1db2dac643c27b05869d1855.npz",
+      "sha256": "257c8b26a2303457fbba2f13fb2cc571d2ec56f6c03a1cd34a097467d1e636e8",
+      "bytes": 1061214
+    },
+    {
+      "path": "rice/golden/validation/1db2dac643c27b05869d1855.json",
+      "sha256": "4c5210a9e3d3d83d1de5cba02d6ccca531a706c93c119be660c0c21b6b14f273",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/605aaa4dfe62ced468294d8d.npz",
+      "sha256": "44f246e7072fe60d11a44348e830a94e91ff1901517a23723b8210f04dd405b1",
+      "bytes": 1064842
+    },
+    {
+      "path": "rice/golden/validation/605aaa4dfe62ced468294d8d.json",
+      "sha256": "b19e4e210e09975192f04c2728bfaeb3c78451aa19fa5ac24bb4664f44e2ec24",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/484448779b75dd9b0247d83b.npz",
+      "sha256": "28d9ef94e539993412661f9932f28d85f60f671b918d502b8c153a255b825d3f",
+      "bytes": 1062708
+    },
+    {
+      "path": "rice/golden/validation/484448779b75dd9b0247d83b.json",
+      "sha256": "450af59ca60edf9d18fc37d4d4cc4a42be3873afadc335187548d4d57ed38e21",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/9123a4988807dc7d6eab6755.npz",
+      "sha256": "20c896775f551c6da0ffc84d58760f303a4a318f8877f135f57f939668f4e7b7",
+      "bytes": 1063174
+    },
+    {
+      "path": "rice/golden/validation/9123a4988807dc7d6eab6755.json",
+      "sha256": "0a4e34072069cf4acaab21d4ab70e7fc87f5334d8d48f498cf6606a160dad97f",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/e7536969e3076fa43100eb59.npz",
+      "sha256": "43bfcd49d64d5611e867ce4ec913b94536803f7f6b60725c21f2a788b25c9516",
+      "bytes": 1063673
+    },
+    {
+      "path": "rice/golden/validation/e7536969e3076fa43100eb59.json",
+      "sha256": "90a8b1132b22b27833bc3975b6c45a0dcabedc693873735a36c33c85bb0881bb",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/880c77696675e1e5ad8aeca8.npz",
+      "sha256": "47ed68733aedf2683d6b7d5c52c765e54a28a77711ff548ef1cd8183ebc251a4",
+      "bytes": 1064466
+    },
+    {
+      "path": "rice/golden/validation/880c77696675e1e5ad8aeca8.json",
+      "sha256": "6c7f34487fae39c24824c8ff1b0888603fc56ac21b73b6059c2382a842d2b0fd",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/ae1eb4c6dabe5412ea8fe992.npz",
+      "sha256": "51a32b1e1d06b8d34dbe25b4b96efee302a63b7365145b65399d89019487c169",
+      "bytes": 1064036
+    },
+    {
+      "path": "rice/golden/validation/ae1eb4c6dabe5412ea8fe992.json",
+      "sha256": "9d2e6ed5518a72201300d29f4820c8154a09e0ad53863b736a8483d19b2eabbf",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/cf857351f6a4e21a3277f55e.npz",
+      "sha256": "5a3344284d74c756cc3800240e18c19a8a3ed78bd453c71a1a5dca347bbf151e",
+      "bytes": 1062050
+    },
+    {
+      "path": "rice/golden/validation/cf857351f6a4e21a3277f55e.json",
+      "sha256": "caef75e9911e5216a6431bfb6d1b7584ba501af8c1618818eb3c8893593c2bc9",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/e2ea9866747e1c301707e62b.npz",
+      "sha256": "49bac32eb77b85dcc2e51e2db3880ee36df36ed4647832f68cb8664ede9e4d53",
+      "bytes": 1063252
+    },
+    {
+      "path": "rice/golden/validation/e2ea9866747e1c301707e62b.json",
+      "sha256": "db87d6c1dd828ed4ff091911e2ab640ae22fc5510eff1eeac1c7365604183775",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/9f501a7bae0dc1f070bf4cd8.npz",
+      "sha256": "5f0dbe7c86eef7921bced4fae8689eec3cb7ab6e79012c331c73a275530f9340",
+      "bytes": 1064983
+    },
+    {
+      "path": "rice/golden/validation/9f501a7bae0dc1f070bf4cd8.json",
+      "sha256": "4d4162a411a04d374a82febda4b16710312ce08820a391c0bc1f3b19813b14ae",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/49cb35cbcd1d069c94b8dc33.npz",
+      "sha256": "5407241409c35737b8f3b73078ae2053ed8b08b3cfd496f7c71c27c503a2e645",
+      "bytes": 1064184
+    },
+    {
+      "path": "rice/golden/validation/49cb35cbcd1d069c94b8dc33.json",
+      "sha256": "8da6807f45f296ff4395dc40ba3ea3674da4b2a83b830664b1c7d17bee1e5bba",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/9f117a9a64d5cf4596682364.npz",
+      "sha256": "95b0a7587677820dfeb2775c03d3c45b732a0261d8ed5254b062911701c0de50",
+      "bytes": 1063103
+    },
+    {
+      "path": "rice/golden/validation/9f117a9a64d5cf4596682364.json",
+      "sha256": "dbfa9b5dce43e9cff06b5895f53695e6c3302ebb1ff8df9f0cb81592ae0fae61",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/7e4e66c8bb3004e88b792407.npz",
+      "sha256": "ccf68c04403c9191b638a8c23e47dad11c57b5109a741bd242fe396260d81490",
+      "bytes": 1062854
+    },
+    {
+      "path": "rice/golden/validation/7e4e66c8bb3004e88b792407.json",
+      "sha256": "0d08e0131be3d7bec0f23d3c4093d746828d7076d13da931bcdfa61a2b2592dc",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/4b83d8346b9d870a015011ed.npz",
+      "sha256": "1c9f3b61e1f9741c35dd2e8bc080dc4df5caaf55f4ad43c22c71cfce33672790",
+      "bytes": 1062176
+    },
+    {
+      "path": "rice/golden/validation/4b83d8346b9d870a015011ed.json",
+      "sha256": "51dc4314a38cc9a9e6cf242ed06621c5efe0ccfee3f0295d4a89f1e7a515c4c0",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/bd25a31ee2bcf71154aeaa1a.npz",
+      "sha256": "f5b2cdddca9592082e1fc5710fe75f0e4877eeaa35a32b1585d0fc47288b704b",
+      "bytes": 1064554
+    },
+    {
+      "path": "rice/golden/validation/bd25a31ee2bcf71154aeaa1a.json",
+      "sha256": "29b135b47f9dba56f2b73e292528b498b29991521b67b4cf313776ca48dad43f",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/052fa42c873ad5e530417edc.npz",
+      "sha256": "987372cf34b7e0a36fc293c70c31f8c58a907bea3cc12cb8df2556850b9f7bec",
+      "bytes": 1062934
+    },
+    {
+      "path": "rice/golden/validation/052fa42c873ad5e530417edc.json",
+      "sha256": "a4b6a3b536b932ae6356eda0fe164c882d24d7d2583f69f9f24223aa5e4a64e6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/7816120c54f4c7ec3b18f6e3.npz",
+      "sha256": "5ca16e11b7ae5fab14f9a63903ee0a692a93717b3b5fdb3176f560c08997985c",
+      "bytes": 1063953
+    },
+    {
+      "path": "rice/golden/validation/7816120c54f4c7ec3b18f6e3.json",
+      "sha256": "a5224bd9343c3dcd57fd218c1508b182ed494d8ef3987a8c329fe1039e7775a9",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/86fdd8f9e4efdd3ac1af2ef9.npz",
+      "sha256": "4293b8caaa9871a943c3c0fe8727c0c27ccfdd246469454e80d88f361f2a4922",
+      "bytes": 1062938
+    },
+    {
+      "path": "rice/golden/validation/86fdd8f9e4efdd3ac1af2ef9.json",
+      "sha256": "411aea317ffddc1c0e51a11b10228ba15473dd5c5d395766bba833a6b12f796d",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/validation/8056abdb174602c48174f3cd.npz",
+      "sha256": "4d9f18350a58cbe21dbf9c487c1f9be90c2732eb476639492b273cc46a05bdd1",
+      "bytes": 1063975
+    },
+    {
+      "path": "rice/golden/validation/8056abdb174602c48174f3cd.json",
+      "sha256": "1a2427aabbb10c1ac03125ce204be303d64d9433da6b5cdfb18daa8d66d0ebf7",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/92b2c226254c7d274fe52922.npz",
+      "sha256": "d42b44793a5e117b9b2df0c51dd3d4f8eb61e81cee25237658a73b6ad42b7a20",
+      "bytes": 1062943
+    },
+    {
+      "path": "rice/golden/test_public/92b2c226254c7d274fe52922.json",
+      "sha256": "18902120dac834401c91e9a75a8d194d005f6970e0fd8519f632d8ebc3de305e",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/130f28331a4573cfc8c6b6e7.npz",
+      "sha256": "1969a46ae3199156770ee4b5bd7eee980462054d15a2bf10ff9cfba7540b69f6",
+      "bytes": 1063099
+    },
+    {
+      "path": "rice/golden/test_public/130f28331a4573cfc8c6b6e7.json",
+      "sha256": "19c8cd906f66a711bc64d87ea087c0545c45eca08d6ad378579990b9e91c18b8",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/7198acaac313947613d42ca6.npz",
+      "sha256": "6bea4513db36547bad60aff84394a2600f225fc58e53f64e82bf9ba3af0c995f",
+      "bytes": 1062141
+    },
+    {
+      "path": "rice/golden/test_public/7198acaac313947613d42ca6.json",
+      "sha256": "90c2d289e3db3742b1822863ab48bc4a00b68ea70260f17f2e1d9369181e8cb6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/3435a1bb870f592563616889.npz",
+      "sha256": "dd80cdb0e6260d4769ee71d235818239bfafbfbabba2ab95b2649cd18cab7c15",
+      "bytes": 1059311
+    },
+    {
+      "path": "rice/golden/test_public/3435a1bb870f592563616889.json",
+      "sha256": "67b07cdcb472062ca0f1a1811b99fca48d8c4182ea3d406fd5b2b6abb8c74372",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/cb0b12692dacbcfee3622887.npz",
+      "sha256": "7036f42c4cd1cbbec0a124d92371a0058ff2f38dc654b1437982a71ad0270389",
+      "bytes": 1059623
+    },
+    {
+      "path": "rice/golden/test_public/cb0b12692dacbcfee3622887.json",
+      "sha256": "3e83be6c1a576d974951b59e89eb274cd7165b49f4b74704e733a31c97ebe326",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/ae226ccf032abef1e3bc579b.npz",
+      "sha256": "d58d9efd669546cc3f7176d951dc580048b5ba988f349eb428ec2dc736f8b727",
+      "bytes": 1063119
+    },
+    {
+      "path": "rice/golden/test_public/ae226ccf032abef1e3bc579b.json",
+      "sha256": "afcab596bd807a7a9720dc8f07d74a648695f5e956d557d6390a2d29d35c865b",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/6a1f49ee78a60bd210620e1d.npz",
+      "sha256": "34e08f22b91b00cee98f3bd1b188a9e7c83e4de36b162e4704d17f87aedc6b82",
+      "bytes": 1063947
+    },
+    {
+      "path": "rice/golden/test_public/6a1f49ee78a60bd210620e1d.json",
+      "sha256": "be304128ba3995328209743c22394cfd0c4ec3d7427536110d1f92157cf0f12c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/67005d9a2c7f7f5868c30e60.npz",
+      "sha256": "5bb8234cf7a1b54358799ff7c9a9cd189fb8f6e6558a558fc7bf8944e0b4df9f",
+      "bytes": 1064213
+    },
+    {
+      "path": "rice/golden/test_public/67005d9a2c7f7f5868c30e60.json",
+      "sha256": "1d8d1de91dd7dcd7324b9a7f95774411c20771f578e75c6110fe10b168968222",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/ecd73a0ba9011bd47f173724.npz",
+      "sha256": "b435e100127c41e647f3ec00b5ae286f067a527902699ffd9d512a5f8bc8276e",
+      "bytes": 1062936
+    },
+    {
+      "path": "rice/golden/test_public/ecd73a0ba9011bd47f173724.json",
+      "sha256": "c0ce0d9b5037c69d4d6118d7939c9833d88980b2096a94266a4f294f66617e29",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/0cebab951c89d36c3976cf47.npz",
+      "sha256": "c3afaace67555da2fc2f77032a20d47a8b80acae4a5a22cca04fbab8c0ab83be",
+      "bytes": 1060351
+    },
+    {
+      "path": "rice/golden/test_public/0cebab951c89d36c3976cf47.json",
+      "sha256": "5d49829f0be4d57bfe3047ba2279f6b43f2af6615ef7b23d2bea740005408ebb",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/ee6d8260f2a1876280c5e35b.npz",
+      "sha256": "37b6b41e166ed2cc64a28d811d73247da4c12ebb09db3d6e94482d5782c6f79a",
+      "bytes": 1060436
+    },
+    {
+      "path": "rice/golden/test_public/ee6d8260f2a1876280c5e35b.json",
+      "sha256": "8cb89877c5b92d4f35753d767fea9a0c6b7614b42c26c532673876154d7e112a",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/be35d7e2b5633f39d7ac59a6.npz",
+      "sha256": "a445b63f37e3a2465f23d2a071aba441c0554c603297d0fbbc83605477554e5c",
+      "bytes": 1064305
+    },
+    {
+      "path": "rice/golden/test_public/be35d7e2b5633f39d7ac59a6.json",
+      "sha256": "a290401c94fdfd0e71a498f6fc205e15af02ed85629453746138f55afb528ba5",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/1e45e74d9a09d33868a79bbf.npz",
+      "sha256": "393d122a5856b7a14c6cd892c25d3f76d628733101511d9881eefc829d20f2f8",
+      "bytes": 1063505
+    },
+    {
+      "path": "rice/golden/test_public/1e45e74d9a09d33868a79bbf.json",
+      "sha256": "7e70365ab5917dd563bb48c6fc4f6f864a5e20a16ba8a7dddec900c5d4ca689f",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/626d691baf609492af6c411a.npz",
+      "sha256": "39629639693cbd70d47a62f230e0f664e5696262b8bad95aa65439c5e2deb85c",
+      "bytes": 1063818
+    },
+    {
+      "path": "rice/golden/test_public/626d691baf609492af6c411a.json",
+      "sha256": "fea70004e92e3c5a03232199ae363986abdb79272beb235ef661adfa6ae0b87b",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/32577f0ac0a222065171be7f.npz",
+      "sha256": "f9c525c2312580a3e306ad55acceabc247ea6a2f06645f85f44cb2d186d61df2",
+      "bytes": 1062399
+    },
+    {
+      "path": "rice/golden/test_public/32577f0ac0a222065171be7f.json",
+      "sha256": "cfa45ec87a431180bd3dddbfe50813d32a5f8fe0cccfc8699b040019b0e50e57",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/9ad6e4b6ffdd013e7f5135f7.npz",
+      "sha256": "1743e6ba995f427b9831ccb02004e74a1ad8d9a8e92ae60b5329eb2610c2d185",
+      "bytes": 1061203
+    },
+    {
+      "path": "rice/golden/test_public/9ad6e4b6ffdd013e7f5135f7.json",
+      "sha256": "d9b892f6592e242536bd6389ef4882ccdaca1f223115213ac1f142a86e56ccac",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/02b489b7c6b20590ed7587bc.npz",
+      "sha256": "f6fbb8a63fa6275f12ff6c9514a54bdbb3ae953889dafe6f7337af684ed1636d",
+      "bytes": 1061490
+    },
+    {
+      "path": "rice/golden/test_public/02b489b7c6b20590ed7587bc.json",
+      "sha256": "d120dcd23f46b55b27aa87fea6a502e91ec820fbca8888daa12181fff4374bd6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/2801094ec9e7f44f5fe6e1f5.npz",
+      "sha256": "1d6f65950906fe100c9b12e2353eeaf366c679e6f6f104e4e9820dba9c9747e1",
+      "bytes": 1063758
+    },
+    {
+      "path": "rice/golden/test_public/2801094ec9e7f44f5fe6e1f5.json",
+      "sha256": "460f19bdec7fd719c690023c2e007aca14c491948e3b0e04c37b9cae2580be9e",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/963e240f93eaf929e9c4fe18.npz",
+      "sha256": "0ced57883b5ece8d3f0df9c60d1b2c44626562a53b4aa3dcd75d510531d2cfa7",
+      "bytes": 1062926
+    },
+    {
+      "path": "rice/golden/test_public/963e240f93eaf929e9c4fe18.json",
+      "sha256": "df164fe2ce6cad8a2f2eee3f17729029f6c82bdef49621f8602d226630405c86",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/f32ee8b8142e469efa804925.npz",
+      "sha256": "545a4439b87768b71922c700e739ee7e49f425d8f6c62214c32ab812f6b9962c",
+      "bytes": 1062883
+    },
+    {
+      "path": "rice/golden/test_public/f32ee8b8142e469efa804925.json",
+      "sha256": "60cb084db3634697e861ed225f79e99627ae9dcbca3e5b9eb322812ec55a6358",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/1090f65525d5cd59171ab098.npz",
+      "sha256": "0da5fda44bc7313ac3a861663e5125f2de70c34919bcdfaab1d19f66a1e9757a",
+      "bytes": 1062100
+    },
+    {
+      "path": "rice/golden/test_public/1090f65525d5cd59171ab098.json",
+      "sha256": "689ca7a0a5eb3c239f19a9b2714933dba6555b3b83eb9a5ac3a7f4fcabfd342c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/586e1ae8fef1abf6fc400ed8.npz",
+      "sha256": "131622f4f2299c6fd6cc7016cab2285552e64125159f1b2595b44f80bf1f8b90",
+      "bytes": 1059156
+    },
+    {
+      "path": "rice/golden/test_public/586e1ae8fef1abf6fc400ed8.json",
+      "sha256": "3bf57a672823fde441e4633d2b1922e1c24b5b5b72af30e9dbad8c58de2ee546",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/992109881cedc3e4376bb853.npz",
+      "sha256": "7e88a026ecfcb6bd18ef4bea88ef563ae7b6bbc9b3d74ae4878490a695d32fb8",
+      "bytes": 1059652
+    },
+    {
+      "path": "rice/golden/test_public/992109881cedc3e4376bb853.json",
+      "sha256": "19069e96303f62bda3cd3151c703685722bf668b52f427f24aa868895afd8250",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/b7110c1f055c7e4b2502488f.npz",
+      "sha256": "99f9c1fe0fa754a170b6bb0cdd39f07280f3bc70258ae96e528e60cf6695df3b",
+      "bytes": 1062848
+    },
+    {
+      "path": "rice/golden/test_public/b7110c1f055c7e4b2502488f.json",
+      "sha256": "1e5c822f692b75336ddcb98a57163f8e4a62ba2b2e3550e9684461c1325e5687",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/810a6215c1a5ad4ad083eded.npz",
+      "sha256": "c974c89ef68abebced488dd4352dccfc9dc2e310659c9a0478e5c75eea8eaaee",
+      "bytes": 1063189
+    },
+    {
+      "path": "rice/golden/test_public/810a6215c1a5ad4ad083eded.json",
+      "sha256": "b9b5bf293870afaa22345668ced0f9ce43ed0547cd143fcc74ba45f1e0803cc0",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/9e4759ff1dded8ed43d21c1e.npz",
+      "sha256": "14a161227b83a3b095bdb405f84c4a01357941f1e702e5699306bdc9fad054ea",
+      "bytes": 1063425
+    },
+    {
+      "path": "rice/golden/test_public/9e4759ff1dded8ed43d21c1e.json",
+      "sha256": "fcb1c668a1aa8b9ac67a43d5e1294a2c6eceb6fac813ede24c77106de7dedf79",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/ad3e9cdf8beb2433e1573eef.npz",
+      "sha256": "d0dca48e6a970eafa79f4886a5d59b025803f2c6102d6d030684232e114e8849",
+      "bytes": 1062459
+    },
+    {
+      "path": "rice/golden/test_public/ad3e9cdf8beb2433e1573eef.json",
+      "sha256": "c1b7be98adfbb5ef2552a1198e92f17f70fda45211cac8c9cd6e03aa99f6cbaf",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/50adc34bb1a57cd4635ff1da.npz",
+      "sha256": "0bcfbb6de16ce342088b054cb776249e942417361f25825123df13673b1aa3b0",
+      "bytes": 1060300
+    },
+    {
+      "path": "rice/golden/test_public/50adc34bb1a57cd4635ff1da.json",
+      "sha256": "c12b5e1a4f2a3afba4ca345ffe4d0da30fde46c641695736ddceeb752cd8212a",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/24e366d0edde8ffb7b0c56e1.npz",
+      "sha256": "581480cb381210837857977d94a5d720c19e800031b77a5dbf3de80b6bd35d2d",
+      "bytes": 1060137
+    },
+    {
+      "path": "rice/golden/test_public/24e366d0edde8ffb7b0c56e1.json",
+      "sha256": "8df6fbcbb2cfca8f9e2399f3e485f71217b1443664090257ac0390d20ac9e55c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/64923608ce801c6d2f4cee63.npz",
+      "sha256": "8937761768bc7e9c08770d53db292d020210b2e36d4eb12c83c1a11d4b10ce9c",
+      "bytes": 1063235
+    },
+    {
+      "path": "rice/golden/test_public/64923608ce801c6d2f4cee63.json",
+      "sha256": "e7538cddb955e61cb65985199c0dd3a967d5b6328af477018891c1bb374fc4cc",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/1b7860cd01d906b09f3e7ef6.npz",
+      "sha256": "70159464881b740e278c19fb265de184010eee185f05b0a34fd2e5cd8842833c",
+      "bytes": 1063701
+    },
+    {
+      "path": "rice/golden/test_public/1b7860cd01d906b09f3e7ef6.json",
+      "sha256": "c225db8ee511aa999e8d30db56bf718c6f7ec9281cbb0aa06d19c63afd9503da",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/67f96d634faaa80a3463d711.npz",
+      "sha256": "bfe2b88f61847d05250ac1e36945b291d8227b10ef38248a9be1524687c4b72a",
+      "bytes": 1064145
+    },
+    {
+      "path": "rice/golden/test_public/67f96d634faaa80a3463d711.json",
+      "sha256": "a810991ba15bd9b59fc2f231dfdcea87dfdcca5745a9d69b5314d3504f56dafe",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/44417c963671f1a8fab77374.npz",
+      "sha256": "a7e978a55c5fac8424f62ef7b76851996cf27374636b1873fc632095d35417cd",
+      "bytes": 1062978
+    },
+    {
+      "path": "rice/golden/test_public/44417c963671f1a8fab77374.json",
+      "sha256": "0a852566acafe64798ac8d6adea1f60588b370cab4dea0e9c8a143174db20e52",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/43a396c8108fac982307f7ca.npz",
+      "sha256": "949f2fdc95302ff8499f037f8f55b8299603da3ff6ba51cc9c2adc2976d68e0c",
+      "bytes": 1060155
+    },
+    {
+      "path": "rice/golden/test_public/43a396c8108fac982307f7ca.json",
+      "sha256": "18d9adf3f2e31feee03ee8bbfbaf7e5e6dbb6f0c90b5c4f0f45d71900b33f9d1",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/1bfcf010ced39c982b36752c.npz",
+      "sha256": "96650c823d1e2d88ff58116f7c1a597bff262fa1c1ee3e61ff6f056e968e940a",
+      "bytes": 1060523
+    },
+    {
+      "path": "rice/golden/test_public/1bfcf010ced39c982b36752c.json",
+      "sha256": "0ef7ee54c946a31403728b919acbcdc2ba381c86bf9dc5995d2d9b3d3659d12c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/d2a10c77d22cab211a60287b.npz",
+      "sha256": "432f5bf4d8e4e4fbc50fd1f4644840e84b83f9ea25f352fff29de501b9336f90",
+      "bytes": 1063835
+    },
+    {
+      "path": "rice/golden/test_public/d2a10c77d22cab211a60287b.json",
+      "sha256": "bc30867fe12f6473f2164dcaecf41c0f34c8615bd7828d9b242c216d2be74e24",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/c196dde68df7c9748760f1eb.npz",
+      "sha256": "6c655c4699dc2effe7df1db93d37b7b869df7432c584762fd867649fe7cdae09",
+      "bytes": 1063926
+    },
+    {
+      "path": "rice/golden/test_public/c196dde68df7c9748760f1eb.json",
+      "sha256": "59df2d5b3a36158c3a5a31fc64df279232dd3c15ab3fd899cca42fe9ee9d72da",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/6a5d6e11a7e127b9ca96f4f0.npz",
+      "sha256": "836a902f43eb12b91d86879882a78ac3c38c7bcf25f8e517ff6302c300903add",
+      "bytes": 1063992
+    },
+    {
+      "path": "rice/golden/test_public/6a5d6e11a7e127b9ca96f4f0.json",
+      "sha256": "b595c9ccade30fb203acdc5f2bdb773938e5e653f110dac9b27c167267b536b3",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/960daee784367b69e6a9cfd0.npz",
+      "sha256": "9e61bf9c221c6511b0d217a4496ea2ba95188d468a864b79222973fe0d8c6875",
+      "bytes": 1062989
+    },
+    {
+      "path": "rice/golden/test_public/960daee784367b69e6a9cfd0.json",
+      "sha256": "c5b75c6170aef7bcb29517a5303de6318f17cad9b8b0f1d6dd7c7a57e13280f7",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/a4b6b870ec1330e26a7960cd.npz",
+      "sha256": "a3faf9885c14797ebc2a009a9b3872a3e134b18b2ae4fa562889382b03c5f64c",
+      "bytes": 1061795
+    },
+    {
+      "path": "rice/golden/test_public/a4b6b870ec1330e26a7960cd.json",
+      "sha256": "8b3b8f84e54380f5be6b650eefc0bb0cfd31decb739667feddd753d8df480937",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/52dd3bebec749cee52f1f8b9.npz",
+      "sha256": "93694589bfbc30b4a1590115276e13128846a73aee70f59d2f3da5258137d755",
+      "bytes": 1062094
+    },
+    {
+      "path": "rice/golden/test_public/52dd3bebec749cee52f1f8b9.json",
+      "sha256": "2da033cda0fe8e8dc7642bc2e76907f5cb5bba057c253cb9167e6c29df2da64a",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/448ee5ef37f926d0aa67da94.npz",
+      "sha256": "57551da75ba61976f6b07001f7614fdbaeeab9f9991feaf42fd7602801e3abf3",
+      "bytes": 1064021
+    },
+    {
+      "path": "rice/golden/test_public/448ee5ef37f926d0aa67da94.json",
+      "sha256": "74c0f9e31f8a99401bf64418eea3ac109afebc2dbe92b898ded72fad0e14a3be",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/acedc92e8ba8c617cd574a27.npz",
+      "sha256": "1516ca9e521b39c2a6710054e28f04eca3fefae879b6055dcd7d239d0b6f8189",
+      "bytes": 1063980
+    },
+    {
+      "path": "rice/golden/test_public/acedc92e8ba8c617cd574a27.json",
+      "sha256": "c1fe80f671ef4c6b08c3033523961e16d1fdb62874aa98d2132ea86ea8c6feb4",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/b5f205630493f22cffc538e4.npz",
+      "sha256": "6647df48d73e4212d7f88125e4076381b3ef69f63c1d04c005caad552d2d355d",
+      "bytes": 1064301
+    },
+    {
+      "path": "rice/golden/test_public/b5f205630493f22cffc538e4.json",
+      "sha256": "7c8550d1345c987569cf8740005566fa0475178b6256d47f48a25470d1e2761c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/b0b70c6efa93b109a897d320.npz",
+      "sha256": "52cd5a77eaaf9e5dcbfa6d7571904e51b89d703bbebe4dafc8c9052ff2907e6c",
+      "bytes": 1062961
+    },
+    {
+      "path": "rice/golden/test_public/b0b70c6efa93b109a897d320.json",
+      "sha256": "2ba8c43f20b6dda7ebd89d3928c1e1458c4f970a4f95ab90f02a585a69abed9c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/6745f8a8683b2593784923e2.npz",
+      "sha256": "09d8c1cdc4277c22d48dbe3a5c93a044ac34d80cc50a7e460cb30d5b1442f8ca",
+      "bytes": 1060942
+    },
+    {
+      "path": "rice/golden/test_public/6745f8a8683b2593784923e2.json",
+      "sha256": "ecb5462ae9c8fc46a8c8788aabd0a8a88b399ed1ce3a10c110aa685991450ada",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/15e208fa6683086ad745a022.npz",
+      "sha256": "33d7e736637e8e9635191e8a46b1cb7583630c295337ff2e191853da286b8b84",
+      "bytes": 1061177
+    },
+    {
+      "path": "rice/golden/test_public/15e208fa6683086ad745a022.json",
+      "sha256": "a066f43937e7bdbb2b1f227e9759c7a0ec3dfaeccd3171a2bb443626478cb8d7",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/e143580cef5623359dc6ffef.npz",
+      "sha256": "34d6336d64387c9b77e4b7b320f53ba107e4ee5445b47ee61340e157a9faac91",
+      "bytes": 1064514
+    },
+    {
+      "path": "rice/golden/test_public/e143580cef5623359dc6ffef.json",
+      "sha256": "a008a0419647591b9d7ed44b8c7cef3fee85a168ee8eba9dbb8e03e0f22988c2",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/772890f5b3ef048fb4b74eda.npz",
+      "sha256": "728968e766a03b0328656f9c56f42e4ed8732c842294cae1c16dc46dd405a81d",
+      "bytes": 1062923
+    },
+    {
+      "path": "rice/golden/test_public/772890f5b3ef048fb4b74eda.json",
+      "sha256": "3ed543053f9332b105c40a2ed5b278d802161edba429b854377cb92224dc72b0",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/edb992f9b03bfaeb56b48136.npz",
+      "sha256": "7d575a8b8b9deee3bbe7921da01fba74c45aefbb229525b82d3516e4399256a8",
+      "bytes": 1063171
+    },
+    {
+      "path": "rice/golden/test_public/edb992f9b03bfaeb56b48136.json",
+      "sha256": "c0d8184c84b48c9a2115a7b99814f05002f14f32b5042b1506ddf1b3b73253a7",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/c6416be9e316dfbd2060a6c0.npz",
+      "sha256": "cf160b51d3a8da3f1f0d1677847796c47331c01d011fdced03f1cd6783369b46",
+      "bytes": 1062377
+    },
+    {
+      "path": "rice/golden/test_public/c6416be9e316dfbd2060a6c0.json",
+      "sha256": "dc7986a335fddecf63ba7070bf9c11ef7e4442a74bba50d197b2cb43796bd15f",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/49e55702f7bd1cc685db5a42.npz",
+      "sha256": "3e4098081c1e585dbe586e9ed612242e04a530046db77686b065e995f09d930c",
+      "bytes": 1060227
+    },
+    {
+      "path": "rice/golden/test_public/49e55702f7bd1cc685db5a42.json",
+      "sha256": "61813dcc34af825b79e539834d39ecbb1997fef63a63e8749760f26dd88596b9",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/356bfc39342608ac28c6fc36.npz",
+      "sha256": "8fbc2bbc64b8e5fe328d22da6a2de05946de44c80139ea50892b1ff3b2c8e2fc",
+      "bytes": 1060354
+    },
+    {
+      "path": "rice/golden/test_public/356bfc39342608ac28c6fc36.json",
+      "sha256": "93c50cf5dbadb5fd33b3d408ee2ad3839b6690284818dc6a2213ba6e877c6adf",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/8fe1e670b54a9c590576f130.npz",
+      "sha256": "095222aa49629f9f390afaf35b655323d91ee0a8081613c7542e96126f6ec457",
+      "bytes": 1063062
+    },
+    {
+      "path": "rice/golden/test_public/8fe1e670b54a9c590576f130.json",
+      "sha256": "0f9861c7b84dfa5b99655fa51b22f642ea517990d9d0eff00b351282f432b7e6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/80b7d66db836ad6bedd26cbb.npz",
+      "sha256": "62be88803ac31a750b2628b490ad1d4bebb40c103406e5ee1381873f7f439250",
+      "bytes": 1063113
+    },
+    {
+      "path": "rice/golden/test_public/80b7d66db836ad6bedd26cbb.json",
+      "sha256": "06a6d316937cb07389e980d66dfbf480bdf68081a52bbe868f219266b436bc78",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/0ba41977ac24a4ef9857b203.npz",
+      "sha256": "c259a44c425f2fe8eff247af258cd2b0c69f9264f01b9c987889ee65e939eeee",
+      "bytes": 1062915
+    },
+    {
+      "path": "rice/golden/test_public/0ba41977ac24a4ef9857b203.json",
+      "sha256": "ee343bbc11dc657c4167976478c251c99735b7f55bd02bb1777d8a01cfa9de10",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/aa0b4c6d3d51820f2694ebb0.npz",
+      "sha256": "ba48ff068fec097c18809d6c7a05625f8b9bcbb29a6150295d1e906e5b452917",
+      "bytes": 1061889
+    },
+    {
+      "path": "rice/golden/test_public/aa0b4c6d3d51820f2694ebb0.json",
+      "sha256": "b5a2466a76a5989c562e57dfb6793f585393cc2e19ec44b2733df19c922d5e98",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/d902721734401036aed4cc16.npz",
+      "sha256": "1bf40a5b83252c1a06e5dcd21ad6f5217cf99be14eaa4a614bb686190f6e2783",
+      "bytes": 1059353
+    },
+    {
+      "path": "rice/golden/test_public/d902721734401036aed4cc16.json",
+      "sha256": "b8ffad16a9238659429b594b19587452506c2dfa22d1ddf4245fe34946715296",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/cbf82f12d9abf1a2c017f24e.npz",
+      "sha256": "f6c098c035ad9994c660865640c54106e223329dd39d2e48c582684693511a1f",
+      "bytes": 1059364
+    },
+    {
+      "path": "rice/golden/test_public/cbf82f12d9abf1a2c017f24e.json",
+      "sha256": "57c10b07c27240198027d3ba80de883fc4e9e61d069f13950f011d93a832b6ed",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/790d160da7f66eb77966726a.npz",
+      "sha256": "f58500b8119ae823c3ae4a1164d37081e45a26571418495bcddc4a97969fa21f",
+      "bytes": 1062787
+    },
+    {
+      "path": "rice/golden/test_public/790d160da7f66eb77966726a.json",
+      "sha256": "22125b699a2e1f427cb90a8255e0108d08cfea57d86fc4f29b5a842970cef756",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/7cf30cbbbf4ece8b555160b3.npz",
+      "sha256": "703853ef0fa2a83b5ca052994fae45fc00c2f7cddaa5d0734f48122947444966",
+      "bytes": 1063212
+    },
+    {
+      "path": "rice/golden/test_public/7cf30cbbbf4ece8b555160b3.json",
+      "sha256": "b21206189e870f23e2a90d6641be2a0501d8378c934d87938228316d1a99d06e",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/ecde02b5b2d6e85e394c0030.npz",
+      "sha256": "ed4adf76d55702b051d17768168b91b2db0658b5c2584c0f511b7e95d15a248c",
+      "bytes": 1063334
+    },
+    {
+      "path": "rice/golden/test_public/ecde02b5b2d6e85e394c0030.json",
+      "sha256": "5dd015e39c819e1d98ffa746c8343f232fa7f6dce6ad696a1d0e135bdddc913c",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/5a8774ea0ea74e1658571911.npz",
+      "sha256": "6e85f56bca5328ee1d2620fc4a298bf263090cb70366685dfca8f3bcfded450a",
+      "bytes": 1062183
+    },
+    {
+      "path": "rice/golden/test_public/5a8774ea0ea74e1658571911.json",
+      "sha256": "07868a5d327ff01f990c305f1e59393407e428ac3bca5f53f0124cfe116b502f",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/de400227898f378d2b3e2294.npz",
+      "sha256": "1c6002116cdcfcebb1450fbbe2374114007d26d003975de92b51e9c58da9f3c1",
+      "bytes": 1060324
+    },
+    {
+      "path": "rice/golden/test_public/de400227898f378d2b3e2294.json",
+      "sha256": "bac1d15bafdee22d53f0f15d3259fa1b541b06159fabac83f36a94f8327b165a",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/3c164cb00f8ca279d60551ba.npz",
+      "sha256": "86d3e8e5d7f79673625ada8191336cd67960818f6e7e7fa9d00bec88bd9a4213",
+      "bytes": 1060326
+    },
+    {
+      "path": "rice/golden/test_public/3c164cb00f8ca279d60551ba.json",
+      "sha256": "b93b7cbead3c0bf3c23f4f3a0ef78395881d096c5e86c6d1793a0a89b00c3aa5",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/426a5df78996f53515911843.npz",
+      "sha256": "0613f698e7124bc0ad7e4d1e2e08487202fb3781037334534741379843bf5b9a",
+      "bytes": 1063413
+    },
+    {
+      "path": "rice/golden/test_public/426a5df78996f53515911843.json",
+      "sha256": "a77612a93e2745e037fe78fe830d75edc12df377f16bc5b9fd60770752f7a2f6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/329e5f50bd3a919af90702d3.npz",
+      "sha256": "9af1a616524b658f5ac10a6dcf4588a725cec4e4df82e5fb46eccb16bab59f76",
+      "bytes": 1062556
+    },
+    {
+      "path": "rice/golden/test_public/329e5f50bd3a919af90702d3.json",
+      "sha256": "0bf60a80ae276e7ec5745f7bf02a278910de94835ae386e344b20fadaa37acbc",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/9d2aa6282e29fba55817c227.npz",
+      "sha256": "900cbf1e61f93498051f8d2b5b56069f4d23e8b12ac77e966dad3619e2a67207",
+      "bytes": 1062539
+    },
+    {
+      "path": "rice/golden/test_public/9d2aa6282e29fba55817c227.json",
+      "sha256": "ef3b436130e7df891166048e23a0f9741cbf26c518907955457456f6886f34fc",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/4b652d811a86995a316c20fb.npz",
+      "sha256": "baa69ff641a3bc86fd5cdcc6fae7aa58b71e70ee8e79defd397f3eda4f7ea8bb",
+      "bytes": 1062824
+    },
+    {
+      "path": "rice/golden/test_public/4b652d811a86995a316c20fb.json",
+      "sha256": "ff903187ede747da0e1b5288bd1a18b6f708ef34149698ab2d03c5def0999453",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/db372702290698916d033a4a.npz",
+      "sha256": "48fe7d11be3ebae7ceeb633a4cb50f0d4e69e3da6238e9f123e8a338dc72d401",
+      "bytes": 1058765
+    },
+    {
+      "path": "rice/golden/test_public/db372702290698916d033a4a.json",
+      "sha256": "8ac7bd08c812643f9a21ed53a2cac65a579066bef06a089c88d64e99746a7c11",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/87bcac5f8fd687e1c63593c5.npz",
+      "sha256": "62517ff72ff9fffd633a9adc97a1c587107d93f4a44383c7a69a057c8e13dac3",
+      "bytes": 1059379
+    },
+    {
+      "path": "rice/golden/test_public/87bcac5f8fd687e1c63593c5.json",
+      "sha256": "5b889cee1f42cdc749e3445e55e63c900b1fd5bd75d5bb5d52d805494565045f",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/9a22bccfaba5a90c855f30e8.npz",
+      "sha256": "5e8e0d68328195578dd57403cd4657cb9eac07ba3e2570e482fb643c906e7ddb",
+      "bytes": 1063017
+    },
+    {
+      "path": "rice/golden/test_public/9a22bccfaba5a90c855f30e8.json",
+      "sha256": "b199b0eff76674b050606c51a1feb27f23cab3a7dd1a44fe2105fb9b93d92e84",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/c0549e32a779f129eb86c636.npz",
+      "sha256": "3cf1f57f8a3c1d922ee52814900c36fc9d2446976772bd527a642a91e18ee9ac",
+      "bytes": 1063541
+    },
+    {
+      "path": "rice/golden/test_public/c0549e32a779f129eb86c636.json",
+      "sha256": "4a288a90fae818ecb1280a84e498457e67197c629c28741a05207627a9fbe74e",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/7509e9d9805143946b211d8c.npz",
+      "sha256": "c70cc69946540304bc6f425e532dff1395dcf789ddbb7f10f916f9f2a7eca8d1",
+      "bytes": 1063535
+    },
+    {
+      "path": "rice/golden/test_public/7509e9d9805143946b211d8c.json",
+      "sha256": "70a859fd6b3d5e340e104b2e83a90f43a8f398fd307ea96dc812d02f4d1ef170",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/9ac5f6f6a0ea5fd2da2f33fa.npz",
+      "sha256": "a50b3a535d0cd8043e5104b27884e8f29940b2fab062f196acf283e9460f30bb",
+      "bytes": 1062776
+    },
+    {
+      "path": "rice/golden/test_public/9ac5f6f6a0ea5fd2da2f33fa.json",
+      "sha256": "5ad4b5eb685d4b68b521746c66145926a928e3d6c0524d0bc22de7baf56114d3",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/9c7615a8fc85d4d17a02ccb6.npz",
+      "sha256": "38cf2873c128dc9824a14f287cf6e50e46d1b1e91021a5d431e780a4444b8ef5",
+      "bytes": 1060989
+    },
+    {
+      "path": "rice/golden/test_public/9c7615a8fc85d4d17a02ccb6.json",
+      "sha256": "0209f903ee0faab2073e49a99b9916a8f077e6e3af8f37784175db55ec67f834",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/9f7f8c429146c252ed1ac7e1.npz",
+      "sha256": "6ba1fe1cabf7d3688739dc434e5e42f2a5458a7f6f2043270427f3c8a5c0d061",
+      "bytes": 1060989
+    },
+    {
+      "path": "rice/golden/test_public/9f7f8c429146c252ed1ac7e1.json",
+      "sha256": "3cba663628a3f54e0bdaaefc36e09c983e770c43c450b8099624f3fffc15aa25",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/b96b01565c6b86a8cfd775f8.npz",
+      "sha256": "1311b77d97bfac3d87e524bf2e0dac31dacf09751ac4b1b5d2f85d33873a321b",
+      "bytes": 1063790
+    },
+    {
+      "path": "rice/golden/test_public/b96b01565c6b86a8cfd775f8.json",
+      "sha256": "fafafd047af07b92c7bdeed8e9457f2648511f61be88ec802ba3919b5bcfd68e",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/e439531d5833577d221c8f66.npz",
+      "sha256": "5b7abaec8c513f87df7eccef6ad5057ac884b4fc9a42a79e1f282ef37bd4289f",
+      "bytes": 1062384
+    },
+    {
+      "path": "rice/golden/test_public/e439531d5833577d221c8f66.json",
+      "sha256": "970b5ff725f4f46128053811ba3f2872e231fbdf62a141f5a69052a1976ffd90",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/b9c280b1d130db9472c51dd1.npz",
+      "sha256": "d2cb0ac35cc947e704970b52ff425b1a0edf64972aef04810f07ebe5e388ac17",
+      "bytes": 1062463
+    },
+    {
+      "path": "rice/golden/test_public/b9c280b1d130db9472c51dd1.json",
+      "sha256": "03f42edf7a77c37859f5dcfd1f6db40b26db1bcc7ce972785284cca1d37db91b",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/324958a2e4e125647d65028d.npz",
+      "sha256": "92860bec4769d0c836710ffbb11cecf5b2ba4d0eb7f5c43bfa43eff4e9fd3abe",
+      "bytes": 1061370
+    },
+    {
+      "path": "rice/golden/test_public/324958a2e4e125647d65028d.json",
+      "sha256": "1d44718c2fc38de1823510730dc619cf65e7739b9a6c4b3719c163f8a3a1a7e8",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/0c40274fc600211210f903e3.npz",
+      "sha256": "23505f0863fb0554e22c7cc5e7d4aa25f8d3a50d06d9ef481c20fd513968f901",
+      "bytes": 1058830
+    },
+    {
+      "path": "rice/golden/test_public/0c40274fc600211210f903e3.json",
+      "sha256": "0c4d8c3fd8f43a77a33caf8b2c8d73e9a6e22016a197724bc92bd156d999b158",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/18e02b3bd39ab34b153954c5.npz",
+      "sha256": "61a6a55dc84350985e54e485249be2d9f5a94089e2f8ab5db21a0dfa9a019608",
+      "bytes": 1059442
+    },
+    {
+      "path": "rice/golden/test_public/18e02b3bd39ab34b153954c5.json",
+      "sha256": "2f1b6dfff4e94233252621a44286726096e52a8ccbdae79a59b1e9c95c7c53c2",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/8e3a97e3b27f0d0c6410d138.npz",
+      "sha256": "327ff3a01cccd32c5e8937ccd0a8ef36373fb87677f4a2f0ad8be8f223f02683",
+      "bytes": 1062180
+    },
+    {
+      "path": "rice/golden/test_public/8e3a97e3b27f0d0c6410d138.json",
+      "sha256": "aa433befaa053cb236b9692796a50d8cd6dd00e15609b74eca4d27c5a217e2fc",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/de67928be23ccd6c246aa9be.npz",
+      "sha256": "7eba8204c78dcc9dad98d5effcda377e09007e69aba05ee10974d1055dbf3209",
+      "bytes": 1063372
+    },
+    {
+      "path": "rice/golden/test_public/de67928be23ccd6c246aa9be.json",
+      "sha256": "5fe0d186fe1f6b89eb7d62cbc99f5b2cdfadfd03b03490560cb49861a6e96071",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/9f4e9513eeb1c6dbdb4578da.npz",
+      "sha256": "f6bddb223f334e5f45599cefda293dac35312de18cd120184d642134e13748da",
+      "bytes": 1063428
+    },
+    {
+      "path": "rice/golden/test_public/9f4e9513eeb1c6dbdb4578da.json",
+      "sha256": "6c1e209817e63c54c873ec04a94c01129661044ecf5e8c82e47941c05e91dd14",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/2bb5d566f5b18154c587b37f.npz",
+      "sha256": "8376e27dbfaf27bc05043ddc4b28d2ef62c9329ac18738f40ed8358421c58ee0",
+      "bytes": 1062562
+    },
+    {
+      "path": "rice/golden/test_public/2bb5d566f5b18154c587b37f.json",
+      "sha256": "da5febce00757e6f0342278f73c5e36acf16093965fbd221f8511b050a30d934",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/5f9ac91a93de9a655622484e.npz",
+      "sha256": "3a0b60888b3c123bd48c47ef94b149a695daa9c28b01372af4674960294c4efb",
+      "bytes": 1059617
+    },
+    {
+      "path": "rice/golden/test_public/5f9ac91a93de9a655622484e.json",
+      "sha256": "a79977fe43b09575e4b32397098352dbfad608fcf1afecf631e2edc539a9bfc7",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/7fd065e48949e30ee331201f.npz",
+      "sha256": "898f9bbabe81b43c8d43809a13299b3129889c95252a671748b07f609936d8d2",
+      "bytes": 1060029
+    },
+    {
+      "path": "rice/golden/test_public/7fd065e48949e30ee331201f.json",
+      "sha256": "45d21ce1f138200d72109979fdc172b76c9caff0aa742542d444df4bb6a39575",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/31ac70e7664d2cc39c4df817.npz",
+      "sha256": "37a91e51c29bbe846308effa4f766de87c1db959c08827089b5029481312e5ff",
+      "bytes": 1063228
+    },
+    {
+      "path": "rice/golden/test_public/31ac70e7664d2cc39c4df817.json",
+      "sha256": "4d723c85cf02b285043d0672c8617ecfdb4145512aa9f5f478daab4775bb19e8",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/d0e024fab0a8159570feadee.npz",
+      "sha256": "e7280cec7a2af1c4b92fea2a7cdc59fd82c4195a8d64a0cd6d67d141fd550b45",
+      "bytes": 1062481
+    },
+    {
+      "path": "rice/golden/test_public/d0e024fab0a8159570feadee.json",
+      "sha256": "b0587850cd7d4ea359a3d8ab073327914020fddaac785c2ae4c8112b75518caa",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/272b1ed70970f2180a713246.npz",
+      "sha256": "72db445f27008624adf407d433a40670d64c11d2e309d4fe1ce70a004f4bcaf7",
+      "bytes": 1062808
+    },
+    {
+      "path": "rice/golden/test_public/272b1ed70970f2180a713246.json",
+      "sha256": "1add6385ae3528180ceec570b9c4f23203cbd6b0b4a11e6630d9e7cc94ff6906",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/cdff355e53405a8e69a0b456.npz",
+      "sha256": "ee11c444bb4ec52f9c8d53d113527628ede8620fc92ad913d664008f937ce868",
+      "bytes": 1061919
+    },
+    {
+      "path": "rice/golden/test_public/cdff355e53405a8e69a0b456.json",
+      "sha256": "a36f351b01c2e33558e1169092c3d6313d1342cfc3b628f7ce5d489ff80d5979",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/b7882af83f0c5cf9c4d2b8c2.npz",
+      "sha256": "1b35f5699419bc068dd38a5028c53268efbef98dc65bba5b32bfee8dc12001a8",
+      "bytes": 1058510
+    },
+    {
+      "path": "rice/golden/test_public/b7882af83f0c5cf9c4d2b8c2.json",
+      "sha256": "02518e317ff00d265a021472075e746b27926f0d09f91ddcffcc5048f30a9c03",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/da8f9f19464baee314d66b42.npz",
+      "sha256": "3f496251230059d1fa7296dab05fd43c5192184be19042e3e5ab8a1762c6f90a",
+      "bytes": 1058762
+    },
+    {
+      "path": "rice/golden/test_public/da8f9f19464baee314d66b42.json",
+      "sha256": "76e17cc12b7c582c356997effd8a854654eba1eb59b960dc82cd01017bd85324",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/6615c4d3f857bf76ee274835.npz",
+      "sha256": "9d9c799a423242fa9bb99d6db976672095ac1d74218a7ffbcb0f16e84d480611",
+      "bytes": 1062778
+    },
+    {
+      "path": "rice/golden/test_public/6615c4d3f857bf76ee274835.json",
+      "sha256": "d92b464808e82acb8a69ee5d1866394c8a6f0689ceb1877b4a79e921a3315194",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/a574bed14c903bb2f8b70dd9.npz",
+      "sha256": "726ef62645456bdb48e2af58d7a8d407245815665eb2280348c38047e0ab8309",
+      "bytes": 1063845
+    },
+    {
+      "path": "rice/golden/test_public/a574bed14c903bb2f8b70dd9.json",
+      "sha256": "4941a26c387dc91783d7e68d53f4b903470657ed961fddb97e3e708e2895c48b",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/4b0d45e12f7530ed36f5dbdd.npz",
+      "sha256": "c182520d4e45142061eedf06a33340e973f026ebd5e61de13aa713b0e3d8626f",
+      "bytes": 1063762
+    },
+    {
+      "path": "rice/golden/test_public/4b0d45e12f7530ed36f5dbdd.json",
+      "sha256": "1a1e95abb4b33347cfd88e6f7b280ec4df11daddfaf672cea4d7c196e660d1e6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/2fdc2853b08f7b7578839347.npz",
+      "sha256": "b2f163d3efd87e6d45115ffb74060e476978900c83a48efd4cddfa0328dd26a0",
+      "bytes": 1063170
+    },
+    {
+      "path": "rice/golden/test_public/2fdc2853b08f7b7578839347.json",
+      "sha256": "d72ec2fbb99d20b36226229663975b2bc0b505b377b35c88b410e2169f0347b9",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/b309de2420c4221fcf2e648b.npz",
+      "sha256": "1e7fcea6fce3584dbbb2e5577839d11776615c8422f026349b5abfead31be5d4",
+      "bytes": 1059833
+    },
+    {
+      "path": "rice/golden/test_public/b309de2420c4221fcf2e648b.json",
+      "sha256": "1912b57dda23a56a35664ace076328cd87ba9210f5c6e38007d5ab8cdb4e02dc",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/07f3b13eb0ad45fc4f36dd40.npz",
+      "sha256": "12a5466cfbb3a989cf308d7d518e454a0ca60758b716df5885fdafa3178e1061",
+      "bytes": 1060533
+    },
+    {
+      "path": "rice/golden/test_public/07f3b13eb0ad45fc4f36dd40.json",
+      "sha256": "11319f1715aebe88472deeb03776117ab6ea69b63a7a47169c9f19109747fba5",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/c43bad00fe3e1c0cadbcc6f5.npz",
+      "sha256": "857e4827ddae410399eea51e63e578949ff279b018120f8b470de18efacb9b5f",
+      "bytes": 1063926
+    },
+    {
+      "path": "rice/golden/test_public/c43bad00fe3e1c0cadbcc6f5.json",
+      "sha256": "91e15dd027cc3462b5c4dec44f8006fe56e7fd02924d3c40471f03b516931028",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/de0ba64fef605ac17d0cbbc3.npz",
+      "sha256": "19f89d02775c6c2e62b9dab4e108e988e95a3a4f7b228c2c10a2f221679542a5",
+      "bytes": 1062503
+    },
+    {
+      "path": "rice/golden/test_public/de0ba64fef605ac17d0cbbc3.json",
+      "sha256": "88ca548b83fbf48cbf3596f7b7841943dddfc986c7de3d98904cec96c4525f7d",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/491d544f192361f2549303b7.npz",
+      "sha256": "caabd80f303f090969447fc207a4b51c1c2bf189fbe16bfe77d523a0795c114d",
+      "bytes": 1062968
+    },
+    {
+      "path": "rice/golden/test_public/491d544f192361f2549303b7.json",
+      "sha256": "02cddf1bcc0b09829cb88af7bc561353fe30f17627b992cf7cef9eb7f7620507",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/87b4a0c80b6868c359035cb8.npz",
+      "sha256": "cd9c9bd50fc928da40c6a54b3c3e833c5b2c97fa7253e2da00f47e1cc100a9b2",
+      "bytes": 1062156
+    },
+    {
+      "path": "rice/golden/test_public/87b4a0c80b6868c359035cb8.json",
+      "sha256": "45ddc9e8cd5b862580e0ea8e3e8c138490fad4c6a73822f24e6b81283f63a619",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/8efb8b1c353bb307deaa718a.npz",
+      "sha256": "4926d96bafc6e047d308bdeaa000e13ef9f983c6f2f7109b5c5f8c8a0e145274",
+      "bytes": 1059309
+    },
+    {
+      "path": "rice/golden/test_public/8efb8b1c353bb307deaa718a.json",
+      "sha256": "ff2ec29a750bf89d2d94f67bca5a8b15d9031ead65f34063761a4282bae43891",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/efa79d5a308a48a283394915.npz",
+      "sha256": "acd4b0518032bb9ec314565f96ad67d17cdf2f26f1a7d494fc39c24bafad064c",
+      "bytes": 1059528
+    },
+    {
+      "path": "rice/golden/test_public/efa79d5a308a48a283394915.json",
+      "sha256": "8ff42562a3b02eecc79c1e73d3abb71bbe4b14b7ae7855b46b87f833e96fabd5",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/a18f4efd9a18c3c8af0c112a.npz",
+      "sha256": "463688443c69ee2d4b98334bd25d5bec471c6910c4e40a4392a7f9a1c6b900a4",
+      "bytes": 1063302
+    },
+    {
+      "path": "rice/golden/test_public/a18f4efd9a18c3c8af0c112a.json",
+      "sha256": "3d17f6e380d12baa45a747452c957398ee0b3543363f14d1cd77c447be0576de",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/1b7035749f65115828212314.npz",
+      "sha256": "63ef9c57066dbb41ce7b46dc3abfaf8a1a1db45693aad662aa72d3adbc2f1030",
+      "bytes": 1061899
+    },
+    {
+      "path": "rice/golden/test_public/1b7035749f65115828212314.json",
+      "sha256": "810d85ded8e30429d715a85e1e613b3784c3f92145ed3e81043f6879b4e6f8c7",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/731f01ddfc17615e9b60c515.npz",
+      "sha256": "d653a867feac1e8511f96bf6c5f860e23843950d19f8092354fa688d86ccf926",
+      "bytes": 1061982
+    },
+    {
+      "path": "rice/golden/test_public/731f01ddfc17615e9b60c515.json",
+      "sha256": "c5d74774bea0b49ecdb64c06bf6a71acabadf7ed6d739d4c9e832e7d5d43b3d6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/c40919dbad28b931972eb3b4.npz",
+      "sha256": "96793ec956a55433079384cca66b487da3c7a94338975dc280b89a66ba3793cc",
+      "bytes": 1061576
+    },
+    {
+      "path": "rice/golden/test_public/c40919dbad28b931972eb3b4.json",
+      "sha256": "dde40c4148d24f41597a72d3f17342bb1e041a63bb9b515b3bce5f1a94020ec6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/f23e830dcca071dcfb2710b8.npz",
+      "sha256": "e8718a7047a763e6ab4e15ab49e5f28b06fff6bdfe25985df97201c84ddcfd19",
+      "bytes": 1058824
+    },
+    {
+      "path": "rice/golden/test_public/f23e830dcca071dcfb2710b8.json",
+      "sha256": "28f6a2c5a45c2bb4bf21f0ed01b3453f719999091654672013123d9109ce5ae2",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/eef5129ea907098ce65eebc1.npz",
+      "sha256": "3fae8b470669822851cc648fb51e78be656178fd6745bbedc26345c8c542cab2",
+      "bytes": 1059074
+    },
+    {
+      "path": "rice/golden/test_public/eef5129ea907098ce65eebc1.json",
+      "sha256": "4a1a2ca35e0f363b92771daf354aa3ae902f41e80110c18b119b178379fa66f1",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/d5f978a8fadf11892215ab7b.npz",
+      "sha256": "0a85c2aae6e9e29ffdff9428d6ea07fdd262ae26913f61b92bad6b3e9a5012b1",
+      "bytes": 1062114
+    },
+    {
+      "path": "rice/golden/test_public/d5f978a8fadf11892215ab7b.json",
+      "sha256": "258a41edf2a7c0fcd62f2fbbc33ca296f9c3822c81c22e7bdd1bcf43b1ace8e6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/025fc4d675006c5c4e214f87.npz",
+      "sha256": "2b6cd738d7b36d686f3c94b2a5b35c36389f9735d226c3021042a3c1f775f5ea",
+      "bytes": 1062537
+    },
+    {
+      "path": "rice/golden/test_public/025fc4d675006c5c4e214f87.json",
+      "sha256": "6a02a6df7e8b99a9990320da77b38bd2aa549c309899ad17851decb7461d6da2",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/c906117ed74b47c2da1887ce.npz",
+      "sha256": "4bd201f122c6ba5bf0244a35207ac1717caf8546fb26cdf904615cf680587060",
+      "bytes": 1062830
+    },
+    {
+      "path": "rice/golden/test_public/c906117ed74b47c2da1887ce.json",
+      "sha256": "e87916dc54c4a4ee15f068fa5317d13a93e50799a49171b1f9833217e10f6725",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/6fa3f8d191c266ec47448abd.npz",
+      "sha256": "2c69c3be5465ec3ca9d03b0d96a4dceb9b2306773fdc009fd71d49fe51c30ff8",
+      "bytes": 1062069
+    },
+    {
+      "path": "rice/golden/test_public/6fa3f8d191c266ec47448abd.json",
+      "sha256": "0b967139fbbb7bc789ff59a1d8e8baaa8591cba708f075f131e66bafd6343119",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/6f2723a258bc9cdaa2a069f9.npz",
+      "sha256": "a9ac86eedce420e0ba1aaf6ec9c8f60d880fab7510c4c45b8e53b70ab94700d7",
+      "bytes": 1059320
+    },
+    {
+      "path": "rice/golden/test_public/6f2723a258bc9cdaa2a069f9.json",
+      "sha256": "c554bda17ef8429fba61b1940fba6f6200a3ba7308c31441169e9c45c93ccafb",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/95893170597a67a8049cd129.npz",
+      "sha256": "e4e54c0af0bde86d0be0d19ea23da7947769eb83130e52e27fddd6c786f2949b",
+      "bytes": 1059543
+    },
+    {
+      "path": "rice/golden/test_public/95893170597a67a8049cd129.json",
+      "sha256": "ee0a66d98933181e671fa91365c1b50b1089cf210ecbef950b8e724f1de29ef5",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/766a0aa6eda82f9a6f3031e3.npz",
+      "sha256": "955c94419470c206707a1b78c2ea6caf9083bf3175c4159025c9d4b13d869621",
+      "bytes": 1062719
+    },
+    {
+      "path": "rice/golden/test_public/766a0aa6eda82f9a6f3031e3.json",
+      "sha256": "073c85a3fc9cbac80f55c9754d64a780d85d2ccb2f046e80e912210063c4e8fc",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/546a42a38fb22941f20cb7e3.npz",
+      "sha256": "889707c8c158b401b60049ccf63471d4562ac3fb28d4ebe88b36fafe65d5bb5a",
+      "bytes": 1062832
+    },
+    {
+      "path": "rice/golden/test_public/546a42a38fb22941f20cb7e3.json",
+      "sha256": "2dcc71c1ddeae3456f7a48a7f815e7e68cd41cdca94d0adabc7292178162149b",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/9dcc132cc2454c819516b6af.npz",
+      "sha256": "78de62bb884c357ae73d14bbca12597e3fa6982941ce571b3cc97900acebcacc",
+      "bytes": 1063021
+    },
+    {
+      "path": "rice/golden/test_public/9dcc132cc2454c819516b6af.json",
+      "sha256": "e9d71067b104c7a543c99741abeba691029eaf92a3bdb52496c965feebb3e22d",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/eb3a62304bfde7460b13d3b6.npz",
+      "sha256": "7255eb17c2e4a46e6b0ce398b4b3be3a9f9ac8082829ea3e6e686efdd33de54a",
+      "bytes": 1062366
+    },
+    {
+      "path": "rice/golden/test_public/eb3a62304bfde7460b13d3b6.json",
+      "sha256": "0d294dcd0e32c1c942de4437d82e82090c823584c32273b82436a04cc50d7d09",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/24290cb58b8ebe3ffc70bded.npz",
+      "sha256": "5e74f3486dd52357d3e0572b4b8ccf5f7b4e62f5513391302097a2faa4bd3cba",
+      "bytes": 1059325
+    },
+    {
+      "path": "rice/golden/test_public/24290cb58b8ebe3ffc70bded.json",
+      "sha256": "4ad39cd55043308efaa83ec2f4d672a420cc493a3de1eb30f97da945c8c5404d",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/5b754e7dd8c966b2361364d7.npz",
+      "sha256": "bf8a4d718c07424f96bae17e40a170dcae9987135b489c7013be095f2a87be90",
+      "bytes": 1059880
+    },
+    {
+      "path": "rice/golden/test_public/5b754e7dd8c966b2361364d7.json",
+      "sha256": "59365e8ef10c58ce808c1aa6d25b7c22d73becf83df63e25c22dcc00203e96d6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/5a931599419f00ea95da2fc7.npz",
+      "sha256": "da58f64b001f9a92e55dd426e402fe72f5a15b65d63f0590c1e279c6030bf63a",
+      "bytes": 1062808
+    },
+    {
+      "path": "rice/golden/test_public/5a931599419f00ea95da2fc7.json",
+      "sha256": "6c4a378f1148b7e1b58bfb491fa200092318dae09d2ddb5a4449ad3700892398",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/3418fa0e2421c125cf00732f.npz",
+      "sha256": "aef69c57002f4d94217ef86964c68ed60a92eb4e3497ba98aa5e306a2df68834",
+      "bytes": 1062712
+    },
+    {
+      "path": "rice/golden/test_public/3418fa0e2421c125cf00732f.json",
+      "sha256": "37aa897f225fbb23cc552e395f32cd1ebeb65e0f2f0c0c44c20a6fff8634152d",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/16a5b833d37427a116b0790e.npz",
+      "sha256": "d56ba13a57ed6df4a9f9f53967f5723662a3979af66f7d2c3f3b31745d7a81ab",
+      "bytes": 1062890
+    },
+    {
+      "path": "rice/golden/test_public/16a5b833d37427a116b0790e.json",
+      "sha256": "55c4b722a07296057e5c5803c2f717f4540e7e615cb76c2c1a8c38e627f9293d",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/e1101ce47d57c9914b1ce88b.npz",
+      "sha256": "42888a02bb38ea08890ca04a2fb356bd3bdd389058733e35d2cd82657e83e0cc",
+      "bytes": 1062325
+    },
+    {
+      "path": "rice/golden/test_public/e1101ce47d57c9914b1ce88b.json",
+      "sha256": "150e7f1d75c140fdb56f5394225c720e7418763ecf80e85d57edded3487adfc6",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/16724e531f4fb1f1c77bb6c6.npz",
+      "sha256": "b57bc68bad17fa256666fdf3c94a4d1c974a838f11f78271a8449565500040b2",
+      "bytes": 1059548
+    },
+    {
+      "path": "rice/golden/test_public/16724e531f4fb1f1c77bb6c6.json",
+      "sha256": "9877706793bfefd0f888122ef61cbaf2362b388972e3db8a53aada26d0df7135",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/68c0b2ffdf91e0b7bd20bebb.npz",
+      "sha256": "92bece129ba9f65b8eff068780c5c177a2e179857dce23f44b933f62ba1dc755",
+      "bytes": 1059992
+    },
+    {
+      "path": "rice/golden/test_public/68c0b2ffdf91e0b7bd20bebb.json",
+      "sha256": "a348f95cbc1a555fe8840b01126ad1eccc6e6f25cd1cf323ef5929d54327503f",
+      "bytes": 159
+    },
+    {
+      "path": "rice/golden/test_public/7354a4b9d8640c19d87fc3e1.npz",
+      "sha256": "09a427045509da4cca896c9426848a6eeee35fa7a6da84cc27470e4a044b0e24",
+      "bytes": 1062842
+    },
+    {
+      "path": "rice/golden/test_public/7354a4b9d8640c19d87fc3e1.json",
+      "sha256": "cf39d83b1bbf94840d7160a6c0f82c3ade4fac10a16170257bc99ee7055d3bf0",
+      "bytes": 159
+    }
+  ]
+}

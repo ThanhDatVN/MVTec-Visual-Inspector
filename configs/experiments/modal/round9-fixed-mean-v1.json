@@ -1,0 +1,16 @@
+{
+  "stage": "Conditional R35 fixed mean of matched late/group PCA",
+  "account": 3,
+  "budget_usd": 0.25,
+  "categories": ["sheet_metal", "wallplugs"],
+  "activation": "Only after R34b has completed its quality screen but failed at least one registered gate, and its app/receipts are stopped/audited. Registered before reading R34 quality outcomes, with R33 and normal spectrum already known",
+  "candidate": "0.5*late48_s4 + 0.5*group48_s4, then divide by its own normal validation P95; same equal weights for every image/category",
+  "data": "SHA-verified R34 cached maps only; no new teacher, PCA fit, learned weights or public RGB inference",
+  "decision": {"macro_aupro_delta_min": 0.01, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "primary": "fixed mean versus late48_s4",
+  "anchor_decision": {"macro_aupro_delta_min": 0.015, "worst_category_aupro_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "anchor": "Exact frozen anchor64_s0 replay<=1e-10; matched late/group controls replay<=1e-10",
+  "scope": "One predeclared exploratory combination on reused development categories, not a waiver of R34 failure or an independent confirmation. No weight/category sweep or new masks",
+  "production_promotion": false,
+  "private_submission": false
+}

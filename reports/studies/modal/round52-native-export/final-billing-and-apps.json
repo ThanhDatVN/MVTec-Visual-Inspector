@@ -1,0 +1,61 @@
+{
+  "captured_at_utc": "2026-12-07T17:19:13.174645+00:00",
+  "account": 5,
+  "root_call_id": "fc-01M98NHX0KK9VP1QEC44JYRGSY",
+  "root_call": {
+    "status": "completed",
+    "phase": "result",
+    "passed": true
+  },
+  "apps": [
+    {
+      "app_id": "ap-7bYljOZLlLmEmgUalHCuSu",
+      "description": "mvi-round52-native-export",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-07 23:31:26+07:00",
+      "stopped_at": "2026-12-08 00:16:25+07:00"
+    }
+  ],
+  "source_checks": {
+    "modal_round52_native_export.py": true,
+    "modal_export_context.py": true,
+    "modal_bundle_io.py": true,
+    "modal_local_blocks.py": true,
+    "server_render_submission.py": true,
+    "server_selected_recipe.py": true,
+    "server_validate_bundle.py": true,
+    "server_finalize_bundle.py": true,
+    "server_public_quality.py": true,
+    "modal_stage_audit.py": true,
+    "modal_full_common.py": true,
+    "modal_round2_common.py": true,
+    "modal_round14_common.py": true,
+    "modal_head_common.py": true,
+    "modal_baseline.py": true
+  },
+  "shutdown": {
+    "app_id": "ap-7bYljOZLlLmEmgUalHCuSu",
+    "exit_code": 1,
+    "output": "App is already stopped. (Finished at 2026-12-08 00:16:25+07:00)."
+  },
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "17.66839170",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.02502819",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "16.93209075",
+      "Volumes": "0.71336351"
+    },
+    "adjustments": {
+      "Credits": "-16.93000000",
+      "Free Storage": "-0.71336351",
+      "Network Egress Allowance": "-0.02502819",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  }
+}

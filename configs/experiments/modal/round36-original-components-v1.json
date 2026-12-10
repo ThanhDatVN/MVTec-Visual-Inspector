@@ -1,0 +1,20 @@
+{
+  "stage": "Profile M02 legacy and R20 native in separate original arithmetic processes",
+  "account": 2,
+  "lanes": ["legacy", "native"],
+  "budget_usd": 1.0,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "phase": "validation",
+  "seconds_per_category": 240,
+  "controller_seconds": 7200,
+  "originals_per_category": 3,
+  "warm_repeat": true,
+  "operational_only": true,
+  "joint_normal_base_rms_max": 0.0000001,
+  "allowed_overlap": ["mvi-round35-backend-profile", "mvi-round30-public-shadow", "mvi-round36-original-classic"],
+  "overlap_hold_usd": 3.3,
+  "private_rgb_opened": 0,
+  "public_gt_opened": 0,
+  "new_fit": false,
+  "retries": 0
+}

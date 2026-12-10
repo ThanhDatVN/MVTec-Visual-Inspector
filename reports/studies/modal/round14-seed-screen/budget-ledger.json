@@ -1,0 +1,75 @@
+{
+  "cap_usd": 3.2,
+  "held_reservations_usd": 2.9997417708333325,
+  "attempts": [
+    {
+      "stage": "preflight",
+      "status": "completed",
+      "seconds": 81.084996809,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "sheet_metal-normal",
+      "status": "completed",
+      "seconds": 105.352797688,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "sheet_metal-public",
+      "status": "completed",
+      "seconds": 242.700336104,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "sheet_metal-replay",
+      "status": "completed",
+      "seconds": 85.738132178,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "sheet_metal-score",
+      "status": "completed",
+      "seconds": 97.353053894,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-normal",
+      "status": "completed",
+      "seconds": 198.605394163,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-public",
+      "status": "completed",
+      "seconds": 390.803607531,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-replay",
+      "status": "completed",
+      "seconds": 140.194781534,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-score",
+      "status": "completed",
+      "seconds": 134.62606279800002,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    }
+  ],
+  "reservations_without_attempt_receipt": [],
+  "measured_active_usd": {
+    "completed": 1.3472307965749128,
+    "failed": 0
+  },
+  "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+}

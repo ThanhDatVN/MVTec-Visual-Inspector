@@ -1,0 +1,17 @@
+{
+  "remote_directory": "/diagnostics/rice/refit-repeat-71724ceab6ec016b",
+  "function_call_id": "fc-01M8V834EJT670AK0AM5Z9XJZN",
+  "protocol": {
+    "stage": "M02-repeatability-diagnostic",
+    "category": "rice",
+    "seed": 0,
+    "backend": "default",
+    "bank_gate": "exact equality of all fitted bank, mean and norm arrays",
+    "query_gate": "exact float16 validation-map equality against the first A10 run",
+    "validation_selection": "same 12 normal IDs frozen in numeric-diagnostic-v1",
+    "after_repeatable_fit": "complete wallplugs as the last baseline diagnostic control",
+    "original_rice_gate_remains_failed": true,
+    "model_research_remains_on_hold": true,
+    "cap_usd": 8.0
+  }
+}

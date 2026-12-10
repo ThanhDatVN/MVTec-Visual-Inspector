@@ -1,0 +1,266 @@
+{
+  "stage": "R1d-eight-category-mask-screen",
+  "status": {
+    "status": "completed",
+    "phase": "eight_category_development_result",
+    "promotion": false,
+    "private_submission": false
+  },
+  "category_status": {
+    "can": {
+      "status": "completed",
+      "category": "can",
+      "phase": "matched_masks",
+      "promotion": false
+    },
+    "fabric": {
+      "status": "completed",
+      "category": "fabric",
+      "phase": "matched_masks",
+      "promotion": false
+    },
+    "rice": {
+      "status": "completed",
+      "category": "rice",
+      "phase": "matched_masks",
+      "promotion": false
+    },
+    "wallplugs": {
+      "status": "completed",
+      "category": "wallplugs",
+      "phase": "matched_masks",
+      "promotion": false
+    }
+  },
+  "new_budget_ceiling_usd": 8.0,
+  "reserved_compute_usd": 5.049884895833333,
+  "measured_active_compute_usd": {
+    "completed": 1.8619140527267322,
+    "failed": 0
+  },
+  "historical_rice_gate": "failed",
+  "production_promotion": false,
+  "top100_rank_established": false,
+  "protocol_commit": "aa734e5",
+  "volume_sync_fix_commit": "f426a11",
+  "redundant_rice_call_audit": {
+    "category": "rice",
+    "cause": "resume flag cleared an active child-call ID when the category controller was automatically restarted",
+    "old_call_id": "fc-01M8VYMPB8X8DTA5D2KKZK6A7E",
+    "old_inference_seconds": 1015.293291536,
+    "new_inference_seconds": 132.081009734,
+    "mask_files_compared": 167,
+    "all_mask_png_sha256_equal": true,
+    "model_threshold_or_policy_change": false,
+    "numerical_choice_from_repeats": false,
+    "reservations_retained": true
+  },
+  "decision": {
+    "means": {
+      "all": {
+        "control": {
+          "segf1": 0.6094220497913249,
+          "classf1": 0.8051802725268915,
+          "aupro_005": 0.5551017468836795
+        },
+        "candidate": {
+          "segf1": 0.6073399694338241,
+          "classf1": 0.7769868104311743,
+          "aupro_005": 0.5551017468836795
+        }
+      },
+      "regular": {
+        "control": {
+          "segf1": 0.617470384957462,
+          "classf1": 0.7936917823555754,
+          "aupro_005": 0.5672252518712239
+        },
+        "candidate": {
+          "segf1": 0.6235729310829338,
+          "classf1": 0.7395118770118769,
+          "aupro_005": 0.5672252518712239
+        }
+      },
+      "shift": {
+        "control": {
+          "segf1": 0.6077474648133936,
+          "classf1": 0.8073408883709704,
+          "aupro_005": 0.5537586093844659
+        },
+        "candidate": {
+          "segf1": 0.6050179299350649,
+          "classf1": 0.7824699813492338,
+          "aupro_005": 0.5537586093844659
+        }
+      }
+    },
+    "per_category_deltas": {
+      "can": {
+        "segf1": -0.00011072496276426655,
+        "classf1": -0.1655052264808362,
+        "normal_image_fpr": -0.5972222222222222
+      },
+      "fabric": {
+        "segf1": -0.013886189805332405,
+        "classf1": -0.031024531024531066,
+        "normal_image_fpr": -0.06060606060606061
+      },
+      "fruit_jelly": {
+        "segf1": 0.002880107288924405,
+        "classf1": 0.0,
+        "normal_image_fpr": -0.8
+      },
+      "rice": {
+        "segf1": 0.007818854247260476,
+        "classf1": -0.1391653166705238,
+        "normal_image_fpr": -0.09523809523809523
+      },
+      "sheet_metal": {
+        "segf1": 0.046405685412296505,
+        "classf1": 0.045831988497990084,
+        "normal_image_fpr": -0.7083333333333334
+      },
+      "vial": {
+        "segf1": 0.046234293885288325,
+        "classf1": 0.0,
+        "normal_image_fpr": 0.0
+      },
+      "wallplugs": {
+        "segf1": -0.09328087069406732,
+        "classf1": -0.03701036866359442,
+        "normal_image_fpr": -0.19999999999999996
+      },
+      "walnuts": {
+        "segf1": -0.012717798231611677,
+        "classf1": 0.10132575757575757,
+        "normal_image_fpr": -0.3166666666666667
+      }
+    },
+    "normal_false_positives": {
+      "control": 236,
+      "candidate": 121
+    },
+    "checks": {
+      "all_eight_categories": true,
+      "macro_segf1": false,
+      "worst_category_segf1": false,
+      "macro_classf1": false,
+      "worst_category_classf1": false,
+      "pooled_normal_false_positives": true,
+      "worst_category_normal_fpr": true,
+      "regular_segf1": true,
+      "shift_segf1": false,
+      "continuous_maps": true,
+      "paired_object_ci": false
+    },
+    "passes_development_screen": false,
+    "macro_segf1_delta": -0.002082080357500793,
+    "macro_classf1_delta": -0.02819346209571716,
+    "additional_four_macro_segf1_delta": -0.024864732803725878
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261203,
+    "unit": "original object, all captures together",
+    "stratification": "normal/anomalous objects within category",
+    "macro_segf1_delta_ci95": [
+      -0.03056358116063712,
+      0.020185529426262488
+    ],
+    "macro_classf1_delta_ci95": [
+      -0.06840085527396933,
+      0.006319534668765933
+    ],
+    "categories": {
+      "can": {
+        "segf1_delta": -0.00011072496276426655,
+        "segf1_delta_ci95": [
+          -0.0003642196134617099,
+          0.0
+        ],
+        "objects_by_label": {
+          "0": 12,
+          "1": 15
+        }
+      },
+      "fabric": {
+        "segf1_delta": -0.013886189805332405,
+        "segf1_delta_ci95": [
+          -0.16448102742767923,
+          -0.004250891697594465
+        ],
+        "objects_by_label": {
+          "0": 11,
+          "1": 15
+        }
+      },
+      "fruit_jelly": {
+        "segf1_delta": 0.002880107288924405,
+        "segf1_delta_ci95": [
+          -0.09543746967542548,
+          0.054157686289206176
+        ],
+        "objects_by_label": {
+          "0": 5,
+          "1": 15
+        }
+      },
+      "rice": {
+        "segf1_delta": 0.007818854247260476,
+        "segf1_delta_ci95": [
+          -0.03408325166525769,
+          0.02034995530721086
+        ],
+        "objects_by_label": {
+          "0": 7,
+          "1": 15
+        }
+      },
+      "sheet_metal": {
+        "segf1_delta": 0.046405685412296505,
+        "segf1_delta_ci95": [
+          0.0011965712365239662,
+          0.09081519083122508
+        ],
+        "objects_by_label": {
+          "0": 4,
+          "1": 15
+        }
+      },
+      "vial": {
+        "segf1_delta": 0.046234293885288325,
+        "segf1_delta_ci95": [
+          -0.00013637924528472594,
+          0.12436392526595033
+        ],
+        "objects_by_label": {
+          "0": 5,
+          "1": 15
+        }
+      },
+      "wallplugs": {
+        "segf1_delta": -0.09328087069406732,
+        "segf1_delta_ci95": [
+          -0.20054453696220403,
+          0.06836924506847952
+        ],
+        "objects_by_label": {
+          "0": 10,
+          "1": 15
+        }
+      },
+      "walnuts": {
+        "segf1_delta": -0.012717798231611677,
+        "segf1_delta_ci95": [
+          -0.03480434704498898,
+          0.004833134284804551
+        ],
+        "objects_by_label": {
+          "0": 10,
+          "1": 15
+        }
+      }
+    },
+    "interpretation": "development percentile intervals; category intervals descriptive"
+  }
+}

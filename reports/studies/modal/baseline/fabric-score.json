@@ -1,0 +1,250 @@
+{
+  "status": "scored",
+  "category": "fabric",
+  "identity": {
+    "manifest_hash": "cbc4c624a3784fe98cbed6c0a74913d8d06c0ac68540e4808da1a444336611e7",
+    "implementation_id": "71cc6d7e21f4d9998ebfb0d89b20f39522f7cb7d39e9065ade679a608e341f15",
+    "worker_sha256": "191dfa0a995b26bc15cb4ef2b1657c432593324026ef2d2dcc9c1409a547695b",
+    "recipes": [
+      {
+        "experiment": {
+          "name": "unnamed",
+          "tier": null,
+          "owner": "own",
+          "notes": ""
+        },
+        "data": {
+          "root": null,
+          "layout": "mvtec_ad2",
+          "category": "can",
+          "fit_split": "train",
+          "val_split": "validation",
+          "test_split": "test_public",
+          "val_carve_fraction": 0.15,
+          "val_carve_seed": 0,
+          "train_limit": null,
+          "train_subset_seed": null
+        },
+        "preprocess": {
+          "resize_mode": "aspect_preserving",
+          "long_side": 448,
+          "short_side": null,
+          "interpolation_down": "area",
+          "interpolation_up": "linear",
+          "normalize": "imagenet",
+          "augment": "none"
+        },
+        "model": {
+          "name": null
+        },
+        "postproc": {
+          "normalize_scores": true,
+          "gaussian_sigma": 4.0,
+          "upsample_to_native": true
+        },
+        "thresholds": {
+          "target_fpr": 0.01,
+          "policy": "relax",
+          "op_sigma_n": 3.0,
+          "report_oracle": true
+        },
+        "metrics": {
+          "aupro_limits": [
+            0.05,
+            0.3
+          ],
+          "aupro_num_thresholds": 512,
+          "pixel_auroc_bins": 65536,
+          "max_negative_samples": 2000000,
+          "sampling_seed": 0
+        },
+        "run": {
+          "seed": 0,
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "deterministic": true,
+          "device": "auto",
+          "precision": "fp32",
+          "batch_size": 8,
+          "num_workers": 0
+        },
+        "tracking": {
+          "enabled": true,
+          "uri": null,
+          "experiment": "mvtec-visual-inspector",
+          "log_artifact_subset": 10
+        }
+      },
+      {
+        "experiment": {
+          "tier": "T3",
+          "owner": "own"
+        },
+        "preprocess": {
+          "resize_mode": "none",
+          "long_side": null
+        },
+        "model": {
+          "name": "tiled_knn",
+          "backbone": "vit_huge_plus_patch16_dinov3",
+          "weights": "lvd1689m",
+          "layers": [
+            7,
+            15,
+            23,
+            31
+          ],
+          "scale": 0.625,
+          "tile": 640,
+          "overlap": 128,
+          "brightness": [
+            0.8,
+            1.2
+          ],
+          "candidate_fraction": 0.1,
+          "bank_size": 100000,
+          "density_neighbors": 100,
+          "subset_size": 4096,
+          "image_score": "max",
+          "compute": "bf16",
+          "tile_batch": 2
+        }
+      },
+      {
+        "experiment": {
+          "tier": "T3",
+          "owner": "own"
+        },
+        "model": {
+          "name": "patchcore",
+          "backbone": "wide_resnet50_2",
+          "weights": "IMAGENET1K_V1",
+          "layers": [
+            "layer2",
+            "layer3"
+          ],
+          "patch_pool": 3,
+          "projection_dim": 1024,
+          "candidate_fraction": 0.1,
+          "bank_ratio": null,
+          "bank_size": 10000,
+          "coreset_projection_dim": 128,
+          "patch_neighbors": 1,
+          "patch_reduction": "nearest",
+          "reweight": true,
+          "reweight_neighbors": 9,
+          "batch_size": 1,
+          "feature_dtype": "float16"
+        },
+        "preprocess": {
+          "long_side": 1280
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "method": "tiled_knn",
+      "fit_seconds": 744.426344601,
+      "fit_extra": {
+        "tiles_per_image": 12,
+        "feature_grid": "80x96",
+        "candidates_l7": 297216,
+        "candidates_l15": 297216,
+        "candidates_l23": 297216,
+        "candidates_l31": 297216,
+        "patches_total": 2972160,
+        "bank_effective": 100000,
+        "descriptor_dims": [
+          1280,
+          1280,
+          1280,
+          1280
+        ],
+        "fit_peak_vram_mb": 3640.6,
+        "backbone": "vit_huge_plus_patch16_dinov3",
+        "weights": "lvd1689m",
+        "layers": [
+          7,
+          15,
+          23,
+          31
+        ],
+        "scale": 0.625,
+        "tile": 640,
+        "overlap": 128,
+        "brightness": [
+          0.8,
+          1.2
+        ],
+        "candidate_fraction": 0.1,
+        "bank_size": 100000,
+        "density_neighbors": 100,
+        "subset_size": 4096,
+        "image_score": "max",
+        "compute": "bf16",
+        "dtype": "float16",
+        "seed": 0
+      },
+      "timed_images": 100,
+      "p95_ms": 1278.9845932000162,
+      "peak_vram_mb": 3640.56103515625
+    },
+    {
+      "method": "patchcore",
+      "fit_seconds": 136.504971243,
+      "fit_extra": {
+        "patches_total": 8297280,
+        "candidate_count": 829728,
+        "bank_requested": 10000,
+        "bank_effective": 10000,
+        "bank_capped": false,
+        "descriptor_dim": 1024,
+        "bank_mb": 19.53,
+        "feature_grid": "134x160",
+        "fit_peak_vram_mb": 1088.5,
+        "backbone": "wide_resnet50_2",
+        "weights": "IMAGENET1K_V1",
+        "layers": [
+          "layer2",
+          "layer3"
+        ],
+        "patch_pool": 3,
+        "projection_dim": 1024,
+        "dtype": "float16",
+        "candidate_fraction": 0.1,
+        "bank_ratio": null,
+        "bank_size": 10000,
+        "coreset_projection_dim": 128,
+        "patch_neighbors": 1,
+        "patch_reduction": "nearest",
+        "reweight": true,
+        "reweight_neighbors": 9,
+        "seed": 0
+      },
+      "timed_images": 100,
+      "p95_ms": 133.3138064499849,
+      "peak_vram_mb": 1088.54541015625
+    }
+  ],
+  "device": "NVIDIA A10",
+  "torch": "2.14.0+cu126",
+  "seconds": 1538.933663797,
+  "files": {
+    "patchcore/test_public-complete.json": "ffcb797eb451c4819e78eadaee28191965fd67ade84f1424a6b6f26b2007918f",
+    "patchcore/test_public.maps.npz": "fa66737de5f40da1837e5b48f72c486af96faa82564f294e2bf65811f4b4cb72",
+    "patchcore/test_public.predictions.json": "3a9846fb1012272f65f3a131027061e1068d0e2f8409f7bff40a24a24d415da0",
+    "patchcore/validation-complete.json": "04ede8e817d57168d3e9cecbfb4ff0ad51cc82e1a248ed2156362a7fc66e2c88",
+    "patchcore/validation.maps.npz": "8b517aa95cbb6d7441ebed0b62dc866c889c68e5972ac33a450cd7a0c5dbac94",
+    "patchcore/validation.predictions.json": "193fc21f56baa46822448f0deda1b2cb69a564b29391719fd0efadf9e3778095",
+    "tiled_knn/test_public-complete.json": "49f44e2434976ffbc18b7bd2e9b65b06ef472c85a288255eda488bfcf9fd4edc",
+    "tiled_knn/test_public.maps.npz": "fbd4b7d3073465059e30f0c6f269d2be32bd6ebc33efdf3b171e59c21cadc0ae",
+    "tiled_knn/test_public.predictions.json": "5dd0bdf5ee45a6017fd8a9fa71466aef03ab118a7ed387792e97fcabc49e5c37",
+    "tiled_knn/validation-complete.json": "368cb1916bcf336e0f855bbcac79a5d265fddaa23183591e18c0199cce3d0580",
+    "tiled_knn/validation.maps.npz": "95962d672bb1d86b8f92a4482ccc26ddece1dde3ff376572f9f7c23742fa200f",
+    "tiled_knn/validation.predictions.json": "93dbef726e82e422a3a424803f1f08657e8a80df86857a3e951f05f9284de784"
+  }
+}

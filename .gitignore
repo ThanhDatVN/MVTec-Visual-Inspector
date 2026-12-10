@@ -54,6 +54,7 @@ __pycache__/
 build/
 dist/
 .venv/
+.venv-modal/
 venv/
 env/
 .pytest_cache/
@@ -67,7 +68,8 @@ coverage.xml
 # Environment / editors / OS
 # ---------------------------------------------------------------------------
 .env
-.env.local
+.env.*
+!.env.example
 .ipynb_checkpoints/
 .vscode/
 .idea/
@@ -86,3 +88,5 @@ notebooks/kaggle_local/
 # ---------------------------------------------------------------------------
 docs/vi/
 docs/12-running-the-notebooks.md
+reports/studies/modal/round3-normal-pairs/*/pairs/
+reports/studies/modal/**/private-components/

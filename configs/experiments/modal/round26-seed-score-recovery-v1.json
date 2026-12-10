@@ -1,0 +1,15 @@
+{
+  "stage": "CPU completion of all-eight paired seed composition evidence after R59 scoring interruption",
+  "account": 4,
+  "budget_usd": 2.1,
+  "categories": ["can", "fabric", "fruit_jelly", "rice", "sheet_metal", "vial", "wallplugs", "walnuts"],
+  "new_categories": ["can", "fabric", "fruit_jelly", "rice", "vial", "walnuts"],
+  "known_categories": ["sheet_metal", "wallplugs"],
+  "execution": {"normal_seconds": 300, "score_seconds": 900, "controller_seconds": 12000, "retries": 0},
+  "score_memory_gib": 32,
+  "required_recipe": {"operation": "sum", "tail_clip": 10},
+  "private_rgb_opened": 0,
+  "new_gpu_inference": false,
+  "deployment_seed": 0,
+  "best_seed_or_category_switching": false
+}

@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "backend": {
+    "identity": "374bb82e8a84b28a7f2b6a5be02e7a08dc6b2c91fa33f06c2b9eca4b13e437e3",
+    "configuration": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "capability": [
+        9,
+        0
+      ],
+      "torch": "2.14.0+cu126",
+      "timm": "1.0.30",
+      "cuda": "12.6",
+      "encoder_dtype": "bfloat16",
+      "pca_dtype": "float64",
+      "rope": "bf16-rounded-periods-retained-fp32",
+      "deterministic": true,
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    }
+  },
+  "key": "c06f2351c4101994a02f9f614590be30b927165fbe4fff5a091002b57e74efb4",
+  "sha256": "c4f0da3d81ae29255d5a1270d9cabc1a1bc5ff73d0d6ed86382c2a990b0fba8e",
+  "checks": {
+    "rank": 64,
+    "normal_originals": 16,
+    "response_vectors": 16384,
+    "retained_covariance_energy": 0.37025155008466076,
+    "orthogonality_error": 3.3306690738754696e-15,
+    "raw_pca_overlap_max": 2.957703526540456e-15
+  },
+  "normal_ids": [
+    "sheet_metal/train/good/009_regular.png",
+    "sheet_metal/train/good/020_regular.png",
+    "sheet_metal/train/good/074_regular.png",
+    "sheet_metal/train/good/034_regular.png",
+    "sheet_metal/train/good/070_regular.png",
+    "sheet_metal/train/good/128_regular.png",
+    "sheet_metal/train/good/106_regular.png",
+    "sheet_metal/train/good/076_regular.png",
+    "sheet_metal/train/good/071_regular.png",
+    "sheet_metal/train/good/056_regular.png",
+    "sheet_metal/train/good/067_regular.png",
+    "sheet_metal/train/good/043_regular.png",
+    "sheet_metal/train/good/132_regular.png",
+    "sheet_metal/train/good/135_regular.png",
+    "sheet_metal/train/good/050_regular.png",
+    "sheet_metal/train/good/005_regular.png"
+  ],
+  "test_images_opened": 0
+}

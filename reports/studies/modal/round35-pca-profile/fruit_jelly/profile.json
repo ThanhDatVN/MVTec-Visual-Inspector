@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "load_seconds": 40.076910865,
+  "query_seconds": [
+    5.128328234000001,
+    1.6516845290000006,
+    1.660668942000001,
+    1.6605543120000021
+  ],
+  "maximum_query_seconds": 5.128328234000001,
+  "normal_relative_rms": [
+    {
+      "id": "fruit_jelly/validation/good/000_regular.png",
+      "relative_rms": {
+        "pca": 0.0
+      }
+    },
+    {
+      "id": "fruit_jelly/validation/good/001_regular.png",
+      "relative_rms": {
+        "pca": 0.0
+      }
+    },
+    {
+      "id": "fruit_jelly/validation/good/002_regular.png",
+      "relative_rms": {
+        "pca": 0.0
+      }
+    },
+    {
+      "id": "fruit_jelly/validation/good/000_regular.png",
+      "relative_rms": {
+        "pca": 0.0
+      }
+    }
+  ],
+  "maximum_observed_rss_gib": 5.939605712890625,
+  "peak_vram_gib": 13.8619065284729,
+  "backend": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6"
+  },
+  "private_rgb_opened": 0,
+  "public_rgb_opened": 0,
+  "optimizer_steps": 0
+}

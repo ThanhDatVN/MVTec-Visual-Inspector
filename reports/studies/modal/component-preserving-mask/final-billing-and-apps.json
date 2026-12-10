@@ -1,0 +1,41 @@
+{
+  "account": 1,
+  "captured_at_utc": "2026-12-03T04:58:17.432647+00:00",
+  "billing": {
+    "start": "2026-12-01 00:00:00+00:00",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "8.86024519",
+    "metered_cost_breakdown": {
+      "Network Egress": "0.00691277",
+      "LLM Tokens": "0E-8",
+      "Ephemeral Apps": "8.71382025",
+      "Volumes": "0.14333242"
+    },
+    "adjustments": {
+      "Credits": "-8.71000000",
+      "Free Storage": "-0.14333242",
+      "Network Egress Allowance": "-0.00691277",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8"
+  },
+  "apps": [
+    {
+      "app_id": "ap-fXjpBgjPbRP1SH5OaezTXK",
+      "description": "mvi-component-mask-audit",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 11:48:14+07:00",
+      "stopped_at": "2026-12-03 11:50:50+07:00"
+    },
+    {
+      "app_id": "ap-CR6SLoIBYeuY8q24QpECKn",
+      "description": "mvi-component-preserving-mask",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-03 11:31:27+07:00",
+      "stopped_at": "2026-12-03 11:46:09+07:00"
+    }
+  ]
+}

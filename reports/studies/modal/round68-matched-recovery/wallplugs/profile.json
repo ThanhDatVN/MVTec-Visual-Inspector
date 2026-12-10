@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "split": "test_public",
+  "error": "RuntimeError:registered worker soft deadline",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/modal_round68_matched_recovery.py\", line 205, in diagnosed\n    return compute(cat, split, p, directory)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/modal_round68_matched_recovery.py\", line 152, in compute\n    raw, grid, row = forward(ident, \"test_public\")\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/modal_round68_matched_recovery.py\", line 55, in forward\n    raise RuntimeError(\"registered worker soft deadline\")\nRuntimeError: registered worker soft deadline\n"
+}

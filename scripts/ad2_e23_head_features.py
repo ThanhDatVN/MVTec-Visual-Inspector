@@ -32,6 +32,34 @@ DINO = "configs/recipes/candidate-v5-component-dinov3hplus.yaml"
 WRN = "configs/recipes/candidate-v3-patchcore-1280.yaml"
 
 
+def feature_rng(seed: int, category: str, image_id: str, held_out_index: int, variant: int,
+                version: str = "stable-v2") -> np.random.Generator:
+    from inspector.data.synthetic_defects import synthetic_rng
+
+    if version == "legacy-v1":
+        # Reproduce the original all-category E23 invocation, while allowing safe sharding.
+        return np.random.default_rng((seed, CATEGORIES.index(category), held_out_index, variant))
+    if version != "stable-v2":
+        raise ValueError("unknown synthetic generator identity version")
+    return synthetic_rng(seed, category, image_id, variant)
+
+
+def verified_feature_cache(done: Path, cache_key: str) -> bool:
+    """Never accept a legacy marker, another configuration, or missing/corrupt files."""
+    from inspector.utils.hashing import hash_file
+
+    if not done.is_file():
+        return False
+    previous = json.loads(done.read_text(encoding="utf-8"))
+    if previous.get("cache_key") != cache_key:
+        raise ValueError("incompatible feature cache; choose a new --out directory")
+    files = previous.get("files", {})
+    if not files or not all((done.parent / path).is_file() and hash_file(done.parent / path) == digest
+                            for path, digest in files.items()):
+        raise ValueError("feature cache incomplete or corrupt; choose a new --out directory")
+    return True
+
+
 def quarter_mask(mask: np.ndarray) -> np.ndarray:
     import cv2
 
@@ -72,12 +100,11 @@ def wrn_maps(model, image: np.ndarray) -> dict:
             "native": np.array(image.shape[1::-1])}
 
 
-def release(model) -> None:
+def release() -> None:
     import gc
 
     import torch
 
-    del model
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
@@ -89,6 +116,8 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--categories", nargs="+", default=list(CATEGORIES), choices=CATEGORIES)
     ap.add_argument("--variants", type=int, default=3)
+    ap.add_argument("--generator-version", choices=("legacy-v1", "stable-v2"), default="stable-v2",
+                    help="legacy-v1 reproduces the original full-category E23 synthetic seeds")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--dino-recipe", default=DINO)
     ap.add_argument("--wrn-recipe", default=WRN)
@@ -96,18 +125,32 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=None, help="smoke tests: first N images of every set")
     args = ap.parse_args()
 
+    from inspector.config import load_config
+    from inspector.data import load_category
     from inspector.data.synthetic_defects import synthetic_defect
     from inspector.data.transforms import load_image
+    from inspector.runner import implementation_id
+    from inspector.utils.hashing import hash_file, hash_object
 
     out = Path(args.out)
-    for ci, cat in enumerate(args.categories):
+    for cat in args.categories:
         done = out / cat / "done.json"
-        if done.is_file():
-            print(f"{cat}: done", flush=True)
+        source_idx = load_category(args.data_root, cat, layout="mvtec_ad2")
+        cache_spec = {
+            "version": 2, "generator_version": args.generator_version, "category": cat, "seed": args.seed,
+            "variants": args.variants, "limit": args.limit, "device": args.device,
+            "recipes": [load_config(p) for p in (DATA_CONFIG, args.dino_recipe, args.wrn_recipe)],
+            "implementation_id": implementation_id(), "script_sha256": hash_file(__file__),
+            "data": {name: source_idx[name].manifest()["manifest_sha256"]
+                     for name in ("train", "validation", "test_public")},
+        }
+        cache_key = hash_object(cache_spec)
+        if verified_feature_cache(done, cache_key):
+            print(f"{cat}: verified cache {cache_key[:12]}", flush=True)
             continue
         t0 = time.perf_counter()
 
-        def items(idx, train, ci=ci):
+        def items(idx, train, cat=cat):
             """(group, stem, image, extra) for every image to score; synthetic defects are redrawn
             from their seeds, so both passes see the same pixels."""
             held_out = [s for i, s in enumerate(train) if i % 8 == 0]
@@ -115,7 +158,9 @@ def main() -> int:
                 image = load_image(sample.image_path)
                 yield "head", sample.image_path.stem, image, {}
                 for k in range(args.variants):
-                    defective, mask = synthetic_defect(image, np.random.default_rng((args.seed, ci, i, k)))
+                    defective, mask = synthetic_defect(
+                        image, feature_rng(args.seed, cat, sample.rel_id(idx["train"].root),
+                                           i, k, args.generator_version))
                     yield "synthetic", f"{sample.image_path.stem}_{k}", defective, {"mask": quarter_mask(mask)}
             for split in ("validation", "test_public"):
                 samples = list(idx[split])[: args.limit] if args.limit else list(idx[split])
@@ -123,12 +168,15 @@ def main() -> int:
                     yield (split, f"{sample.image_path.stem}_{sample.label}_{sample.image_path.parent.name}",
                            load_image(sample.image_path),
                            {"label": np.array(sample.label), "id": np.array(sample.rel_id(idx["train"].root)),
-                            "mask_path": np.array(str(Path(sample.mask_path).resolve()) if sample.mask_path else "")})
+                            "mask_path": np.array(Path(sample.mask_path).resolve().relative_to(
+                                Path(args.data_root).resolve()).as_posix() if sample.mask_path else ""),
+                            "mask_path_base": np.array("data_root")})
 
         model, idx, train = fit_component("dino", cat, args.data_root, seed=args.seed, recipe=args.dino_recipe,
                                           device=args.device, limit=args.limit)
         layers = {(g, stem): dino_maps(model, image) for g, stem, image, _ in items(idx, train)}
-        release(model)
+        del model
+        release()
         model, idx, train = fit_component("wrn", cat, args.data_root, seed=args.seed, recipe=args.wrn_recipe,
                                           device=args.device, limit=args.limit)
         n_held = 0
@@ -136,9 +184,15 @@ def main() -> int:
             (out / cat / g).mkdir(parents=True, exist_ok=True)
             np.savez_compressed(out / cat / g / f"{stem}.npz", **layers[(g, stem)], **wrn_maps(model, image), **extra)
             n_held += g == "head"
-        release(model)
-        done.write_text(json.dumps({"category": cat, "held_out": n_held, "variants": args.variants,
-                                    "seconds": time.perf_counter() - t0}), encoding="utf-8")
+        del model
+        release()
+        files = {p.relative_to(done.parent).as_posix(): hash_file(p)
+                 for p in sorted(done.parent.glob("*/*.npz"))}
+        temporary = done.with_suffix(".tmp")
+        temporary.write_text(json.dumps({"category": cat, "held_out": n_held, "variants": args.variants,
+                                         "cache_key": cache_key, "cache_spec": cache_spec, "files": files,
+                                         "seconds": time.perf_counter() - t0}), encoding="utf-8")
+        temporary.replace(done)
         print(f"{cat}: {n_held} held-out images, {time.perf_counter() - t0:.0f} s", flush=True)
     return 0
 

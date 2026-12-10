@@ -1,0 +1,174 @@
+{
+  "cap_usd": 9.25,
+  "held_reservations_usd": 9.050810659722218,
+  "attempts": [
+    {
+      "stage": "calibrate",
+      "status": "completed",
+      "seconds": 177.38127282600001,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "can-normal",
+      "status": "completed",
+      "seconds": 109.931865176,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "can-public",
+      "status": "completed",
+      "seconds": 198.396088274,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "fabric-normal",
+      "status": "completed",
+      "seconds": 207.768246748,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "fabric-public",
+      "status": "completed",
+      "seconds": 373.248247951,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "fabric-score",
+      "status": "completed",
+      "seconds": 198.777637656,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "fruit_jelly-normal",
+      "status": "completed",
+      "seconds": 98.830807666,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "fruit_jelly-public",
+      "status": "completed",
+      "seconds": 131.628589575,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "rice-normal",
+      "status": "completed",
+      "seconds": 164.375470095,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "rice-public",
+      "status": "completed",
+      "seconds": 326.86174987100003,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "sheet_metal-replay",
+      "status": "completed",
+      "seconds": 102.81137625400001,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "vial-normal",
+      "status": "completed",
+      "seconds": 94.328690873,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "vial-public",
+      "status": "completed",
+      "seconds": 167.992557879,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "wallplugs-replay",
+      "status": "completed",
+      "seconds": 92.872014821,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "walnuts-normal",
+      "status": "completed",
+      "seconds": 223.257602813,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    },
+    {
+      "stage": "walnuts-public",
+      "status": "completed",
+      "seconds": 378.9765384,
+      "hourly_usd": 4.991199999999999,
+      "error": null
+    }
+  ],
+  "reservations_without_attempt_receipt": [
+    {
+      "account": 4,
+      "action": "can-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796498756.4930608
+    },
+    {
+      "account": 4,
+      "action": "fruit_jelly-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796498756.4936445
+    },
+    {
+      "account": 4,
+      "action": "rice-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796498756.4939282
+    },
+    {
+      "account": 4,
+      "action": "sheet_metal-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796498756.494263
+    },
+    {
+      "account": 4,
+      "action": "vial-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796498756.4945605
+    },
+    {
+      "account": 4,
+      "action": "wallplugs-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796498756.4948478
+    },
+    {
+      "account": 4,
+      "action": "walnuts-score",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796498756.4951375
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 3.4826626127366813,
+    "failed": 0
+  },
+  "scope": "Worker active estimate excludes controller, startup/build, storage and egress; not an invoice."
+}

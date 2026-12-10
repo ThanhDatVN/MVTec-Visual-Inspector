@@ -1,0 +1,83 @@
+{
+  "cap_usd": 1.2,
+  "held_reservations_usd": 1.1334117708333336,
+  "attempts": [
+    {
+      "stage": "render-0000-0512",
+      "status": "completed",
+      "seconds": 274.895733372,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "render-0512-1024",
+      "status": "completed",
+      "seconds": 310.78270764,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "render-1024-1536",
+      "status": "completed",
+      "seconds": 300.48747425199997,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "render-1536-2048",
+      "status": "completed",
+      "seconds": 217.509019652,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "render-2048-2560",
+      "status": "completed",
+      "seconds": 310.399266291,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "render-2560-3072",
+      "status": "completed",
+      "seconds": 276.30233931,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    },
+    {
+      "stage": "render-3584-4090",
+      "status": "completed",
+      "seconds": 183.17808197099998,
+      "hourly_usd": 0.31720000000000004,
+      "error": null
+    }
+  ],
+  "reservations_without_attempt_receipt": [
+    {
+      "account": 5,
+      "action": "finalize",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.21411000000000002,
+      "started_utc": 1796673681.2462795
+    },
+    {
+      "account": 5,
+      "action": "recovery",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.21411000000000002,
+      "started_utc": 1796673681.2465627
+    },
+    {
+      "account": 5,
+      "action": "render-3072-3584",
+      "hourly_usd": 0.31720000000000004,
+      "reserved_usd": 0.08194333333333334,
+      "started_utc": 1796673681.2483451
+    }
+  ],
+  "measured_active_usd": {
+    "completed": 0.16508097951477602,
+    "failed": 0
+  },
+  "scope": "Missing started exposure retained in full; terminal failures/timeouts are not silently replayed"
+}

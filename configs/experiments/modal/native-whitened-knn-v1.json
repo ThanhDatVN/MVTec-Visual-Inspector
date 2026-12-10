@@ -1,0 +1,21 @@
+{
+  "stage": "R9 covariance metric with frozen native KNN bank",
+  "account": 3,
+  "budget_usd": 1.5,
+  "prior_account_caps_usd": 18.0,
+  "account_allocation_usd": 24,
+  "account_main_usd": 25,
+  "categories": ["sheet_metal", "wallplugs"],
+  "known_before_registration": "R8 global/local PCA and mean-centered OAS all failed. R7 CNN KNN .513177 and CNN+DINO .620696 macro. No whitened-KNN query metrics known.",
+  "change": "Keep R3 10k coreset and WRN descriptors, transform both query and bank by the fixed R8 pooled OAS whitener, score Euclidean 1NN in transformed space; no refit, weight sweep or new normals",
+  "normal_gate": {"maximum_vram_gib": 20, "old_knn_relative_rms_max": 0.001, "metric_vs_direct_covariance_solve_relative_rms_max": 0.0001, "all_categories_before_public": true},
+  "map_policy": "fp32 grid distances, native interpolation then sigma4 Gaussian and quarter INTER_AREA; normal P95 only for conditional fusion",
+  "primary": "AU-PRO@.05 vs R7 CNN KNN, seed0, 2M negative budget,512 thresholds; exact frozen CNN/control replay",
+  "gate": {"macro_delta_min": 0.015, "worst_category_delta_min": -0.02, "regular_shift_macro_delta_min": 0},
+  "conditional_fusion": "Only if standalone gate passes: B+.1*min(max(white/P95-1,0),3)*(B>=1), frozen B=CNN+DINO; same gate vs B",
+  "training": false,
+  "refitting": false,
+  "masks_generated": 0,
+  "private_submission": false,
+  "production_promotion": false
+}

@@ -1,0 +1,190 @@
+{
+  "aupro_005": {
+    "cnn": {
+      "all": 0.3775598739342804,
+      "regular": 0.3893666322105119,
+      "shift": 0.37889332993284797
+    },
+    "control": {
+      "all": 0.8409326556903052,
+      "regular": 0.8422116046263062,
+      "shift": 0.8406408007512247
+    },
+    "pca": {
+      "all": 0.8542120703128814,
+      "regular": 0.8580678680896903,
+      "shift": 0.8537707340768604
+    },
+    "replacement": {
+      "all": 0.8539974545898223,
+      "regular": 0.8574221629205506,
+      "shift": 0.8535921971781874
+    },
+    "bounded": {
+      "all": 0.8652134580062678,
+      "regular": 0.8645433628544937,
+      "shift": 0.8654106883121873
+    },
+    "max3": {
+      "all": 0.8546957959616853,
+      "regular": 0.8583469593205595,
+      "shift": 0.8542558363898023
+    }
+  },
+  "masks": {
+    "control": {
+      "all": {
+        "segf1": 0.5607508028140462,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          4039930,
+          2459110,
+          3870033
+        ],
+        "image_counts": [
+          105,
+          35,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.57150526697897,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          580161,
+          320015,
+          549954
+        ],
+        "image_counts": [
+          15,
+          5,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.5589869123702046,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          3459769,
+          2139095,
+          3320079
+        ],
+        "image_counts": [
+          90,
+          30,
+          0,
+          0
+        ]
+      }
+    },
+    "bounded": {
+      "all": {
+        "segf1": 0.5818000512142738,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          5817515,
+          6270853,
+          2092448
+        ],
+        "image_counts": [
+          105,
+          35,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.5943495010738598,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          849992,
+          880136,
+          280123
+        ],
+        "image_counts": [
+          15,
+          5,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.5797056241046259,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          4967523,
+          5390717,
+          1812325
+        ],
+        "image_counts": [
+          90,
+          30,
+          0,
+          0
+        ]
+      }
+    },
+    "max3": {
+      "all": {
+        "segf1": 0.4412971702003885,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          6674375,
+          15664553,
+          1235588
+        ],
+        "image_counts": [
+          105,
+          35,
+          0,
+          0
+        ]
+      },
+      "regular": {
+        "segf1": 0.45813556339096606,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          943639,
+          2045721,
+          186476
+        ],
+        "image_counts": [
+          15,
+          5,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "segf1": 0.4386424863073863,
+        "classf1": 0.8571428571428571,
+        "normal_image_fpr": 1.0,
+        "pixel_counts": [
+          5730736,
+          13618832,
+          1049112
+        ],
+        "image_counts": [
+          90,
+          30,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "normal_threshold": 1.4884916947915827,
+  "control_metrics": "Reused audited R20 metrics with unchanged source map/GT inventories and SHA checks",
+  "new_feature_queries": 0,
+  "optimizer_steps": 0
+}
