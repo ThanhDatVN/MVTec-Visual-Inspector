@@ -1,6 +1,6 @@
 # Storage report — inventory snapshot of 8 December 2026
 
-For later completed and pending work, use the [9 December recovery record](docs/RECOVERY_VERIFICATION.md). Totals below remain the initial snapshot; no cleanup has occurred.
+For later completed and pending work, use the [current recovery record](docs/RECOVERY_VERIFICATION.md). Totals below remain the initial snapshot; no cleanup has occurred.
 
 Units below are decimal bytes/GB. The starting workspace contains **131,305,244,033 logical bytes** (131.305 GB). The Windows compressed-size API reported 131,304,746,855 bytes after file-identity deduplication. This is an estimate, not a promise of physical disk space recovered by deletion, particularly in a synchronized OneDrive directory.
 
@@ -37,3 +37,11 @@ The two frozen native submission archives contain 34,015,209,010 bytes in total.
 The approved [publication plan](PUBLICATION_PLAN.md) was executed for the first private tier. Before upload, authenticated owned-private-repository usage was58,166,919 bytes with no owned buckets, leaving sufficient headroom under the conservative100GB free policy for the34.015GB payload. Archiving every remaining unique asset still requires a new rights/role/quota review. No paid upgrade is authorized.
 
 **Actual bytes reclaimed: 0.** No original assets have been deleted. Final remaining disk usage must be measured again after any separately authorized cleanup; subtracting a dry-run estimate from this snapshot would not be an actual measurement.
+
+## Recovery checkpoint: 10 December 2026
+
+The original table is an 8 December snapshot. All four approved HF artifact tiers now pass independent byte/member checks. The current private manifest has 55,692 rows with zero `REMOTE_UNVERIFIED`; protected local-only evidence is explicitly not a remote backup. Canonical AD2/VisA/MPDD and DINO7B/H+/WRN byte recovery pass with the provenance and scope in the [recovery record](docs/RECOVERY_VERIFICATION.md).
+
+Independent readbacks add large local copies; they are not reclaimed space. The two private HF project repositories exposed 54,191,029,835 logical bytes at the preceding source checkpoint, with conservative source-history headroom separately reserved. Visible file sums are not account-wide billable usage or a deduplicated history measurement. No paid upgrade was used. A final source-only bundle is covered by the existing bounded reserve; no new artifact tier is implied.
+
+**Actual bytes reclaimed: 0. Original assets deleted: 0.** The exact forthcoming cleanup proposal must distinguish workspace files, task-owned readbacks, protected owner evidence and the previously rejected block directory. It cannot include shared caches, credentials, tracked source or a broad workspace/artifacts parent. OneDrive effects and current disk measurements must be assessed before any separately approved deletion.
