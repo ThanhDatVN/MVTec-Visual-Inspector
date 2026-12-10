@@ -1,0 +1,193 @@
+{
+  "completed_utc": "2026-12-10T12:42:15.058291+00:00",
+  "checkpoint_date_Asia_Saigon": "2026-12-10",
+  "passed": true,
+  "scope": "Approved archival retrieval and scoped functional qualification; no new detector evaluation.",
+  "qualified_runtime_source": "88fbb5d55f31db7118c985f3d0d1468af939a380",
+  "independent_torch_cpu_tests_passed": 690,
+  "hosted_ci_jobs_passed": 11,
+  "hf_tiers": [
+    {
+      "tier": 1,
+      "revision": "5194a6359bf50aa0b2ef628363a3c0be6ae40f21",
+      "files": 2,
+      "bytes": 34015209010
+    },
+    {
+      "tier": 2,
+      "revision": "82c6be48ef4385e8533cd7aa4654a5b8dab0cfe7",
+      "files": 147,
+      "bytes": 8911811561
+    },
+    {
+      "tier": 3,
+      "revision": "54eee3472b3afbdc780c8e3d7a69e8c6aa3f7d17",
+      "objects": 1446,
+      "bytes": 8711131963,
+      "containers": 14,
+      "aliases_verified": 5258
+    },
+    {
+      "tier": 4,
+      "revision": "ffdbfce7a2ddc83cef33fabf223f683fe826cad4",
+      "objects": 1200,
+      "bytes": 2334444588,
+      "containers": 2,
+      "aliases_verified": 8627
+    }
+  ],
+  "ad2": {
+    "member_count": 8711,
+    "archive_bytes": 32739596982,
+    "archive_sha256": "c0ded99ef32bfc8e352d52beb44515e5b292b8598cb963aadfa91ca0763505e4",
+    "extra_member_count": 0
+  },
+  "dinov3_7b": {
+    "bytes": 26864183416,
+    "sha256": "467c8d1d13fff6a2486dbd5fad1a47a1343fa68d4aa528dec373c441724fab56"
+  },
+  "exact_tar_archives": 4,
+  "exact_tar_bytes": 7973888000,
+  "exact_prefix_bytes_actually_restored": 201326592,
+  "combined_manifest_assets": 11892,
+  "combined_manifest_member_bindings": 4820,
+  "additional_combined_member_bindings_actually_restored": 32,
+  "destination_aliases_rebound_and_plan_validated": 9097,
+  "artifact_manifest_rows": 55692,
+  "artifact_verification_status_counts": {
+    "REMOTE_FRESH_DOWNLOAD_FULL_SHA_AND_STRUCTURE_VERIFIED": 2,
+    "EXACT_REGENERATABLE_TAR_REMOTE_INPUTS_AND_FULL_STREAM_SHA_VERIFIED": 4,
+    "REMOTE_OBJECT_OR_CONTAINER_MEMBER_FULL_SHA_VERIFIED": 16563,
+    "REMOTE_WHOLE_ARCHIVE_AND_ALL_MEMBERS_FULL_SHA_VERIFIED": 3,
+    "EXACT_REGENERATABLE_PREFIX_FROM_REMOTE_CONTAINER_ACTUAL_FULL_SHA_REPLAYED": 1,
+    "LOCAL_PROTECTED_COPY_FULL_SHA_VERIFIED_NOT_REMOTE": 9859,
+    "REMOTE_OFFICIAL_ARCHIVE_MEMBER_FULL_SHA_VERIFIED": 8711,
+    "REMOTE_ARCHIVE_MEMBER_FULL_SHA_VERIFIED": 13666,
+    "REMOTE_PINNED_GIT_BLOB_FULL_SHA_VERIFIED": 4999,
+    "EXACT_REGENERATABLE_GIT_NEWLINE_RECIPE_ACTUAL_FULL_SHA_REPLAYED": 1678,
+    "REMOTE_FRESH_DOWNLOAD_FULL_SHA_AND_CPU_HEAD_REPLAY_VERIFIED": 147,
+    "REMOTE_CANONICAL_VENDOR_SHA_SAFETENSORS_HEADER_VERIFIED": 2,
+    "REMOTE_CANONICAL_VENDOR_SHA_STRICT_LOAD_SYNTHETIC_CPU_VERIFIED": 1,
+    "REMOTE_EXISTING_MODAL_VOLUME_FULL_SHA_VERIFIED": 56
+  },
+  "current_original_files_rehashed": 38948,
+  "current_original_bytes_rehashed": 99404500532,
+  "local_only_rows_are_not_remote_backups": true,
+  "evidence_receipts": [
+    {
+      "name": "verified-hf-artifacts.json",
+      "sha256": "65a3c0f587cc31923a98d83e5ff617d3eadf7699ba7c70e72f350fb70d42abe7"
+    },
+    {
+      "name": "verified-hf-fitted.json",
+      "sha256": "21836a3c3fa4b5aa296fb2586f59be68e09ad729bf265af0566fd1a4b91e13ec"
+    },
+    {
+      "name": "verified-hf-historical.json",
+      "sha256": "2a7e928bbc6b62c8682ef4eb84d33002990c27a4675ec58f3e98a2940c23137f"
+    },
+    {
+      "name": "verified-hf-legacy.json",
+      "sha256": "808f7bd1cbbef8192dac5639a638e382a8a3845e14cc3bc88ce813f8e815d72d"
+    },
+    {
+      "name": "remote-visa-20261209.json",
+      "sha256": "3f65dc63a1802eacac2ca3f680f25f51eb3e80f3665f94000f8708d9693c42e0"
+    },
+    {
+      "name": "remote-mpdd-20261209.json",
+      "sha256": "f35e8192869e8c3a80c4304e07fe4a43c40c1c345fb56fe82d0ff2588efec189"
+    },
+    {
+      "name": "dataset-remote-ad2-20261209.json",
+      "sha256": "fac1032e1b90fb77645d0bf0840880856d7e7d1cb5bf7d8c20380a628aa6b1a1"
+    },
+    {
+      "name": "remote-wrn-20261209.json",
+      "sha256": "28a459183d91a484a9eb61b6e0c7263340eafbc6a7be6cbb069677f894ccdf42"
+    },
+    {
+      "name": "remote-dinov3-hplus-20261209.json",
+      "sha256": "305604e11d23c9fbf8fd82a959e0f5e032d7ee067c7990556c69acffda0fb934"
+    },
+    {
+      "name": "remote-dinov3-7b-20261209.json",
+      "sha256": "2600f7b28e8393155c8e4fae989d45b4b04afd9c2f763db7edabaeca124e1d5d"
+    },
+    {
+      "name": "historical-functional-restore-20261209.json",
+      "sha256": "fdec6149eefca9be19429400f26cf94c48065fba3053a58aec5161918d7cd686"
+    },
+    {
+      "name": "legacy-functional-restore-20261209.json",
+      "sha256": "d3df958eeb7c1819c5da312f201cb1abe9d403b25f47de55dc715761bd948ad7"
+    },
+    {
+      "name": "dataset-vendor-functional-restore-20261209.json",
+      "sha256": "d7c8756f2506281215a8610d0fc5e118c819c9d82d8dcd91213a1abf106e6700"
+    },
+    {
+      "name": "exact-tar-remote-recovery-20261209.json",
+      "sha256": "f3c7cd9f98a958c82bee7a77502dc15fd3d2113e31e04ec7ca7c088fdbe3c3d9"
+    },
+    {
+      "name": "exact-prefix-remote-recovery-20261209.json",
+      "sha256": "a10ec011ea4ac61e18a0550e5a14e627c5a28c5570899f23bf68ef020da0664b"
+    },
+    {
+      "name": "combined-hf-restore-plan-20261209.json",
+      "sha256": "e81ac014589e1ff3cfe6ca9506913d88686aef0bde9b399945c522104bebc102"
+    },
+    {
+      "name": "portable-bootstrap-all-environment-20261209.json",
+      "sha256": "2b179eb264362cbd496d4a7b24cb82fa7667a639d03213d4bb36aed6a3de3a1f"
+    },
+    {
+      "name": "recovered-golden-preservation-20261209.json",
+      "sha256": "fc34aa04431b6774ca835356c2af16921a179d866fb9ae65a3ab003335ebce1a"
+    },
+    {
+      "name": "golden-fixtures-functional-restore-20261209.json",
+      "sha256": "f205f741bebe91304d6271f7d5f8b65812e61e1fa0b5d9d33c61a348cbf4118c"
+    },
+    {
+      "name": "original-git-byte-coverage-20261209.json",
+      "sha256": "b933f6427ab1105b32d8d9e66aa849fe542214ff59be3cfc84a6a42aefd59f46"
+    },
+    {
+      "name": "original-source-byte-functional-restore-20261209.json",
+      "sha256": "1bfa31a1b1d1496eca114bf8944bd2cbab4725a86c038b5d12d0483b74cb3376"
+    },
+    {
+      "name": "verified-github-source.88fbb5d55f31.json",
+      "sha256": "2fb5ce89a95dc7a7d8c0f959b84dd3701188e1d38f16ad94640476a49987ea78"
+    },
+    {
+      "name": "verified-hf-source.88fbb5d55f31.json",
+      "sha256": "7b3142ae7229f32107ae466ce6431b82ef0effbc32497a670a8099ebbd3e9a8e"
+    },
+    {
+      "name": "cpu-torch-tests-20261209.json",
+      "sha256": "5576343a7c761e9b108737562a1d6d7297f5639fa14cecb331c181d076eef8f8"
+    },
+    {
+      "name": "github-ci-88fbb5d55f31.json",
+      "sha256": "110ace493ce1dcf2410c681eb9e378960e6a0a82ff9fca7196be522b46e8fbbe"
+    },
+    {
+      "name": "full-manifest-destination-relocation-20261210.json",
+      "sha256": "cec25f690f10e2304f195d9e15590c74d049ab1fcfc27b12838a53f0c2903e4c"
+    },
+    {
+      "name": "pre-cleanup-original-file-sha-20261210.json",
+      "sha256": "ece9c4ff9922fa011f652efa9eb44196bcb4145dcc561a86e51d9b8edd134870"
+    }
+  ],
+  "native_A100_H100_raw_image_replay": "NOT_RUN",
+  "powershell_restore_runtime": "NOT_RUN_POLICY_BLOCKED",
+  "full_all_manifest_expansion_executed": false,
+  "original_assets_deleted": 0,
+  "actual_bytes_reclaimed": 0,
+  "deletion_authorized": false,
+  "paid_cloud_compute_started": false
+}
