@@ -74,7 +74,7 @@ def _smooth_noise(rng: np.random.Generator, h: int, w: int, scale: float) -> np.
     texture, unlike per-pixel noise which no real sensor produces."""
     ch, cw = max(2, int(h / scale)), max(2, int(w / scale))
     coarse = rng.normal(size=(ch, cw))
-    img = Image.fromarray(((coarse - coarse.min()) / (np.ptp(coarse) + 1e-9) * 255).astype(np.uint8))
+    img = Image.fromarray(((coarse - np.min(coarse)) / (np.ptp(coarse) + 1e-9) * 255).astype(np.uint8))
     img = img.resize((w, h), Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(1.0))
     return np.asarray(img, dtype=np.float32) / 255.0
 

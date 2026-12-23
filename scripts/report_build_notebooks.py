@@ -8,7 +8,7 @@ says, with no execution counts or outputs baked in.
 
     python scripts/report_build_notebooks.py
 
-Both notebooks are **thin drivers** (docs/06 §1): they install the package and
+All four notebooks are **thin drivers** (docs/06 §1): they install the package and
 call its API. No model code lives in a cell, because code in a notebook cannot
 be tested, reviewed, or re-run six weeks later.
 """

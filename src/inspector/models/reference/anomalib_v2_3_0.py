@@ -7,7 +7,7 @@
 #   src/anomalib/models/components/sampling/k_center_greedy.py      (KCenterGreedy)
 #   src/anomalib/models/components/dimensionality_reduction/random_projection.py
 #                                                                   (SparseRandomProjection)
-# The full licence text is in tests/reference/LICENSE-APACHE-2.0.txt.
+# The full licence text is in LICENSE-APACHE-2.0.txt in this directory.
 #
 # MODIFIED by this project, and only as follows, so that the reference pipeline runs without
 # installing anomalib (whose dependency chain pulls Lightning, pandas and its own torch pins):

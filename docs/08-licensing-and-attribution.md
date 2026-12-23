@@ -80,7 +80,7 @@ under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 Internationa
 MVTec AD 2:
   Lars Heckler-Kram, Jan-Hendrik Neudeck, Ulla Scheler, Rebecca König, Carsten Steger.
   "The MVTec AD 2 Dataset: Advanced Scenarios for Unsupervised Anomaly Detection."
-  International Journal of Computer Vision, 134(4), 2026.
+  International Journal of Computer Vision, 134, article 175, 2026.
   DOI: 10.1007/s11263-026-02743-0   ·   arXiv:2503.21622
 
 MVTec AD (classic):
@@ -100,9 +100,8 @@ robustness evaluation; model-generated anomaly heatmaps are overlaid on some ima
 This work is non-commercial. No dataset images are redistributed in this repository.
 ```
 
-**Verify the AD 2 author list and page numbers against the published paper at Gate P1.** Author
-lists taken from secondary sources are wrong often enough that checking is worth the two minutes —
-and an attribution block with the wrong authors fails the one obligation it exists to satisfy.
+The AD 2 author list and article identifier were verified on 2026-12-23 against the
+[published IJCV article](https://doi.org/10.1007/s11263-026-02743-0).
 
 ---
 
@@ -120,7 +119,8 @@ re-verify at P10.
 | Gradio | Apache-2.0 | Notice |
 | anomalib | Apache-2.0 | Notice; comparator results attributed to it |
 | **torchvision ImageNet weights** (WRN50-2, ResNet) | BSD-3-Clause (weights: check the specific card) | Confirm redistribution terms before baking into a public image |
-| **DINOv2 / DINOv3 weights** | Check the model card — these differ from the code license and from each other | **Resolve before ADR-5 (OD-5).** Do not bake weights into a distributed image before confirming. |
+| **DINOv2 weights** | Apache-2.0; [upstream](https://github.com/facebookresearch/dinov2) | E18 comparator; no weights redistributed |
+| **DINOv3 weights** | [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md) | Used by AD 2 candidates including v6; downloaded at run time, no weights redistributed |
 | Base Docker image | Varies | Pin by digest; record the license |
 
 Collect notices in `NOTICE`. This is ordinary hygiene, and it is also the part reviewers of a

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Rework the GitHub overview with an English/Vietnamese reading path, explicit score scales,
+  development versus held-out evaluation, and a CPU-only quick start.
+- Add architecture, configuration, notebook and development guides; correct stale Kaggle and
+  optional-dependency instructions.
+- Standardize project author metadata as ThanhDatVN. Synchronize third-party notices with the
+  resolved VisA license, the published AD 2 citation and the DINOv3 models actually used.
+- Include the vendored comparator's Apache-2.0 license text in built distributions and use
+  SPDX package metadata.
+- Keep NumPy reductions and OpenCV component-label indexing compatible with current type stubs.
+
 ## 1.0.1 — 2026-10-15
 
 - The Kaggle notebook (`02_kaggle_experiments.ipynb`) and the Kaggle upload paths are removed.

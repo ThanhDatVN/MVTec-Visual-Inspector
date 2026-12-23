@@ -5,6 +5,9 @@ the results, the technical analysis, and the figures. The reports below hold the
 experiment, in the order they were run. Every number in them traces back to a run in `runs/` or to
 a table in `studies/`.
 
+Historical `git_sha` values remain as recorded. The [commit mapping](../docs/history.md)
+resolves identifiers that changed during attribution metadata normalization.
+
 ## Experiment register
 
 | id | question | data | result | report |

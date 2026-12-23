@@ -29,8 +29,8 @@ def value_noise(h: int, w: int, rng: np.random.Generator, octaves: int = 3) -> n
         cells = int(base * 2**o)
         grid = rng.random((max(2, h * cells // max(h, w)), max(2, w * cells // max(h, w)))).astype(np.float32)
         out += cv2.resize(grid, (w, h), interpolation=cv2.INTER_CUBIC) / 2**o
-    out -= out.min()
-    return out / max(float(out.max()), 1e-6)
+    out -= np.min(out)
+    return out / max(float(np.max(out)), 1e-6)
 
 
 def blob_defect(image: np.ndarray, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:

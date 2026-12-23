@@ -76,7 +76,7 @@ present CI jobs.
 `inspector export` fits one category and saves the model bank plus `meta.json`, including the
 threshold calibrated on validation normals. `inspector serve --artifact ...` loads that artifact
 and exposes `GET /health` and `POST /predict`; `inspector demo` uses the same artifact in Gradio.
-Input exposure and focus guards can return `decision: refused`. See [README](../README.md#serving)
+Input exposure and focus guards can return `decision: refused`. See [README](../README.md#serve-an-exported-detector)
 for commands and response behavior.
 
 The [Dockerfile](../Dockerfile) builds a CPU inference image, downloads backbone weights at build

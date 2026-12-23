@@ -45,6 +45,8 @@ jobs:
         run: ruff check src tests
       - name: mypy
         run: mypy src/inspector
+      - name: Build installable wheel
+        run: python -m pip wheel --no-deps --wheel-dir dist .
 
   test:
     runs-on: ${{ matrix.os }}

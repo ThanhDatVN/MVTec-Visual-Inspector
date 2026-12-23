@@ -2,186 +2,198 @@
 
 [![CI](https://github.com/ThanhDatVN/MVTec-Visual-Inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/ThanhDatVN/MVTec-Visual-Inspector/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
-![License](https://img.shields.io/badge/code-MIT-green)
+[![License](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 
-Industrial surface-defect **detection and localization learned from defect-free images only**
-(one-class anomaly detection). The project evaluated each method under a protocol fixed before the
-results, tested on three datasets, and finished with two submissions to MVTec's held-out benchmark
-server. Everything ran on a laptop GPU with 4 GB of memory.
+**Detect industrial defects and locate anomalous pixels using normal training images.**
+A research and engineering project by [ThanhDatVN](https://github.com/ThanhDatVN), covering
+PatchCore baselines, robustness under changing illumination, and a DINOv3 + PatchCore ensemble.
 
-**Final result (MVTec AD 2, held-out splits, scored by MVTec's server):**
+**English** · [Tiếng Việt](README.vi.md)
 
-| system | AU-PRO@0.05 private / mixed | SegF1 private / mixed | ClassF1 private / mixed |
-|---|---|---|---|
-| v1: PatchCore, WRN50, 640 px (first submission) | 37.64 / 35.11 | 26.42 / 23.01 | 73.91 / 76.21 |
-| **v6: tiled DINOv3 ViT-H+ + WRN50, learned-head maps (final)** | **62.97 / 60.73** | **53.76 / 51.67** | **79.28 / 79.45** |
+[Results](#results) · [Quick start](#quick-start) · [Architecture](docs/architecture.md) ·
+[Final report](reports/00-final-report.md) · [Reproduction](#reproduce-the-research)
 
-v6 equals the VAND 3.0 challenge winner on SegF1 (ISVL, 53.81 / 51.43) and is 3–4 points below the
-VAND 4.0 winner (SuperADD, 57.42 / 54.35). Under the changed lighting it loses the least SegF1 of
-the published systems. It met the bar written down before the upload on both splits:
-+10 AU-PRO, +20 SegF1, and no ClassF1 loss over v1.
+## At a glance
 
-![Server results against published systems](reports/figures/fig1_server_comparison.png)
+- **Question:** how far can normal-only defect detection go under limited compute and changing lighting?
+- **Evidence:** experiments on VisA, MPDD and MVTec AD 2, with decision rules recorded before
+  their corresponding runs and two submissions to MVTec's evaluation server.
+- **Implementation:** a Python package, a shared experiment runner, four generated notebooks,
+  an HTTP service and a Gradio demo for exported detectors.
+- **Compute:** the final AD 2 pipeline used an RTX 3050 with 4 GB VRAM; the VisA GPU sweeps used
+  a remote Tesla T4. See the [compute record](reports/00-final-report.md#56-robustness-data-efficiency-and-cost-visa-development).
 
-**Start here:** [reports/00-final-report.md](reports/00-final-report.md) is the technical report:
-method, every experiment, figures and analysis. [reports/README.md](reports/README.md) is the
-experiment register. [docs/](docs/README.md) holds the research documents: protocol, metrics,
-decision log, pre-registered experiment plan, review, and open problems.
+## Results
 
----
+Recorded MVTec AD 2 server scores, on a **0–100 scale**. Each cell is
+`test_private / test_private_mixed`; higher is better.
 
-## What the project found
+| System | AU-PRO@0.05 | SegF1 | ClassF1 |
+|---|---:|---:|---:|
+| v1: PatchCore, WRN50, 640 px | 37.64 / 35.11 | 26.42 / 23.01 | 73.91 / 76.21 |
+| **v6: tiled DINOv3 ViT-H+ + WRN50, learned map fusion** | **62.97 / 60.73** | **53.76 / 51.67** | **79.28 / 79.45** |
 
-1. **A recipe frozen on three VisA categories held on data that shaped nothing.** PatchCore at
-   640 px with a fixed 10k memory bank scores image AUROC **0.981** on nine held-out VisA categories
-   ([E12](reports/09-visa-confirmation.md)) and **0.943** on MPDD, another factory and camera
-   ([H1](reports/10-mpdd-transfer.md)). Both tests were pre-registered.
-2. **The same recipe collapses on MVTec AD 2** (AUROC 0.685, at chance on two categories;
-   [E13](reports/11-ad2-confirmation.md)). The false alarms come from **changed light
-   direction and colour**, not exposure. Five photometric remedies, few-shot adaptation and DINOv2
-   features did not fix it ([E14–E20](reports/12-ad2-lighting-and-resolution.md)).
-3. **Localization was rebuilt metric by metric** ([E21–E23](reports/13-ad2-localization-and-server.md)):
-   - tiled DINOv3 ViT-H+ nearest-neighbour maps fused with WRN50 at 1280 px;
-   - one global mask rule with oriented line closing and an image mark;
-   - a small per-category head trained on synthetic defects for the continuous maps.
+Source: [recorded server table](reports/studies/ad2-server/server_means.csv),
+[submission records](reports/studies/s1-submission/) and
+[final analysis](reports/00-final-report.md#55-the-servers-verdict-s2).
+Runtime and memory for v6 were not reported by the server.
 
-   Development AU-PRO went from 0.351 to 0.587 and SegF1 from 0.205 to 0.609.
-4. **Threshold-free metrics transferred from development to the server; tuned thresholds did
-   not.** AU-PRO came out 2 points *above* its development estimate. SegF1 came out 8–9 points
-   below, because the mask rule was chosen on `test_public` ([analysis](reports/00-final-report.md#62-thresholds-where-development-optimism-lives)).
-5. **The operating point breaks long before the ranking does.** Under blur or over-exposure the
-   false-alarm rate reaches 45–100% while AUROC drops by about 0.04. Input guards refuse those
-   images ([E08](reports/05-robustness.md)).
-6. **A 1% false-alarm target is often not achievable.** A threshold from `n` validation normals
-   cannot promise less than `1/(n+1)`. Thresholds use a conservative rank, and an unattainable
-   request is relaxed and flagged, never silently missed ([P2](reports/01-evaluation-apparatus.md)).
-7. **41 negative results are documented** with their evidence
-   ([14-negative-results.md](reports/14-negative-results.md)).
+![MVTec AD 2 server results and published reference systems](reports/figures/fig1_server_comparison.png)
+
+The experiments follow three stages:
+
+1. **Establish a baseline.** The frozen 640 px PatchCore recipe reached image AUROC **0.981**
+   on nine held-out VisA categories and **0.943** on MPDD
+   ([VisA](reports/09-visa-confirmation.md), [MPDD](reports/10-mpdd-transfer.md)).
+2. **Find the failure mode.** On MVTec AD 2, the same recipe reached AUROC **0.685**.
+   Changed illumination caused false alarms; photometric fixes, few-shot adaptation and
+   DINOv2 did not resolve the problem ([diagnosis](reports/12-ad2-lighting-and-resolution.md)).
+3. **Rebuild localization.** Tiled DINOv3 features, WRN50 maps, a global mask rule and a small
+   fusion head produced the final server result
+   ([E21–E23](reports/13-ad2-localization-and-server.md)).
+
+**Reading the evidence:** VisA confirmation and MPDD transfer use held-out categories/data.
+AD 2 `test_public` became development data after E13; its tuned results are not held-out
+estimates. Private server scores are recorded separately. The report documents
+[threshold transfer limitations](reports/00-final-report.md#62-thresholds-where-development-optimism-lives)
+and [41 negative results](reports/14-negative-results.md).
+
+## Quick start
+
+Use **Python 3.10–3.12**; Python 3.11 is the reference environment. Run commands from the
+repository root after activating the virtual environment.
+
+<details open>
+<summary>Windows PowerShell</summary>
+
+```powershell
+git clone https://github.com/ThanhDatVN/MVTec-Visual-Inspector.git
+cd MVTec-Visual-Inspector
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+```
+
+If script activation is disabled, use `.\.venv\Scripts\python.exe` instead of `python`
+and `.\.venv\Scripts\inspector.exe` instead of `inspector`.
+
+</details>
+
+<details>
+<summary>Linux / macOS</summary>
+
+```bash
+git clone https://github.com/ThanhDatVN/MVTec-Visual-Inspector.git
+cd MVTec-Visual-Inspector
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+```
+
+</details>
+
+**Check the installation without a GPU or a dataset download:**
+
+```bash
+python -m inspector --version
+python -m pytest -q
+inspector fixtures --out data/synthetic
+inspector audit -c configs/data/synth_strip.yaml --data-root data/synthetic
+inspector run -c configs/data/synth_strip.yaml --data-root data/synthetic --methods mean_intensity --seeds 0 --registry artifacts/smoke/runs
+inspector results --registry artifacts/smoke/runs --out artifacts/smoke/results.csv
+```
+
+This run uses generated images and a simple intensity baseline to exercise acquisition,
+auditing, fitting, evaluation and result export. It is an installation check, not a benchmark.
+
+## Reproduce the research
+
+Install [PyTorch and torchvision](https://pytorch.org/get-started/locally/) for your CPU/CUDA
+environment, then install the project extras you need:
+
+```bash
+python -m pip install -e ".[torch,notebook,benchmark]"
+inspector fetch visa --out data/raw
+inspector audit -c configs/data/visa_pcb1.yaml --data-root data/raw/VisA_20220922
+inspector run -c configs/data/visa_pcb1.yaml -c configs/recipes/confirmation-v1-patchcore-640.yaml --data-root data/raw/VisA_20220922 --categories pcb1 --seeds 0 1 2 --registry artifacts/reproduction/runs
+```
+
+The first model run downloads pretrained weights. Dataset and model downloads need network
+access and sufficient disk space. See [configuration composition](configs/README.md) before
+changing a recipe, and [final report §9](reports/00-final-report.md#9-reproducing-the-results)
+for the complete AD 2 pipeline. New runs should use a separate registry under `artifacts/`.
+
+The [notebooks](notebooks/README.md) provide the same workflow in reading order:
+
+| Notebook | Purpose | Requirements |
+|---|---|---|
+| [01 · Data and EDA](notebooks/01_laptop_data_and_eda.ipynb) | Download, audit, inspect data, run initial baselines | VisA; GPU for PatchCore cells |
+| [02 · VisA experiments](notebooks/02_visa_gpu_experiments.ipynb) | Sweeps, robustness, comparator and MPDD transfer | VisA / MPDD, CUDA; dry run by default |
+| [03 · MVTec AD 2](notebooks/03_mvtec_ad2_pipeline.ipynb) | Confirmation, fusion, mask rules and v6 export | AD 2, CUDA, substantial compute; heavy steps disabled by default |
+| [04 · Results and figures](notebooks/04_results_and_figures.ipynb) | Inspect committed tables and regenerate figures | CPU; no dataset or model weights |
 
 ## How the final system works
 
 ```mermaid
 flowchart LR
-    I["image"] --> A["tiled DINOv3 ViT-H+<br/>kNN to per-block banks"]
-    I --> B["PatchCore WRN50<br/>1280 px"]
-    A --> F["each map / its validation P95"]
-    B --> F
-    F --> M["max fusion, threshold 1.3 x P95,<br/>oriented line closing, image mark"]
-    F --> H["logistic head trained<br/>on synthetic defects"]
-    M --> MASKS["masks: SegF1, ClassF1"]
-    H --> MAPS["maps: AU-PRO"]
+    I[Input image] --> D[Tiled DINOv3 ViT-H+ kNN]
+    I --> P[PatchCore WRN50 at 1280 px]
+    D --> N[Normalize each map by validation P95]
+    P --> N
+    N --> M[Max fusion and fixed mask rule]
+    N --> H[Per-category logistic head]
+    S[Synthetic defects from normal images] -. train .-> H
+    M --> B[Binary masks: SegF1 and ClassF1]
+    H --> A[Continuous anomaly maps: AU-PRO]
 ```
 
-Training-free retrieval on frozen backbones: no network is trained, except a four-feature
-logistic head per category. Details and design reasons are in
-[final report §4](reports/00-final-report.md#4-the-final-system-v6) and §6.
+The feature backbones stay frozen. The head learns four features: the two normalized component
+maps and their local maxima. v6 combines these learned maps with v5's fixed-rule masks.
+See the [architecture guide](docs/architecture.md) for module responsibilities and the
+[method description](reports/00-final-report.md#4-the-final-system-v6) for exact settings.
 
-## Repository layout
+## Repository guide
 
-```text
-docs/                   research documents: protocol, metrics, decision log (ADR-1..17), experiment plan
-reports/                00-final-report.md, numbered per-experiment reports, run registry, study tables, figures
-src/inspector/          the package
-  data/                 dataset layouts, splits, integrity checks, transforms, synthetic defects
-  models/               trivial floors, autoencoder, PatchCore, tiled DINOv3 kNN, anomalib reference
-  metrics/              AU-PRO, pixel and image metrics, ranking statistics
-  postproc/             conservative thresholds, MaskRule binarization, object regions
-  robustness/           the corruption suite
-  api/, app/            FastAPI service with input guards; Gradio demo
-  runner.py, cli.py     the shared runner (run identity, resume) and the `inspector` command
-configs/                data, model and recipe YAML (a run = data + model + recipe overlay)
-scripts/                study, analysis and export scripts, named <stage>_<experiment>_<topic>.py (scripts/README.md)
-tests/                  unit, property, leakage and license-guard tests (no data or GPU needed)
-notebooks/              generated drivers for the laptop and Kaggle sessions
-```
+| Path | What belongs here | Start here |
+|---|---|---|
+| `src/inspector/` | Reusable data, model, metric, evaluation and serving code | [Architecture](docs/architecture.md) |
+| `configs/` | Dataset, model and recipe YAML files | [Configuration guide](configs/README.md) |
+| `scripts/` | Experiment orchestration, analysis and export commands | [Script index](scripts/README.md) |
+| `notebooks/` | Four generated drivers of package/script code | [Notebook guide](notebooks/README.md) |
+| `docs/` | Protocol, metrics, decisions and research plans | [Document index](docs/README.md) |
+| `reports/` | Final report, experiment reports and committed numerical evidence | [Experiment register](reports/README.md) |
+| `tests/` | Unit, leakage, metric-reference and dataset-exclusion checks | [Development guide](CONTRIBUTING.md) |
+| `data/`, `artifacts/` | Local datasets and generated outputs; only data manifests are tracked | [Data policy](ATTRIBUTION.md) |
 
-## Getting started
+For a first read: **README → [final report](reports/00-final-report.md) →
+[experiment register](reports/README.md) → [protocol and decisions](docs/README.md)**.
+For code changes, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Serve an exported detector
+
+The service loads a fitted single-detector artifact with a frozen validation threshold.
+The example below serves the v1 PatchCore recipe. The final v6 research pipeline is reproduced
+through the AD 2 scripts above.
 
 ```bash
-python -m venv .venv                                       # everything installs into the venv
-.venv/Scripts/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
-.venv/Scripts/python -m pip install -e ".[notebook,dev]"
-
-pytest                                                     # no GPU, no dataset: fixtures are procedural
-
-inspector fetch visa --out data/raw                        # 1.93 GB, no account
-inspector audit -c configs/data/visa_pcb1.yaml --data-root data/raw/VisA_20220922
-inspector run   -c configs/data/visa_pcb1.yaml -c configs/recipes/confirmation-v1-patchcore-640.yaml \
-                --data-root data/raw/VisA_20220922 --categories pcb1 --seeds 0 1 2
-inspector results                                          # regenerate reports/results_registry.csv
-python scripts/report_figures.py                      # regenerate the report figures
+python -m pip install -e ".[torch,serve]"
+inspector export -c configs/data/visa_pcb1.yaml -c configs/recipes/confirmation-v1-patchcore-640.yaml --data-root data/raw/VisA_20220922 --category pcb1 --out artifacts/pcb1
+inspector serve --artifact artifacts/pcb1
+# Alternative interactive UI:
+inspector demo --artifact artifacts/pcb1
 ```
 
-The MVTec AD 2 pipeline (fetch, export, the v6 build) is in
-[final report §9](reports/00-final-report.md#9-reproducing-the-results).
+FastAPI exposes `GET /health` and `POST /predict`; input guards can return `refused` for exposure
+or focus outside the calibration range. `heatmap=true` and `explain=true` request an overlay and
+the nearest normal training patch. A CPU [Dockerfile](Dockerfile) is also provided.
+Intended use and limitations: [MODEL_CARD.md](MODEL_CARD.md).
 
-## Serving
+## License and citation
 
-A fitted detector is exported as an **artifact**: the memory bank, plus a `meta.json` that holds
-the hyperparameters, the input transform, the threshold frozen on validation normals, and
-provenance. No pickle is used. The service never re-derives the threshold.
+Project code is **MIT** ([LICENSE](LICENSE)); vendored anomalib reference code is **Apache-2.0**.
+Dataset licenses are separate: **VisA: CC BY 4.0**; **MPDD and MVTec AD 2: CC BY-NC-SA 4.0**.
+DINOv3 weights use Meta's DINOv3 License. Dataset images, weights and fitted memory banks are
+not distributed here; report figures contain numerical results only.
 
-```bash
-inspector export -c configs/data/visa_pcb1.yaml -c configs/recipes/confirmation-v1-patchcore-640.yaml \
-                 --data-root data/raw/VisA_20220922 --category pcb1 --out artifacts/pcb1
-inspector serve  --artifact artifacts/pcb1            # FastAPI: GET /health, POST /predict[?heatmap=true&explain=true]
-inspector demo   --artifact artifacts/pcb1            # Gradio (needs the [serve] extra)
-
-docker build -t mvi-inspector .
-docker run --rm -p 8000:8000 -v "$PWD/artifacts/pcb1:/artifact:ro" mvi-inspector
-```
-
-`/predict` returns:
-
-- the score and the decision: `normal`, `anomalous`, or `refused` when the exposure or focus
-  guards find the input outside the training range;
-- the threshold and the false-alarm bound it was calibrated to;
-- the location of the map's peak, and the latency;
-- optionally, a heat-map overlay on a fixed colour scale.
-
-`explain=true` names the nearest normal training patch to the peak.
-
-The v1 recipe answers in **99 / 102 ms** (p50 / p95) on an RTX 3050 with 0.6 GB of GPU memory, and
-in 890 / 957 ms on the CPU. Intended use and limitations are in [MODEL_CARD.md](MODEL_CARD.md).
-
-## Notebooks
-
-The notebooks follow the project in order. Each one drives the package and the scripts and holds
-no model code.
-
-| notebook | needs | covers |
-|---|---|---|
-| [`01_laptop_data_and_eda.ipynb`](notebooks/01_laptop_data_and_eda.ipynb) | VisA, 4 GB GPU | acquisition, integrity audit, EDA and the resolution decision, Tier 0 floors, development PatchCore, studies on stored predictions |
-| [`02_visa_gpu_experiments.ipynb`](notebooks/02_visa_gpu_experiments.ipynb) | VisA (+ MPDD), CUDA GPU | reference, ablation sweep (K1), Gate E follow-up (E8), autoencoder, anomalib comparison (C2), MPDD transfer (H1), robustness (E08), analysis |
-| [`03_mvtec_ad2_pipeline.ipynb`](notebooks/03_mvtec_ad2_pipeline.ipynb) | MVTec AD 2, 4 GB GPU | fetch, confirmation v2 (E13), the v5 components, fusion and mask rules (E21), the learned head (E23), the v5 and v6 exports |
-| [`04_results_and_figures.ipynb`](notebooks/04_results_and_figures.ipynb) | nothing (CPU) | server results against the published systems, held-out tables, AD 2 per-category tables, the eight figures, the run registry |
-
-Notebooks 02 and 03 only print their commands until switched on (`DRY_RUN`, `RUN`). They are
-resumable through the run registry, and reruns write next to the committed tables, never over
-them. The notebooks are generated by `scripts/report_build_notebooks.py` and never hand-edited.
-
-## Compute
-
-| where | hardware | used for |
-|---|---|---|
-| laptop | RTX 3050 4 GB, Ryzen 5 6600H, 16 GB RAM | all AD 2 work, including the DINOv3 ViT-H+ export (~9.5 h for eight categories) |
-| remote GPU | Tesla T4 16 GB | VisA ablation sweep, autoencoder, anomalib comparison, MPDD (`scripts/visa_k1_experiments.py`) |
-
-## License and attribution
-
-Code: MIT ([LICENSE](LICENSE)). The datasets are **not** redistributed:
-
-- VisA: CC BY 4.0.
-- MPDD and MVTec AD 2: CC BY-NC-SA 4.0, used for non-commercial evaluation only.
-
-No dataset image, anomaly map or mask is in this repository. A CI job scans the whole git history
-for dataset bytes. The report figures plot metrics only. Attribution and obligations:
-[ATTRIBUTION.md](ATTRIBUTION.md), [NOTICE](NOTICE).
-
-Third-party comparators come from [anomalib](https://github.com/open-edge-platform/anomalib) and
-are labelled `owner=lib` in every table. The DINOv3 component reimplements SuperADD from its paper;
-no code was copied.
-
-## Citation
-
-See [CITATION.cff](CITATION.cff).
+See [ATTRIBUTION.md](ATTRIBUTION.md) and [NOTICE](NOTICE) for third-party credits and source links.
+To cite this project, use [CITATION.cff](CITATION.cff) or GitHub's **Cite this repository** button.

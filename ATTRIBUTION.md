@@ -1,5 +1,8 @@
 # Attribution
 
+Project author: [ThanhDatVN](https://github.com/ThanhDatVN).
+The credits below identify the datasets, methods and third-party code used by the project.
+
 This project uses the MVTec Anomaly Detection datasets, provided by MVTec Software GmbH
 under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
 (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -8,7 +11,7 @@ under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 Internationa
 
 > Lars Heckler-Kram, Jan-Hendrik Neudeck, Ulla Scheler, Rebecca König, Carsten Steger.
 > "The MVTec AD 2 Dataset: Advanced Scenarios for Unsupervised Anomaly Detection."
-> International Journal of Computer Vision, 134(4), 2026.
+> International Journal of Computer Vision, 134, article 175, 2026.
 > DOI: 10.1007/s11263-026-02743-0 · arXiv:2503.21622
 
 **MVTec AD (classic):**
@@ -87,10 +90,11 @@ the same licence, so the reference pipeline can run as a comparator (`anomalib_p
 
 
 
-## Methods and weights used by candidate v4 (ADR-15)
+## Methods and weights used by the AD 2 candidates (ADR-15–17)
 
-- **DINOv3** backbone weights (`vit_large_patch16_dinov3.lvd1689m`, loaded through timm), © Meta
-  Platforms, under the DINOv3 License; Siméoni et al., *DINOv3*, arXiv:2508.10104, 2025. Downloaded
+- **DINOv3** ViT-L and ViT-H+ backbone weights (loaded through timm), © Meta
+  Platforms, under the [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md);
+  Siméoni et al., *DINOv3*, arXiv:2508.10104, 2025. Downloaded
   at run time; no weights are redistributed here.
 - `src/inspector/models/tiled_knn.py` and `src/inspector/postproc/binarize.py` reimplement, from
   the papers' descriptions, methods of **SuperAD** (Zhang et al., arXiv:2505.19750, 2025) and
@@ -99,8 +103,7 @@ the same licence, so the reference pipeline can run as a comparator (`anomalib_p
 
 ---
 
-> ⚠ **Verification pending (Gate P1).** The MVTec AD 2 author list and page numbers above were
-> taken from the official dataset page and secondary sources. Confirm them against the published
-> IJCV article before this file is published anywhere. An attribution block with the wrong authors
-> fails the one obligation it exists to satisfy.
-> Tracked as OD in [docs/07-risks-and-decisions.md](docs/07-risks-and-decisions.md).
+The MVTec AD 2 author list and article identifier were verified on 2026-12-23 against the
+[published IJCV article](https://doi.org/10.1007/s11263-026-02743-0).
+VisA's CC BY 4.0 license is also listed in the
+[AWS Open Data registry](https://registry.opendata.aws/visa/).

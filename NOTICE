@@ -1,5 +1,5 @@
 MVTec Visual Inspector
-Copyright (c) 2026 thanh
+Copyright (c) 2026 ThanhDatVN
 
 This product includes third-party software and data. Their licenses and
 obligations are listed below; see docs/08-licensing-and-attribution.md for the
@@ -19,18 +19,20 @@ MVTec AD and MVTec AD 2, (c) MVTec Software GmbH
 
 VisA (Visual Anomaly), (c) Amazon.com, Inc.
   License: CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
-  Attribution required; no non-commercial or share-alike clause under the AWS
-  Open Data registry's stated license. A third-party source states CC BY-NC-SA;
-  this project follows the stricter reading until that is resolved.
+  Attribution required. The archive's LICENSE-DATASET and the AWS Open Data
+  registry both state CC BY 4.0; the earlier discrepancy is resolved.
   Zou et al., "SPot-the-Difference Self-Supervised Pre-training for Anomaly
   Detection and Segmentation", ECCV 2022, arXiv:2207.14315.
   Accessed from https://registry.opendata.aws/visa
   No VisA images are redistributed in this repository.
 
-  Artifacts derived from this data -- trained weights, PatchCore memory banks,
-  anomaly heatmaps rendered over dataset images, case-book figures -- are
-  treated as adapted material and inherit CC BY-NC-SA 4.0. The MIT license in
-  LICENSE covers the source code only.
+MPDD (Metal Parts Defect Detection)
+  License: CC BY-NC-SA 4.0, as stated by the dataset authors.
+  https://github.com/stepanje/MPDD
+  No MPDD images are redistributed in this repository.
+
+Dataset licenses are separate from the source-code license. See ATTRIBUTION.md
+and docs/08-licensing-and-attribution.md for the project's artifact policy.
 
 ===============================================================================
 SOFTWARE
@@ -39,12 +41,13 @@ SOFTWARE
 PyTorch, torchvision                          BSD-3-Clause
 NumPy                                         BSD-3-Clause
 SciPy                                         BSD-3-Clause
-scikit-learn                                  BSD-3-Clause
-scikit-image                                  BSD-3-Clause
 Pillow                                        MIT-CMU
 OpenCV (opencv-python-headless)               Apache-2.0
 PyYAML                                        MIT
 pandas                                        BSD-3-Clause
+psutil                                        BSD-3-Clause
+timm                                          Apache-2.0
+tifffile                                      BSD-3-Clause
 MLflow                                        Apache-2.0
 FastAPI, Starlette                            MIT / BSD-3-Clause
 Uvicorn                                       BSD-3-Clause
@@ -56,6 +59,9 @@ anomalib (Tier 4 comparators only)            Apache-2.0
   https://github.com/open-edge-platform/anomalib
   Comparator results produced with anomalib are attributed to it in every
   results table via the `owner=lib` tag.
+  The full Apache-2.0 text is in src/inspector/models/reference/LICENSE-APACHE-2.0.txt
+  (also in tests/reference/ for the test oracle) and is included in installed
+  distribution license files.
 
 ===============================================================================
 PRETRAINED WEIGHTS  -- verify before distributing any image
@@ -65,6 +71,11 @@ torchvision ImageNet weights (WideResNet50-2, ResNet50/18)
   Code: BSD-3-Clause. Confirm the individual weight cards' redistribution terms
   before baking weights into a published container.
 
-DINOv2 / DINOv3 weights (if used; open decision OD-5)
-  Weight licenses differ from the code license and from each other. RESOLVE
-  BEFORE USE and before distributing any artifact containing them.
+DINOv2 weights (E18 comparator)
+  Apache-2.0. https://github.com/facebookresearch/dinov2
+  No weights are redistributed in this repository.
+
+DINOv3 weights (AD 2 candidates, including final v6)
+  DINOv3 License, Meta Platforms.
+  https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md
+  Downloaded at run time; no weights are redistributed in this repository.

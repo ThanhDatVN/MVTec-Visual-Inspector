@@ -172,7 +172,7 @@ class ConvAutoencoder(AnomalyModel):
         from ..data.transforms import IMAGENET_STD
 
         if self.transform.normalize == "imagenet":
-            return float(1.0 / IMAGENET_STD.min())
+            return float(1.0 / np.min(IMAGENET_STD))
         return 1.0
 
     def hparams(self) -> dict[str, Any]:

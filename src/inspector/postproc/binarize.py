@@ -90,7 +90,7 @@ def remove_small(mask: np.ndarray, min_area: int) -> np.ndarray:
     n, labels, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
     keep = np.zeros(n, dtype=bool)
     keep[1:] = stats[1:, cv2.CC_STAT_AREA] >= min_area
-    return keep[labels]
+    return keep[np.asarray(labels, dtype=np.int32)]
 
 
 @dataclass(frozen=True)

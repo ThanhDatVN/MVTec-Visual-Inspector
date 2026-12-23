@@ -1,7 +1,7 @@
 # 01 — Project Charter and Frozen Protocol
 
 **Status:** DRAFT until Gate P1, then **FROZEN**.
-Changes after freezing require an entry in [07-risks-and-decisions.md](07-risks-and-decisions.md#decision-log-adrs)
+Changes after freezing require an entry in [07-risks-and-decisions.md](07-risks-and-decisions.md#2-decision-log-adrs)
 stating what changed, why, and which already-recorded results are invalidated.
 
 ---

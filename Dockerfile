@@ -21,7 +21,7 @@ WORKDIR /app
 # CPU wheels: a GPU is not needed to score one image at a time.
 RUN pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE NOTICE ATTRIBUTION.md ./
 COPY src ./src
 RUN pip install . "fastapi>=0.110" "uvicorn>=0.29" "python-multipart>=0.0.9"
 

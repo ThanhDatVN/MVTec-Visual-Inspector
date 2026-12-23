@@ -1,5 +1,12 @@
 # Research documents
 
+[Project overview](../README.md) · [Architecture and code map](architecture.md) ·
+[Configuration](../configs/README.md) · [Notebook guide](../notebooks/README.md) ·
+[Development](../CONTRIBUTING.md)
+
+For commit identifiers recorded before the metadata cleanup, see the
+[history mapping](history.md).
+
 These documents were written before or alongside the experiments: what the project set out to
 test, how it would measure it, and what it decided at each gate. The results are in
 [reports/](../reports/README.md), starting with the
@@ -26,3 +33,6 @@ git history of these files is therefore part of the evidence.
 
 [templates/model-card.md](templates/model-card.md) is the template behind
 [MODEL_CARD.md](../MODEL_CARD.md).
+
+The numbered documents retain their original research identifiers. Document 12 was a local
+notebook operations guide; the public instructions are now in [notebooks/README.md](../notebooks/README.md).

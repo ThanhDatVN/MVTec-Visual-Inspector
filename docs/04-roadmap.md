@@ -340,7 +340,7 @@ interactive session (~9 h on commit) and a 20 GB working directory. The binding 
 7. Re-verify dataset hashes after any sync. Sync corruption is silent and costs a week if it goes
    unnoticed.
 
-The notebooks are listed in the [README](../README.md#notebooks); their operational notes are kept locally.
+The notebooks and their operational instructions are listed in the [notebook guide](../notebooks/README.md).
 
 ---
 

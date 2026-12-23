@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,12 +8,12 @@ version = "1.0.1"
 description = "Industrial defect detection and localization from normal-only training data"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
-authors = [{ name = "thanh" }]
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "ATTRIBUTION.md", "src/inspector/models/reference/LICENSE-APACHE-2.0.txt"]
+authors = [{ name = "ThanhDatVN", email = "thanhdataivn@gmail.com" }]
 keywords = ["anomaly detection", "industrial inspection", "PatchCore", "DINOv3", "MVTec AD 2", "VisA"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Topic :: Scientific/Engineering :: Image Recognition",
 ]
 
@@ -77,7 +77,7 @@ dev = [
     "pre-commit>=3.7",
 ]
 all = [
-    "mvtec-visual-inspector[torch,track,serve,dev]",
+    "mvtec-visual-inspector[torch,track,notebook,benchmark,serve,dev]",
 ]
 
 [project.scripts]
@@ -87,7 +87,7 @@ inspector = "inspector.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-inspector = ["py.typed"]
+"inspector.models.reference" = ["LICENSE-APACHE-2.0.txt"]
 
 # ---------------------------------------------------------------------------
 # pytest

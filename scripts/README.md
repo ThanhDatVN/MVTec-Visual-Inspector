@@ -1,5 +1,8 @@
 # Scripts
 
+[Project overview](../README.md) · [Architecture](../docs/architecture.md) ·
+[Configuration](../configs/README.md) · [Notebook guide](../notebooks/README.md)
+
 Study, analysis and export scripts. The reusable code lives in `src/inspector/`: models, metrics,
 data, post-processing and the shared runner. These scripts call it and write their outputs under
 `reports/studies/`.
@@ -26,7 +29,7 @@ the folder stays flat.
 | script | purpose | former name |
 |---|---|---|
 | `data_fetch_mvtec_ad2.py` | Download MVTec AD 2 one category at a time, verify it, write a SHA-256 manifest | `fetch_mvtec_ad2.py` |
-| `data_fetch_mpdd.py` | Download and verify MPDD (optionally zip it for Kaggle) | `fetch_mpdd.py` |
+| `data_fetch_mpdd.py` | Download and verify MPDD | `fetch_mpdd.py` |
 | `data_near_duplicate_audit.py` | A4: near-duplicate captures across splits (leakage rule L6) | `near_duplicate_audit.py` |
 
 ## VisA: development, robustness, confirmation
