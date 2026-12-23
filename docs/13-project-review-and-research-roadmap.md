@@ -4,19 +4,27 @@
 repairs and later confirmation are documented in the [decision log](07-risks-and-decisions.md)
 and [E12 report](../reports/09-visa-confirmation.md).
 
-**Review dates:** 23–24 September 2026  
-**Audience:** Junior ML Engineer, AI Engineer, and Data Scientist candidates  
-**Scope:** Experimental design, model development, technical improvements, evaluation, and reproducible research. Backend, frontend, API deployment, and product development are deferred, as requested.  
-**Reviewed snapshot:** `6b3c0dbba97ec5eb44fd8a0ede8b295009b78b29`, including the pre-existing uncommitted working-tree changes. Findings describe that snapshot, not a clean release.  
+**Review dates:** 23–24 September 2026
+
+**Scope:** Experimental design, model development, technical improvements, evaluation, and reproducible research. Backend, frontend, API deployment, and product development were deferred in this review.
+
+**Reviewed snapshot:** `6b3c0dbba97ec5eb44fd8a0ede8b295009b78b29`, including the pre-existing uncommitted working-tree changes. Findings describe that snapshot, not a clean release.
+
 **Evidence labels:** *Verified* = inspected code or locally reproduced behavior; *Recorded* = existing repository results, not independently retrained; *Proposed* = future work; *Literature* = externally sourced evidence.
 
 This document is a proposed revision to the existing research plan. It does not silently replace the frozen protocol or claim that the proposed experiments have run. Adopt protocol changes through the project's decision log and version affected results.
 
-**Reading guide:** Start with [assessment](#1-assessment-and-recommended-direction), then [verified findings](#3-review-findings-that-should-change-the-experiment-plan). For execution, use the [evaluation protocol](#5-evaluation-protocol-for-the-next-research-version), [experiment program](#7-concrete-experiment-program), and [schedule](#10-resource-plan-and-schedule). For applications, use the [junior readiness criteria](#11-what-the-project-should-achieve-for-junior-applications) and [portfolio artifacts](#12-portfolio-artifacts-and-communication). The [first ten work items](#13-first-ten-work-items) provide a compact implementation backlog.
+**Reading guide:** Start with [assessment](#1-assessment-and-recommended-direction), then
+[verified findings](#3-review-findings-that-should-change-the-experiment-plan). For execution, use
+the [evaluation protocol](#5-evaluation-protocol-for-the-next-research-version),
+[experiment program](#7-concrete-experiment-program), and [schedule](#10-resource-plan-and-schedule).
+The [acceptance criteria](#11-research-acceptance-criteria) and
+[research deliverables](#12-research-deliverables-and-reporting) define the required evidence.
+The [first ten work items](#13-first-ten-work-items) provide a compact implementation backlog.
 
 ## 1. Assessment and recommended direction
 
-The project already has a useful research foundation: explicit normal-only training, substantive trivial baselines, split audits, custom metrics, generated notebooks, a common model interface, and real VisA measurements. These are good signals of scientific judgment and Python engineering.
+The project already has a useful research foundation: explicit normal-only training, substantive trivial baselines, split audits, custom metrics, generated notebooks, a common model interface, and real VisA measurements. These components support the experiment program below.
 
 Its present weakness is the gap between the rigor described in the documentation and the rigor enforced along every execution path. The current evidence supports an **experimental research prototype**. A reader cannot yet reproduce the headline PatchCore results from a complete configuration and immutable code version, and several implementation issues can invalidate planned comparisons.
 
@@ -30,9 +38,8 @@ That question connects the current findings to three substantial contributions:
 2. **A technical improvement:** bounded-memory high-resolution feature extraction and retrieval, assessed against small-defect performance.
 3. **An explanatory study:** separate the effects of representation, map-to-image aggregation, calibration, and distribution shift.
 
-For junior applications, the objective should be a compact body of evidence that you can explain and reproduce: a valid baseline, a justified change, an ablation showing why it helped or failed, and an honest account of generalization. A new state-of-the-art algorithm is optional. A web application is outside this phase.
-
-The hiring guidance below is my assessment of what this project can demonstrate, not a universal employer scorecard or a guarantee of employment. The emphasis on reliable pipelines, objectives, and simple baselines is consistent with Google's [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml).
+Research evidence should include a validated baseline, a controlled method change, ablations
+showing why it helped or failed, and an independent assessment of generalization.
 
 ### Immediate priorities
 
@@ -43,7 +50,7 @@ The hiring guidance below is my assessment of what this project can demonstrate,
 | 3 | Run aggregation/calibration and memory/resolution studies | These directly address the observed failure modes |
 | 4 | Add a small set of distinct model families | Establish whether improvements are specific to one method |
 | 5 | Confirm on previously unused categories or a second dataset | Separate exploratory gains from generalization |
-| 6 | Publish a research report, figures, case book, and reproducibility bundle | Make the evidence easy to inspect in a hiring process |
+| 6 | Publish a research report, figures, case book, and reproducibility bundle | Make the methods, results, and supporting evidence independently inspectable |
 
 ## 2. What exists today
 
@@ -62,7 +69,7 @@ The hiring guidance below is my assessment of what this project can demonstrate,
 | Result provenance | 45 VisA CSV rows, all `dirty=True`; all 9 PatchCore rows have blank `config_hash` and `git_sha` | Current PatchCore rows cannot be promoted under the repository's own clean-run policy |
 | Product components | API and app packages are placeholders | Deferred by the revised scope; no implementation work is needed here now |
 
-The review ran small synthetic diagnostics, not a new real-data training campaign. Existing user changes were preserved.
+The review ran small synthetic diagnostics, not a new real-data training campaign.
 
 ### Recorded results worth investigating
 
@@ -236,7 +243,7 @@ Keep an independent calibration subset after any normal-data hyperparameter sele
 |---|---|---|
 | VisA: `pcb1`, `macaroni2`, `capsules` | Core | Development, diagnosis, all main ablations |
 | Previously unused VisA categories | Core confirmation | Freeze category list before inspection; apply the same recipe and fit each category's own normal data |
-| All 12 VisA categories | Strong portfolio target | Report coverage, macro mean, worst category, and development vs confirmation status separately |
+| All 12 VisA categories | Extended evaluation | Report coverage, macro mean, worst category, and development vs confirmation status separately |
 | Classic MVTec AD | Reference/transfer option | Reproduce a pinned method under matched settings; use its own training normals for a separate transfer experiment |
 | MVTec AD 2 | High-value extension | Small defects and real lighting variation; account for public vs private evaluation and registration requirements |
 | MVTec LOCO AD | Later extension | Study missing/wrongly positioned normal objects and logical constraints with its official evaluation conventions |
@@ -287,9 +294,11 @@ alarm precision         = pi * recall / (pi * recall + (1 - pi) * FPR)
 
 For an illustrative prevalence of 0.3%, recall 80%, and FPR 1%, these formulas give 6 missed defects, about 100 false alarms, and about 19% alarm precision per 10,000 inspected items. This is a scenario, not a measured result of this project. Show several prevalence and error-cost assumptions rather than claiming unmeasured savings.
 
-## 6. Model and method portfolio
+## 6. Model families and comparisons
 
-The first release should contain a few representative families plus focused ablations. The remaining methods form a research backlog; they are not all prerequisites for junior applications. Budget classes below are relative planning estimates, not measured GPU hours.
+The first release should contain a few representative families plus focused ablations. The
+remaining methods form a research backlog. Budget classes below are relative planning estimates,
+not measured GPU hours.
 
 | Method | Scientific purpose | Implementation strategy | Priority / expected cost |
 |---|---|---|---|
@@ -559,29 +568,11 @@ Before a confirmatory comparison, choose one primary claim:
 
 Use the existing “improve at least two of three development categories” rule only as an exploratory selection heuristic. Confirm the selected result on independent evidence. Do not require every valid experiment to win, and do not keep searching until a p-value crosses 0.05.
 
-## 11. What the project should achieve for junior applications
+## 11. Research acceptance criteria
 
-The project should let an interviewer verify that you can reason from a problem to a measurement, an implementation, and a justified conclusion. In the current phase, research engineering can demonstrate that ability without a service or UI.
-
-### Readiness levels
-
-| Level | Evidence required | What it demonstrates |
-|---|---|---|
-| **Credible research baseline** | Correct evaluator and thresholds; a reference reproduction; useful trivial baselines; clean, fully identified runs; one command or notebook path that works | You can build and validate an ML experiment |
-| **Strong junior portfolio** | Several distinct model families; at least one controlled improvement study; uncertainty and error analysis; confirmation beyond development categories; resource measurements; case book | You can diagnose failure and make evidence-based technical choices |
-| **Research-oriented extension** | A deeper mechanism study, new setting, or carefully justified method variant with broad confirmation and clear related work | You can formulate and investigate a research question independently |
-
-A strong junior version should meet the second level. An exceptionally high AUROC on one convenient category is not an adequate replacement for those artifacts. Conversely, a negative or mixed result can still be strong evidence if the method, controls, and explanation are sound.
-
-### Role-specific emphasis
-
-| Role | Emphasize in the same project | Evidence to show |
-|---|---|---|
-| Junior ML Engineer | Correct training/evaluation pipelines, profiling, memory-aware algorithms, reproducibility | Shared runner, bounded-memory implementation, save/load parity, environment and run manifests |
-| Junior AI Engineer | Integrating pretrained models, understanding tensor/token interfaces, choosing methods under constraints | CNN/DINO adapter, controlled reference comparison, feature inspection, resource/accuracy decisions |
-| Junior Data Scientist | Problem framing, leakage control, uncertainty, hypothesis testing, operational tradeoffs | Calibration study, paired intervals, category-level analysis, prevalence/cost scenarios, negative results |
-
-A full backend/frontend would demonstrate additional skills later, but it is not a criterion in this research plan. Likewise, adding an LLM or vision-language model is useful only if it answers a defined question such as target-data cold start.
+Assess the research release through traceable experiments, independent checks, and reproducible
+outputs. A negative or mixed result remains useful when the controls, uncertainty, and limits
+of the conclusion are documented.
 
 ### Definition of done for the research release
 
@@ -595,11 +586,13 @@ A full backend/frontend would demonstrate additional skills later, but it is not
 - [ ] A frozen recipe is evaluated beyond the categories used for development.
 - [ ] At least 15 diagnostic cases cover all development categories, normal false positives, missed defects, and at least four failures of the selected model.
 - [ ] A reader can regenerate tables and figures from saved results and reproduce one small end-to-end run from a fresh environment.
-- [ ] The README, abstract, and resume claims accurately distinguish completed work from plans and measured gains from hypotheses.
+- [ ] The README, abstract, and research report accurately distinguish completed work from plans and measured gains from hypotheses.
 
-No single accuracy threshold is required for portfolio readiness. Set real operating requirements only when a real application supplies the defect costs, throughput, and acceptable false alarms. Until then, use explicit research targets and disclose unmet ones.
+Set operating requirements from the application's defect costs, throughput, and acceptable
+false-alarm rate. For research comparisons, pre-register decision criteria and report unmet
+criteria alongside the measured results.
 
-## 12. Portfolio artifacts and communication
+## 12. Research deliverables and reporting
 
 The following paths are **proposed deliverables**, not files claimed to exist today:
 
@@ -627,28 +620,19 @@ Follow the existing attribution rules for any case images or artifacts; the code
 
 Use fixed visualization scales where comparison requires them. Independently stretching every heatmap can make a normal image look as anomalous as a defective image. A score percentile is also not automatically a probability that the item is defective.
 
-### A clear interview narrative
+### Reporting structure
 
-Explain one chain of evidence in five minutes:
+Organize each study around its question, protocol, controls, measured results, and limits:
 
-1. The task supplies normal training images and needs both image decisions and defect localization.
-2. A simple baseline revealed a shortcut or a surprising weakness in a stronger method.
-3. Reference checks ruled out, or identified, implementation errors.
-4. One controlled change addressed a specific failure mechanism.
-5. The result improved a stated metric or resource cost, with uncertainty and known regressions.
-6. Confirmation showed where the conclusion did and did not transfer.
+1. Define the task, data partitions, and permitted training data.
+2. Establish a baseline and describe the observed failure mechanism.
+3. Report reference checks and any implementation differences.
+4. Isolate the method change and state its pre-registered decision rule.
+5. Quantify metric and resource effects, uncertainty, and category regressions.
+6. Report independent confirmation and the scope within which the conclusion holds.
 
-Be able to answer: Why not use a supervised detector? What data selected the threshold? Why does high AUROC coexist with poor recall? What does each seed change? Why does a memory bank exceed the size of the model weights? How do you know the `k` experiment changed anything? What does a confidence interval represent? What would falsify your preferred explanation?
-
-### Resume templates — replace placeholders only with measured evidence
-
-> Built a reproducible normal-only visual anomaly detection benchmark across **[N] categories**, comparing **[K] model families** with independent calibration, paired uncertainty estimates, and reference-validated metrics.
-
-> Implemented bounded-memory patch retrieval, reducing peak host memory from **[A] to [B] GB** while changing AU-PRO@0.05 by **[delta, interval]** under a fixed memory-bank budget.
-
-> Investigated the gap between anomaly ranking and fixed-threshold decisions; **[change]** improved recall from **[A] to [B]** at **[reported calibration target and observed FPR]**, with confirmation on **[held-out scope]**.
-
-If the best result is negative, describe the finding directly: “Showed that [hypothesis] did not generalize to [scope], using [control/evidence], and identified [measured limitation].” Do not invent saved inspection costs, deployed users, production latency, or benchmark leadership.
+State which data selected the models and thresholds, what each seed changes, and which costs
+are included. Report negative and mixed results alongside improvements.
 
 ## 13. First ten work items
 

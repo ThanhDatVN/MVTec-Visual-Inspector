@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Refocus the historical review on technical findings, research acceptance criteria, and reporting.
 - Rework the GitHub overview with an English/Vietnamese reading path, explicit score scales,
   development versus held-out evaluation, and a CPU-only quick start.
 - Add architecture, configuration, notebook and development guides; correct stale Kaggle and

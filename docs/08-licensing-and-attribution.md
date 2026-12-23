@@ -16,7 +16,7 @@ Three obligations:
 | Clause | Obligation | What it means here |
 |--------|-----------|--------------------|
 | **BY** — Attribution | Credit the creators, link the license, indicate changes | The attribution block is maintained in `ATTRIBUTION.md`; carry it into any published model card, demo, or output containing dataset imagery |
-| **NC** — NonCommercial | No use primarily aimed at commercial advantage or monetary compensation | No commercial deployment, no paid demo, no use in a product, no consulting deliverable. A portfolio project or coursework is fine. |
+| **NC** — NonCommercial | No use primarily aimed at commercial advantage or monetary compensation | No commercial deployment, no paid demo, no use in a product, no consulting deliverable. |
 | **SA** — ShareAlike | Adaptations must be distributed under the same license | See §3 — this is the clause that requires thought |
 
 ---
