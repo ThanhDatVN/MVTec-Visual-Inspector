@@ -9,9 +9,9 @@ reports it links to hold the details and the raw tables.
 **Result.** The final system, **v6**, scores AU-PRO@0.05 **62.97 / 60.73**, SegF1 **53.76 /
 51.67** and ClassF1 **79.28 / 79.45** on MVTec AD 2 `test_private` / `test_private_mixed`, the
 splits only MVTec's server can score. That is 25 AU-PRO points and 27–29 SegF1 points above the
-project's first submission (v1). It meets the pre-registered bar (H5) on both splits. Its SegF1
+project's first submission (v1). Its SegF1
 equals that of the VAND 3.0 challenge winner and is 3–4 points below the VAND 4.0 winner. The
-system was built and run on a laptop GPU with 4 GB of memory.
+comparison uses the recorded server scores.
 
 | | AU-PRO@0.05 private / mixed | SegF1 private / mixed | ClassF1 private / mixed |
 |---|---|---|---|
@@ -33,7 +33,7 @@ plots metrics only. See [ATTRIBUTION.md](../ATTRIBUTION.md).
 
 ## Contents
 
-1. [Problem and constraints](#1-problem-and-constraints)
+1. [Problem](#1-problem)
 2. [Data and protocol](#2-data-and-protocol)
 3. [Metrics](#3-metrics)
 4. [The final system (v6)](#4-the-final-system-v6)
@@ -47,25 +47,17 @@ plots metrics only. See [ATTRIBUTION.md](../ATTRIBUTION.md).
 
 ---
 
-## 1. Problem and constraints
+## 1. Problem
 
 **Task.** A model is fitted on images of normal parts only. At test time it returns an image score
 `s(x)` and a pixel map `m(x)`. It also returns an operating decision: either an image threshold,
 or a binary mask for the AD 2 server. Defects are not seen in training. This is the cold-start
 setting of a new production line, where defective samples are rare and of unknown kinds.
 
-**Constraints that shaped every design choice.**
-
-| constraint | consequence |
-|---|---|
-| Laptop GPU: RTX 3050, **4 GB** VRAM, 16 GB RAM; Kaggle T4 for batch studies | Training-free retrieval models (memory-bank kNN) and frozen backbones. Bounded-memory feature paths. ViT-7B-class models are out. |
-| MVTec data is CC BY-NC-SA 4.0 | No dataset bytes in git: a CI job scans the **whole history**. No published image or overlay. Maps stay local. |
-| Small calibration sets (8–136 normals per category) | Thresholds from a conservative rank with an explicit floor `1/(n+1)` (ADR-7, ADR-9). Never a nominal 1% that cannot be met. |
-| Two server submissions in total | Every claim about held-out data was pre-registered: the decision rule was committed and pushed before the run. Development data are labelled as such. |
-
-**No accuracy target.** Targets chosen before the achievable range is known are guesses. The
-project instead fixed *decision rules* in advance: when a change is adopted and when a hypothesis
-counts as confirmed.
+The implementation separates fitting, validation calibration, development comparisons, and
+private-server evaluation. Configurations and run records identify which data and model settings
+produced each result. Dataset pixels and fitted banks remain local; published evidence consists
+of numerical results and authored plots.
 
 ## 2. Data and protocol
 
@@ -335,7 +327,7 @@ images in the bank. Calibration and test sets are held fixed.*
   890 / 957 ms on the CPU (E8 §3). The [Pareto table](figures/pareto.md) gives accuracy against
   latency for the VisA ladder.
 - **v6** costs ~2 s per image for the DINOv3 component (2.7 GB VRAM) plus the WRN50 pass. The v5
-  export of the eight categories took about 9.5 h on the laptop. The head adds milliseconds on the
+  export of the eight categories took about 9.5 h in the recorded run. The head adds milliseconds on the
   CPU.
 
 ## 6. Technical analysis
@@ -542,13 +534,12 @@ docstrings.
 
 ## Appendix A: identifiers used in code and reports
 
-Code comments and reports cite decisions and findings by identifier. The full texts are the
-research documents in [docs/](../docs/README.md): the decision log
-([docs/07](../docs/07-risks-and-decisions.md)), the experiment plan with every pre-registered rule
-([docs/11](../docs/11-experiment-plan.md)), the external review
-([docs/13](../docs/13-project-review-and-research-roadmap.md)) and the open-problems register
-([docs/14](../docs/14-open-problems-and-remedies.md)). Each pre-registration is a commit made before
-the run it governs, so the git history verifies it.
+Code comments and reports cite decisions and findings by identifier. The
+[documentation](../docs/README.md) describes the [method decisions](../docs/07-method-decisions.md),
+[experiment records](../docs/11-experiment-records.md),
+[implementation validation](../docs/13-validation.md), and
+[observed limitations](../docs/14-observed-limitations.md). Run specifications and recorded
+results retain their original source and configuration identifiers.
 
 **Decisions (ADR).**
 
@@ -558,10 +549,10 @@ the run it governs, so the git history verifies it.
 | 2 | The three study categories |
 | 3 | AD 2 `test_public` is a development set, not a held-out one |
 | 4 | Own implementations for the model ladder; anomalib only as a comparator |
-| 5 | No accuracy target; decision rules fixed in advance |
+| 5 | Recorded comparison criteria and data roles |
 | 6 | No default train-time augmentation |
 | 7 | OP-FPR1 targets the achievable rate `1/(n+1)` when 1% is unattainable |
-| 8 | VisA as the immediately available working dataset |
+| 8 | VisA official splits and validation carving |
 | 9 | The operating threshold is a conservative split-conformal rank with a strict `>` |
 | 10 | Protocol v2: development and confirmation roles, frozen before inspection |
 | 11 | Confirmation v1: frozen recipe (PatchCore, 640 px, 10k bank) and analysis |

@@ -1,6 +1,6 @@
 # 01 · P2 — Tier 0 floors and Gate G2: is the evaluation code correct?
 
-Phase P2 of [docs/04](../docs/04-roadmap.md). Tier 0 exists to settle two questions before any
+Phase P2 of [docs/04](../docs/04-workflow.md). Tier 0 exists to settle two questions before any
 respectable method runs: **is the evaluation code correct**, and **is any category trivially
 separable**. Both were answered, and a third finding appeared that changes the protocol.
 
@@ -59,7 +59,7 @@ about 5% for `n = 19`. The report would have claimed 1% while the system deliver
 that, and the gap would have been invisible because the realized FPR looks like an ordinary
 distribution-shift effect.
 
-Resolved in [ADR-7](../docs/07-risks-and-decisions.md#adr-7--op-fpr1-targets-the-achievable-rate-not-1):
+Resolved in [ADR-7](../docs/07-method-decisions.md#adr-7--finite-sample-calibration):
 the operating point is now set per category at its achievable floor, computed from the
 distribution-free order statistic, with the expected rate recorded in the threshold's provenance.
 `strict=True` refuses an unachievable target rather than clamping it silently.

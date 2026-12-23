@@ -26,7 +26,7 @@ def test_notebooks_exist():
     assert NOTEBOOKS, "no notebooks found; run scripts/report_build_notebooks.py"
     names = {p.name for p in NOTEBOOKS}
     assert names == {
-        "01_laptop_data_and_eda.ipynb",
+        "01_data_and_eda.ipynb",
         "02_visa_gpu_experiments.ipynb",
         "03_mvtec_ad2_pipeline.ipynb",
         "04_results_and_figures.ipynb",

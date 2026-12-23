@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replace planning notes with method, workflow, validation, and experiment-record documentation;
+  remove personal resource allocations and schedules from the public overview and notebooks.
 - Refocus the historical review on technical findings, research acceptance criteria, and reporting.
 - Rework the GitHub overview with an English/Vietnamese reading path, explicit score scales,
   development versus held-out evaluation, and a CPU-only quick start.

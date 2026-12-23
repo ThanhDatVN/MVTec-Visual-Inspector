@@ -13,15 +13,14 @@ PatchCore baselines, robustness under changing illumination, and a DINOv3 + Patc
 [Results](#results) · [Quick start](#quick-start) · [Architecture](docs/architecture.md) ·
 [Final report](reports/00-final-report.md) · [Reproduction](#reproduce-the-research)
 
-## At a glance
+## Features
 
-- **Question:** how far can normal-only defect detection go under limited compute and changing lighting?
-- **Evidence:** experiments on VisA, MPDD and MVTec AD 2, with decision rules recorded before
-  their corresponding runs and two submissions to MVTec's evaluation server.
+- **Detection and localization:** models fitted on normal images produce image scores,
+  native-resolution anomaly maps, and calibrated binary decisions.
+- **Evaluation:** recorded experiments on VisA, MPDD and MVTec AD 2, including two submissions
+  to MVTec's private evaluation server.
 - **Implementation:** a Python package, a shared experiment runner, four generated notebooks,
   an HTTP service and a Gradio demo for exported detectors.
-- **Compute:** the final AD 2 pipeline used an RTX 3050 with 4 GB VRAM; the VisA GPU sweeps used
-  a remote Tesla T4. See the [compute record](reports/00-final-report.md#56-robustness-data-efficiency-and-cost-visa-development).
 
 ## Results
 
@@ -127,9 +126,9 @@ The [notebooks](notebooks/README.md) provide the same workflow in reading order:
 
 | Notebook | Purpose | Requirements |
 |---|---|---|
-| [01 · Data and EDA](notebooks/01_laptop_data_and_eda.ipynb) | Download, audit, inspect data, run initial baselines | VisA; GPU for PatchCore cells |
+| [01 · Data and EDA](notebooks/01_data_and_eda.ipynb) | Download, audit, inspect data, run initial baselines | VisA; GPU for PatchCore cells |
 | [02 · VisA experiments](notebooks/02_visa_gpu_experiments.ipynb) | Sweeps, robustness, comparator and MPDD transfer | VisA / MPDD, CUDA; dry run by default |
-| [03 · MVTec AD 2](notebooks/03_mvtec_ad2_pipeline.ipynb) | Confirmation, fusion, mask rules and v6 export | AD 2, CUDA, substantial compute; heavy steps disabled by default |
+| [03 · MVTec AD 2](notebooks/03_mvtec_ad2_pipeline.ipynb) | Confirmation, fusion, mask rules and v6 export | AD 2, CUDA; model execution disabled by default |
 | [04 · Results and figures](notebooks/04_results_and_figures.ipynb) | Inspect committed tables and regenerate figures | CPU; no dataset or model weights |
 
 ## How the final system works
@@ -160,7 +159,7 @@ See the [architecture guide](docs/architecture.md) for module responsibilities a
 | `configs/` | Dataset, model and recipe YAML files | [Configuration guide](configs/README.md) |
 | `scripts/` | Experiment orchestration, analysis and export commands | [Script index](scripts/README.md) |
 | `notebooks/` | Four generated drivers of package/script code | [Notebook guide](notebooks/README.md) |
-| `docs/` | Protocol, metrics, decisions and research plans | [Document index](docs/README.md) |
+| `docs/` | Protocol, metrics, method decisions and reproduction workflow | [Document index](docs/README.md) |
 | `reports/` | Final report, experiment reports and committed numerical evidence | [Experiment register](reports/README.md) |
 | `tests/` | Unit, leakage, metric-reference and dataset-exclusion checks | [Development guide](CONTRIBUTING.md) |
 | `data/`, `artifacts/` | Local datasets and generated outputs; only data manifests are tracked | [Data policy](ATTRIBUTION.md) |

@@ -3,7 +3,7 @@
 **Development study, exploratory.** Three development categories (`pcb1`, `macaroni2`,
 `capsules`), the frozen recipe (PatchCore, WRN50-2 layer2+3, 640 px, fixed 10 k bank,
 candidate fraction 0.1), fitted on nested random subsets of the training normals. Planned in
-[docs/13 §7 E09](../docs/13-project-review-and-research-roadmap.md); 45 subset runs plus the 9
+[docs/13 §7 E09](../docs/13-validation.md); 45 subset runs plus the 9
 full-data runs, all at implementation `784f13e0bd4b` (commit `6858bfc`). Raw table:
 [studies/e09/data_efficiency.csv](studies/e09/data_efficiency.csv).
 

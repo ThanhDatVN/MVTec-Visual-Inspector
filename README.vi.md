@@ -14,14 +14,13 @@ chiếu sáng và hệ thống kết hợp DINOv3 + PatchCore.
 
 Trong kiểm tra chất lượng công nghiệp, ảnh bình thường thường dễ thu thập hơn ảnh lỗi.
 Dự án khảo sát khả năng học từ ảnh bình thường, sau đó chấm điểm bất thường cho từng ảnh
-và xác định vùng lỗi ở mức pixel, với giới hạn tài nguyên và điều kiện chiếu sáng thay đổi.
+và xác định vùng lỗi ở mức pixel, bao gồm đánh giá trong điều kiện chiếu sáng thay đổi.
 
 - **Dữ liệu:** VisA, MPDD và MVTec AD 2.
 - **Phương pháp:** baseline đơn giản, PatchCore, kiểm tra độ bền vững và kết hợp đặc trưng DINOv3.
 - **Đánh giá:** ghi quy tắc quyết định trước các thí nghiệm tương ứng; phân biệt tập phát triển,
   tập xác nhận và kết quả từ máy chủ đánh giá riêng của MVTec.
 - **Sản phẩm:** package Python, bộ chạy thí nghiệm, bốn notebook, báo cáo, API FastAPI và demo Gradio.
-- **Phần cứng:** pipeline AD 2 cuối cùng chạy trên RTX 3050 4 GB; các đợt quét VisA dùng Tesla T4 từ xa.
 
 ## Kết quả
 
@@ -121,9 +120,9 @@ Ghi kết quả chạy mới vào `artifacts/` để giữ nguyên bằng chứn
 
 | Notebook | Nội dung | Điều kiện |
 |---|---|---|
-| [01 · Dữ liệu và EDA](notebooks/01_laptop_data_and_eda.ipynb) | Tải, kiểm tra, khảo sát dữ liệu và baseline | VisA; GPU cho các cell PatchCore |
+| [01 · Dữ liệu và EDA](notebooks/01_data_and_eda.ipynb) | Tải, kiểm tra, khảo sát dữ liệu và baseline | VisA; GPU cho các cell PatchCore |
 | [02 · Thí nghiệm VisA](notebooks/02_visa_gpu_experiments.ipynb) | Quét cấu hình, robustness, đối chiếu thư viện, MPDD | VisA / MPDD, CUDA; mặc định chỉ in lệnh |
-| [03 · Pipeline AD 2](notebooks/03_mvtec_ad2_pipeline.ipynb) | Xác nhận, kết hợp bản đồ, quy tắc mask, xuất v6 | AD 2, CUDA, thời gian tính toán lớn; bước nặng mặc định tắt |
+| [03 · Pipeline AD 2](notebooks/03_mvtec_ad2_pipeline.ipynb) | Xác nhận, kết hợp bản đồ, quy tắc mask, xuất v6 | AD 2, CUDA; mặc định tắt thực thi mô hình |
 | [04 · Kết quả và biểu đồ](notebooks/04_results_and_figures.ipynb) | Đọc bảng đã lưu và tạo lại biểu đồ | CPU; không cần dữ liệu hoặc trọng số |
 
 ## Cấu trúc dự án
@@ -134,7 +133,7 @@ Ghi kết quả chạy mới vào `artifacts/` để giữ nguyên bằng chứn
 | [`configs/`](configs/README.md) | Cấu hình dữ liệu, mô hình và công thức thí nghiệm |
 | [`scripts/`](scripts/README.md) | Điều phối thí nghiệm, phân tích và xuất kết quả |
 | [`notebooks/`](notebooks/README.md) | Bốn notebook gọi package và script theo thứ tự nghiên cứu |
-| [`docs/`](docs/README.md) | Giao thức, định nghĩa metric, kế hoạch và nhật ký quyết định |
+| [`docs/`](docs/README.md) | Giao thức, metric, quyết định phương pháp và hướng dẫn tái lập |
 | [`reports/`](reports/README.md) | Báo cáo tổng hợp, báo cáo từng thí nghiệm và số liệu |
 | [`tests/`](CONTRIBUTING.md) | Kiểm thử chức năng, metric, rò rỉ split và loại trừ ảnh dữ liệu |
 | `data/`, `artifacts/` | Dữ liệu và đầu ra cục bộ; chỉ manifest dữ liệu được theo dõi bằng Git |

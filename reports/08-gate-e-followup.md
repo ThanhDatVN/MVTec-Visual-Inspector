@@ -1,7 +1,7 @@
 # 08 · E8 — Gate E follow-up: three seeds for the screening winners, and the deployment cost
 
 **Development evidence, pre-registered.** The family, the analysis and DR-1 made operational were
-written into [docs/11](../docs/11-experiment-plan.md) (Stage E, E8) and pushed (`e7c71b0`) before
+written into [docs/11](../docs/11-experiment-records.md) (Stage E, E8) and pushed (`e7c71b0`) before
 any of these runs. One Kaggle session (Tesla T4), 45 runs at implementation `fc9dbe93129d`, clean
 checkout: the 3-seed reference and four variants × 3 categories × 3 seeds. Seed-averaged image
 AUROC is compared with the reference on the same test images (paired, class-stratified bootstrap,
@@ -88,7 +88,7 @@ by about the size of WideResNet50-2's weights, and fell back to ~550 MB at irreg
 cause: `FeatureExtractor`'s forward hooks closed over the extractor, so extractor → model → hook →
 extractor formed a reference cycle that reference counting cannot free. A finished run's backbone
 (and its last feature maps) stayed on the GPU until Python's cycle collector happened to run, and
-each later run's peak included it. Reproduced on the laptop: before the fix four consecutive
+each later run's peak included it. Reproduced in the affected configuration: before the fix four consecutive
 extractors left 301, 596, 890 and 1,183 MB allocated; after it, 8 MB each time. The hooks now
 hold only the feature dict, the dict is cleared after each batch, and a regression test drops an
 extractor with the collector disabled.

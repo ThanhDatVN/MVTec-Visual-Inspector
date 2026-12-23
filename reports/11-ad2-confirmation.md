@@ -1,10 +1,10 @@
 # 11 · E13 — Confirmation v2 on MVTec AD 2: the candidate recipe is not confirmed
 
-**Pre-registered** in [ADR-13](../docs/07-risks-and-decisions.md), committed and pushed (`e39e5fd`)
+**Pre-registered** in [ADR-13](../docs/07-method-decisions.md), committed and pushed (`e39e5fd`)
 before any MVTec AD 2 archive was downloaded. Candidate recipe v2 (`layer2` features at 960 px,
 from E8) against recipe v1 (`layer2+layer3` at 640 px), both unchanged, on all eight AD 2
 categories, seeds 0–2, plus pixel-PCA and colour-histogram floors: **64 runs, none failed**, on
-the laptop (RTX 3050), implementation `af89b5297f4d`, from a clean worktree. Each category is
+an RTX 3050, implementation `af89b5297f4d`, from a clean worktree. Each category is
 fitted on `train/good`, calibrated on its own `validation/good`, and evaluated once on
 `test_public`. The analysis is the committed script's output, unedited:
 [studies/ad2-confirmation/confirmation.md](studies/ad2-confirmation/confirmation.md).
@@ -75,7 +75,7 @@ rate is 0–8% on seven categories — about what it was on all normals — and 
 where the shift is not one global exposure and focus statistics see. The refusals also reach defective images (up to 90% on `rice`), so on AD 2
 the guards would send most of some categories to manual review — honest, but not a detector.
 
-## What follows
+## Interpretation
 
 - **v1 remains the recipe; v2 is not adopted** (negative results #17).
 - **AD 2 `test_public` is now development data.** Anything changed in response to these numbers

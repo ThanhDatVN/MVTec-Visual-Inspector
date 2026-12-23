@@ -7,7 +7,7 @@ They contain no model implementation. Start with notebook 04 if you only want to
 
 | Order | Notebook | What it does |
 |---|---|---|
-| 01 | [Data acquisition and EDA](01_laptop_data_and_eda.ipynb) | Download VisA, audit splits, inspect resolution and run initial floors/PatchCore |
+| 01 | [Data acquisition and EDA](01_data_and_eda.ipynb) | Download VisA, audit splits, inspect resolution and run initial floors/PatchCore |
 | 02 | [VisA GPU experiments](02_visa_gpu_experiments.ipynb) | Reference, ablations, follow-up, autoencoder, anomalib comparator, MPDD and robustness |
 | 03 | [MVTec AD 2 pipeline](03_mvtec_ad2_pipeline.ipynb) | Confirmation, component models, fusion, mask rules, learned head and submission exports |
 | 04 | [Results and figures](04_results_and_figures.ipynb) | Read committed result tables and regenerate the report figures without datasets |

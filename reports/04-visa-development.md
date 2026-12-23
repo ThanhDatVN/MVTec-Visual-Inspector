@@ -26,7 +26,7 @@ uncorrected scoring and threshold (protocol v1).
    0.702 → 0.890 on `macaroni2` and 0.661 → 0.910 on `capsules`, and AU-PRO@0.05 to 0.85–0.88 on
    all three. A bank fixed at 10,000 entries matches a bank that grows with the pixel count to
    within 0.007 AUROC. Over 3 seeds the 640 px / fixed-bank configuration reaches 0.979 ± 0.001,
-   0.884 ± 0.005 and 0.919 ± 0.006 image AUROC, with ~4 GB peak host memory on the laptop.
+   0.884 ± 0.005 and 0.919 ± 0.006 image AUROC, with ~4 GB peak host memory.
    Development categories (E04, §7).
 1. **E00 — reference agreement: met on tensors.** Our PatchCore reproduces anomalib v2.3.0's patch
    scores and re-weighted image scores on identical inputs to float32 tolerance; the coreset
@@ -496,18 +496,11 @@ points of FPR; single-point differences in this table are within that granularit
   do with this data.
 - **E04 stops at 640 px, and only the 640 px / fixed-bank row has 3 seeds.** Native resolution
   (≈ 1,400–1,500 px) is open: at a 10% candidate pool it would need ~4× the host memory measured
-  at 640 px, so it needs a smaller pool or tiling on this laptop.
+  at 640 px. Those native-resolution configurations were not evaluated in this study.
 
-## 10. Next
+## 10. Subsequent evaluation
 
-1. ~~Re-run PatchCore at 640 px with a fixed 10 k bank on 3 seeds, and repeat E02b and the
-   calibration diagnostics on it~~ — done, §7.
-2. The `pcb1` calibration failure is now the main open problem; neither resolution nor a 7x larger calibration pool (E03b) fixes it.
-   Candidates, each testable on stored predictions: calibrating on the object region only;
-   a background-debris-aware score (the region plus a minimum-area rule for background peaks);
-   and reporting a conformal bound together with the tail test, so a deployment sees the
-   exchangeability failure instead of a silently wrong rate.
-3. A longer CAE schedule, scored with a top-k rule chosen on validation normals only, to establish
-   whether the reconstruction rung is budget-limited.
-4. Freeze the confirmation recipe (PatchCore 640 px, fixed 10 k bank) in an ADR, then run the nine
-   confirmation categories once.
+The development studies are followed by the [K1 comparisons](07-kaggle-studies.md),
+[held-out VisA confirmation](09-visa-confirmation.md), [MPDD transfer](10-mpdd-transfer.md),
+and [AD 2 confirmation](11-ad2-confirmation.md). Each report distinguishes its own data role
+and recorded settings from these exploratory comparisons.

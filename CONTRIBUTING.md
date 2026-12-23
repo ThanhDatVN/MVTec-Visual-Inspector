@@ -1,7 +1,7 @@
 # Development guide
 
 [Project overview](README.md) · [Architecture](docs/architecture.md) ·
-[Configuration](configs/README.md) · [Research protocol](docs/01-charter-and-protocol.md)
+[Configuration](configs/README.md) · [Research protocol](docs/01-evaluation-protocol.md)
 
 ## Set up
 

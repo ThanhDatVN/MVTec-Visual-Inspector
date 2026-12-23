@@ -1,6 +1,6 @@
 # 02 · P3 — First results on real data (VisA, protocol v1, superseded)
 
-Stages A–C of [the run register](../docs/11-experiment-plan.md), executed on the laptop
+Stages A–C of [the run register](../docs/11-experiment-records.md), executed with the recorded configuration
 (RTX 3050, 4 GB) against VisA's official one-class split. These are the project's **first numbers
 on real data**; everything before this was on synthetic fixtures and proved only that the code was
 correct.
@@ -9,7 +9,7 @@ Categories: `pcb1`, `macaroni2`, `capsules`. Dataset: VisA © Amazon, CC BY 4.0 
 [ATTRIBUTION.md](../ATTRIBUTION.md).
 
 > **Status: protocol v1, exploratory.** An external review
-> ([docs/13](../docs/13-project-review-and-research-roadmap.md)) found defects that affect the
+> ([docs/13](../docs/13-validation.md)) found defects that affect the
 > model numbers in §3–§4: the operating threshold used a `ceil` rank and a non-strict `>=`
 > decision that can overshoot the requested false-alarm rate (F01); the PatchCore neighbour
 > setting did not enter the patch score (F02); the image-score re-weighting differed from the
@@ -51,7 +51,7 @@ exception carved into them for one dataset.
 within-split duplicates, every anomalous test image has a mask. Validation carved from train with
 seed 0; assignment digests recorded. **Gate A passes.**
 
-## 2. Stage A — the resolution decision, and a correction to the plan
+## 2. Stage A — resolution and memory measurements
 
 ### 2.1 VisA defects are far smaller than the standard protocol assumes
 
@@ -112,16 +112,10 @@ patches per image:
 | 1024×780 | 12,544 | 9.6 M | 19.7 GB |
 | **1404×1070** | **23,584** | **18.1 M** | **37.1 GB** |
 
-This laptop has 16.3 GB total and 7.8 GB free. A Kaggle session has ~30 GB. **Native-resolution
-PatchCore fits in neither**, and the forward pass being cheap is irrelevant to that.
-
-**Consequence for the plan.** The v1 implementation accumulated all patches before subsampling,
-so the extraction peak, not the coreset, was what bound. Native-resolution PatchCore requires
-**per-image patch subsampling during extraction**. That was a concrete, measured engineering
-requirement that the plan did not previously contain, and it replaced "tiling for VRAM" as the
-Tier 5 priority. *Protocol v2 implements it* (`candidate_fraction`, per-image random candidates,
-logged `bank_requested` / `bank_effective` / `bank_capped`); end-to-end memory at native
-resolution is still to be measured stage by stage (review F07, E04).
+The v1 implementation accumulated all patches before subsampling. Protocol v2 samples
+candidates per image during extraction (`candidate_fraction`) and records
+`bank_requested`, `bank_effective`, and `bank_capped`. The forward-pass and full-patch-matrix
+measurements above describe different pipeline stages; neither alone measures end-to-end usage.
 
 Meanwhile the PatchCore configuration runs at a reduced resolution, and the region table in §2.1
 says how many regions fall below one input pixel there — an exposure, not a measured loss.

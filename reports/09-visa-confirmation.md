@@ -1,7 +1,7 @@
 # 09 · E12 — Confirmation v1 on nine held-out VisA categories
 
 The recipe, the comparators, the hypotheses, the dataset-level decision rule and the analysis
-script were committed and pushed in [ADR-11](../docs/07-risks-and-decisions.md) (commit
+script were committed and pushed in [ADR-11](../docs/07-method-decisions.md) (commit
 `4ff5a6f`) **before** any run on these categories. Every run below comes from a clean worktree at
 that commit (implementation id `a2d2dcd0c230`), `role = confirmation`, and was run once. Nothing
 was rerun or retuned. The generated output of the frozen analysis is

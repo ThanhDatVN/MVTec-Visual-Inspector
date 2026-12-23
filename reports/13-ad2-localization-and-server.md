@@ -5,7 +5,7 @@ S1 put recipe v1 on MVTec's server at AU-PRO@0.05 37.64 / 35.11, SegF1 26.42 / 2
 half of the challenge systems. This report takes each server metric apart, surveys what the
 published systems do, rebuilds the pipeline where the evidence says the loss is, and freezes the
 result as candidate v4 for the project's second and last submission
-([ADR-15](../docs/07-risks-and-decisions.md)). v4 was superseded before any upload by v5
+([ADR-15](../docs/07-method-decisions.md)). v4 was superseded before any upload by v5
 (ViT-H+, ADR-16, §8) and v5's maps by the learned fusion head of E23 (v6, ADR-17, §11), which is
 what was submitted. The server scored v6 at AU-PRO@0.05 62.97 / 60.73, SegF1 53.76 / 51.67 and
 ClassF1 79.28 / 79.45 (§12).
@@ -99,12 +99,12 @@ first four categories against 0.535).
 (All captures — the mixed-lighting proxy. On `regular` captures, the private proxy, v4 reaches
 AU-PRO 0.581 and SegF1 0.595.)
 
-## 6. Candidate v4 and its held-out test
+## 6. Candidate v4 configuration
 
 Frozen in [`candidate-v4-fusion.yaml`](../configs/recipes/candidate-v4-fusion.yaml) by ADR-15,
 committed and pushed (`7401c9d`) before the export; one global setting, no per-category choice.
-Pre-registered (H5): AU-PRO ≥ v1 + 10 and SegF1 ≥ v1 + 20 on both private splits, ClassF1 not below
-v1. Server result: **pending the owner's upload**.
+v4 was superseded before submission by v5 and then the final v6 system. The recorded S2
+server result for v6 appears in §12.
 
 ## 8. E21b — the remaining weaknesses, attacked one by one
 
@@ -142,33 +142,18 @@ from normal surface any better.
 
 All three are recorded as negative results (37–39). Together with E21b they leave the post-hoc
 space largely explored for these maps: what remains is a better map, which in the published
-record means training (§10).
+record includes learned map fusion (§10).
 
-## 10. Literature for what remains, and the one lever left
+## 10. Fusion-head formulation
 
-| weakness | what the literature does | applicable here? |
-|---|---|---|
-| `can`, thin defects on reflective metal | multi-light capture (photometric stereo; M2AD, arXiv:2505.10996), paired well-lit/low-light images | needs acquisition changes, not a model change |
-| AU-PRO below trained systems | INP-Former reconstruction (RoBiS, ISVL), ISVL++'s segmentation head trained on synthetic anomalies over DINOv3 features (VAND 4.0, 58.31 SegF1) | yes, in a light form (below) |
-| threshold choice | MEBin per-image binarization (AnomalyNCD), synthetic anomalies for thresholds (ISVL++, anomalib), TTT4AS per-image SVM | TTT4AS assumes every image is anomalous (its gains are on anomalous images only); per-category thresholds lost out of sample here (E21b) |
-| transductive scoring | MuSc (mutual scoring among test images), test-time adaptation | outside this protocol (fit on training normals only) |
-| bigger features | DINOv3 ViT-7B at full resolution (DL-SubspaceAD) | beyond a 4 GB card |
-
-**Proposed here, run as E23 (§11): a learned fusion head trained on synthetic anomalies.** The v5 map is a fixed
-rule — mean of four block distances, maximum with WRN50, all equally weighted. A head of a few
-hundred parameters (logistic regression or a two-layer MLP on the five per-token distances, the
-four DINOv3 blocks and WRN50, plus their local 3×3 maxima) trained per category on synthetic
-defects (Perlin-shaped regions filled with displaced texture from the same image, and thin
-strokes) pasted on normal images held out of the bank would learn which blocks see which defects,
-output a probability with a natural 0.5 threshold, and keep one procedure for all categories. It
-is ISVL++'s idea without its reconstruction network. Cost on the RTX 3050: per-block maps for
-held-out and synthetic images (~3 h with ViT-H+), then seconds to train; it is a new candidate and
-would need its own development round before a submission.
+E23 compares fixed map fusion with a per-category logistic head. Training pixels come from
+held-out normal images and synthetic defects made from displaced texture and thin strokes.
+The evaluated variants use either separate DINOv3 block maps plus WRN50 or the two component
+maps, with local 3×3 maxima as additional features. Section 11 reports the measured outcomes.
 
 ## 11. E23 — the learned fusion head, and candidate v6 (ADR-17)
 
-Run as proposed in §10, under the rule and two amendments of docs/11 Stage K′, all committed
-before the full result. Per category: both v5 components fitted on seven eighths of `train/good`
+Per category, both v5 components were fitted on seven eighths of `train/good`
 (`scripts/ad2_e23_head_features.py`); the held-out eighth, each image also with three synthetic defects
 (`src/inspector/data/synthetic_defects.py`: value-noise blobs filled with displaced texture of
 the same image, and thin strokes), gives the head's training pixels; a logistic head per category
@@ -185,7 +170,7 @@ defects does not put real ones on the same side of one threshold, so their own m
 rule by half. The server scores the maps (AU-PRO) and the masks (SegF1, ClassF1) from separate
 files, so the amendment pre-registered a **hybrid**: the head's maps with v5's masks. The
 five-input hybrid fails its per-category guard (`vial` −0.055 on all captures against −0.05
-allowed) and would also need ten GPU hours to refit the per-block banks; the two-input hybrid
+allowed); the two-input hybrid
 meets its rule and is built on CPU from the component maps the v5 export kept.
 
 | category | v5 rule `regular` / all | two-input hybrid `regular` / all |
@@ -261,6 +246,6 @@ Uploaded once by the owner; MVTec's server shows means over the eight categories
 - **`vial`, `fruit_jelly`, `sheet_metal`** — 0.50 / 0.53 / 0.51 SegF1 against SuperADD's 64 / 68 / 56
   and RoBiS's 71 on `sheet_metal`. The four-category screen suggests ViT-H+ would add a few SegF1
   points on the transparent parts at twice the cost.
-- **AU-PRO** stays below the trained systems (RoBiS 67): DINOv3 tokens at 0.625 scale are 25 native
-  px. Native-scale tiles (2.5× the windows) and a trained reconstruction model (INP-Former) are the
-  next levers, both beyond the laptop for eight categories in one session.
+- **AU-PRO** stays below the trained systems (RoBiS 67). DINOv3 tokens at 0.625 scale are
+  25 native pixels; this result does not isolate the effect of token scale from the other
+  differences between those systems.

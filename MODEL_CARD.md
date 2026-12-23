@@ -2,7 +2,7 @@
 
 Structure after Mitchell et al., "Model Cards for Model Reporting" (FAT* 2019), from
 [the template](docs/templates/model-card.md). It describes the model the service and demo load: the
-recipe frozen in [ADR-11](docs/07-risks-and-decisions.md), fitted per VisA category. Every number
+recipe frozen in [ADR-11](docs/07-method-decisions.md), fitted per VisA category. Every number
 links to the report it comes from.
 
 ## Model details
@@ -44,7 +44,7 @@ Frozen in each artifact on that category's validation normals; the service never
 | `macaroni2` | 1.601 | 135 | 1% | 0.74% | **1.7%** | 0.39 |
 | `capsules` | 1.747 | 81 | 1% | 1.22% (1% unreachable, flagged) | **2.2%** | 0.54 |
 
-Rule: conservative rank `k = floor(α(n+1))`, strict `score > τ` ([ADR-9](docs/07-risks-and-decisions.md)).
+Rule: conservative rank `k = floor(α(n+1))`, strict `score > τ` ([ADR-9](docs/07-method-decisions.md)).
 The bound is marginal and assumes calibration and test normals are exchangeable. On these three
 categories they are not quite: capture-session debris sits in the test normals' upper tail
 ([development report](reports/04-visa-development.md) §4). The pixel threshold is the
@@ -116,7 +116,7 @@ Batch 1, 20 warm-up and 200 timed requests through the service path ([E8](report
 | Kaggle T4 | fp16 features | 640 | 90–102 ms per image in batch evaluation; not measured with this protocol | | | | |
 | AMD Ryzen 5 6600H, 6 threads | fp16 features | 640 | 890 ms | 957 ms | 1,034 ms | – | 1.5 GB |
 
-Fitting one category takes 92 s on the laptop GPU at 0.8 GB of VRAM and 3.8 GB of host memory.
+Fitting one category takes 92 s on the RTX 3050 at 0.8 GB of VRAM and 3.8 GB of host memory.
 
 ## Training data
 

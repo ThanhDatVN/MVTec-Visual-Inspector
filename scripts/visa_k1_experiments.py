@@ -20,7 +20,7 @@ The robustness grid (E08) is `scripts/visa_e08_robustness.py`. The analysis of t
         --mpdd-root data/raw/MPDD
     python scripts/visa_k1_experiments.py ... --dry-run      # list the planned runs, run nothing
 
-Host RAM, not VRAM, bounds the high resolutions: 960 and 1280 px need more than 16 GB.
+Run records include per-stage host and GPU memory measurements.
 """
 
 from __future__ import annotations

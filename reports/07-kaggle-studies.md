@@ -13,7 +13,7 @@ Dataset: VisA © Amazon, CC BY 4.0 — see [ATTRIBUTION.md](../ATTRIBUTION.md).
 ## Summary
 
 1. **The pipeline reproduces exactly.** The nine reference runs, repeated independently in each
-   session, produced bit-identical predictions; on different hardware (the laptop's RTX 3050)
+   session, produced bit-identical predictions; on different hardware (an RTX 3050)
    they agree within the seed spread.
 2. **Two levers still pay beyond the frozen recipe: resolution and feature level.** 960 px adds
    +0.058 / +0.062 image AUROC on `macaroni2` / `capsules` for twice the cost; `layer2` alone
@@ -74,8 +74,7 @@ reference (fit 45–82 s, 90–102 ms per image end to end, 3.3–4.5 GB peak RS
 defects are small relative to the frame: +0.06 to +0.08 image AUROC and +0.03 to +0.06 AU-PRO on
 `macaroni2` and `capsules`, with recall at the operating point up by 0.17–0.33. `pcb1` is
 saturated (seed 0: 0.978 → 0.990 at 960, 0.978 at 1280). 1280 px buys little over 960 px for 1.7× more
-cost. **Correction:** the host memory these need was estimated above 16 GB when the sweep was
-planned; measured, it peaks at 7.4 GB (960) and 11.5 GB (1280), within the laptop's 16 GB.
+cost. Measured host-memory peaks were 7.4 GB at 960 px and 11.5 GB at 1280 px.
 (An earlier version of this report also quoted 4.1–5.1 GB of GPU memory at these resolutions.
 Those records are not usable: until the fix described in [E8](08-gate-e-followup.md), every
 finished run left its backbone on the GPU until Python's cycle collector ran, so a run's recorded

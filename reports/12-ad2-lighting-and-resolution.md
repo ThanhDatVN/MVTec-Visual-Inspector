@@ -2,9 +2,9 @@
 
 E13 left recipe v1 with near-chance image AUROC on four AD 2 categories and 5–7× its false-alarm
 bound. This report takes the two failures apart on `test_public`, which is development data from
-E13 on, and screens the remedies written down in [docs/11](../docs/11-experiment-plan.md)
+E13 on, and screens the remedies written down in [docs/11](../docs/11-experiment-records.md)
 (Stages H‴ and H⁗) before their runs. Every number is reproduced by a committed script named in
-its section; the open-problem register is [docs/14](../docs/14-open-problems-and-remedies.md).
+its section; the open-problem register is [docs/14](../docs/14-observed-limitations.md).
 
 These are `test_public` numbers, not comparable with published AD 2 results (private splits,
 MVTec's server). Dataset: MVTec AD 2 © MVTec Software GmbH, CC BY-NC-SA 4.0 — see
@@ -313,7 +313,7 @@ test is ADR-14's.
 
 ### E20 — ADR-14's gate for candidate v3 (v1 at 1280 px, all eight categories)
 
-Pre-registered in [ADR-14](../docs/07-risks-and-decisions.md) with its analysis
+Pre-registered in [ADR-14](../docs/07-method-decisions.md) with its analysis
 (`scripts/ad2_e19_resolution.py --gate`): v3 goes to the server if no category is significantly worse in
 image AUROC (object bootstrap, Holm over 8) and macro AU-PRO@0.05 is higher. Seed 0 against
 E18-ref; the three E19 categories reused, five new runs:
@@ -429,18 +429,14 @@ similar arrangements, not copies.
 | 3σ pixel threshold on bimodal maps | SegF1 0.000 on `fruit_jelly` v2, all seeds | validation pixel quantile reported beside it (§4) |
 | image bootstrap on clustered captures | E13 intervals too narrow | object bootstrap, used from E15 on |
 
-## 7. What follows
+## 7. Interpretation
 
-- **Lighting** (B1). Synthetic photometric invariance is exhausted (five remedies, none carried).
-  Real normals under the new lighting halve the false alarms at the old threshold (E16) but buy
-  no recall at a recalibrated one (E17), and a few calibration objects do not restore the bound.
-  For deployment: re-collect *many* normal parts (tens, not a handful) under each lighting before
-  trusting the false-alarm figure, or fix the lighting. DINOv2 features (E18) are more
-  lighting-sensitive, not less.
-- **Image score** (A1, A2, A3). Resolution fixes the thin-defect case (E19, `sheet_metal`), but
-  as a global setting it costs `vial` (E20), so v3 did not pass ADR-14's gate. A per-part
-  resolution rule fixed from image geometry (e.g. a minimum short side), stated before data and
-  tested on a new held-out set, is the next recipe candidate. `can` and `wallplugs` stay near
-  chance; R8 helps `rice` only (E18).
-- **Held-out.** S1 (v1) is exported and checked; its upload is the owner's.
-- **Statistics.** On AD 2 the object is the resampling unit from here on.
+- **Lighting** (B1): none of the five photometric remedies carried. New-lighting normals reduce
+  false alarms at the old threshold (E16), but recalibration yields no recall gain (E17).
+  DINOv2 features were more lighting-sensitive in the evaluated comparison (E18).
+- **Image score** (A1–A3): increased resolution helps the thin-defect `sheet_metal` case (E19),
+  while the global setting regresses on `vial` (E20). v3 did not pass its recorded comparison
+  criterion. `can` and `wallplugs` remained near chance.
+- **Held-out evaluation:** S1 is recorded in the server-results table; the subsequent system
+  and S2 are described in [the localization report](13-ad2-localization-and-server.md).
+- **Statistics:** the AD 2 analyses use objects as resampling units for repeated captures.

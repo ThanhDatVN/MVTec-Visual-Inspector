@@ -11,7 +11,7 @@
 | Configuration | Describe data, preprocessing, model and evaluation settings | `configs/` |
 | Experiment orchestration | Compose runs, compare predictions, implement study-specific analyses and exports | `scripts/` |
 | Interactive entry points | Call package and script APIs in a readable order | `notebooks/` |
-| Research record | State hypotheses and decision rules, explain results, retain numerical evidence | `docs/`, `reports/` |
+| Research record | Document methods, evaluation conventions, results and numerical evidence | `docs/`, `reports/` |
 
 Keep reusable model and metric logic in the package. The AD 2 fusion-head study and final
 submission assembly currently live in scripts; the general-purpose service loads a single
@@ -73,8 +73,8 @@ when needed; serving, notebooks and tracking have their own optional dependency 
 
 ## Research and output directories
 
-- `docs/01`–`14`: research protocol and decision history, indexed in [docs/README.md](README.md).
-  The numbering preserves the research record; the missing `12` was a local operational guide.
+- `docs/01`–`14`: method, evaluation, validation and reproduction documentation, indexed in
+  [docs/README.md](README.md). The numbering retains identifiers used in existing reports.
 - `reports/00-final-report.md`: the main narrative. `reports/01`–`14` give experiment details.
 - `reports/runs/`: committed specifications, scalar results and provenance for historical runs.
 - `reports/studies/`: committed aggregate tables, diagnostics and server submission records.
@@ -88,7 +88,7 @@ for the link between each experiment identifier, report and evidence directory.
 
 ## Finding an entry point
 
-| Goal | Entry point |
+| Task | Entry point |
 |---|---|
 | Verify an installation | [CPU quick start](../README.md#quick-start) |
 | Understand the final method | [Final report §4](../reports/00-final-report.md#4-the-final-system-v6) |

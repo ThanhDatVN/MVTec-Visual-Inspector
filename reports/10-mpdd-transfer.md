@@ -1,6 +1,6 @@
 # 10 · H1 — MPDD transfer probe: the frozen recipe on a second dataset
 
-**Pre-registered** in [ADR-12](../docs/07-risks-and-decisions.md) (commit `7810b7a`, 2026-10-02),
+**Pre-registered** in [ADR-12](../docs/07-method-decisions.md) (commit `7810b7a`, 2026-10-02),
 before any MPDD image was opened: the confirmation-v1 recipe (PatchCore, WRN50-2 `layer2+layer3`,
 640 px, fixed 10k bank) applied unchanged to all six MPDD categories, seeds 0–2, with validation
 carved from the training normals (15%, seed 0) exactly as for VisA; pixel PCA and the colour

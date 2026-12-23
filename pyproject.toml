@@ -17,18 +17,8 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Image Recognition",
 ]
 
-# Core dependencies: exactly what `src/inspector` imports on the torch-free path,
-# verified by grep (review F11). The data, metrics, EDA, transforms and fixture
-# layers need these and nothing else, so CI runs the suite without a GPU or a
-# 2.5 GB wheel.
-#
-# numpy>=2.0 is a real floor, not a guess: the metrics call `np.trapezoid`,
-# which does not exist before NumPy 2.0.
-#
-# scikit-learn is deliberately absent. It was used for two functions, and on
-# Windows it imports pyarrow, whose DLL Smart App Control blocks; sklearn's own
-# guard catches ModuleNotFoundError but not the ImportError that a blocked DLL
-# raises, so one unused transitive package made the whole suite unimportable.
+# Core dependencies support the torch-free data, metric, EDA and fixture paths.
+# NumPy 2.0 provides np.trapezoid for metric integration.
 # ROC-AUC, average precision and PCA are implemented in metrics/ranking.py.
 dependencies = [
     "numpy>=2.0",
@@ -36,8 +26,7 @@ dependencies = [
     "pillow>=10.0",
     "pyyaml>=6.0",
     "opencv-python-headless>=4.9",
-    # Peak host memory per pipeline stage (utils/memory.py). Host RAM is this
-    # project's binding constraint, so the measurement belongs to every run.
+    # Peak host-memory measurement per pipeline stage (utils/memory.py).
     "psutil>=5.9",
 ]
 
@@ -49,7 +38,7 @@ Repository = "https://github.com/ThanhDatVN/MVTec-Visual-Inspector"
 torch = [
     "torch>=2.2",
     "torchvision>=0.17",
-    "timm>=0.9",          # only the vendored anomalib comparator (models/reference) uses it
+    "timm>=0.9",          # DINOv3 backbones and the anomalib comparator
 ]
 track = [
     "mlflow>=2.12",
